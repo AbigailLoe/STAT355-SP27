@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 455: Problem Set 4}}
+\author{Prof. Taylor Okonek}
+\date{Due: March 29, 2024}
+
+\begin{document}
+
+\maketitle
+
+\section*{Hypothesis Testing}
+
+\begin{enumerate}
+    \item Suppose we observe a random sample $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is known, and recall that the MLE for $\mu$ is given by $\hat{\mu}_{MLE} = \overline{X}$. Let our null and alternative hypotheses be specified by $H_0: \mu = 0$, $H_1: \mu \neq 0$.
+    \begin{enumerate}
+        \item Derive the Wald test statistic, and show that the asymptotic distribution of the Wald test statistic is $\chi^2_1$ when $H_0$ is true.
+        \item Derive the LRT statistic, and show that the asymptotic distribution of the LRT statistic is $\chi^2_1$ when $H_0$ is true.
+        \item Derive the score test statistic, and show that the asymptotic distribution of the score test statistic is $\chi^2_1$ when $H_0$ is true.
+    \end{enumerate}
+    \item[]*Note: These three test statistics are asymptotically equivalent for more than just normally distributed random variables, we're just using it as one example here!
+    \item Suppose $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where both $\mu$ \textit{and} $\sigma$ are unknown. Recall that we have previously shown 
+    $$
+    \sqrt{n} \left( \frac{\overline{X} - \mu}{s_n}\right) \overset{d}{\to} N(0,1)
+    $$
+    where $s_n$ is the sample standard deviation, given by $s_n = \sqrt{\frac{1}{n-1}\sum_{i = 1}^n (X_i - \overline{X})^2}$. 
+    \begin{enumerate}
+        \item Write $\sqrt{n} \left( \frac{\overline{X} - \mu}{s_n}\right)$ as $\frac{\sqrt{n-1}Y}{\sqrt{Z}}$, noting what distributions $Y$ and $Z$ have.
+        \item Let $W = \frac{\sqrt{n-1}Y}{\sqrt{Z}}$. Use the result from part (a) to show that, in \textit{finite} samples (i.e. no asymptotics, no convergence, etc.), $W \sim t_{n-1}$.* 
+    \end{enumerate}
+    \item[]*This is why, when you fit a linear regression model in \texttt{R}, you get a t-statistic instead of a z-statistic! When we don't assume the variance of our observations is known and instead \textit{estimate} it using the sample variance (more realistic), our test statistic follows a $t$-distribution rather than a normal distribution, in finite samples.
+\end{enumerate}
+
+
+
+
+
+\end{document}

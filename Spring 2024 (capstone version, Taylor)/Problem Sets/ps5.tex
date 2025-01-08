@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 455: Problem Set 5}}
+\author{Prof. Taylor Okonek}
+\date{Due: April 15, 2024}
+
+\begin{document}
+
+\maketitle
+
+\section*{Bayesian Statistics}
+
+\begin{enumerate}
+\item Suppose we have a random sample $Y_1, \dots, Y_n \overset{iid}{\sim} Exponential(\lambda)$ where our prior distribution for $\lambda$ is Gamma($\alpha,\beta$). Find the posterior distribution for $\lambda$.
+
+    \item Suppose we have a random sample $X_1, \dots, X_n \overset{iid}{\sim} Normal(\mu, \sigma^2)$ with \textit{known} mean $\mu$, and an $\text{Inverse-Gamma}(\alpha, \beta)$ prior on $\sigma^2$. The pdf of a random variable $W \sim \text{Inverse-Gamma}(\alpha, \beta)$ is given by
+    $$
+    \pi(w \mid \alpha, \beta) = \frac{\beta^\alpha}{\Gamma(
+    \alpha)} \left( \frac{1}{w} \right)^{\alpha + 1} e^{-\beta / w}.
+    $$
+    Find the posterior distribution for $\sigma^2$. 
+    \item The purpose of this problem is to demonstrate the idea of sequentially updating our beliefs using a Bayesian model. Prof. Kristin Heysse and Taylor often flip their favorite coins in their spare time (ha!), and decide to compete to see who can get the most ``heads" in 50 coin flips. Taylor gets 23 heads, and Kristin gets 38 heads, which causes Taylor to suspect that Kristin's coin isn't fair! 
+    \item[] You will need to use \texttt{R} for this question. Just paste the few lines of code you need into your \LaTeX document for your problem set submission. You may also use Wolfram Alpha, or something similar, to solve a system of equations in parts (b) and (c).
+    \begin{enumerate}
+        \item Derive the posterior distribution for $\theta$, the probability of heads, using a $Beta(\alpha, \beta)$ (plugging in actual numbers for coin flips, etc., as you go).
+        \item Calculate the posterior probability that Kristin would have flipped \textit{at least} 38 out of 50 heads, given a prior belief that her coin was fair (i.e., 50\% chance of heads) \textit{and} that the variation in her coin flips was only 10\% (i.e., $Var(X) = 0.1$, where $X$ denotes a single coin flip). Assume a Beta prior distribution. 
+        \item Calculate the posterior probability that Kristin would have flipped between 20 and 30 heads, given a prior belief that her coin has a 76\% chance of heads, and the variation in her coin flips was again 10\%.* Again, assume a Beta prior distribution.
+        \item Suppose Kristin (frustrated with Taylor's disbelief) flips her favorite coin 30 more times, and this time observes 18 heads. Update your posterior probability that Kristin would have originally flipped \textit{at least} 38 out of 50 heads, in light of this new information. (Hint: treat the posterior probability calculated in Part b as a new \textit{prior} distribution).
+        \item[] *Note: This is called an \textit{empirical} Bayesian approach, where the prior beliefs we specify are calculated from the data we observe. A fun fact: empirical Bayesian hierarchical models are mathematically equivalent to frequentist mixed effects models!)
+    \end{enumerate}
+    \item This problem will walk you through one way to construct a Frequentist confidence interval in a Bayesian framework. \vspace{0.3cm}
+    
+    Suppose we have data $Y_1, \dots, Y_n \sim f(\textbf{y} \mid \theta)$ for some probability density function $f$. Let $C(\textbf{y})$ denote a $1 - \alpha$ level confidence region for $\theta$, such that
+    $$
+    \Pr(\theta \in C(\textbf{y})) = \int I\{ \theta \in C\} f(\textbf{y} \mid \theta) d\textbf{y} \geq 1 - \alpha.
+    $$
+    Additionally, suppose we have a prior for $\theta$, $f(\theta)$. Define the prior-posterior ratio as
+    $$
+    R(\theta) = \frac{f(\theta)}{f(\theta \mid \textbf{y})}.
+    $$
+    Show that the confidence region $C_R(\textbf{y}) = \{ \theta \mid R(\theta) \leq 1 / \alpha \}$ is a $1 - \alpha$ level confidence region. (Hint: Markov's inequality)
+\end{enumerate}
+
+\section*{Decision Theory}
+
+\begin{enumerate}
+    \item Show that the posterior mean is the decision rule that minimizes risk with respect to MSE loss, $L(\hat{\theta}, \theta) = (\hat{\theta} - \theta)^2$.
+    \item Suppose we observe $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is known. Come up with a heuristic* argument that the sample mean, $\overline{X}$, is admissible for $\mu$ by showing it is the limit of a Bayes estimate. What is the prior in this limiting Bayes estimate?
+    \item[] *You can show that the sample mean is admissible without a heuristic argument, but it is much more complex mathematically. Additionally, note that we only have a \textit{univariate} normal distribution here, not multivariate. As stated in the course notes, the sample mean is \textit{not} admissible for the mean of a multivariate normal distribution with mean of dimension 3 or more!
+\end{enumerate}
+
+
+\end{document}
