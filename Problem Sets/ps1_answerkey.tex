@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 1 ANSWER KEY}}
+\author{Prof. Taylor Okonek}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Probability Review}
+
+\begin{enumerate}
+    \item Suppose $X$ and $Y$ are random variables with probability mass functions $f_X(x) = \Pr(X = x)$ and $f_Y(y) = \Pr(Y = y)$, respectively. If $X$ and $Y$ are independent, write down an expression for the joint probability mass function of $X$ and $Y$, $f_{X,Y}(x,y) = \Pr(X = x, Y = y)$.
+
+\begin{tcolorbox}
+Since $X$ and $Y$ are independent, we can just multiply their pmfs together to get 
+$$
+f_{X,Y}(x,y) = f_X(x) f_Y(y) = \Pr(X = x) \Pr(Y = y)
+$$
+(note that even just the second equality is a sufficient answer, you don't need to write this in terms of probabilities)
+\end{tcolorbox}
+    
+    \item Does your expression for $f_{X,Y}(x,y)$ in Question 1 hold if $X$ and $Y$ are not independent? Explain your answer.
+
+\begin{tcolorbox}
+    Nope! If a joint pdf (or pmf) is ``separable" (aka we can write the joint pdf as a product of marginal pdfs), then the variables are independent, and vice versa! This is an ``iff" statement. \\ Additionally, recall that we can always write
+    $$
+    f_{X,Y}(x,y) = f_{X|Y}(x) f_{Y}(y)
+    $$
+    and we know that $f_{X|Y}(x) = f_Y(y)$ \textit{iff} $X$ and $Y$ are independent.
+\end{tcolorbox}
+    
+    \item Suppose that $X$ and $Y$ now represent independent flips of a coin (0 = tails, 1 = heads) with probability $p$ of landing heads.
+    \begin{enumerate}
+        \item We can write: $f_X(x) = p^x(1-p)^{1-x}$ for $x = 0,1$ and $f_Y(y) = p^y (1-p)^{1-y}$ for $y = 0,1$. Explain why this makes sense in a couple of sentences.
+
+\begin{tcolorbox}
+    We know that the probability of heads should be $p$, and therefore the probability of tails should be $1-p$. We can check that our pmf returns the correct probabilities for heads/tails by plugging in $1$ or $0$ for $x$ and $y$ (we'll do this just for $x$ here, because it is exactly the same for $y$). \\
+
+    We have,
+    \begin{align*}
+        f_X(1) & = p^1 (1-p)^{1-1} = p^1 (1-p)^0 = p \\
+        f_X(0) & = p^0 (1-p)^{1-0} = p^0 (1-p)^{1} = 1-p
+    \end{align*}
+
+    An alternative justification would just be to note that a coin flip is an example of a Bernoulli trial, and the Bernoulli pmf takes this exact form.
+\end{tcolorbox}
+        
+        \item The distributions of $X$ and $Y$ have a special name. What is it?
+
+\begin{tcolorbox}
+    Bernoulli (or Binomial with $n = 1$ trial)
+\end{tcolorbox}
+        
+        \item Write down an expression for $f_{X,Y}(x,y)$.
+
+\begin{tcolorbox}
+    Since $X$ and $Y$ are independent, we can write
+    $$
+    f_{X,Y}(x,y) = f_{X}(x) f_{Y}(y) = p^x(1-p)^{1-x} p^y(1-p)^{1-y}
+    $$
+    (you can simplify further if you want to)
+\end{tcolorbox}
+        
+        \item If $p = 0.7$, find the probability of observing $(X = 0, Y = 1)$.
+
+\begin{tcolorbox}
+    We can plug in all of the values given to us into our joint pmf to get
+    \begin{align*}
+        f_{X,Y}(0,1) & = (0.7)^0(0.3)^{1} (0.7)^1(0.3)^{1-1} \\
+        & = 0.3 \times 0.7 \\
+        & = 0.21
+    \end{align*}
+    (no need to simplify further than the first step here)
+\end{tcolorbox}
+        
+        \item If $p = 0.7$, what is the most likely $(X,Y)$ sequence?
+
+\begin{tcolorbox}
+    To answer this question we need to consider all possibly $(X,Y)$ sequences. Thankfully there aren't too many of them! We get
+
+    \begin{align*}
+        f_{X,Y}(0,1) & = 0.21 \\
+        f_{X,Y}(1,1) & = (0.7)^1(0.7)^1 = 0.49\\
+        f_{X,Y}(1,0) & = (0.7)^1(0.3)^1 = 0.21\\
+        f_{X,Y}(0,0) & = (0.3)^1(0.3)^1 = 0.09
+    \end{align*}
+
+and so we can see that the sequence $(1,1)$ is the most likely, as it has the highest probability.
+\end{tcolorbox}
+        
+        \item If $p = 0.4$, find the probability of observing $(X = 0, Y = 1)$.
+
+\begin{tcolorbox}
+    Following the same process as for part (d), we get
+    \begin{align*}
+        f_{X,Y}(0,1) & = (0.4)^0(0.6)^{1} (0.4)^1(0.6)^{1-1} \\
+        & = 0.6 \times 0.4 \\
+        & = 0.24
+    \end{align*}
+    (no need to simplify further than the first step here)
+\end{tcolorbox}
+        
+        \item If $p = 0.4$, what is the most likely $(X,Y)$ sequence?
+
+\begin{tcolorbox}
+    Following the same process as for part (e), we get
+
+    \begin{align*}
+        f_{X,Y}(0,1) & = 0.24 \\
+        f_{X,Y}(1,1) & = (0.4)^1(0.4)^1 = 0.16\\
+        f_{X,Y}(1,0) & = (0.4)^1(0.6)^1 = 0.24\\
+        f_{X,Y}(0,0) & = (0.6)^1(0.6)^1 = 0.36
+    \end{align*}
+
+and so we can see that the sequence $(0,0)$ is the most likely, as it has the highest probability.
+
+\end{tcolorbox}
+        
+        \item If you observed $(X = 0, Y = 1)$ and did not know the value of $p$, would you be more willing to believe that it is 0.7 or 0.4? Why?
+
+\begin{tcolorbox}
+    I would be more willing to believe that $p = 0.4$, since when $p = 0.4$, there is a 24\% chance of observing the sequence $(0,1)$, whereas for $p = 0.7$, there is only a 21\% chance of observing the sequence $(0,1)$.
+\end{tcolorbox}
+        
+    \end{enumerate}
+    \item Prove the following theorem: If the distribution of $X$ is \textit{symmetric} about $0$, then the distribution of $Y = X^2$ can be written as $f_Y(y) = \frac{1}{\sqrt{y}} f_X(\sqrt{y})$. (hint: look at the proof in the course notes for transformations of variables to get started)
+
+    \begin{tcolorbox}
+        We can write
+        \begin{align*}
+            f_Y(y) & = \frac{\partial}{\partial y} F_Y(y) \\
+            & = \frac{\partial}{\partial y} \Pr(Y \leq y) \\
+            & = \frac{\partial}{\partial y} \Pr(X^2 \leq y) \\
+            & = \frac{\partial}{\partial y} \Pr(-\sqrt{y} \leq X \leq \sqrt{y}) \\
+            & = \frac{\partial}{\partial y} \left[F_X(\sqrt{y}) - F_X(-\sqrt{y})\right] \\
+            & = \frac{\partial}{\partial y} F_X(\sqrt{y}) - \frac{\partial}{\partial y} F_X(-\sqrt{y}) \\
+            & = \frac{1}{2\sqrt{y}}f_X(\sqrt{y}) + \frac{1}{2\sqrt{y}} f_X(-\sqrt{y})
+        \end{align*}
+        and note that since $X$ is symmetric about $0$, $f_X(x) = f_X(-x)$. Using this, we can continue
+        \begin{align*}
+            f_Y(y) &= \frac{1}{2\sqrt{y}}f_X(\sqrt{y}) + \frac{1}{2\sqrt{y}} f_X(-\sqrt{y}) \\
+            &= \frac{1}{2\sqrt{y}}f_X(\sqrt{y}) + \frac{1}{2\sqrt{y}} f_X(\sqrt{y}) \\
+            & = \frac{1}{\sqrt{y}} f_X(\sqrt{y})
+        \end{align*}
+        and we're done!
+    \end{tcolorbox}
+    
+    \item Use the theorem proved in Question 4 to show find the distribution of $Y = X^2$, where $X \sim N(0,1)$. Take a look through the course notes and additionally determine which common distribution this is (with appropriate parameter values). You may wish to use the fact that $\Gamma(1/2) = \sqrt{\pi}$ when simplifying.
+
+    \begin{tcolorbox}
+        We can directly apply the theorem we proved in Question 4 (how convenient!). Recall that $f_X(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$. Then we can write
+        \begin{align*}
+            f_Y(y) & = \frac{1}{\sqrt{y}} \times \frac{1}{\sqrt{2\pi}} e^{-\sqrt{y}^2/2} \\
+        & = \frac{1}{\sqrt{2\pi}} y^{-1/2} e^{-y/2}
+        \end{align*}
+        Therefore, $Y \sim Gamma(\frac{1}{2}, \frac{1}{2})$, \textit{or equivalently} $Y \sim \chi^2_1$, where the latter denotes a chi-square distribution with one degree of freedom. 
+        
+    \end{tcolorbox}
+
+    \item Suppose we have $X \sim Gamma(\alpha, \lambda)$ and $Y \sim Gamma(\beta, \lambda)$, where $X \perp\!\!\!\perp Y$. Let $U = X + Y$ and $W = \frac{X}{X + Y}$. Show that $U$ and $W$ are independent. (hint: find the joint pdf of $(U, W)$, find the marginal pdfs of $U$ and $W$, and proceed from there)
+
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Since $X \perp\!\!\!\perp Y$, we have
+        \begin{align*}
+            \pi_{X,Y}(x,y) & = \frac{\lambda^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} \exp(-\lambda x) \frac{\lambda^\beta}{\Gamma(\beta)} y^{\beta - 1} \exp(-\lambda y) \\
+            & = \frac{\lambda^{\alpha + \beta}}{\Gamma(\alpha)\Gamma(\beta)} x^{\alpha - 1} y^{\beta - 1} \exp(-\lambda(x + y))
+        \end{align*}
+        For our function $f(x,y)$, we have $(x, y) \longmapsto (x + y, x/(x + y))$. To find our inverse function, we can do some algebra:
+        \begin{align*}
+            w & = \frac{x}{x + y} \\
+            & = \frac{x}{x + (u - x)} \\
+            & = \frac{x}{u} \\
+            w u & = x
+        \end{align*}
+        and
+        \begin{align*}
+            u & = x + y \\
+             & = wu + y \\
+            u - wu & = y \\
+            u (1 - w) & = y
+        \end{align*}
+        and so $f^{-1}(u,w) = (uw, u(1-w))$. Our Jacobian matrix is given by
+$$
+J_{f}(u,w) = \begin{pmatrix}
+    \frac{\partial x}{\partial u} & \frac{\partial x}{\partial w} \\
+    \frac{\partial y}{\partial u} & \frac{\partial y}{\partial w}
+\end{pmatrix} = \begin{pmatrix}
+    \frac{\partial(uw)}{\partial u} & \frac{\partial(uw)}{\partial w} \\
+    \frac{\partial(u(1 - w))}{\partial u} & \frac{\partial(u(1-w))}{\partial w}
+\end{pmatrix} = \begin{pmatrix}
+    w & u \\
+    1 - w & -u
+\end{pmatrix}
+$$
+Then
+\begin{align*}
+    | J_{f}(u,w) | & = \bigg|  \begin{pmatrix}
+    w & u \\
+    1 - w & -u
+\end{pmatrix} \bigg| \\
+& = |w * (-u) - (u) * (1-w) |\\
+& = |-uw - u + uw| \\
+& = |-u| \\
+& = u
+\end{align*}
+Now we determine the support of $\pi_{U,W}(u,w)$. Since $X$ and $Y$ are both Gamma-distributed, we have $x > 0$ and $y > 0$. Then since $U = X + Y$, we have $u > 0$, and since $W = \frac{X}{X + Y}$ where both $X$ and $Y$ are positive, we have $0 < w < 1$. Intuitively, this makes sense when we think about what happens to $W$ when $X$ is some fixed, positive constant, and $Y$ approaches either 0 or $\infty$. 
+
+Finally, we put this all together to get
+\begin{align*}
+    \pi_{U,W}(u,w) & = \frac{\lambda^{\alpha + \beta}}{\Gamma(\alpha)\Gamma(\beta)} (uw)^{\alpha - 1} (u(1-w))^{\beta - 1}  \exp(-\lambda(uw + u(1-w))) \times u \\
+    & = \frac{\lambda^{\alpha + \beta}}{\Gamma(\alpha)\Gamma(\beta)} (uw)^{\alpha - 1} (u(1-w))^{\beta - 1}  \exp(-\lambda u) \times u 
+\end{align*}
+where $0 < u < \infty$ and $0 < w < 1$. To show that $U$ and $W$ are independent, we must show that $\pi_{U,W}(u,w)$ is separable. Rearranging things, we have,
+\begin{align*}
+    \pi_{U,W}(u,w) & = \frac{\lambda^{\alpha + \beta}}{\Gamma(\alpha)\Gamma(\beta)} (uw)^{\alpha - 1} (u(1-w))^{\beta - 1}  \exp(-\lambda u) \times u  \\
+    & = \frac{\lambda^{\alpha + \beta}}{\Gamma(\alpha)\Gamma(\beta)} u^{\alpha - 1} u^{\beta - 1} u \exp(-\lambda u) \quad \quad 0 < u < \infty \\
+    & \times w^{\alpha - 1} (1 - w)^{\beta - 1} \quad \quad 0 < w < 1
+\end{align*}
+And so $\pi_{U,W}(u,w)$ is separable, and therefore $U$ and $W$ are independent. BONUS FACT: If you multiply by a clever ``1", you can show that in fact $U \sim Gamma(\alpha + \beta, \lambda)$ and $W \sim Beta(\alpha, \beta)$!
+
+
+    \end{tcolorbox}
+
+    
+\end{enumerate}
+
+
+\section*{Maximum Likelihood Estimation}
+
+\begin{enumerate}
+    \item Suppose $X_1, X_2, \dots, X_n$ are a random sample (i.e., the $X_i$'s are independent and identically distributed) from the Exponential pdf with parameter $\beta$: $$f_X(x ; \beta) = \frac{1}{\beta} e^{-\frac{x}{\beta}},$$ for $x \ge 0$ and $\beta > 0$. Find the maximum likelihood estimator (MLE) of $\beta$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write
+    \begin{align*}
+        L(\beta) & = \prod_{i = 1}^n \frac{1}{\beta} e^{-x_i / \beta} \\
+        \log(L(\beta)) & = \sum_{i = 1}^n \left[ \log(\frac{1}{\beta}) - \frac{x_i}{\beta} \right] \\
+        & = -n \log(\beta) - \frac{1}{\beta} \sum_{i = 1}^n x_i 
+    \end{align*}
+    Taking the derivative with respect to $\beta$, setting this equal to $0$, and solving for $\beta$ we get
+    \begin{align*}
+        \frac{\partial}{\partial \beta} \log(L(\beta)) & = \frac{\partial}{\partial \beta} \left[ -n \log(\beta) - \frac{1}{\beta} \sum_{i = 1}^n x_i \right] \\
+        & = \frac{-n}{\beta} + \frac{\sum_{i = 1}^n x_i}{\beta^2} \\
+        0 & \equiv \frac{-n}{\beta} + \frac{\sum_{i = 1}^n x_i}{\beta^2} \\
+        \frac{n}{\beta} & = \frac{\sum_{i = 1}^n x_i}{\beta^2} \\
+        n & = \frac{\sum_{i = 1}^n x_i}{\beta} \\
+        \beta & = \frac{1}{n} \sum_{i = 1}^n x_i
+    \end{align*}
+    and so the MLE of $\beta$ is the sample average of the observations.
+    
+\end{tcolorbox}
+    
+    \item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Uniform}(0,\theta)$, so $$f_Y(y;\theta) = \frac{1}{\theta}, \quad 0 \le y \le \theta.$$ Find the MLE of $\theta$. 
+
+
+\begin{tcolorbox}
+    We can write 
+    \begin{align*}
+        L(\theta) & = \prod_{i = 1}^n \frac{1}{\theta} \\
+        & = \frac{1}{\theta^n}
+    \end{align*}
+
+    And now note that $1/\theta^n$ is a \textit{monotone descreasing} function with respect to $\theta$. This means that $L(\theta)$ will be maximized when $\theta$ is \textit{as small as it can possibly be}. To figure out when this is the case, we turn to order statistics! Since our observations are drawn from a Uniform$(0, \theta)$ distribution, we know that $0 \leq Y_{(1)} \dots, Y_{(n)} \leq \theta$. Then the smallest value $\theta$ can possibly take is $Y_{(n)}$, and therefore $Y_{(n)}$ is the MLE of $\theta$.
+\end{tcolorbox}
+    
+    \item Suppose a random sample of size $n$ is independently drawn from the probability model with pmf $$p_X(x;\theta) = \frac{\theta^{2x}e^{-\theta^2}}{x!},\quad x = 0,1,2,....$$ Find a formula for the maximum likelihood estimator, $\hat{\theta}$.
+
+\begin{tcolorbox}
+    We can write
+    \begin{align*}
+        L(\theta) & = \prod_{i = 1}^n \frac{\theta^{2x_i} e^{-\theta^2}}{x_i!} \\
+        \log(L(\theta))& = \log(\prod_{i = 1}^n \frac{\theta^{2x_i} e^{-\theta^2}}{x_i!}) \\
+        & = \sum_{i = 1}^n \left[ \log(\theta^{2x_i}) - \theta^2 - \log(x_i!) \right]
+    \end{align*}
+    Taking the derivative with respect to $\theta$, setting this equal to $0$, and solving for $\theta$ we get
+    \begin{align*}
+        \frac{\partial}{\partial \theta} \log(L(\theta)) & = \frac{\partial}{\partial \theta} \sum_{i = 1}^n \left[ \log(\theta^{2x_i}) - \theta^2 - \log(x_i!) \right] \\
+        & = \frac{\partial}{\partial \theta} \left[ 2 \log(\theta) \sum_{i = 1}^n x_i - n \theta^2 - \sum_{i = 1}^n \log(x_i!) \right] \\
+        & = \frac{2\sum_{i =1}^n x_i}{\theta} - 2n\theta \\
+        0 & \equiv \frac{2\sum_{i =1}^n x_i}{\theta} - 2n\theta \\
+        \frac{2\sum_{i =1}^n x_i}{\theta} & = 2n\theta \\
+        \frac{1}{n}\sum_{i = 1}^n x_i & = \theta^2 \\
+        \sqrt{\bar{x}} & = \theta
+    \end{align*}
+    and so the MLE of $\theta$ is the square-root of the sample mean.
+\end{tcolorbox}
+    
+    \item Find the maximum likelihood estimate for $\theta$ based on independently drawn data $Y_1,...,Y_n$ from the pdf $$f_Y(y) = \frac{2y}{1-\theta^2},\quad 0 < \theta \leq y \leq 1$$ if a random sample of size 6 yielded the measurements 0.70, 0.63, 0.92, 0.86, 0.43, and 0.21.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write 
+    \begin{align*}
+        L(\theta) & = \prod_{i = }^n \frac{2y_i}{1 - \theta^2} \\
+        \log(L(\theta)) & = \sum_{i = 1}^n \left[ \log(2 y_i) + \log(1 - \theta^2) \right] \\
+        \frac{\partial}{\partial \theta} \log(L(\theta)) & = \frac{\partial}{\partial \theta} \sum_{i = 1}^n \left[ \log(2 y_i) + \log(1 - \theta^2) \right] \\
+        \frac{\partial}{\partial \theta} \log(L(\theta)) & = \frac{-2\theta}{1 - \theta^2} \equiv 0
+    \end{align*}
+
+Ah! Looks like the ``usual" method won't work, since the MLE of $\theta$ needs to be a function of our $y_i$'s. We'll need to instead consider order statistics. Note that from $(0,1]$, $L(\theta)$ is an \textit{increasing} function of $\theta$. This means $L(\theta)$ will be maximized when $\theta$ is \textit{as large as it can possibly be}. Since our observations can range from $\theta$ to 1, this means that the largest value for $\theta$ will be our \textit{minimum} order statistic. In this case, that value is 0.21, and so the MLE for $\theta$ is 0.21.
+\end{tcolorbox}
+    
+    \item Suppose $X_1, X_2, \dots, X_n$ are a random sample from the Normal pdf with parameters $\mu$ and $\sigma^2$: $$f_X(x ; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(x-\mu)^2},$$ for $-\infty < x < \infty, \ -\infty < \mu < \infty,$ and $\sigma^2 > 0$. Find the MLEs of $\mu$ and $\sigma^2$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Since we are dealing with a likelihood with two parameters, we'll need to solve a \textit{system} of equations to obtain the MLEs for $\mu$ and $\sigma^2$. We can write the log-likelihood as
+
+\begin{align*}
+    \log(L(\mu, \sigma^2)) & = \log( \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu)^2) ) \\
+    & = \sum_{i = 1}^n \left[ \log(\frac{1}{\sqrt{2\pi \sigma^2}})  - \frac{1}{2\sigma^2} (x_i - \mu)^2 \right] \\
+    & = \sum_{i = 1}^n \left[ -\frac{1}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2} (x_i - \mu)^2 \right] \\
+    & = \frac{-n}{2} \log(2\pi \sigma^2) - \frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu)^2
+\end{align*}
+
+Now we need to find $\frac{\partial}{\partial \sigma^2}\log(L(\mu, \sigma^2))$ and $\frac{\partial}{\partial \mu}\log(L(\mu, \sigma^2))$. Let's make our lives a little bit easier by setting $\sigma^2 \equiv \theta$ (so we don't trip ourselves up with the exponent). We get
+
+\begin{align*}
+    \frac{\partial}{\partial \theta}\log(L(\mu, \theta)) & = \frac{\partial}{\partial \theta} \left(\frac{-n}{2} \log(2\pi \theta) - \frac{1}{2\theta} \sum_{i = 1}^n (x_i - \mu)^2 \right)\\
+    & = \frac{-2\pi n}{4 \pi \theta} + \frac{\sum_{i = 1}^n (x_i - \mu)^2 }{2 \theta^2} \\
+    & = \frac{-n}{2 \theta} + \frac{\sum_{i = 1}^n (x_i - \mu)^2 }{2 \theta^2}
+\end{align*}
+
+and
+
+\begin{align*}
+    \frac{\partial}{\partial \mu}\log(L(\mu, \theta)) & = \frac{\partial}{\partial \mu} \left(\frac{-n}{2} \log(2\pi \theta) - \frac{1}{2\theta} \sum_{i = 1}^n (x_i - \mu)^2 \right)\\
+    & = \frac{\partial}{\partial \mu} \left( -\frac{1}{2\theta} \sum_{i = 1}^n (x_i^2 - 2 \mu x_i + \mu^2)\right) \\
+    & = \frac{\partial}{\partial \mu} \left( -\frac{1}{2\theta} ( \sum_{i = 1}^n x_i^2 - 2 \mu \sum_{i = 1}^n x_i + n\mu^2 )\right) \\
+    & = \frac{\partial}{\partial \mu} \left( -\frac{1}{2\theta} (- 2 \mu \sum_{i = 1}^n x_i + n\mu^2 ) \right) \\
+    & = \frac{\partial}{\partial \mu} \left(   \frac{\sum_{i = 1}^n x_i}{\theta} \mu - \frac{n}{2\theta}\mu^2  \right) \\
+    & = \frac{\sum_{i = 1}^n x_i}{\theta} - \frac{n}{\theta} \mu
+\end{align*}
+
+We now have the following system of equations to solve:
+\begin{align*}
+    0 & \equiv \frac{-n}{2 \theta} + \frac{\sum_{i = 1}^n (x_i - \mu)^2 }{2 \theta^2} \\
+    0 & \equiv \frac{\sum_{i = 1}^n x_i}{\theta} - \frac{n}{\theta} \mu
+\end{align*}
+
+    Typically, we solve one of the equations for \textit{one} of the parameters, plug that into the other equation, and then go from there. We'll start by solving the second equation for $\mu$.
+
+\begin{align*}
+    0 & = \frac{\sum_{i = 1}^n x_i}{\theta} - \frac{n}{\theta} \mu \\
+    \frac{n}{\theta} \mu & = \frac{\sum_{i = 1}^n x_i}{\theta} \\
+    \mu & = \frac{1}{n} \sum_{i = 1}^n x_i
+\end{align*}
+
+Well that's convenient! We already have the MLE for $\mu$ as being just the sample average. Plugging this into the first equation in our system we obtain
+
+\begin{align*}
+    0 & = \frac{-n}{2 \theta} + \frac{\sum_{i = 1}^n (x_i - \mu)^2 }{2 \theta^2} \\
+    0 & = \frac{-n}{2 \theta} + \frac{\sum_{i = 1}^n (x_i - \frac{1}{n} \sum_{i = 1}^n x_i )^2 }{2 \theta^2} \\
+    \frac{n}{2 \theta} & = \frac{\sum_{i = 1}^n (x_i - \frac{1}{n} \sum_{i = 1}^n x_i )^2 }{2 \theta^2} \\
+    n & = \frac{\sum_{i = 1}^n (x_i - \frac{1}{n} \sum_{i = 1}^n x_i )^2 }{\theta} \\
+    \theta & = \frac{1}{n} \sum_{i = 1}^n (x_i - \frac{1}{n} \sum_{i = 1}^n x_i )^2] \\
+    \theta & = \frac{1}{n} \sum_{i = 1}^n (x_i - \bar{x} )^2
+\end{align*}
+
+where $\bar{x} = \frac{1}{n} \sum_{i = 1}^n x_i$. And so finally, we have that the MLE for $\sigma^2$ is given by $\frac{1}{n} \sum_{i = 1}^n (x_i - \bar{x} )^2$, and the MLE for $\mu$ is given by $\bar{x}$!
+
+\end{tcolorbox}
+    
+    \item Suppose that $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, where $\beta_0, \beta_1$ are unknown; $x_1, \dots, x_n$ are known; and the error terms $\epsilon_1, \dots, \epsilon_n$ are a random sample from a Normal pdf with mean $\mu = 0$ and known variance $\sigma^2 > 0$. It follows that $Y_1, Y_2, \dots, Y_n$ are independent with the pdf $$f_Y(y_i ; \beta_0, \beta_1) =  \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2}.$$ Find the MLEs of $\beta_0$ and $\beta_1$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write
+    \begin{align*}
+        L(\beta_0, \beta_1) & = \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2} \\
+        \log(L(\beta_0, \beta_1)) & = \sum_{i = 1}^n \left[ -\frac{1}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2 \right] 
+    \end{align*}
+    and we now need to find $\frac{\partial}{\partial \beta_0} \log(L(\beta_0, \beta_1))$ and $\frac{\partial}{\partial \beta_1} \log(L(\beta_0, \beta_1))$, set these equal to zero, and solve this system of equations.
+    We have
+    \begin{align*}
+        \frac{\partial}{\partial \beta_0} \log(L(\beta_0, \beta_1)) & = \frac{\partial}{\partial \beta_0} \sum_{i = 1}^n \left[ -\frac{1}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2 \right] \\
+        & = \frac{\partial}{\partial \beta_0} \sum_{i = 1}^n \left[ -\frac{1}{2} \log(2 \pi \sigma^2) \right] + \frac{\partial}{\partial \beta_0} \sum_{i = 1}^n \left[- \frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2 \right] \\
+        & =   \frac{\partial}{\partial \beta_0} \sum_{i = 1}^n \left[- \frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2 \right] \\
+        & = \frac{\partial}{\partial \beta_0} \left(- \frac{1}{2\sigma^2} \right)\sum_{i = 1}^n \left[ y_i^2 - 2 y_i \beta_0 - 2 y_i\beta_1 x_i + \beta_0^2 + 2\beta_0\beta_1 x_i + \beta_1^2 x_i^2\right] \\
+        & = \left( - \frac{1}{2\sigma^2} \right) \left(-2 \sum_{i = 1}^n y_i + 2n\beta_0 + 2\beta_1  \sum_{i = 1}^n x_i \right)
+    \end{align*}
+    and
+    \begin{align*}
+        \frac{\partial}{\partial \beta_1} \log(L(\beta_0, \beta_1)) & = \frac{\partial}{\partial \beta_1} \left( - \frac{1}{2\sigma^2} \right) \sum_{i = 1}^n \left[ y_i^2 - 2 y_i \beta_0 - 2 y_i\beta_1 x_i + \beta_0^2 + 2\beta_0\beta_1 x_i + \beta_1^2 x_i^2\right] \\
+        & = \left( - \frac{1}{2\sigma^2} \right) \left(-2 \sum_{i = 1}^n y_i x_i + 2 \beta_0 \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \right)
+    \end{align*}
+ so our system of equations to solve is given by
+ \begin{align*}
+     0 & \equiv \left( - \frac{1}{2\sigma^2} \right) \left( -2 \sum_{i = 1}^n y_i + 2n\beta_0 + 2\beta_1  \sum_{i = 1}^n x_i \right) \\
+     0 & \equiv \left( - \frac{1}{2\sigma^2} \right)-2 \left( \sum_{i = 1}^n y_i x_i + 2 \beta_0 \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \right)
+ \end{align*}
+ We'll proceed by solving the first equation for $\beta_0$, plug that into the second equation, and go from there. We have
+\begin{align*}
+   0 & = \left( - \frac{1}{2\sigma^2} \right) \left( -2 \sum_{i = 1}^n y_i + 2n\beta_0 + 2\beta_1  \sum_{i = 1}^n x_i \right) \\
+    0 & = -2 \sum_{i = 1}^n y_i + 2n\beta_0 + 2\beta_1  \sum_{i = 1}^n x_i \\
+    2n\beta_0 & = 2 \sum_{i = 1}^n y_i - 2\beta_1  \sum_{i = 1}^n x_i \\
+    \beta_0 & = \frac{1}{n}\sum_{i = 1}^n y_i - \beta_1 \frac{1}{n} \sum_{i = 1}^n x_i \\
+    & = \bar{y} - \beta_1 \bar{x}
+\end{align*}
+    and plugging this in to the second equation, we get
+    \begin{align*}
+    0 & =\left( - \frac{1}{2\sigma^2} \right) \left( -2 \sum_{i = 1}^n y_i x_i + 2 \beta_0 \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \right)\\
+        0 & = -2 \sum_{i = 1}^n y_i x_i + 2 \beta_0 \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \\
+        0 & =  -2 \sum_{i = 1}^n y_i x_i + 2 \left( \bar{y} - \beta_1 \bar{x} \right) \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \\
+        0 & = -2 \sum_{i = 1}^n y_i x_i + 2  \bar{y} \sum_{i = 1}^n x_i - 2 \beta_1 \bar{x} \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \\
+        \beta_1 \bar{x} \sum_{i = 1}^n x_i - \beta_1 \sum_{i = 1}^n x_i^2 & = - \sum_{i = 1}^n y_i x_i +   \bar{y} \sum_{i = 1}^n x_i \\
+        \beta_1 n \bar{x}^2 - \beta_1 \sum_{i = 1}^n x_i^2 & = - \sum_{i = 1}^n y_i x_i + n \bar{y} \bar{x} \\
+        \beta_1 \left( \bar{x}^2 - \sum_{i = 1}^n x_i^2 \right)& = - \sum_{i = 1}^n y_i x_i + n \bar{y} \bar{x}  \\
+        \beta_1 & = \frac{- \sum_{i = 1}^n y_i x_i + n \bar{y} \bar{x}} {\bar{x}^2 - \sum_{i = 1}^n x_i^2 } \\
+        & = \frac{\sum_{i = 1}^n y_i x_i -  n \bar{y} \bar{x}} {\sum_{i = 1}^n x_i^2 - n\bar{x}^2} 
+    \end{align*}
+    And so the MLE for $\beta_1$ is given by $\frac{\sum_{i = 1}^n y_i x_i -  n \bar{y} \bar{x}} {\sum_{i = 1}^n x_i^2 - n\bar{x}^2}$, and the MLE for $\beta_0$ is given by $\bar{y} - \bar{x} \hat{\beta}_{1,MLE} $, where $\hat{\beta}_{1,MLE}$ denotes the MLE for $\beta_1$.
+\end{tcolorbox}
+
+\end{enumerate}
+
+\end{document}
