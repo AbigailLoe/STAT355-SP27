@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, tikz}
+
+\usetikzlibrary{arrows}
+\usetikzlibrary{shapes}
+\newcommand{\mymk}[1]{%
+  \tikz[baseline=(char.base)]\node[anchor=south west, draw,rectangle, rounded corners, inner sep=2pt, minimum size=7mm,
+    text height=2mm](char){\ensuremath{#1}} ;}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 1} \\
+\large Probability \& Maximum Likelihood Estimation}
+\author{Prof. Taylor Okonek}
+\date{February 10, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \textbf{\textcolor{blue}{ANSWER KEY}}
+
+\section*{Instructions}
+
+This quiz has 2 questions, each with multiple parts. \\
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, by viewing this answer key I implicitly agree that I will neither discuss nor distribute the content of this answer key with anyone. \\
+
+\newpage
+
+\section*{Question 1}
+
+\noindent a) List one reason why it is important/useful for random variables to be \textit{independent and identically distributed}.
+
+\begin{tcolorbox}[sharp corners, height = 2in]
+The main reason I'm looking for here is that it makes it very easy to write the joint distribution of those random variables as a product of their marginal densities. Other reasonable answers may be considered on a case-by-case basis.
+\end{tcolorbox}
+
+\noindent b) In 1-2 sentences, describe the intuition/idea behind maximum likelihood estimation. \\
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+Maximum likelihood estimation gives us the estimator that makes our observed data ``most likely" to have occurred. The resulting estimator for our unknown parameter literally maximizes the likelihood of our observations, based on a distribution assumption.
+\end{tcolorbox}
+
+\noindent c) For a random variable $X$, write $\Pr(a < X < b)$ in terms of the CDF of $X$.
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+$$
+\Pr(a < X < b) = F(b) - F(a)
+$$
+\end{tcolorbox}
+
+
+\newpage
+
+\section*{Question 2}
+
+\noindent Consider an iid random sample $X_1, \dots, X_n$ from the pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \alpha > 0, \beta > 0.
+$$
+\noindent Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}. \\
+
+\noindent a) Find the maximum likelihood estimator for $\beta$ (and show your work).
+
+\begin{tcolorbox}[sharp corners, height = 6in] 
+\begin{align*}
+    L(\beta) & = \prod_{i = 1}^n f_X(x_i \mid \alpha, \beta) \\
+    & = \prod_{i = 1}^n \beta \alpha^\beta x_i^{-\beta + 1} \\
+    \log  L(\beta) & = \sum_{i = 1}^n \left[ \log(\beta) + \beta \log(\alpha) - (\beta + 1) \log(x_i) \right] \\
+    & = n \log(\beta) + n \beta \log(\alpha) - (\beta + 1) \sum_{i = 1}^n \log(x_i) \\
+    \frac{\partial}{\partial \beta} \log L(\beta) & =  \frac{n}{\beta} + n \log(\alpha) - \sum_{i = 1}^n \log(x_i) \\
+    0 & \equiv \frac{n}{\beta} + n \log(\alpha) - \sum_{i = 1}^n \log(x_i) \\
+    \frac{n}{\beta} & =  \sum_{i = 1}^n \log(x_i) - n \log(\alpha) \\
+    \beta & = \frac{n}{\sum_{i = 1}^n \log(x_i) - n \log(\alpha)}
+\end{align*}
+And so $\hat{\beta}_{MLE} = \frac{n}{\sum_{i = 1}^n \log(x_i) - n \log(\alpha)} = \frac{1}{\frac{1}{n}\sum_{i = 1}^n \log(x_i) - \log(\alpha)}$.
+\end{tcolorbox} 
+\newpage
+
+\noindent b) Show that $E[X] = \frac{\beta \alpha}{\beta - 1}$.
+
+\begin{tcolorbox}[sharp corners, height = 4.2in] 
+
+\noindent If we have $\beta > 1$, then we can write
+\begin{align*}
+    E[X] & = \int_{\alpha}^\infty x \beta \alpha^\beta x^{-(\beta + 1)} dx \\
+    & = \beta \alpha^\beta \int_{\alpha}^\infty xx^{-\beta - 1} dx \\
+    & = \beta \alpha^\beta \int_{\alpha}^\infty x^{-\beta} dx \\
+    & = \beta \alpha^\beta \left(  \frac{1}{-\beta + 1} x^{-\beta + 1} \bigg|_{\alpha}^\infty \right) \\
+    & = \beta \alpha^\beta \left( 0 - \frac{1}{-\beta + 1} \alpha^{-\beta + 1}\right) \\
+    & = \beta \alpha^\beta \left( \frac{\alpha^{-\beta + 1}}{\beta - 1}\right) \\
+    & = \frac{\beta \alpha}{\beta - 1}
+\end{align*}
+\end{tcolorbox}
+
+\noindent c) How would you find $Var(\log(X))$? Set up the appropriate integral(s), but do not evaluate them.
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+
+\begin{align*}
+    Var(\log(X)) & = E[\log(X)^2] - E[\log(X)]^2 \\
+    & = \int_\alpha^\infty \log(x)^2 f(x)dx - \left( \int_\alpha^\infty \log(x) f(x)dx \right)^2
+\end{align*}
+Note that this is all I'm looking for. If you plugged in the form for $f(x)$, or simplified any further, that's okay too.
+
+\end{tcolorbox}
+
+\noindent d) Now suppose that \textit{both} $\alpha$ and $\beta$ are unknown. Describe how you would go about finding the MLE for $\alpha$, noting the support of the pdf (you do not need to actually do this, just explain the process). \\
+
+\begin{tcolorbox}[sharp corners, height = 1.2in] 
+Note that since the support of the pdf depends on $\alpha$, the MLE for $\alpha$ will be an order statistic. To find it, we'd need to plot the likelihood function as a function of $\alpha$, determine where the likelihood is maximized (probably at one of the endpoints), and then determine which order statistic corresponds to the value that will maximize the likelihood (it will end up being $Y_{(1)}$).
+\end{tcolorbox}
+
+
+
+
+
+\end{document}

@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 1} \\
+\large Probability \& Maximum Likelihood Estimation}
+\author{Prof. Taylor Okonek}
+\date{February 10, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+
+\section*{Instructions}
+
+This quiz has 2 questions, each with multiple parts. \\
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+
+\vspace{1cm}
+
+\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1}
+
+\noindent a) List one reason why it is important/useful for random variables to be \textit{independent and identically distributed}.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\noindent b) In 1-2 sentences, describe the intuition/idea behind maximum likelihood estimation. \\
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\noindent c) For a random variable $X$, write $\Pr(a < X < b)$ in terms of the CDF of $X$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 2}
+
+\noindent Consider an iid random sample $X_1, \dots, X_n$ from the pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \alpha > 0, \beta > 1.
+$$
+\noindent Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}. \\
+
+\noindent a) Find the maximum likelihood estimator for $\beta$ (and show your work).
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 6in] 
+
+\end{tcolorbox} 
+\newpage
+
+\noindent b) Show that $E[X] = \frac{\beta \alpha}{\beta - 1}$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox}
+
+\noindent c) How would you find $Var(\log(X))$? Set up the appropriate integral(s), but do not evaluate them.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+\end{tcolorbox}
+
+\noindent d) Now suppose that \textit{both} $\alpha$ and $\beta$ are unknown. Describe how you would go about finding the MLE for $\alpha$, noting the support of the pdf (you do not need to actually do this, just explain the process). \\
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+
+\end{document}
