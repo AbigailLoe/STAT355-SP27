@@ -337,6 +337,33 @@
 				as desired.
 			\end{tcolorbox}
 			
+			\item Let $X_1, \dots, X_n \overset{iid}{\sim} Poisson(\lambda)$. Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ is an \textit{efficient} estimator for $\lambda$.
+			
+			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+				To show that $\hat{\lambda}$ is an efficient estimator for $\lambda$, we need to show that $Var(\hat{\lambda}) = \frac{1}{I(\lambda)}$. First, note that 
+				\begin{align*}
+					Var(\hat{\lambda}) & = Var \left( \frac{1}{n} \sum_{i =1}^n X_i \right) \\
+					& = \frac{1}{n^2} \sum_{i = 1}^n Var(X_i) \\
+					& = \frac{1}{n^2}\sum_{i = 1}^n \lambda \\
+					& = \frac{n\lambda}{n^2} \\
+					& = \lambda / n
+				\end{align*}
+				Then,
+				\begin{align*}
+					L(\lambda \mid x) & = \prod_{i = 1}^n \frac{\lambda^{x_i} e^{-\lambda}}{x_i!} \\
+					& = \frac{\lambda^{\sum_{i = 1}^n x_i} e^{-n \lambda}}{\prod_{i =1}^n x_i!} \\
+					\log L(\lambda \mid x) & = \log(\lambda^{\sum_{i = 1}^n x_i}) - n \lambda - \log(\prod_{i =1}^n x_i!) \\
+					& = \sum_{i = 1}^n x_i \log(\lambda) - n \lambda - \sum_{i = 1}^n \log(x_i!) \\
+					\frac{\partial}{\partial \lambda} \log L(\lambda \mid x) & = \frac{\sum_{i = 1}^n x_i}{\lambda} - n \\
+					\frac{\partial^2}{\partial \lambda^2} \log L(\lambda \mid x) & = -\frac{\sum_{i = 1}^n x_i}{\lambda^2} \\
+					I(\lambda) = - E \left[ \frac{\partial^2}{\partial \lambda^2} \log L(\lambda \mid x) \right] & = -E\left[ -\frac{\sum_{i = 1}^n x_i}{\lambda^2} \right] \\
+					& = \frac{1}{\lambda^2} \sum_{i = 1}^n E[x_i] \\
+					& = \frac{n \lambda}{\lambda^2} \\
+					& = \frac{n}{\lambda}
+				\end{align*}
+				and so $1/I(\lambda) = \lambda / n = Var(\hat{\lambda})$ as desired.
+				
+			\end{tcolorbox}
 			
 		\end{enumerate}
 		
