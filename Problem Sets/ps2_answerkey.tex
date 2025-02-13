@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 2 ANSWER KEY}}
+\author{Prof. Taylor Okonek}
+\date{Due: February 23, 2024}
+
+\begin{document}
+
+\maketitle
+
+\section*{Maximum Likelihood Estimation
+
+\noindent Let $\textbf{Y}$ be a vector of dimension $n$, $\textbf{X}$ be a matrix of dimension $n \times p$, $\boldsymbol{\beta}$ be a vector of unknown parameters of dimension $p$, and $\boldsymbol{\epsilon}$ be a random vector of dimension $n$ such that
+$$
+\textbf{Y} = \textbf{X} \boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim MVN(\textbf{0}, \sigma^2 \textbf{I})
+$$
+where $\sigma^2 > 0$ is known. Show that the MLE for $\beta$ is given by 
+$$
+\hat{\boldsymbol{\beta}}_{MLE} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{Y}
+$$
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+
+We can write the likelihood of $\boldsymbol{\epsilon} = \textbf{Y} - \textbf{X} \boldsymbol{\beta}$ as,
+\begin{align*}
+    L(\boldsymbol{\beta}) & = (2\pi)^{-n/2} |\sigma^2 \textbf{I} |^{-1/2} \exp(-\frac{1}{2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\sigma^2 \textbf{I})^{-1}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
+    & = (2\pi \sigma^2)^{-n/2}  \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
+    & = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
+    & = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}  - \textbf{Y}^\top \textbf{X} \boldsymbol{\beta} - \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y}  )  ) \\
+    & = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}   - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y} )  )
+\end{align*}
+and the log-likelihood as
+\begin{align*}
+    \log(L(\boldsymbol{\beta})) & = - \frac{n}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}   - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y} )
+\end{align*}
+Then taking the derivative with respect to $\boldsymbol{\beta}$ and setting this equal to zero, we get
+\begin{align*}
+    \frac{d\log L(\boldsymbol{\beta})}{d \boldsymbol{\beta}} & = -\frac{1}{2\sigma^2} (2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} ) \\
+    0 & \equiv -\frac{1}{2\sigma^2} (2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} ) \\
+    0 & = 2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} \\
+    0 & = \textbf{X}^\top \textbf{X} \boldsymbol{\beta} - \textbf{X}^\top \textbf{Y} \\
+    \textbf{X}^\top \textbf{Y} & =  \textbf{X}^\top \textbf{X} \boldsymbol{\beta} \\
+    (\textbf{X}^\top \textbf{X})^{-1} \textbf{X}^\top \textbf{Y} & =  (\textbf{X}^\top \textbf{X})^{-1}  \textbf{X}^\top \textbf{X} \boldsymbol{\beta} \\
+    (\textbf{X}^\top \textbf{X})^{-1} \textbf{X}^\top \textbf{Y} & = \boldsymbol{\beta}
+\end{align*}
+as desired.
+
+\end{tcolorbox}
+
+\section*{Method of Moments}
+
+\begin{enumerate}
+    \item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Exponential}(\beta)$, where $f_Y(y \mid \beta) = \beta e^{-\beta y}, \ \  y \ge 0, \beta > 0$. Find the MOM estimator for $\beta$. 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Recall that the mean of an Exponential distribution with parameter $\beta$ (with this parameterization) is $1/\beta$. Then setting the first theoretical moment equal to the first sample moment gives us
+    \begin{align*}
+        \frac{1}{\beta} & = \frac{1}{n} \sum_{i = 1}^n Y_i \\
+        \beta & = \frac{1}{\bar{Y}}
+    \end{align*}
+    and so the MOM estimator for $\beta$ is $1/\bar{Y}$.
+\end{tcolorbox}
+
+    \item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} f_Y(y \mid \theta)$, where 
+    $$
+    f_Y(y\mid \theta) = (\theta^2+\theta)y^{\theta-1}(1-y), \quad 0\leq y\leq 1.
+    $$ 
+    Find the MOM estimator of $\theta$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Since we are dealing with a pdf with only one parameter, we only need to find $E[Y]$, set it equal to the first sample moment, and solve for $\theta$. We have
+    \begin{align*}
+        E[Y] & = \int_{0}^1 y f_Y(y \mid \theta) dy \\
+        & = \int_{0}^1 y (\theta^2 + \theta) y^{\theta - 1} (1 - y) dy \\
+        & = (\theta^2 + \theta) \int_{0}^1 y^{\theta} (1 - y) dy
+    \end{align*}
+    And at this point, we recognize the kernel of a Beta distribution. Note that we can write
+    \begin{align*}
+        (\theta^2 + \theta) \int_{0}^1 y^{\theta} (1 - y) dy & = (\theta^2 + \theta) \int_{0}^1 y^{\theta + 1 - 1} (1 - y)^{2-1} dy \\
+        & = (\theta^2 + \theta) \int_{0}^1 \frac{\Gamma(\theta + 1)
+        \Gamma(2) \Gamma(\theta + 1 + 2)}{\Gamma(\theta + 1)
+        \Gamma(2) \Gamma(\theta + 1 + 2)}y^{\theta + 1 - 1} (1 - y)^{2-1} dy \\
+        & = \frac{(\theta^2 + \theta) \Gamma(\theta + 1)\Gamma(2)}{\Gamma(\theta + 1 + 2)} \int_0^1 \frac{\Gamma(\theta + 1 + 2)}{\Gamma(\theta + 1)\Gamma(2)} y^{\theta + 1 - 1} (1 - y)^{2-1} dy \\
+        & = \frac{(\theta^2 + \theta) \Gamma(\theta + 1)\Gamma(2)}{\Gamma(\theta + 1 + 2)} \\
+        & = \frac{(\theta^2 + \theta)  \Gamma(2)\theta!}{(\theta + 2)!} \\
+        & = \frac{(\theta^2 + \theta)  \Gamma(2)\theta!}{(\theta + 2)(\theta + 1)\theta!} \\
+        & = \frac{(\theta^2 + \theta)  \Gamma(2)}{(\theta + 2)(\theta + 1)} \\
+        & = \frac{\theta(\theta + 1)  \Gamma(2)}{(\theta + 2)(\theta + 1)} \\
+        & = \Gamma(2) \left(\frac{\theta}{\theta + 2} \right) \\
+        & = \frac{\theta}{\theta + 2} 
+    \end{align*}
+    (remember that $\Gamma(n) = (n - 1)!$) Setting this equal to the first sample moment we then obtain
+    \begin{align*}
+        E[Y] & = \bar{Y} \\
+         \frac{\theta}{\theta + 2}  & = \bar{Y} \\
+        \theta & = \theta \bar{Y} + 2 \bar{Y} \\
+        \theta - \theta \bar{Y} & = 2 \bar{Y} \\
+        \theta (1 - \bar{Y}) & = 2 \bar{Y} \\
+        \theta & = \frac{2 \bar{Y}}{1 - \bar{Y}}
+    \end{align*}
+    and so $\frac{2 \bar{Y}}{1 - \bar{Y}}$ is the MOM estimator for $\theta$. (you can also solve this problem integrating as per usual, without recognizing the kernel of a Beta distribution!)
+\end{tcolorbox}
+
+    \item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Normal}(\mu, \sigma^2)$. Derive MOM estimates for $\mu$ and $\sigma^2$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+
+Note that we have
+
+\begin{align*}
+    E[Y] & = \mu \\
+    E[X^2] & = Var[X] + E[X]^2 = \sigma^2 + \mu^2
+\end{align*}
+Then the system of equations that we need to solve for $\mu$ and $\sigma^2$ is given by
+\begin{align*}
+    \mu & = \frac{1}{n} \sum_{i = 1}^n y_i \\
+    \sigma^2 + \mu^2 & = \frac{1}{n} \sum_{i = 1}^n y_i^2
+\end{align*}
+The first is given. For the second, we plug in our MOM estimator for $\mu$ from the first equation to get
+\begin{align*}
+    \sigma^2 + \mu^2 & = \frac{1}{n} \sum_{i = 1}^n y_i^2 \\
+    \sigma^2 + \left( \frac{1}{n} \sum_{i = 1}^n y_i \right)^2 & = \frac{1}{n} \sum_{i = 1}^n y_i^2 \\
+    \sigma^2 & = \frac{1}{n} \sum_{i = 1}^n y_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n y_i \right)^2
+\end{align*}
+and so the MOM estimator for $\mu$ is $\frac{1}{n} \sum_{i = 1}^n y_i$, and the MOM estimator for $\sigma^2$ is $\frac{1}{n} \sum_{i = 1}^n y_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n y_i \right)^2$.
+\end{tcolorbox}
+    
+    \item Suppose $X_1, \dots, X_n \stackrel{iid}{\sim} \text{Negative Binomial}(r, p)$, where $p_X(x \mid r, p) = \binom{x-1}{r-1} p^r (1-p)^{x-r}, \ \  x = r, r+1, \dots$. Find the MOM estimates for $r$ and $p$. 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+
+Recall that the expectation and variance of a negative binomial random variable are given by $E[X] = \frac{r(1 - p)}{p}$ and $Var[X] = \frac{r(1-p)}{p^2}$. Then the second theoretical moment is given by
+\begin{align*}
+    E[X^2] & = Var[X] + E[X]^2 \\
+    & = \frac{r(1-p)}{p^2} + \left( \frac{r(1 - p)}{p} \right)^2 \\
+    & = \frac{r(1-p) + r^2(1 - p)^2}{p^2}
+\end{align*}
+And so our system of equations to solve is
+\begin{align*}
+    \frac{r(1 - p)}{p} & = \frac{1}{n} \sum_{i = 1}^n X_i\\
+    \frac{r(1-p) + r^2(1 - p)^2}{p^2} & = \frac{1}{n} \sum_{i = 1}^n X_i^2
+\end{align*}
+Solving the first equation for $r$, we get
+\begin{align*}
+    \frac{r(1 - p)}{p} & = \frac{1}{n} \sum_{i = 1}^n X_i\\
+    r & = \left(\frac{p \bar{X}}{1-p}\right) 
+\end{align*}
+Plugging this in to our second equation, we get
+\begin{align*}
+    \frac{r(1-p) + r^2(1 - p)^2}{p^2} & = \frac{1}{n} \sum_{i = 1}^n X_i^2 \\
+    \frac{\left(\frac{p \bar{X}}{1-p}\right) (1-p) + \left(\frac{p \bar{X}}{1-p}\right) ^2(1 - p)^2}{p^2} & = \frac{1}{n} \sum_{i = 1}^n X_i^2 \\
+    \frac{p\bar{X} + p^2 \bar{X}^2}{p^2} & = \frac{1}{n} \sum_{i = 1}^n X_i^2 \\
+    \frac{\bar{X}}{p} + \bar{X}^2 & = \frac{1}{n} \sum_{i = 1}^n X_i^2 \\
+    \frac{\bar{X}}{p} & = \frac{1}{n} \sum_{i = 1}^n X_i^2 - \bar{X}^2 \\
+    p & = \frac{\frac{1}{n} \sum_{i = 1}^n X_i}{\frac{1}{n} \sum_{i = 1}^n X_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n X_i\right)^2}
+\end{align*}
+And so the MOM estimator for $p$ is given by $\hat{p}_{MOM} = \frac{\frac{1}{n} \sum_{i = 1}^n X_i}{\frac{1}{n} \sum_{i = 1}^n X_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n X_i\right)^2}$ and the MOM estimator for $r$ is given by $\frac{\hat{p}_{MOM} \bar{X}}{1-\hat{p}_{MOM}}$.
+\end{tcolorbox}
+
+\end{enumerate}
+
+\section*{Properties of Estimators}
+
+\begin{enumerate}
+    \item Let $X_1, X_2, \dots, X_n$ denote the outcome of a series of $n$ independent trials, where $X_i = 1$ with probability $p$ and $X_i = 0$ with probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$. 
+    \begin{enumerate}
+        \item Show that $\hat{p}_1 = X_1$ and $\hat{p}_2 = \frac{X}{n}$ are unbiased estimators for $p$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Since $X_1$ is a Bernoulli RV, we know that $E[\hat{p}_1] = E[X_1] = p$, and therefore $\hat{p}_1$ is unbiased. We also know that $X = X_1 + \dots + X_n$ is a Binomial($n$,$p$) RV, and therefore 
+    $$
+    E[\hat{p}_2] = E\left[\frac{X}{n}\right] = \frac{1}{n} E[X] = \frac{np}{n} = p
+    $$ as desired.
+\end{tcolorbox}
+        
+        \item Intuitively, $\hat{p}_2$ is a better estimator than $\hat{p}_1$ because $\hat{p}_1$ fails to include any of the information about the parameter contained in trials 2 through $n$. Verify that speculation by comparing the variances of $\hat{p}_1$ and $\hat{p}_2$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Again, we will use what we know about Bernoulli and Binomial random variables to answer this problem. We have
+\begin{align*}
+    Var[\hat{p}_1] & = Var[X_1] \\
+    & = p(1-p)
+\end{align*}
+and
+\begin{align*}
+    Var[\hat{p}_2] & = Var\left[ \frac{X}{n} \right] \\
+    & = \frac{1}{n^2} Var[X] \\
+    & = \frac{np(1-p)}{n^2} \\
+    & = \frac{p(1-p)}{n}
+\end{align*}
+and so the estimator $\hat{p}_2$ is $n$ times more efficient than the estimator $\hat{p}_1$.
+\end{tcolorbox}
+        
+    \end{enumerate}
+    \item Prove that $E[(\hat\theta - \theta)^2] = \text{Var}(\hat\theta) + \text{Bias}(\hat\theta)^2$ (aka, that the two ways to write MSE are equivalent).
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write
+    \begin{align*}
+        E[(\hat{\theta} - \theta)^2] & = E[\hat{\theta}^2 - 2\theta \hat{\theta} + \theta^2] \\
+        & = E[\hat{\theta}^2] - 2\theta E[\hat{\theta}] + \theta^2 \\
+        & = E[\hat{\theta}^2] - E[\hat{\theta}]^2 + E[\hat{\theta}]^2 - 2\theta E[\hat{\theta}] + \theta^2 \\
+        & = \text{Var}(\hat{\theta}) + E[\hat{\theta}]^2 - 2\theta E[\hat{\theta}] + \theta^2 \\
+        & = \text{Var}(\hat{\theta}) + \left( E[\hat{\theta}] - \theta \right)^2 \\
+        & = \text{Var}(\hat{\theta}) + \text{Bias}(\hat{\theta})^2
+    \end{align*}
+    as desired. The key step in this proof is that we add and subtract $E[\hat{\theta}]^2$ in line three.
+\end{tcolorbox}
+    
+    \item Suppose $W$ is a random variable with $E(W) = \mu$ and $V(W) = \sigma^2$. Show that $\overline{W}^2 = \left(\frac{1}{n}\sum_{i=1}^n W_i\right)^2$ is an \textit{asymptotically} unbiased estimator for $\mu^2$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We must show that $\overline{W}^2$ is asymptotically unbiased for $\mu^2$, that is, that $\underset{n \to \infty}{\text{lim}} E[\overline{W}^2] = \mu^2$.
+
+    We have
+    \begin{align*}
+        E[\overline{W}^2] & = Var[\overline{W}] + E[\overline{W}]^2 \\
+        & = \frac{1}{n^2} \sum_{i = 1}^n Var[W_i] + \left( \frac{1}{n} \sum_{i = 1}^n E[W_i] \right)^2 \\
+        & = \frac{\sigma^2}{n} + \mu^2 
+    \end{align*}
+    and 
+    \begin{align*}
+        \underset{n \to \infty}{\text{lim}} E[\overline{W}^2] & = \underset{n \to \infty}{\text{lim}} \left( \frac{\sigma^2}{n} + \mu^2  \right) \\
+        & = 0 + \mu^2 \\
+        & = \mu^2
+    \end{align*}
+    as desired.
+\end{tcolorbox}
+    
+    \item Show that the two definitions of the information matrix are equivalent, i.e. that 
+    $$
+    E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
+    $$
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Note that we can write
+\begin{align*}
+    \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) & = \frac{\partial}{\partial \theta} \left[ \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right] \\
+    & = \frac{\partial}{\partial \theta} \left[ \frac{\partial}{\partial \theta} \log f(x \mid \theta) \right] \\
+    & = \frac{\partial}{\partial \theta} \left[ \frac{\frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)}  \right] \\
+    & = \frac{f(x \mid \theta) \frac{\partial^2}{\partial \theta^2}f(x \mid \theta) - \frac{\partial}{\partial \theta} f(x \mid \theta)\frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)^2} \\
+    & = \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} - \left[ \frac{ \frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)}\right]^2 \\
+    & = \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} - \left[ \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right]^2
+\end{align*}
+where above we used chain rule and quotient rule a few times. Note that if we take the expectation of both sides we get
+\begin{align*}
+    E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x)\right] & = E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right]-E \left[ \left(\frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] \\
+    E \left[ \left(\frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] & = E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x)\right]
+\end{align*}
+and so if we can show that $E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] = 0$, we're done! We can write
+\begin{align*}
+    E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] & = \int \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} f(x \mid \theta) dx \\
+    & = \int \frac{\partial^2}{\partial \theta^2} f(x \mid \theta)  dx \\
+    & = \frac{\partial^2}{\partial \theta^2} \int f(x \mid \theta)  dx \\
+    & = \frac{\partial^2}{\partial \theta^2} 1 \\
+    & = 0
+\end{align*}
+and so finally we have shown that
+$$
+    E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
+    $$
+    as desired.
+\end{tcolorbox}
+
+\item Let $X_1, \dots, X_n \overset{iid}{\sim} Exponential(\lambda)$. Find a sufficient statistic for $\lambda$. (Note: there are at least two possible ways to do this. One involves the factorization criterion, one involves MGFs. Pick your poison.)
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We can write
+\begin{align*}
+    f(x_1, \dots, x_n \mid \lambda) & = \prod_{i = 1}^n \lambda e^{-\lambda x_i} \\
+    & = \lambda^n e^{-\lambda \sum_{i = 1}^n x_i}
+\end{align*}
+and so by the factorization criterion, $f(x_1, \dots, x_n \mid \lambda)$ depends on $\lambda$ only through $\sum_{i = 1}^n x_i$. Therefore, $\sum_{i = 1}^n x_i$ is sufficient for $\lambda$. 
+\end{tcolorbox}
+
+
+    \item In this problem, we'll prove that 
+    $$
+    \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S
+    $$
+    is the UMVUE for $\sigma$, where $S^2 = \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2$ and $X_i \overset{\text{iid}}{\sim} N(\mu, \sigma^2)$.
+    \begin{enumerate}
+        \item Show that $\sum_{i = 1}^n (X_i - \bar{X})^2 = \sum_{i = 1}^n (X_i - \mu)^2 - n (\bar{X} - \mu)^2$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write
+    \begin{align*}
+        \sum_{i = 1}^n (X_i - \bar{X})^2 & = \sum_{i = 1}^n (X_i - \mu + \mu - \bar{X})^2 \\
+        & = \sum_{i = 1}^n ((X_i - \mu) - (\bar{X} - \mu))^2 \\
+        & = \sum_{i = 1}^n \left[ (X_i - \mu)^2 - 2 (X_i - \mu)(\bar{X} - \mu) + (\bar{X} - \mu)^2\right] \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu) \sum_{i = 1}^n (X_i - \mu) + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu)  n(\bar{X} - \mu) + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2n(\bar{X} - \mu)^2 + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2
+    \end{align*}
+    as desired.
+\end{tcolorbox}
+
+    \item Show that $(\overline{X},S^2)$ is a jointly sufficient statistic for $(\mu, \sigma^2)$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Note that we can write
+    \begin{align*}
+        f(x_1, \dots, x_n \mid \mu, \sigma^2) & = \prod_{i = 1}^n \frac{1}{\sqrt{2 \pi \sigma^2}} \exp(- \frac{1}{2\sigma^2} (x_i - \mu)^2) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu)^2) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \left[ \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 \right]) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 ) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  (n-1)S^2 + n (\overline{x} - \mu)^2 )
+    \end{align*}
+    and so $f(x_1, \dots, x_n \mid \theta)$ depends on $\mu$ and $\sigma^2$ only through $\overline{x}$ and $S^2$, and therefore $(\overline{X}, S^2)$ are jointly sufficient for $(\mu, \sigma^2)$ by the factorization criterion.
+\end{tcolorbox}
+
+        \item Show that $\frac{(n-1)S^2}{\sigma^2} = \sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma}\right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2$ 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Using what we showed in part (a), we can write
+\begin{align*}
+    \frac{(n-1)S^2}{\sigma^2} & = \left( \frac{(n-1)}{\sigma^2} \right) \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2 \\
+    & = \frac{1}{\sigma^2} \sum_{i = 1}^n (X_i - \bar{X})^2 \\
+    & = \frac{1}{\sigma^2} \left( \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2 \right) \\
+    & = \sum_{i = 1}^n  \frac{(X_i - \mu)^2}{\sigma^2} - \frac{n}{\sigma^2} (\bar{X} - \mu)^2 \\
+    & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \frac{(\bar{X} - \mu)^2}{\sigma^2/n} \\
+    & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2
+\end{align*}
+as desired.
+\end{tcolorbox}
+
+        \item Show that $\sum_{i = 1}^n\left( \frac{X_i - \mu}{\sigma}\right)^2 \sim \chi^2_n$, and $\left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \sim \chi^2_1$. Use the known relationships that if $X \sim N(0,1)$, then $X^2 \sim \chi^2_1$, and that if, for $Y \indep W$, $Y \sim \chi^2_n$ and $W \sim \chi^2_m$, $Y + W \sim \chi^2_{n + m}$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Note that since $X_i \sim N(\mu, \sigma^2)$, $\frac{X_i - \mu}{\sigma} \sim N(0,1)$ (we could show this using a transformation of variables if we wanted to!). Then 
+    \begin{align*}
+        \frac{X_i - \mu}{\sigma} & \sim N(0,1) \\
+        \left( \frac{X_i - \mu}{\sigma} \right)^2 & \sim \chi^2_1
+    \end{align*}
+    and since the $X_i$ are independent, we have $\sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma} \right)^2  \sim \chi^2_n$. Similarly, note that
+    \begin{align*}
+        \bar{X} & \sim N(\mu, \sigma^2/n) \\
+        \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} & \sim N(0, 1) \\
+        \left( \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \right)^2 & \sim \chi^2_1
+    \end{align*}
+    as desired.
+\end{tcolorbox}
+
+        \item Using everything we've done in the previous steps, show (finally) that $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Putting everything together, we have
+    \begin{align*}
+        \frac{(n-1)S^2}{\sigma^2} & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \\
+        & \sim \chi^2_{n} - \chi^2_{1} \\
+        & \overset{d}{=} \chi^2_{n-1}
+    \end{align*}
+\end{tcolorbox}
+
+        \item Let $Y = \frac{(n-1)S^2}{\sigma^2}$, and note that $\sqrt{\frac{\sigma^2Y}{n-1}} = S$. You may take without proof that $(\overline{X},S^2)$ is a \textit{complete}, jointly sufficient statistic for $(\mu, \sigma^2)$. Use RBLS to show that $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ is the UMVUE for $\sigma$. 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Since $(\overline{X},S^2)$ is a complete and sufficient statistic for $(\mu, \sigma^2)$, that means that any function of these statistics are the UMVUE of their expectation, by RBLS. Note first that $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ \textit{is indeed} a function of $(\overline{X},S^2)$. Then showing that $E\left[\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] = \sigma$ will suffice. 
+
+    Note that $Y \sim \chi^2_{n-1}$. We can use the law of the unconscious statistician to write
+    \begin{align*}
+        E \left[ \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} E \left[ \sqrt{\frac{\sigma^2 Y}{n-1}} \right] \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} E[\sqrt{Y}] \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty \sqrt{y} f_{Y}(y)dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty \sqrt{y} \frac{y^{\frac{n-1}{2} - 1}e^{-y/2}}{\Gamma(\frac{n-1}{2}) 2^{\frac{n-1}{2}}}  dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{\Gamma(\frac{n-1}{2}) 2^{\frac{n-1}{2}}}  dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{1}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{\frac{n-1}{2}}}  dy \\
+        & = \frac{\sigma}{\sqrt{2}\Gamma(n/2)} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{\frac{n-1}{2}}}  dy \\
+        & = \frac{\sigma}{\sqrt{2}\Gamma(n/2)} \int_0^\infty  \frac{\sqrt{2}y^{n/2}e^{-y/2}}{2^{n/2}}  dy \\
+        & = \frac{\sigma}{\Gamma(n/2)} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{n/2}}  dy \\
+        & = \frac{\sigma}{\Gamma(n/2)} \int_0^\infty \left( \frac{\Gamma(n/2)}{\Gamma(n/2)}\right) \frac{y^{n/2-1}e^{-y/2}}{2^{n/2}} dy \\
+        & = \sigma \int_0^\infty \frac{y^{n/2-1}e^{-y/2}}{\Gamma(n/2) 2^{n/2}} dy \\
+        & = \sigma
+    \end{align*}
+    
+\end{tcolorbox}
+
+    \end{enumerate}
+\end{enumerate}
+
+
+
+\end{document}
