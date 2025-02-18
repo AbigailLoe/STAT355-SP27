@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, hyperref}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{Properties of Estimators}}
+\author{Prof. Taylor Okonek}
+\date{Spring 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+
+The MSCS department has a set of cards labeled $1, \dots, N$ cards, and unfortunately, we don't have time to count them all! Your task today is to help us estimate the total number of cards we have, based on random draws from the deck. \\
+
+\noindent In general, we like our estimators to be \textit{unbiased} and have \textit{precise}. However, different professors in the MSCS department care about certain properties more than others. 
+
+\begin{enumerate}
+    \item Taylor wants an estimator that maximizes the likelihood of the cards we draw
+    \item Brianna claims that Taylor's estimator is biased, and wants a version of her estimator that has been ``de-biased"
+    \item Alicia likes maximums, and so she wants an estimator of the general form $c X_{(n)}$ that minimizes mean squared error, where $c$ is some constant
+    \item Kelsey wants an estimator that ensures the first theoretical moment is equal to the first sample moment, given the distribution of cards in the deck
+\end{enumerate}
+
+\vspace{2cm}
+
+\section*{Step 1: Analytical Calculation}
+
+Note that the cards in the deck $X_1, \dots, X_N$ are distributed \textit{uniformly} from $1$ to $N$, where $N$ is our unknown parameter. Taylor and Kelsey's estimator we have already calculated in class and on problem sets (the MLE and the MOM, respectively). Recall that Taylor's estimator is $\hat{N}_{Taylor} = X_{(n)}$, and Kelsey's is $\hat{N}_{Kelsey} = 2 \bar{X}$. \\
+
+\noindent Calculate for Brianna and Alicia what the ``best" estimator is according to \textit{what they care about}. \newpage
+
+
+\subsection*{Brianna's estimator\dots}
+\dots a version of Taylor's estimator that has been ``de-biased." You will first need to find the expectation of Taylor's estimator. To help with this, note that $\Pr(X_{(n)} \leq x) = \Pr(X_1, \dots, X_n \leq x) = \prod_{i = 1}^n \Pr(X_i \leq x)$.
+ \newpage
+
+\subsection*{Alicia's estimator\dots}
+\dots an estimator of the form $c X_{(n)}$ (for some constant $c$) that minimizes mean squared error. Note that, for this particular problem, MSE is defined as $E[(c X_{(n)} - N)^2]$. If we want to find the estimator that \textit{minimizes} this quantity, we can proceed the usual calculus way: take a derivative, set it equal to zero, and solve! (Hint: You will need to note that some point that we are left with our unknown parameter squared, multiplied by a quadratic term. Minimizing the quadratic term alone will minimize MSE.) \newpage
+
+
+
+
+
+\section*{Step 2: Simulation with your estimators!}
+
+At your table, come up with \textit{your own} estimator for $N$ based on $n$ draws from the deck, where $n \leq N$. \\
+Ideas for building an estimator:
+
+\begin{itemize}
+    \item Functions of the sample mean
+    \item Functions of order statistics (minimums, medians, maximums, etc.)
+    \item Throw an ``$n$" in there (or an ``$n^2$" or\dots)
+\end{itemize}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+1. Write the form of your group's estimator here\dots
+$$
+\hspace{-2cm} \hat{N}  = 
+$$
+\end{tcolorbox} 
+
+\noindent Rather than compute the mean and variance of your estimators to see how they perform, we're going to conduct a statistical \textit{simulation} instead. A simulation involves generating \textit{many} samples (a hand of cards) from a population (a deck of cards), computing estimates each time, and essentially, observing what happens as we continue this process! This might (should) remind you of the concept of ``repeated sampling" from STAT 155 (if you took it). \\
+
+\noindent Complete the following steps (in order) to conduct your simulation:
+\begin{enumerate}
+    \item Draw $n$ cards from the deck*
+    \item Record your draws in the google sheet linked on the course website. For the purposes of this activity:
+    \begin{itemize}
+        \item Spades are their face value
+        \item Clubs are their face value + 10
+        \item Diamonds are their face value + 20
+        \item Hearts are their face value + 30
+    \end{itemize}
+    (yes, this means the total number of cards $N$ is less than or equal to 40, as I removed face cards and potentially some other ones)
+    \item We'll do the rest in \texttt{R} as a class!
+\end{enumerate}
+
+*Technically, in order for the cards to be independent, we should be drawing with replacement. In this case, $N$ is big enough that drawing without replacement will give us \textit{approximately} independent observations, which is good enough for this activity.
+
+\newpage
+
+\section*{Step 3: Simulation with professor's estimators}
+
+Rather than drawing cards \textit{by hand}, we can instead sample random observations $X_1, \dots, X_n$ from a Uniform($0, N$) distribution in \texttt{R}. This will allow us to better see what happens under \textit{extensive} repeated sampling (which is impractical to do by hand). \\
+
+\noindent Things we'll choose before generating our data:
+
+\begin{itemize}
+    \item $N$: Pick the ``unknown" number of cards in the deck! 
+    \item $n$: How many cards do we want to draw in each sample (aka how big of a hand should be look at)?
+    \item Number of samples to take (make it big!)
+\end{itemize}
+
+\noindent The great thing about simulations is that you can test/compare \textit{multiple} simulation ``settings" with different values very easily. Everything else for the simulation proceeds exactly how it did in Step 1. \\
+
+\noindent Questions:
+
+\begin{enumerate}
+    \item \textit{Which estimators appear to be unbiased?}
+    \item \textit{Which estimator has the lowest variance, among unbiased estimators?} 
+    \item \textit{Which estimator has the lowest MSE?}
+\end{enumerate}
+
+
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{Properties of Estimators ANSWER KEY}}
+\author{Prof. Taylor Okonek}
+\date{Spring 2025}
+
+\begin{document}
+
+\maketitle
+
+\subsection*{Brianna's estimator\dots}
+\dots a version of Taylor's estimator that has been ``de-biased." You will first need to find the expectation of Taylor's estimator. To help with this, note that $\Pr(X_{(n)} \leq x) = \Pr(X_1, \dots, X_n \leq x) = \prod_{i = 1}^n \Pr(X_i \leq x)$.
+
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Let $Y \equiv X_{(n)}$. Then we can write
+\begin{align*}
+    f_Y(y) & = \frac{\partial}{\partial y} F(y) \\
+    & = \frac{\partial}{\partial y} \Pr(Y \leq y) \\
+    & = \frac{\partial}{\partial y} \Pr(X_1, \dots, X_n \leq y) \\
+    & =  \frac{\partial}{\partial y} \left[ \prod_{i = 1}^n \Pr(X_i \leq y) \right]\\
+    & = \frac{\partial}{\partial y} \left[ \prod_{i = 1}^n \left( \int_{0}^y \frac{1}{\theta} dx \right) \right]\\
+    & = \frac{\partial}{\partial y} \left[ \prod_{i = 1}^n \left( \frac{x}{\theta} \bigg|_{0}^y \right) \right] \\
+    & = \frac{\partial}{\partial y} \left[ \prod_{i = 1}^n \left( \frac{y}{\theta} \right) \right] \\
+    & = \frac{\partial}{\partial y} \left( \frac{y}{\theta}\right)^n \\
+    & = \frac{ny^{n-1}}{\theta^n} 
+\end{align*}
+And so
+\begin{align*}
+    E[Y] & = \int_0^\theta y \frac{ny^{n-1}}{\theta^n} dy \\
+    & = \frac{n}{\theta^n} \int_0^\theta y^n dy \\
+    & =  \frac{n}{\theta^n} \left( \frac{y^{n + 1}}{n + 1} \bigg|_0^\theta \right) \\
+    & = \frac{n}{\theta^n}  \left( \frac{\theta^{n + 1}}{n + 1} \right) \\
+    & = \left( \frac{n}{n + 1}\right) \theta
+\end{align*}
+and so Taylor's estimator \textit{is} biased! To ``de-bias" it, note that
+\begin{align*}
+    E \left[ \left( \frac{n + 1}{n}\right) X_{(n)}\right] & =\left( \frac{n + 1}{n}\right) E[X_{(n)}] \\
+    & = \left( \frac{n + 1}{n}\right) \left( \frac{n}{n + 1}\right) \theta \\
+    & = \theta
+\end{align*}
+And so the estimator $\left( \frac{n + 1}{n} \right) X_{(n)}$ is Brianna's estimator!
+\end{tcolorbox}
+
+\newpage
+
+\subsection*{Alicia's estimator\dots}
+\dots an estimator that minimizes mean squared error. Note that, for this particular problem, MSE is defined as $E[(c X_{(n)} - N)^2]$. If we want to find the estimator (in this case, the value of $c$) that \textit{minimizes} this quantity, we can proceed the usual calculus way: take a derivative with respect to $c$, set it equal to zero, and solve! (Hint: You will need to note that some point that we are left with our unknown parameter squared, multiplied by a quadratic term. Minimizing the quadratic term alone will minimize MSE.)
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Let $Y = X_{(n)}$, for convenience of typing/notation. In order to calculate MSE, we'll need to know the expectation of $Y^2$. We can write
+    \begin{align*}
+        E[Y^2] & = \int_0^\theta y^2 \frac{ny^{n-1}}{\theta^n} dy \\
+        & = \frac{n}{\theta^n} \int_0^\theta y^{n + 1} dy \\
+        & = \frac{n}{\theta^n} \left( \frac{y^{n + 2}}{n + 2} \bigg|_0^\theta \right) \\
+        & = \frac{n}{\theta^n} \left( \frac{\theta^{n + 2}}{n + 2}\right) \\
+        & = \left( \frac{n}{n + 2} \right) \theta^2
+    \end{align*}
+    And so
+    \begin{align*}
+        E[(c Y - \theta)^2] & = E[c^2Y^2 - 2 c \theta Y + \theta^2] \\
+        & = c^2 E[Y^2] - 2 c \theta E[Y] + \theta^2 \\
+        & = c^2 \left( \frac{n}{n + 2} \right) \theta^2 - 2 c \theta \left( \frac{n}{n + 1}\right) \theta + \theta^2 \\
+        & = c^2 \left( \frac{n}{n + 2} \right) \theta^2 - 2 c  \left( \frac{n}{n + 1}\right) \theta^2 + \theta^2 \\
+        & = \theta^2 \left[ c^2 \left( \frac{n}{n + 2} \right) - 2 c \left( \frac{n}{n + 1}\right) + 1\right]
+    \end{align*}
+    And now note that the value $c$ that minimizes the above will minimize the quadratic term $c^2 \left( \frac{n}{n + 2} \right) - 2 c \left( \frac{n}{n + 1}\right) + 1$. Taking the derivative of this w.r.t. $c$ and setting it equal to zero we obtain
+    \begin{align*}
+        \frac{\partial}{\partial c} \left( c^2 \left( \frac{n}{n + 2} \right) - 2 c \left( \frac{n}{n + 1}\right) + 1 \right) & = 2c \left( \frac{n}{n + 2} \right) - 2 \left( \frac{n}{n + 1}\right) \\
+        0 & \equiv 2c \left( \frac{n}{n + 2} \right) - 2 \left( \frac{n}{n + 1}\right) \\
+        \frac{n}{n + 1} & = c \left( \frac{n}{n + 2} \right) \\
+        \frac{1}{n + 1} & = \frac{c}{n + 2} \\
+        \frac{n + 2}{n + 1} & = c
+    \end{align*}
+    And so Alicia's estimator is given by $\hat{\theta} = \frac{n + 2}{n + 1} X_{(n)}$.
+
+\end{tcolorbox}
+
+
+\end{document}
