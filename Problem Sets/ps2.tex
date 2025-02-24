@@ -61,7 +61,7 @@
 			\item Intuitively, $\hat{p}_2$ is a better estimator than $\hat{p}_1$ because $\hat{p}_1$ fails to include any of the information about the parameter contained in trials 2 through $n$. Verify that speculation by comparing the variances of $\hat{p}_1$ and $\hat{p}_2$.
 		\end{enumerate}
 		\item Prove that $E[(\hat\theta - \theta)^2] = \text{Var}(\hat\theta) + \text{Bias}(\hat\theta)^2$ (aka, that the two ways to write MSE are equivalent).
-		\item Suppose $W$ is a random variable with $E(W) = \mu$ and $V(W) = \sigma^2$. Show that $\overline{W}^2 = \left(\frac{1}{n}\sum_{i=1}^n W_i\right)^2$ is an \textit{asymptotically} unbiased estimator for $\mu^2$. 
+		\item Suppose $W_1, \dots, W_n$ are independent random variables with $E(W_i) = \mu$ and $V(W_i) = \sigma^2$. Show that $\overline{W}^2 = \left(\frac{1}{n}\sum_{i=1}^n W_i\right)^2$ is an \textit{asymptotically} unbiased estimator for $\mu^2$. 
 		\item Show that the two definitions of the information matrix are equivalent, i.e. that 
 		$$
 		E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
