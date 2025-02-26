@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 3 ANSWER KEY}}
+\author{Prof. Taylor Okonek}
+\date{Due: March 14, 2024}
+
+\begin{document}
+
+\maketitle
+
+\section*{Properties of Estimators}
+
+\begin{enumerate}
+    \item Let $X_1, \dots, X_n \overset{iid}{\sim} Exponential(\lambda)$. Find a sufficient statistic for $\lambda$. (Note: there are at least two possible ways to do this. One involves the factorization criterion, one involves MGFs. Pick your poison.)
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We can write
+\begin{align*}
+    f(x_1, \dots, x_n \mid \lambda) & = \prod_{i = 1}^n \lambda e^{-\lambda x_i} \\
+    & = \lambda^n e^{-\lambda \sum_{i = 1}^n x_i}
+\end{align*}
+and so by the factorization criterion, $f(x_1, \dots, x_n \mid \lambda)$ depends on $\lambda$ only through $\sum_{i = 1}^n x_i$. Therefore, $\sum_{i = 1}^n x_i$ is sufficient for $\lambda$. 
+\end{tcolorbox}
+
+
+    \item In this problem, we'll prove that 
+    $$
+    \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S
+    $$
+    is the UMVUE for $\sigma$, where $S^2 = \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2$ and $X_i \overset{\text{iid}}{\sim} N(\mu, \sigma^2)$.
+    \begin{enumerate}
+        \item Show that $\sum_{i = 1}^n (X_i - \bar{X})^2 = \sum_{i = 1}^n (X_i - \mu)^2 - n (\bar{X} - \mu)^2$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write
+    \begin{align*}
+        \sum_{i = 1}^n (X_i - \bar{X})^2 & = \sum_{i = 1}^n (X_i - \mu + \mu - \bar{X})^2 \\
+        & = \sum_{i = 1}^n ((X_i - \mu) - (\bar{X} - \mu))^2 \\
+        & = \sum_{i = 1}^n \left[ (X_i - \mu)^2 - 2 (X_i - \mu)(\bar{X} - \mu) + (\bar{X} - \mu)^2\right] \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu) \sum_{i = 1}^n (X_i - \mu) + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu)  n(\bar{X} - \mu) + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2n(\bar{X} - \mu)^2 + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2
+    \end{align*}
+    as desired.
+\end{tcolorbox}
+
+    \item Show that $(\overline{X},S^2)$ is a jointly sufficient statistic for $(\mu, \sigma^2)$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Note that we can write
+    \begin{align*}
+        f(x_1, \dots, x_n \mid \mu, \sigma^2) & = \prod_{i = 1}^n \frac{1}{\sqrt{2 \pi \sigma^2}} \exp(- \frac{1}{2\sigma^2} (x_i - \mu)^2) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu)^2) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \left[ \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 \right]) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 ) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  (n-1)S^2 + n (\overline{x} - \mu)^2 )
+    \end{align*}
+    and so $f(x_1, \dots, x_n \mid \theta)$ depends on $\mu$ and $\sigma^2$ only through $\overline{x}$ and $S^2$, and therefore $(\overline{X}, S^2)$ are jointly sufficient for $(\mu, \sigma^2)$ by the factorization criterion.
+\end{tcolorbox}
+
+        \item Show that $\frac{(n-1)S^2}{\sigma^2} = \sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma}\right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2$ 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Using what we showed in part (a), we can write
+\begin{align*}
+    \frac{(n-1)S^2}{\sigma^2} & = \left( \frac{(n-1)}{\sigma^2} \right) \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2 \\
+    & = \frac{1}{\sigma^2} \sum_{i = 1}^n (X_i - \bar{X})^2 \\
+    & = \frac{1}{\sigma^2} \left( \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2 \right) \\
+    & = \sum_{i = 1}^n  \frac{(X_i - \mu)^2}{\sigma^2} - \frac{n}{\sigma^2} (\bar{X} - \mu)^2 \\
+    & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \frac{(\bar{X} - \mu)^2}{\sigma^2/n} \\
+    & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2
+\end{align*}
+as desired.
+\end{tcolorbox}
+
+        \item Show that $\sum_{i = 1}^n\left( \frac{X_i - \mu}{\sigma}\right)^2 \sim \chi^2_n$, and $\left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \sim \chi^2_1$. Use the known relationships that if $X \sim N(0,1)$, then $X^2 \sim \chi^2_1$, and that if, for $Y \indep W$, $Y \sim \chi^2_n$ and $W \sim \chi^2_m$, $Y + W \sim \chi^2_{n + m}$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Note that since $X_i \sim N(\mu, \sigma^2)$, $\frac{X_i - \mu}{\sigma} \sim N(0,1)$ (we could show this using a transformation of variables if we wanted to!). Then 
+    \begin{align*}
+        \frac{X_i - \mu}{\sigma} & \sim N(0,1) \\
+        \left( \frac{X_i - \mu}{\sigma} \right)^2 & \sim \chi^2_1
+    \end{align*}
+    and since the $X_i$ are independent, we have $\sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma} \right)^2  \sim \chi^2_n$. Similarly, note that
+    \begin{align*}
+        \bar{X} & \sim N(\mu, \sigma^2/n) \\
+        \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} & \sim N(0, 1) \\
+        \left( \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \right)^2 & \sim \chi^2_1
+    \end{align*}
+    as desired.
+\end{tcolorbox}
+
+        \item Using everything we've done in the previous steps, show (finally) that $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Putting everything together, we have
+    \begin{align*}
+        \frac{(n-1)S^2}{\sigma^2} & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \\
+        & \sim \chi^2_{n} - \chi^2_{1} \\
+        & \overset{d}{=} \chi^2_{n-1}
+    \end{align*}
+\end{tcolorbox}
+
+        \item Let $Y = \frac{(n-1)S^2}{\sigma^2}$, and note that $\sqrt{\frac{\sigma^2Y}{n-1}} = S$. You may take without proof that $(\overline{X},S^2)$ is a \textit{complete}, jointly sufficient statistic for $(\mu, \sigma^2)$. Use RBLS to show that $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ is the UMVUE for $\sigma$. 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Since $(\overline{X},S^2)$ is a complete and sufficient statistic for $(\mu, \sigma^2)$, that means that any function of these statistics are the UMVUE of their expectation, by RBLS. Note first that $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ \textit{is indeed} a function of $(\overline{X},S^2)$. Then showing that $E\left[\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] = \sigma$ will suffice. 
+
+    Note that $Y \sim \chi^2_{n-1}$. We can use the law of the unconscious statistician to write
+    \begin{align*}
+        E \left[ \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} E \left[ \sqrt{\frac{\sigma^2 Y}{n-1}} \right] \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} E[\sqrt{Y}] \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty \sqrt{y} f_{Y}(y)dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty \sqrt{y} \frac{y^{\frac{n-1}{2} - 1}e^{-y/2}}{\Gamma(\frac{n-1}{2}) 2^{\frac{n-1}{2}}}  dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{\Gamma(\frac{n-1}{2}) 2^{\frac{n-1}{2}}}  dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{1}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{\frac{n-1}{2}}}  dy \\
+        & = \frac{\sigma}{\sqrt{2}\Gamma(n/2)} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{\frac{n-1}{2}}}  dy \\
+        & = \frac{\sigma}{\sqrt{2}\Gamma(n/2)} \int_0^\infty  \frac{\sqrt{2}y^{n/2}e^{-y/2}}{2^{n/2}}  dy \\
+        & = \frac{\sigma}{\Gamma(n/2)} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{n/2}}  dy \\
+        & = \frac{\sigma}{\Gamma(n/2)} \int_0^\infty \left( \frac{\Gamma(n/2)}{\Gamma(n/2)}\right) \frac{y^{n/2-1}e^{-y/2}}{2^{n/2}} dy \\
+        & = \sigma \int_0^\infty \frac{y^{n/2-1}e^{-y/2}}{\Gamma(n/2) 2^{n/2}} dy \\
+        & = \sigma
+    \end{align*}
+    
+\end{tcolorbox}
+
+    \end{enumerate}
+\end{enumerate}
+
+\section*{Consistency}
+
+\begin{enumerate}
+    \item Prove Chebyshev's Corollary's
+    \begin{enumerate}
+        \item Corollary 1: If $\hat{\theta}_n$ is an unbiased estimator for $\theta$ and $\underset{n \to \infty}{\text{lim}} Var(\hat{\theta}_n) = 0$, then $\hat{\theta}_n$ is consistent for $\theta$. 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Let $\epsilon > 0$. We must show that $\underset{n \to \infty}{\text{lim}} \Pr(| \hat{\theta}_n - \theta| \geq \epsilon) = 0$. Since $\Pr(| \hat{\theta}_n - \theta| \geq \epsilon)$ is a probability, we know that $0 \leq \Pr(| \hat{\theta}_n - \theta| \geq \epsilon)$. By Chebyshev's inequality we also have
+    $$
+    \Pr(| \hat{\theta}_n - \theta| \geq \epsilon) \leq \frac{Var(\hat{\theta}_n)}{\epsilon^2},
+    $$
+    and so
+    $$
+    0 \leq \underset{n \to \infty}{\text{lim}} \Pr(| \hat{\theta}_n - \theta| \geq \epsilon)  \leq \underset{n \to \infty}{\text{lim}} \frac{Var(\hat{\theta}_n)}{\epsilon^2} = \frac{\underset{n \to \infty}{\text{lim}} Var(\hat{\theta}_n)}{\epsilon^2} = 0.
+    $$
+    Then $\underset{n \to \infty}{\text{lim}} \Pr(| \hat{\theta}_n - \theta| \geq \epsilon) = 0$, as desired.
+\end{tcolorbox}
+
+        \item Markov's Inequality, similar to Chebyshev's Inequality, states that if $X$ is a non-negative random variable (i.e., $X \ge 0$), then $P(X \ge a) \le \frac{E(X)}{a}$ for all $a > 0$. Use this inequality, along with the squeeze/sandwich theorem and the relationship between mean-squared error $E\left[(\hat\theta_n - \theta)^2\right]$, variance, and bias to prove Chebyshev's Corollary 2: If $\hat{\theta}_n$ is an \textit{asymptotically} unbiased estimator for $\theta$ and $\underset{n \to \infty}{\text{lim}} Var(\hat{\theta}_n) = 0$, then $\hat{\theta}_n$ is consistent for $\theta$.
+
+        \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+
+        Suppose $\hat\theta_n$ is an asymptotically unbiased estimator for $\theta$ (i.e., $\lim_{n \rightarrow \infty} \text{Bias}(\hat\theta_n) = 0$) and assume that $\lim_{n \rightarrow \infty} \text{Var}(\hat\theta_n) = 0$ as well.
+
+Let $\epsilon > 0$. We must show $\lim_{n \rightarrow \infty}P(|\hat\theta_n - \theta| \ge \epsilon) = 0$.
+
+First, note that 
+
+
+\begin{align*}
+0 & \le P(|\hat\theta_n - \theta| \ge \epsilon), \text{ by properties of probabilities }  \\
+&= P((\hat\theta_n - \theta)^2 \ge \epsilon^2), \text{ since } P(X \ge a) = P(X^2 \ge a^2) \text{ for } X \ge 0, a \ge 0 \\
+&\le E[(\hat\theta_n - \theta)^2] / \epsilon^2, \text{ by Markov's Inequality, since } (\hat\theta_n - \theta)^2 \ge 0 \text{ and } \epsilon > 0 \\
+& = [\text{Var}(\hat\theta_n) + \text{Bias}(\hat\theta_n)^2]/\epsilon^2, \text{ since } MSE = Var + Bias^2 \\
+\end{align*}
+
+Also, note that $\lim_{n \rightarrow \infty} 0 = 0$ (trivially) and 
+
+\begin{align*}
+\lim_{n \rightarrow \infty} \frac{\text{Var}(\hat\theta_n) + \text{Bias}(\hat\theta_n)^2}{\epsilon^2} &= \frac{1}{\epsilon^2}\lim_{n \rightarrow \infty} (\text{Var}(\hat\theta_n) + \text{Bias}(\hat\theta_n)^2) \\
+& = \frac{1}{\epsilon^2} [0 + 0], \text{ by our assumptions above} \\
+& = 0
+\end{align*}
+
+It follows, by the squeeze/sandwich theorem, that $\lim_{n \rightarrow \infty} P(|\hat\theta_n - \theta| \ge \epsilon) = 0$, as desired.
+        \end{tcolorbox}
+        
+    \end{enumerate} 
+    \item Let $Y_1, \dots, Y_n$ be a random sample of size $n$ from a Normal pdf where $E(Y_i) = 0$ and variance $\text{Var}(Y_i) = \sigma^2$. Show that $S^2_n = \frac{1}{n}\sum_{i=1}^n Y_i^2$ is a consistent estimator for $\sigma^2$.
+
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We have
+    \begin{align*}
+        E[S_n^2] & = E \left[ \frac{1}{n} \sum_{i = 1}^n Y_i^2 \right] \\
+        & = \frac{1}{n} \sum_{i = 1}^n E[Y_i^2] \\
+        & = \frac{1}{n} \sum_{i = 1}^n \left( Var[Y_i] + E[Y_i]^2\right) \\
+        & = \frac{1}{n} \sum_{i = 1}^n \left( \sigma^2 + 0^2\right) \\
+        & = \sigma^2
+    \end{align*}
+    and so $S_n^2$ is an unbiased estimator for $\sigma^2$. All that is left is to show that $Var(S_n^2) \overset{n \to \infty}{\to} 0$ and apply Chebyshev's first corollary. \\
+
+    We have
+    \begin{align*}
+        Var(S_n^2) & = Var \left[ \frac{1}{n} \sum_{i = 1}^n Y_i^2 \right] \\
+        & = \frac{1}{n^2} \sum_{i = 1}^n Var(Y_i^2)
+    \end{align*}
+    At this point, it is useful to note that $Y_i / \sigma \overset{iid}{\sim} N(0,1)$, and therefore, $Y_i^2 / \sigma^2 \overset{iid}{\sim} \chi^2_1$. Then, using known properties of chi-squared distributions, $Var(Y_i^2 / \sigma^2) = 2$. Therefore, we have
+    \begin{align*}
+        Var(S_n^2) & = \frac{1}{n^2} \sum_{i = 1}^n Var(Y_i^2) \\
+        & = \frac{1}{n^2} \sum_{i = 1}^n Var\left( \frac{\sigma^2}{\sigma^2} Y_i^2 \right) \\
+        & = \frac{\sigma^4}{n^2} \sum_{i = 1}^n Var\left( \frac{Y_i^2}{\sigma^2} \right) \\
+        & = \frac{\sigma^4}{n^2} \sum_{i = 1}^n 2 \\
+        & = \frac{2n \sigma^4}{n^2} \\
+        & = \frac{2\sigma^4}{n} \overset{n \to \infty}{\to} 0
+    \end{align*}
+    and therefore, $S_n^2$ is consistent for $\sigma^2$.
+    \end{tcolorbox}
+
+\end{enumerate}
+
+
+
+\section*{Correlated Data: Part 1}
+
+Consider the following autoregressive model
+$$
+X_n = \beta X_{n - 1} + e_n, \quad n = 1, 2, 3, \dots
+$$
+with $-1 < \beta < 1$, $X_0 = 0$, and $e_1, \dots, e_n$ i.i.d. with $E[e_i] = 0$ and $Var[e_i] = 1$ (Note that we have not assumed a pdf for $e_i$, so in this problem, this process is actually \textit{semiparametric}). Let $\overline{X}_n = \frac{1}{n} \sum_{i = 1}^n X_i$ and $\overline{e}_n = \frac{1}{n} \sum_{i = 1}^n e_i$. \\
+
+\noindent If you've taken Correlated Data, you've seen this before! It's like an AR1! Wow, connections!
+
+\begin{enumerate}
+    \item Calculate $Var(X_n)$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Note that
+\begin{align*}
+    X_n & = \beta X_{n - 1} + e_n \\
+    & = \beta (\beta X_{n - 2} + e_{n-1}) + e_n \\
+    & = \beta^2 X_{n-2} + \beta e_{n-1} + e_n \\
+    & = \beta^2 (\beta X_{n-3} + e_{n-2}) + \beta e_{n-1} + e_n \\
+    & = \beta^3 X_{n-3} + \beta^2 e_{n-2} + \beta e_{n-1} + e_n \\
+    & \dots \\
+    & = \beta^n X_{n-n} + \sum_{i = 0}^{n-1} \beta^i e_{n-i} \\
+    & = \sum_{i = 0}^{n-1} \beta^i e_{n-i}
+\end{align*}
+and so
+\begin{align*}
+    Var(X_n) & = Var(\sum_{i = 0}^{n-1} \beta^i e_{n-i}) \\
+    & = \sum_{i = 0}^{n-1} Var(\beta^i e_{n-i}) \\
+    & = \sum_{i = 0}^{n-1} \beta^{2i} Var(e_{n-i}) \\
+    & = \sum_{i = 0}^{n-1} \beta^{2i}
+\end{align*}
+\end{tcolorbox}
+
+    
+    \item Use Chebyshev's Inequality to show that $X_n / \sqrt{n} \overset{p}{\to 0}$. (Hint: $\sum_{i = 0}^{n-1} \beta^{2i}$ is a convergent geometric series).
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    If we can show $E[X_n / \sqrt{n}] = 0$ and that $\lim_{n \to \infty} Var(X_n / \sqrt{n}) = 0$, then we can apply Chebyshev's directly to show that $X_n / \sqrt{n} \overset{p}{\to 0}$. 
+
+    Note that
+    \begin{align*}
+        Var(X_n / \sqrt{n}) & = \frac{1}{n} Var(X_n) \\
+        & = \frac{1}{n} \sum_{i = 0}^{n-1} \beta^{2i}
+    \end{align*}
+    and since $\sum_{i = 0}^{n-1} \beta^{2i}$ is a convergent geometric series, $Var(X_n / \sqrt{n}) \to 0$ as $n \to \infty$. 
+
+    Now note that 
+    \begin{align*}
+        E[X_n / \sqrt{n}]& = \frac{1}{\sqrt{n}} E[X_n] \\
+        & = \frac{1}{\sqrt{n}}E[E[X_n \mid X_{n-1}]] \quad \text{(iterated expectation)}\\
+        & = \frac{1}{\sqrt{n}}E[E[\beta X_{n-1} + e_n \mid X_{n-1}]] \\
+        & = \frac{1}{\sqrt{n}}E[\beta X_{n - 1} + 0] \\
+        & = \frac{\beta}{\sqrt{n}} E[X_{n-1}] \\
+        & = \frac{\beta}{\sqrt{n}} E[E[X_{n-1} \mid X_{n-2}]] \quad \text{(a lot more iterated expectation)} \\
+        & \dots \\
+        & = \frac{\beta^n}{\sqrt{n}} E[X_0] \\
+        & = \frac{\beta^n}{\sqrt{n}} \times 0 = 0
+    \end{align*}
+    and so $E[X_n / \sqrt{n}] = 0$, as desired. Then, by Chebyshev's, $X_n / \sqrt{n} \overset{p}{\to} 0$.
+
+    Alternatively, you can sow that $E[X_n / \sqrt{n}] = 0$ via
+    \begin{align*}
+        E[X_n / \sqrt{n}] & = \frac{1}{\sqrt{n}} E[X_n] \\
+        & = \frac{1}{\sqrt{n}} E[\sum_{i = 0}^{n - 1} \beta^i e_{n-i}] \\
+        & = \frac{1}{\sqrt{n}} \sum_{i = 0}^{n - 1} \beta^i E[ e_{n-i}] \\
+        & = \frac{1}{\sqrt{n}} \sum_{i = 0}^{n - 1} \beta^i \times 0 \\
+        & = 0
+    \end{align*}
+    
+\end{tcolorbox}
+    
+\end{enumerate}
+
+
+\end{document}

@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 3}}
+\author{Prof. Taylor Okonek}
+\date{Due: March 14, 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Properties of Estimators}
+
+\begin{enumerate}
+    \item Let $X_1, \dots, X_n \overset{iid}{\sim} Exponential(\lambda)$. Find a sufficient statistic for $\lambda$. 
+    \item In this problem, we'll prove that 
+    $$
+    \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S
+    $$
+    is the UMVUE for $\sigma$, where $S^2 = \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2$ and $X_i \overset{\text{iid}}{\sim} N(\mu, \sigma^2)$.
+    \begin{enumerate}
+        \item Show that $\sum_{i = 1}^n (X_i - \bar{X})^2 = \sum_{i = 1}^n (X_i - \mu)^2 - n (\bar{X} - \mu)^2$.
+        \item Show that $(\overline{X},S^2)$ is a jointly sufficient statistic for $(\mu, \sigma^2)$.
+        \item Show that $\frac{(n-1)S^2}{\sigma^2} = \sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma}\right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2$ 
+        \item Show that $\sum_{i = 1}^n\left( \frac{X_i - \mu}{\sigma}\right)^2 \sim \chi^2_n$, and $\left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \sim \chi^2_1$. Use the known relationships that if $X \sim N(0,1)$, then $X^2 \sim \chi^2_1$, and that if, for $Y \indep W$, $Y \sim \chi^2_n$ and $W \sim \chi^2_m$, $Y + W \sim \chi^2_{n + m}$.
+        \item Using everything we've done in the previous steps, show (finally) that $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.
+        \item Let $Y = \frac{(n-1)S^2}{\sigma^2}$, and note that $\sqrt{\frac{\sigma^2Y}{n-1}} = S$. You may take without proof that $(\overline{X},S^2)$ is a \textit{complete}, jointly sufficient statistic for $(\mu, \sigma^2)$. Use RBLS to show that $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ is the UMVUE for $\sigma$. 
+    \end{enumerate}
+\end{enumerate}
+
+\section*{Consistency}
+
+\begin{enumerate}
+    \item Prove Chebyshev's Corollary's
+    \begin{enumerate}
+        \item Corollary 1: If $\hat{\theta}_n$ is an unbiased estimator for $\theta$ and $\underset{n \to \infty}{\text{lim}} Var(\hat{\theta}_n) = 0$, then $\hat{\theta}_n$ is consistent for $\theta$. 
+        \item Markov's Inequality, similar to Chebyshev's Inequality, states that if $X$ is a non-negative random variable (i.e., $X \ge 0$), then $P(X \ge a) \le \frac{E(X)}{a}$ for all $a > 0$. Use this inequality, along with the squeeze/sandwich theorem and the relationship between mean-squared error $E\left[(\hat\theta_n - \theta)^2\right]$, variance, and bias to prove Chebyshev's Corollary 2: If $\hat{\theta}_n$ is an \textit{asymptotically} unbiased estimator for $\theta$ and $\underset{n \to \infty}{\text{lim}} Var(\hat{\theta}_n) = 0$, then $\hat{\theta}_n$ is consistent for $\theta$.
+    \end{enumerate} 
+    \item Let $Y_1, \dots, Y_n$ be a random sample of size $n$ from a Normal pdf where $E(Y_i) = 0$ and variance $\text{Var}(Y_i) = \sigma^2$. Show that $S^2_n = \frac{1}{n}\sum_{i=1}^n Y_i^2$ is a consistent estimator for $\sigma^2$.
+\end{enumerate}
+
+\section*{Correlated Data: Part 1}
+
+Consider the following autoregressive model
+$$
+X_n = \beta X_{n - 1} + e_n, \quad n = 1, 2, 3, \dots
+$$
+with $-1 < \beta < 1$, $X_0 = 0$, and $e_1, \dots, e_n$ i.i.d. with $E[e_i] = 0$ and $Var[e_i] = 1$ (Note that we have not assumed a pdf for $e_i$, so in this problem, this process is actually \textit{semiparametric}). Let $\overline{X}_n = \frac{1}{n} \sum_{i = 1}^n X_i$ and $\overline{e}_n = \frac{1}{n} \sum_{i = 1}^n e_i$. \\
+
+\noindent If you've taken Correlated Data, you've seen this before! It's like an AR1! Wow, connections!
+
+\begin{enumerate}
+    \item Calculate $Var(X_n)$.
+    \item Use Chebyshev's Inequality to show that $X_n / \sqrt{n} \overset{p}{\to 0}$. (Hint: $\sum_{i = 0}^{n-1} \beta^{2i}$ is a convergent geometric series).  
+\end{enumerate}
+
+\noindent We'll do more with this problem on the next Problem Set!
+
+\end{document}
