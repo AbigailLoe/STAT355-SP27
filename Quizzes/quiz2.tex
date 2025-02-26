@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 2} \\
+\large MOM \& Properties of Estimators, Retakes for Probability \& MLE}
+\author{Prof. Taylor Okonek}
+\date{March 3, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+
+\section*{Instructions}
+
+This quiz has 4 questions, each with multiple parts. \\
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+
+\vspace{1cm}
+
+\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: MOM}
+
+\noindent a) In 1-2 sentences, describe the intuition/idea behind the method of moments.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\noindent b) Suppose I have a random variable $X$ with pdf given by $f(x \mid \lambda, \gamma)$, where $\lambda$ and $\gamma$ are both unknown. What system of equations would I need to solve, in order to find the MOM estimators for $\lambda$ and $\gamma$? (use proper mathematical notation, do not write the equations in ``words")
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) Consider an iid random sample $X_1, \dots, X_n$ from the pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^\beta x^{-(\beta + 1)}, \quad \alpha < x < \infty, \alpha > 0, \beta > 1
+$$
+Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}. \\
+
+\noindent Find the MOM estimator for $\beta$. You may use the fact that $E[X] = \frac{\beta \alpha}{\beta - 1}$ without proof (other than that, show your work).
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox}
+
+\section*{Question 2: Properties of Estimators}
+
+\noindent a) The mean squared error of an estimator is equal to the variance of the estimator if the estimator is unbiased. (Circle one)
+
+\begin{itemize}
+    \item TRUE
+    \item FALSE
+\end{itemize}
+
+
+\noindent b) If an estimator is unbiased, it is \textit{necessarily} asymptotically unbiased. (Circle one)
+
+\begin{itemize}
+    \item TRUE
+    \item FALSE
+\end{itemize}
+
+\noindent c) If an estimator is asymptotically unbiased, it is \textit{necessarily} unbiased. (Circle one)
+
+\begin{itemize}
+    \item TRUE
+    \item FALSE
+\end{itemize}
+
+\newpage
+
+
+
+\noindent d) Suppose $X_1, \dots, X_n \overset{iid}{\sim} Exponential(\beta)$ (as defined on the distribution cheat-sheet), and recall that the MLE for $\beta$ is given by $\hat{\beta} = 1 / \overline{X}$. Determine whether or not the estimator $\hat{\beta}$ is a biased estimator for $\beta$. \\
+
+\begin{itemize}
+    \item Hint 1: Let $Y = \sum_{i = 1}^n X_i$, and note that $Y \sim Gamma(n, \beta)$ and $\hat{\beta} = n Y^{-1}$
+    \item Hint 2: $\Gamma(n) = (n-1)!$
+\end{itemize}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 3: Probability Retakes}
+
+\noindent a) Suppose I have two random variables $X$ and $Y$ with joint density given by $f(x,y)$. If $X$ and $Y$ are \textit{not} independent, show how you would solve for the marginal density $f(y)$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+
+\end{tcolorbox}
+
+\noindent b) Suppose $X$ and $Y$ are independent random variables, with marginal pdfs $f(x)$, and $f(y)$ respectively, and joint pdf $f(x,y)$. Circle all of the following that are \textbf{necessarily true}.
+
+\begin{itemize}
+    \item $f(x , y) = f(x) f(y)$ 
+    \item $f(x \mid y) = f(x)$ 
+    \item $f(y \mid x) = f(y)$
+    \item $f(x \mid y) = f(y \mid x)$
+\end{itemize}
+
+\noindent c) Suppose that a random variable $X$ is such that $E[X] = \mu$, and $E[X^2] = \theta$. Find the expectation and variance of $Y = mX + b$, where $m, b$ are constants. (Note: do NOT waste time simplifying! Once the random variables are out of the equation, you are done!)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 4: MLE Retakes}
+
+\noindent a) In words, explain how you would solve for the MLE for an unknown parameter $\theta$, given a likelihood $L(\theta) = \prod_{i = 1}^n f_X(x_i \mid \theta)$. You may assume that the MLE will not be an order statistic, and describe the ``usual" approach for deriving MLEs. \\
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox}
+
+\noindent b) In what situation(s) will the MLE for a parameter generally turn out to be an order statistic? \\
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox} \newpage
+
+\noindent c) Consider a random sample $X_1, \dots, X_n$ from the pdf
+$$
+f_X( x \mid \theta) = (\theta + 1) x^\theta, \quad \quad 0 < x < 1, \quad \theta > -1
+$$
+Find the MLE for $\theta$. \\
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 6in] 
+
+\end{tcolorbox} \newpage
+
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+
+\end{document}

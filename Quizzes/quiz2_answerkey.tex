@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, tikz}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+\usetikzlibrary{arrows}
+\usetikzlibrary{shapes}
+\newcommand{\mymk}[1]{%
+  \tikz[baseline=(char.base)]\node[anchor=south west, draw,rectangle, rounded corners, inner sep=2pt, minimum size=7mm,
+    text height=2mm](char){\ensuremath{#1}} ;}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 2} \\
+\large MOM \& Properties of Estimators, Retakes for Probability \& MLE}
+\author{Prof. Taylor Okonek}
+\date{March 3, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \textbf{\textcolor{blue}{ANSWER KEY}}
+
+\section*{Instructions}
+
+This quiz has 4 questions, each with multiple parts. \\
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+
+\vspace{1cm}
+
+\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: MOM}
+
+\noindent a) In 1-2 sentences, describe the intuition/idea behind the method of moments.
+
+\begin{tcolorbox}[sharp corners,  height = 2in] 
+The method of moments estimator provides the estimator that satisfies equality between theoretical and sample moments. In particular, the estimator such that $E[X] = \frac{1}{n} \sum_{i = 1}^n X_i$, $E[X^2] = \frac{1}{n} \sum_{i = 1}^n X_i^2$, and so on.
+\end{tcolorbox}
+
+\noindent b) Suppose I have a random variable $X$ with pdf given by $f(x \mid \lambda, \gamma)$, where $\lambda$ and $\gamma$ are both unknown. What system of equations would I need to solve, in order to find the MOM estimators for $\lambda$ and $\gamma$? (use proper mathematical notation, do not write the equations in ``words")
+
+\begin{tcolorbox}[sharp corners,  height = 2in] 
+Two equations:
+\begin{align*}
+    E[X] & = \frac{1}{n} \sum_{i = 1}^n X_i, \\
+    E[X^2] & = \frac{1}{n} \sum_{i = 1}^n X_i^2
+\end{align*}
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) Consider an iid random sample $X_1, \dots, X_n$ from the pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^\beta x^{-(\beta + 1)}, \quad \alpha < x < \infty, \alpha > 0, \beta > 1
+$$
+Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}. \\
+
+\noindent Find the MOM estimator for $\beta$. You may use the fact that $E[X] = \frac{\beta \alpha}{\beta - 1}$ without proof (other than that, show your work).
+
+\begin{tcolorbox}[sharp corners,  height = 7in] 
+\begin{align*}
+    E[X] & = \overline{X} \\
+    \frac{\beta \alpha}{\beta - 1} & = \overline{X} \\
+    \beta \alpha & = \overline{X} (\beta - 1) \\
+    \beta \alpha & = \overline{X} \beta - \overline{X} \\
+    \beta \alpha - \overline{X} \beta & = - \overline{X} \\
+    \beta (\alpha - \overline{X}) & = -\overline{X} \\
+    \beta & = \frac{-\overline{X}}{\alpha - \overline{X}}
+\end{align*}
+And so $\hat{\beta}_{MOM} = \frac{-\overline{X}}{\alpha - \overline{X}}$.
+\end{tcolorbox}
+
+\section*{Question 2: Properties of Estimators}
+
+\noindent a) The mean squared error of an estimator is equal to the variance of the estimator if the estimator is unbiased. (Circle one)
+
+\begin{itemize}
+    \item \mymk{\text{TRUE}}
+    \item FALSE
+\end{itemize}
+
+
+\noindent b) If an estimator is unbiased, it is \textit{necessarily} asymptotically unbiased. (Circle one)
+
+\begin{itemize}
+    \item \mymk{\text{TRUE}}
+    \item FALSE
+\end{itemize}
+
+\noindent c) If an estimator is asymptotically unbiased, it is \textit{necessarily} unbiased. (Circle one)
+
+\begin{itemize}
+    \item TRUE
+    \item \mymk{\text{FALSE}}
+\end{itemize}
+
+\newpage
+
+\noindent d) Suppose $X_1, \dots, X_n \overset{iid}{\sim} Exponential(\beta)$ (as defined on the distribution cheat-sheet), and recall that the MLE for $\beta$ is given by $\hat{\beta} = 1 / \overline{X}$. Determine whether or not the estimator $\hat{\beta}$ is a biased estimator for $\beta$. \\
+
+\begin{itemize}
+    \item Hint 1: Let $Y = \sum_{i = 1}^n X_i$, and note that $Y \sim Gamma(n, \beta)$ and $\hat{\beta} = n Y^{-1}$
+    \item Hint 2: $\Gamma(n) = (n-1)!$
+\end{itemize}
+
+\begin{tcolorbox}[sharp corners] 
+We can write,
+\begin{align*}
+    E[\hat{\beta}] & = E[nY^{-1}] \\
+    & = n E[Y^{-1}] \\
+    & = n \int_0^\infty y^{-1} \frac{\beta^n}{\Gamma(n)} y^{n-1} e^{-\beta y} dy \\
+    & = \frac{n\beta^n}{\Gamma(n)} \int_0^\infty y^{(n-1)-1} e^{-\beta y} dy \\
+    & = \frac{n\beta^n}{\Gamma(n)} \int_0^\infty \frac{\Gamma(n-1)\beta^{n-1}}{\Gamma(n-1)\beta^{n-1}}y^{(n-1)-1} e^{-\beta y} dy \\
+    & = \frac{n\beta^n\Gamma(n-1)}{\Gamma(n)\beta^{n-1}} \int_0^\infty \frac{\beta^{n-1}}{\Gamma(n-1)}y^{(n-1)-1} e^{-\beta y} dy  \\
+    & = \frac{n\beta^n\Gamma(n-1)}{\Gamma(n)\beta^{n-1}} \\
+    & = \frac{n \beta (n-2)!}{(n-1)!} \\
+    & = \frac{n \beta (n-2)!}{(n-1)(n-2)!} \\
+    & = \left(\frac{n}{n-1} \right)\beta
+\end{align*}
+and so $\hat{\beta}$ is a biased estimator for $\beta$, since $E[\hat{\beta}] \neq \beta$. (The key here is to notice the kernel of a $Gamma(n-1, \beta)$ inside the integral)
+
+\end{tcolorbox}
+
+\newpage
+
+
+\section*{Question 3: Probability Retakes}
+
+\noindent a) Suppose I have two random variables $X$ and $Y$ with joint density given by $f(x,y)$. If $X$ and $Y$ are \textit{not} independent, show how you would solve for the marginal density $f(y)$.
+
+\begin{tcolorbox}[sharp corners, height = 1in] 
+$$
+f(y) = \int f(x,y) dx
+$$
+\end{tcolorbox}
+
+\noindent b) Suppose $X$ and $Y$ are independent random variables, with marginal pdfs $f(x)$, and $f(y)$ respectively, and joint pdf $f(x,y)$. Circle all of the following that are \textbf{necessarily true}.
+
+\begin{itemize}
+    \item \mymk{f(x , y) = f(x) f(y)}
+    \item \mymk{f(x \mid y) = f(x)} 
+    \item \mymk{f(y \mid x) = f(y)}
+    \item $f(x \mid y) = f(y \mid x)$
+\end{itemize}
+
+\newpage
+
+\noindent c) Suppose that a random variable $X$ is such that $E[X] = \mu$, and $E[X^2] = \theta$. Find the expectation and variance of $Y = mX + b$, where $m, b$ are constants. (Note: do NOT waste time simplifying! Once the random variables are out of the equation, you are done!)
+
+\begin{tcolorbox}[sharp corners, height = 6in] 
+We have
+\begin{align*}
+    E[Y] & = E[mX + b] \\
+    & = m E[X] + b \\
+    & = m \mu + b
+\end{align*}
+and
+\begin{align*}
+    Var[Y] & = E[Y^2] - E[Y]^2 \\
+    & = E[(mX + b)^2] - (m \mu + b)^2 \\
+    & = E[m^2X^2 + 2mbX + b^2] - (m \mu + b)^2 \\
+    & = m^2 E[X^2] + 2mb E[X] + b^2 - (m \mu + b)^2 \\
+    & = m^2 \theta + 2mb \mu + b^2 - (m \mu + b)^2
+\end{align*}
+if you keep simplifying (don't! waste! your! time!), you end up with $Var[Y] = m^2(\theta - \mu^2)$.
+
+An alternative way to find $Var[Y]$ would be to note that
+\begin{align*}
+    Var[Y] & = Var[mX + b] \\
+    & = m^2 Var[X] \\
+    & = m^2 (E[X^2] - E[X]^2) \\
+    & = m^2 (\theta - (m\mu + b)^2)
+\end{align*}
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 4: MLE Retakes}
+
+\noindent a) In words, explain how you would solve for the MLE for an unknown parameter $\theta$, given a likelihood $L(\theta) = \prod_{i = 1}^n f_X(x_i \mid \theta)$. You may assume that the MLE will not be an order statistic, and describe the ``usual" approach for deriving MLEs. \\
+
+\begin{tcolorbox}[sharp corners,  height = 3in] 
+To solve for the MLE of $\theta$, we would take the derivative of $L(\theta)$ with respect to $\theta$, set that quantity equal to zero, and solve for $\theta$.
+\end{tcolorbox}
+
+\noindent b) In what situation(s) will the MLE for a parameter generally turn out to be an order statistic? \\
+
+\begin{tcolorbox}[sharp corners,  height = 2in] 
+
+The MLE for a parameter will generally turn out to be an order statistic if the parameter is on the boundary of the support of the random variable.
+
+\end{tcolorbox} \newpage
+
+\noindent c) Consider a random sample $X_1, \dots, X_n$ from the pdf
+$$
+f_X( x \mid \theta) = (\theta + 1) x^\theta, \quad \quad 0 < x < 1, \quad \theta > -1
+$$
+Find the MLE for $\theta$. \\
+
+\begin{tcolorbox}[sharp corners,  height = 6in] 
+
+We can write
+
+\begin{align*}
+    L(\theta) & = \prod_{i = 1}^n (\theta + 1) x_i^\theta \\
+    \log L(\theta) & = \sum_{i = 1}^n \log((\theta + 1) x_i^\theta) \\
+    & = \sum_{i = 1}^n \log(\theta + 1) + \theta \sum_{i = 1}^n \log(x_i) \\
+    & = n\log(\theta + 1) + \theta \sum_{i = 1}^n \log(x_i) \\
+    \frac{\partial}{\partial \theta} \log L(\theta) & = \frac{n}{\theta + 1} + \sum_{i = 1}^n \log(x_i) \\
+    0 & \equiv \frac{n}{\theta + 1} + \sum_{i = 1}^n \log(x_i) \\
+    - \sum_{i = 1}^n \log(x_i) & = \frac{n}{\theta + 1} \\
+    \theta + 1 = \frac{-n}{\sum_{i = 1}^n \log(x_i)} \\
+    \theta & = \frac{-n}{\sum_{i = 1}^n \log(x_i)}  - 1
+\end{align*}
+and so the MLE for $\theta$ is given by $\frac{-n}{\sum_{i = 1}^n \log(x_i)}  - 1$.
+
+\end{tcolorbox}
+
+
+\end{document}
