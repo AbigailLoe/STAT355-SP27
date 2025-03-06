@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, tikz}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 3} \\
+\large Retakes for MOM \& Properties of Estimators (Bias, Variance, Efficiency), \\ Sufficiency \& Consistency}
+\author{Prof. Taylor Okonek}
+\date{March 14, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+
+\section*{Instructions}
+
+This quiz has 4 questions, each with multiple parts. \\
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+
+\vspace{1cm}
+
+\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+% \section*{Question 1: Asymptotics \& the CLT}
+
+% \noindent a) Categorize the following tools in our asymptotic ``toolkit," filling in the diagram appropriately:
+
+% \begin{itemize}
+%     \item Continuous Mapping Theorem
+%     \item Weak Law of Large Numbers
+%     \item Central Limit Theorem
+%     \item Delta-Method
+%     \item Consistency
+%     \item Slutsky's Theorem
+% \end{itemize}
+
+% \vspace{2cm}
+
+
+% \begin{tikzpicture}[scale = 5]
+% \centering
+% % outline
+% \draw (0,0) circle (1) (0,1)  node [text=black,above] {Convergence in Distribution}
+%       (1.2,0) circle (1) (1.2,1)  node [text=black,above] {Convergence in Probability};
+% \end{tikzpicture}
+
+% \newpage
+
+% \noindent b) Suppose we observe $Y_1, \dots, Y_n \overset{iid}{\sim} Gamma(\alpha, \beta)$, where $\alpha$ is known. The MLE for $\beta$ is given by $\hat{\beta} = \alpha / \overline{Y}$. \\ 
+
+
+
+% \noindent Find the asymptotic distribution of $\hat{\beta}$, noting all theorems/methods you use along the way. You may use without proof that $E[Y_i] = \alpha / \beta$, and $Var[Y_i] = \alpha / \beta^2$.
+
+% \begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
+
+% \end{tcolorbox}
+
+% \newpage
+
+% \noindent c) Construct a 95\% confidence interval using the CLT for $\beta$.
+
+% \begin{tcolorbox}[sharp corners, colback = white, height = 5in] 
+
+% \end{tcolorbox}
+
+% \newpage
+
+\section*{Question 1: Sufficiency}
+
+\noindent a) Explain \textit{one} reason (intuitively or mathematically) why we like sufficient estimators. \\
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\noindent b) Consider an iid random sample $X_1, \dots, X_n \sim Bernoulli(p)$, and recall that the pdf for a Bernoulli random variable is given by $f(x \mid p) = p^{x}(1-p)^{1-x}$. Show that $\sum_{i = 1}^n X_i$ is a sufficient statistic for $p$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) Using your result from part b, find a UMVUE for $p$. You may use without proof that $E[X_i] = p$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox}
+
+
+\newpage
+
+\section*{Question 2: Consistency}
+
+\noindent a) Explain (in words) the similarities and differences between the Weak Law of Large Numbers and what it means for an estimator to be consistent. \\
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent b) Suppose $X_1, \dots, X_n \overset{iid}{\sim} Uniform(0, \theta)$. We have shown previously that the MOM estimator for $\theta$ is $\hat{\theta} = 2 \overline{X}$. \\
+
+\noindent Is $\hat{\theta}$ a consistent estimator for $\theta$? Explain/justify your answer. You may use, without proof, that $E[X_i] = \frac{\theta}{2}$, and $Var[X_i] = \frac{\theta^2}{12}$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 3: MOM Retakes}
+
+\noindent a) What is the difference between $E[X]$ and $\overline{X} = \frac{1}{n} \sum_{i = 1}^n X_i$?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\noindent b) Which of the following is true about MLE and MOM estimators? Circle the correct answer.
+
+\begin{itemize}
+    \item They always lead to the same estimator.
+    \item They sometimes lead to the same estimator.
+    \item They never lead to the same estimator.
+\end{itemize}
+
+\newpage
+
+\noindent c) Consider a independent, random sample $X_1, \dots, X_n$ from the pdf
+$$
+f(x \mid \theta) = (\theta + 1)x^{\theta}, \quad 0 < x < 1, \theta > -1
+$$
+Find the MOM estimator for $\theta$. (Hint: You \textit{will} need to solve for $E[X]$ first)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 4: Properties of Estimators Retakes}
+
+\noindent a) In words, what does it mean if an unbiased estimator achieves the Cram\'er-Rao lower bound?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\noindent b) In ``math", what does it mean if an unbiased estimator achieves the Cram\'er-Rao lower bound?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+
+\noindent c) An estimator can achieve a lower variance than the Cram\'er-Rao lower bound. (Circle one)
+
+\begin{itemize}
+    \item TRUE
+    \item FALSE
+\end{itemize}
+
+\noindent d) An \textit{unbiased} estimator can achieve a lower variance than the Cram\'er-Rao lower bound. (Circle one)
+
+\begin{itemize}
+    \item TRUE
+    \item FALSE
+\end{itemize}
+
+\newpage
+
+
+\noindent e) Suppose $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is \textbf{known}. We have previously shown that the MLE for $\mu$ is $\hat{\mu} = \frac{1}{n}\sum_{i = 1}^n X_i$. Show that $\hat{\mu}$ is an \textit{efficient} estimator for $\mu$.  
+
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+
+
+\end{document}

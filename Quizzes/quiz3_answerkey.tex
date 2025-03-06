@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, tikz}
+
+\onehalfspacing
+
+\usetikzlibrary{arrows}
+\usetikzlibrary{shapes}
+\newcommand{\mymk}[1]{%
+  \tikz[baseline=(char.base)]\node[anchor=south west, draw,rectangle, rounded corners, inner sep=2pt, minimum size=7mm,
+    text height=2mm](char){\ensuremath{#1}} ;}
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 3} \\
+\large Retakes for MOM \& Properties of Estimators (Bias, Variance, Efficiency), \\ Sufficiency \& Consistency}
+\author{Prof. Taylor Okonek}
+\date{March 14, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \textbf{\textcolor{blue}{ANSWER KEY}}
+
+\section*{Instructions}
+
+This quiz has 4 questions, each with multiple parts. \\
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+
+\vspace{1cm}
+
+\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+% \section*{Question 1: Asymptotics \& the CLT}
+
+% \noindent a) Categorize the following tools in our asymptotic ``toolkit," filling in the diagram appropriately:
+
+% \begin{itemize}
+%     \item Continuous Mapping Theorem \textcolor{blue}{--- Convergence in Probability (technically this should be in the middle, but I didn't expect you to know that for this quiz since we haven't had any practice problems that involve the CMT and convergence in distribution)} 
+%     \item Weak Law of Large Numbers \textcolor{blue}{--- Convergence in Probability}
+%     \item Central Limit Theorem \textcolor{blue}{--- Convergence in Distribution}
+%     \item Delta-Method \textcolor{blue}{--- Convergence in Distribution}
+%     \item Consistency \textcolor{blue}{--- Convergence in Probability}
+%     \item Slutsky's Theorem \textcolor{blue}{--- Convergence in Distribution AND Convergence in Probability}
+% \end{itemize}
+
+% \vspace{2cm}
+
+
+% \begin{tikzpicture}[scale = 5]
+% \centering
+% % outline
+% \draw (0,0) circle (1) (0,1)  node [text=black,above] {Convergence in Distribution}
+%       (1.2,0) circle (1) (1.2,1)  node [text=black,above] {Convergence in Probability};
+% \end{tikzpicture}
+
+% \newpage
+
+% \noindent b) Suppose we observe $Y_1, \dots, Y_n \overset{iid}{\sim} Gamma(\alpha, \beta)$, where $\alpha$ is known. The MLE for $\beta$ is given by $\hat{\beta} = \alpha / \overline{Y}$. \\ 
+
+
+
+% \noindent Find the asymptotic distribution of $\hat{\beta}$, noting all theorems/methods you use along the way. You may use without proof that $E[Y_i] = \alpha / \beta$, and $Var[Y_i] = \alpha / \beta^2$.
+
+% \begin{tcolorbox}[sharp corners, height = 8in] 
+% The Central Limit Theorem tells us that
+
+% \begin{align*}
+%     \sqrt{n}(\overline{Y} - E[Y_i]) & \overset{d}{\to} N(0, Var[Y_i]) \\
+%     \sqrt{n}\left(\overline{Y} - \frac{\alpha}{\beta}\right) & \overset{d}{\to} N\left(0, \frac{\alpha}{\beta^2}\right)
+% \end{align*}
+
+% We can then apply the Delta-method using the function $g(x) = \frac{\alpha}{x}$, noting that $g'(x) = -\frac{\alpha}{x^2}$. We then have
+
+% \begin{align*}
+%     \sqrt{n}\left(g(\overline{Y}) - g\left(\frac{\alpha}{\beta}\right)\right) & \overset{d}{\to} N\left(0, \left[g'\left(\frac{\alpha}{\beta}\right)\right]^2\frac{\alpha}{\beta^2}\right) \\
+%     \sqrt{n} \left( \frac{\alpha}{\overline{Y}} - \frac{\alpha \beta}{\alpha} \right) & \overset{d}{\to} N \left( 0, \left( -\frac{\beta^2}{\alpha}\right)^2\frac{\alpha}{\beta^2}\right) \\
+%     \sqrt{n} (\hat{\beta} - \beta) & \overset{d}{\to} N\left(0, \frac{\beta^4 \alpha}{\alpha^2 \beta^2}\right) \\
+%     \sqrt{n} (\hat{\beta} - \beta) & \overset{d}{\to} N\left(0, \frac{\beta^2}{\alpha}\right)
+% \end{align*}
+
+% \textbf{Alternative Solution}: You could note that $\hat{\beta}$ is an MLE, and therefore asymptotically efficient. Hence, the asymptotic variance of $\hat{\beta}$ is the CR lower bound. You could have solved for this, and arrived at the same answer!
+
+% \end{tcolorbox}
+
+% \newpage
+
+% \noindent c) Construct a 95\% confidence interval using the CLT for $\beta$.
+
+% \begin{tcolorbox}[sharp corners] 
+% Note that Slutsky's theorem gives us
+% $$
+% \left( \frac{\hat{\beta} - \beta}{\beta /\sqrt{n\alpha}} \right)\overset{d}{\to} N(0, 1) 
+% $$
+% Then we can write
+% \begin{align*}
+%     \Pr(-1.96 \leq  \frac{\hat{\beta} - \beta}{\beta /\sqrt{n\alpha}}  \leq 1.96) & = 0.95 \\
+%     \Pr(-1.96 \leq  \frac{\hat{\beta}}{\beta /\sqrt{n\alpha}} - \frac{\beta}{\beta /\sqrt{n\alpha}}  \leq 1.96) & = 0.95 \\
+%     \Pr(-1.96 \leq  \frac{\hat{\beta}}{\beta /\sqrt{n\alpha}} - \sqrt{n\alpha}  \leq 1.96) & = 0.95 \\
+%     \Pr(-1.96 + \sqrt{n\alpha} \leq  \frac{\hat{\beta}}{\beta /\sqrt{n\alpha}}  \leq 1.96 + \sqrt{n\alpha} ) & = 0.95 \\
+%     \Pr(\frac{-1.96 + \sqrt{n\alpha}}{\sqrt{n\alpha}} \leq  \frac{\hat{\beta}}{\beta}  \leq \frac{1.96 + \sqrt{n\alpha}}{\sqrt{n\alpha}} ) & = 0.95 \\
+%     \Pr(\frac{\sqrt{n\alpha}}{-1.96 + \sqrt{n\alpha}} \leq  \frac{\beta}{\hat{\beta}}  \leq \frac{\sqrt{n\alpha}}{1.96 + \sqrt{n\alpha}}  ) & = 0.95 \\
+%     \Pr(\frac{\hat{\beta}\sqrt{n\alpha}}{-1.96 + \sqrt{n\alpha}} \leq  \beta  \leq \frac{\hat{\beta}\sqrt{n\alpha}}{1.96 + \sqrt{n\alpha}}  ) & = 0.95 
+% \end{align*}
+% and so our confidence interval for $\beta$ is given by $\left(\frac{\hat{\beta}\sqrt{n\alpha}}{-1.96 + \sqrt{n\alpha}}, \frac{\hat{\beta}\sqrt{n\alpha}}{-1.96 + \sqrt{n\alpha}} \right)$.
+
+% \end{tcolorbox}
+
+% \newpage
+
+\section*{Question 1: Sufficiency}
+
+\noindent a) Explain \textit{one} reason (intuitively or mathematically) why we like sufficient estimators. \\
+
+\begin{tcolorbox}[sharp corners,  height = 2in] 
+I'm expecting one of the following two reasons:
+
+\begin{enumerate}
+    \item Intuitively, we like sufficient estimators because they allow us to recover (or estimate) our unknown parameters \textit{without} (typically) needing access to the value of every single observation. It's similar to the idea of storage succinctness: if we can store only a mean as opposed to $n$ observations, that's ideal!
+    \item Mathmetically, we like sufficient estimators because they allow us to construct UMVUEs!
+\end{enumerate}
+\end{tcolorbox}
+
+\noindent b) Consider an iid random sample $X_1, \dots, X_n \sim Bernoulli(p)$, and recall that the pdf for a Bernoulli random variable is given by $f(x \mid p) = p^{x}(1-p)^{1-x}$. Show that $\sum_{i = 1}^n X_i$ is a sufficient statistic for $p$.
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+We'll use the Factorization criterion. We can write,
+\begin{align*}
+    f(\textbf{x} \mid p) & = \prod_{i = 1}^n p^{x_i} (1 - p)^{1 - x_i} \\
+    & = p^{\sum_{i = 1}^n x_i} (1 - p)^{n - \sum_{i = 1}^n x_i}
+\end{align*}
+and so if $g(T(x) \mid p) = p^{T(x)}(1-p)^{n - T(x)}$ and $h(x) = 1$, we've shown that $T(x) = \sum_{i = 1}^n$ is sufficient for $p$.
+\end{tcolorbox}
+
+\noindent c) Using your result from part b, find a UMVUE for $p$. You may use without proof that $E[X_i] = p$.
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+We know from RBLS that the expectation of a sufficient statistic is the UMVUE for it's expectation (and also for functions of these statistics). We have that
+$$
+E[\sum_{i = 1}^n X_i] = \sum_{i = 1}^n E[X_i] = \sum_{i = 1}^n p = np
+$$
+and so if we let $\tau(T(x)) = \frac{1}{n}T(x)$, we have that $\frac{1}{n}\sum_{i = 1}^n X_i$ is the UMVUE for $E[\overline{X}] = p$.
+\end{tcolorbox}
+
+
+
+\newpage
+
+\section*{Question 2: Consistency}
+
+\noindent a) Explain (in words) the similarities and differences between the Weak Law of Large Numbers and what it means for an estimator to be consistent. \\
+
+\begin{tcolorbox}[sharp corners] 
+Both the WLLN and the definition of consistency have to do with convergence in probability in estimators. The WLLN states that sample averages are consistent for their expectation, and consistency is for estimators more broadly (not just sample averages).
+\end{tcolorbox}
+
+\noindent b) Suppose $X_1, \dots, X_n \overset{iid}{\sim} Uniform(0, \theta)$. We have shown previously that the MOM estimator for $\theta$ is $\hat{\theta} = 2 \overline{X}$. \\
+
+\noindent Is $\hat{\theta}$ a consistent estimator for $\theta$? Explain/justify your answer. You may use, without proof, that $E[X_i] = \frac{\theta}{2}$, and $Var[X_i] = \frac{\theta^2}{12}$.
+
+\begin{tcolorbox}[sharp corners, height = 5.5in] 
+We have that 
+\begin{align*}
+    E[\hat{\theta}] & = 2E[\overline{X}] \\
+    & = \frac{2}{n} \sum_{i = 1}^n E[X_i] \\
+    & = \frac{2}{n} \sum_{i = 1}^n \frac{\theta}{2} \\
+    & = \theta
+\end{align*}
+and so $\hat{\theta}$ is unbiased for $\theta$. We also have 
+\begin{align*}
+    Var[\hat{\theta}] & = Var[2 \overline{X}] \\
+    & = \frac{4}{n^2} \sum_{i = 1}^n Var[X_i] \\
+    & = \frac{4}{n^2} \sum_{i = 1}^n \frac{\theta^2}{12} \\
+    & = \frac{\theta^2}{3n}
+\end{align*}
+and
+$$
+\lim_{n \to \infty} Var[\hat{\theta}] = \lim_{n \to \infty} \frac{\theta^2}{3n} = 0
+$$
+and so by Chebyshev's Inequality, $\hat{\theta}$ is consistent for $\theta$!
+\end{tcolorbox}
+
+\section*{Question 3: MOM Retakes}
+
+\noindent a) What is the difference between $E[X]$ and $\overline{X} = \frac{1}{n} \sum_{i = 1}^n X_i$?
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+$E[X]$ is the theoretical first moment of a random variable $X$, and $\overline{X}$ is the first sample moment.
+\end{tcolorbox}
+
+\noindent b) Which of the following is true about MLE and MOM estimators? Circle the correct answer.
+
+\begin{itemize}
+    \item They always lead to the same estimator.
+    \item \mymk{\text{They sometimes lead to the same estimator.}}
+    \item They never lead to the same estimator.
+\end{itemize}
+
+\newpage
+
+\noindent c) Consider a independent, random sample $X_1, \dots, X_n$ from the pdf
+$$
+f(x \mid \theta) = (\theta + 1)x^{\theta}, \quad 0 < x < 1, \theta > -1
+$$
+Find the MOM estimator for $\theta$. (Hint: You \textit{will} need to solve for $E[X]$ first)
+
+\begin{tcolorbox}[sharp corners, height = 7in] 
+First, we can write
+\begin{align*}
+    E[X] & = \int_0^1 x f(x \mid \theta) dx \\
+    & = \int_0^1 x(\theta + 1) x^\theta dx \\
+    & = (\theta + 1) \int_0^1 x^{\theta + 1} dx \\
+    & = (\theta + 1) \left( \frac{x^{\theta + 2}}{\theta + 2} \bigg|_0^1 \right) \\
+    & = \frac{\theta + 1}{\theta + 2}
+\end{align*}
+Then the MOM estimator for $\theta$ can be found by solving
+\begin{align*}
+    \overline{X} & = E[X] \\
+     & = \frac{\theta + 1}{\theta + 2} \\
+     (\theta + 2) \overline{X} & = \theta + 1 \\
+     \theta \overline{X} + 2 \overline{X} & = \theta + 1 \\
+     2 \overline{X} -1 & = \theta - \theta \overline{X} \\
+     2 \overline{X} -1 & = \theta (1 - \overline{X} ) \\
+     \frac{2 \overline{X} -1}{1 - \overline{X}} & = \theta
+\end{align*}
+and so the MOM estimator for $\theta$ is given by $\frac{2 \overline{X} -1}{1 - \overline{X}}$.
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 4: Properties of Estimators Retakes} 
+
+\noindent a) In words, what does it mean if an unbiased estimator achieves the Cram\'er-Rao lower bound?
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+It means that the unbiased estimator is \textit{efficient} (i.e. has the lowest possible variance of all unbiased estimators).
+\end{tcolorbox}
+
+\noindent b) In ``math", what does it mean if an unbiased estimator achieves the Cram\'er-Rao lower bound?
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+For an unbiased estimator $\hat{\theta}$, it achieves the CR lower bound if
+$$
+Var(\hat{\theta}) = \frac{1}{I(\theta)}
+$$
+\end{tcolorbox}
+
+
+\noindent c) An estimator can achieve a lower variance than the Cram\'er-Rao lower bound. (Circle one)
+
+\begin{itemize}
+    \item \mymk{TRUE}
+    \item FALSE
+\end{itemize}
+
+\noindent d) An \textit{unbiased} estimator can achieve a lower variance than the Cram\'er-Rao lower bound. (Circle one)
+
+\begin{itemize}
+    \item TRUE
+    \item \mymk{FALSE}
+\end{itemize}
+
+\newpage
+
+
+\noindent e) Suppose $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is \textbf{known}. We have previously shown that the MLE for $\mu$ is $\hat{\mu} = \frac{1}{n}\sum_{i = 1}^n X_i$. Show that $\hat{\mu}$ is an \textit{efficient} estimator for $\mu$.  \\
+
+
+\begin{tcolorbox}[sharp corners, height = 7in] 
+To show that $\hat{\mu}$ is efficient, we must show that $Var(\hat{\mu}) = 1/I(\mu)$. We have
+
+\begin{align*}
+    Var(\hat{\mu}) & = Var(\frac{1}{n} \sum_{i = 1}^n X_i) \\
+    & = \frac{1}{n^2} \sum_{i = 1}^n Var(X_i) \\
+    & = \frac{n \sigma^2}{n^2 } \\
+    & = \frac{\sigma^2}{n }
+\end{align*}
+and
+\begin{align*}
+    L(\mu) & = \prod_{i = 1}^n \left( \frac{1}{\sqrt{2\pi \sigma^2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu)^2) \right) \\
+   \log L(\mu) & = \sum_{i = 1}^n \log(\frac{1}{\sqrt{2\pi \sigma^2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu)^2)) \\
+   & = n \log(\frac{1}{\sqrt{2\pi \sigma^2}}) - \frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu)^2 \\
+   & = n \log(\frac{1}{\sqrt{2\pi \sigma^2}}) - \frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i^2  - 2\mu x_i + \mu^2) \\
+   \frac{\partial}{\partial \mu} \log L(\mu) & = - \frac{1}{2\sigma^2} \sum_{i = 1}^n ( - 2x_i + 2\mu) \\
+   \frac{\partial^2}{\partial \mu^2} \log L(\mu) & =  \frac{1}{2\sigma^2} \sum_{i = 1}^n ( 2) \\
+   & = -\frac{2n}{2\sigma^2} \\
+   & = -n/\sigma^2
+\end{align*}
+and finally, we note that $Var(\hat{\mu}) = -1/E[-n/\sigma^2] = \sigma^2/n$ as desired.
+
+\end{tcolorbox}
+
+\newpage
+
+
+
+\end{document}
