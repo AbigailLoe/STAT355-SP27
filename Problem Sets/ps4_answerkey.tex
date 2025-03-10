@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 4 ANSWER KEY}}
+\author{Prof. Taylor Okonek}
+\date{Due: April 4, 2025}
+
+\begin{document}
+
+\maketitle
+
+
+
+\section*{Correlated Data: Part 2}
+
+Consider the following autoregressive model
+$$
+X_n = \beta X_{n - 1} + e_n, \quad n = 1, 2, 3, \dots
+$$
+with $-1 < \beta < 1$, $X_0 = 0$, and $e_1, \dots, e_n$ i.i.d. with $E[e_i] = 0$ and $Var[e_i] = 1$ (Note that we have not assumed a pdf for $e_i$, so in this problem, this process is actually \textit{semiparametric}). Let $\overline{X}_n = \frac{1}{n} \sum_{i = 1}^n X_i$ and $\overline{e}_n = \frac{1}{n} \sum_{i = 1}^n e_i$. \\
+
+\noindent If you've taken Correlated Data, you've seen this before! It's like an AR1! Wow, connections!
+
+\begin{enumerate}
+    
+    \item We'll show that $\overline{X}_n \overset{p}{\to 0}$, in a few steps.
+    \begin{enumerate}
+        \item Show that $(1 - \beta) \overline{X}_n - \overline{e}_n = -\frac{\beta X_n}{n}$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write
+\begin{align*}
+    (1 - \beta)\overline{X}_n - \overline{e}_n & = \overline{X}_n - \beta \overline{X}_n -  \overline{e}_n \\
+    & = \frac{1}{n} \left( \sum_{i = 1}^n X_i - \beta \sum_{i = 1}^n X_i - \sum_{i = 1}^n e_i \right) \\
+    & = \frac{1}{n} \left( \sum_{i = 1}^n (\beta X_{i - 1} + e_i) - \beta \sum_{i = 1}^n X_i - \sum_{i = 1}^n e_i \right) \\
+    & = \frac{1}{n} \left( \beta  \sum_{i = 1}^n X_{i - 1}  - \beta \sum_{i = 1}^n X_i  \right) \\
+    & = \frac{\beta}{n} \left( \sum_{i = 0}^{n-1} X_{i} - \sum_{i = 1}^n X_i \right) \\
+    & = \frac{\beta}{n} \left( X_0 + \sum_{i = 1}^{n-1} X_{i} - \sum_{i = 1}^{n-1} X_i - X_n \right) \\
+    & = \frac{\beta}{n} (X_0 - X_n) \\
+    & = -\frac{\beta X_n}{n}
+\end{align*}
+as desired.
+\end{tcolorbox}
+        
+        \item Apply the Continuous Mapping Theorem, the WLLN, and what we showed in the Problem 2 to show that $\overline{X}_n \overset{p}{\to 0}$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+
+We previously showed that $X_n / \sqrt{n} \overset{p}{\to} 0$. Now note that $-\beta / \sqrt{n} \to 0$, and then apply the continuous mapping theorem to get that 
+$$
+(1 - \beta) \overline{X}_n - \overline{e}_n \overset{p}{\to} 0.
+$$
+By the WLLN, $\overline{e}_n \overset{p}{\to} E[e_i] = 0$, and so another application of the continuous mapping theorem gives us that $\overline{X}_n \overset{p}{\to} 0$.
+\end{tcolorbox}
+
+    \end{enumerate}
+
+
+    
+    \item Show that $\sqrt{n} \overline{X}_n \overset{d}{\to} N(0, a)$ for some constant $a > 0$, and determine the value of $a$. (Hint: use Slutsky's, and again apply your answer from the second part of this problem)
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Since $\overline{e}_n$ is a sample average, the CLT gives us that
+$$
+\sqrt{n}\overline{e}_n \overset{d}{\to} N(0,1)
+$$
+Now note that
+\begin{align*}
+    (1 - \beta) \overline{X}_n - \overline{e}_n & = -\frac{\beta X_n}{n} \\
+    \overline{X}_n & = \frac{\frac{\beta X_n}{n} + \overline{e}_n}{1 - \beta} \\
+    & = \frac{\beta X_n}{n (1 - \beta)} + \frac{\overline{e}_n}{1 - \beta} \\
+    \sqrt{n} \overline{X}_n & = \frac{\beta X_n}{\sqrt{n}(1 - \beta)} + \frac{\sqrt{n}\overline{e}_n}{(1 - \beta)}
+\end{align*}
+Note that $1/ (1 - \beta)$ is just a constant, and so it converges in probability to itself. We previously showed that $X_n / \sqrt{n} \overset{p}{\to} 0$, and an application of the continuous mapping theorem then gives that $(\frac{\beta}{1 - \beta})(X_n / \sqrt{n}) \overset{p}{\to} 0$ as well. Then we can apply Slutsky's theorem to show that
+\begin{align*}
+    \sqrt{n} \overline{X}_n = \frac{\beta X_n}{\sqrt{n}(1 - \beta)} + \frac{\sqrt{n}\overline{e}_n}{(1 - \beta)} & \overset{d}{\to} N(0, 1) \times \frac{1}{(1 - \beta)} \\
+    & \overset{d}{=} N\left(0, \frac{1}{(1 - \beta)^2}\right)
+\end{align*}
+where $a = \frac{1}{(1 - \beta)^2}$.
+
+\end{tcolorbox}
+    
+\end{enumerate}
+
+
+\section*{Asymptotics \& the CLT}
+
+\begin{enumerate}
+    \item Suppose $\sqrt{n}(Y_n - \mu) \overset{d}{\to} N(0, \sigma^2)$. Find the asymptotic distribution of $\sqrt{n}(\log(Y_n) - \log(\mu))$, assuming $\mu > 0$.
+
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can apply the delta-method using the function $g(a) = log(a)$ to get the asymptotic distribution of $\sqrt{n}(\log(Y_n) - \log(\mu))$. Note that $g'(a) = 1/a$, and so we have
+    \begin{align*}
+        \sqrt{n}(Y_n - \mu) & \overset{d}{\to} N(0, \sigma^2) \\
+        \sqrt{n}(g(Y_n) - g(\mu)) & \overset{d}{\to} N(0, [g'(\mu)]^2 \sigma^2) \\
+        \sqrt{n}(\log(Y_n) - \log(\mu)) & \overset{d}{\to} N(0, \sigma^2 / \mu^2)
+    \end{align*}
+    and we're done!
+    \end{tcolorbox}
+    
+    \item Show that if $X_1, \dots, X_n$ are iid random variables with $E[X_i] = \mu$ and $Var[X_i] = \sigma^2$, then
+        $$
+        \sqrt{n}\left( \frac{\overline{X}_n - \mu}{s_n}\right) \overset{d}{\to} N(0,1)
+        $$
+    where $s_n$ is the sample standard deviation, given by $s_n = \sqrt{\frac{1}{n-1}\sum_{i = 1}^n (X_i - \overline{X})^2}$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Recall that the CLT (with an application of Slutsky's theorem to move the $\sigma$ to the LHS) states that $\sqrt{n}\left( \frac{\overline{X}_n - \mu}{\sigma}\right) \overset{d}{\to} N(0,1)$. Then if we can show that 
+$$
+\frac{s_n}{\sigma} \overset{p}{\to} 1,
+$$
+we can apply Slutsky's theorem to obtain the desired result. To show that $\frac{s_n}{\sigma} \overset{p}{\to} 1$, we can first show that $s_n^2$ is a consistent estimator for $\sigma^2$, and then apply the continuous mapping theorem. \\
+
+To begin, recall that $s_n^2$ is an unbiased estimator for $\sigma^2$ (Properties of Estimators, worked example, problem 6). Then note that
+\begin{align*}
+    Var(s_n^2) & = Var\left( \frac{(n-1)\sigma^2}{(n-1)\sigma^2}s_n^2\right) \\
+    & = \frac{\sigma^4}{(n-1)^2} Var\left( (n-1)s_n^2 / \sigma^2\right)
+\end{align*}
+And note that in PS2, we showed that $(n-1)s_n^2 / \sigma^2 \sim \chi^2_{n-1}$. Then, using known properties of the Chi-squared distribution we have,
+\begin{align*}
+    Var(s_n^2) & = \frac{\sigma^4}{(n-1)^2} Var\left( (n-1)s_n^2 / \sigma^2\right) \\
+    & = \frac{\sigma^4}{(n-1)^2} (2(n-1)) \\
+    & = \frac{2\sigma^4}{n-1} \overset{n \to \infty}{\to} 0
+\end{align*}
+and so by Chebyshev's inequality, $s_n^2 \overset{p}{\to} \sigma^2$. Then, by the continuous mapping theorem (since $g(x) = \sqrt{x}$ is continuous on $[0, \infty)$, 
+$$
+s_n \overset{p}{\to} \sigma
+$$
+and therefore $\frac{s_n}{\sigma} \overset{p}{\to} 1$. Finally, applying Slutsky's theorem we get 
+\begin{align*}
+    \sqrt{n}\left(\frac{(\overline{X}_n - \mu)/\sigma}{s_n/\sigma}\right) & \overset{d}{\to} N(0,1) * 1 \\
+    \sqrt{n}\left(\frac{\overline{X}_n - \mu}{s_n}\right) & \overset{d}{\to} N(0,1) 
+\end{align*}
+as desired.
+
+\end{tcolorbox}
+    
+ 
+    \item Suppose $Y_1, \dots, Y_n \overset{iid}{\sim} Exponential(\lambda)$, where
+    $$
+    f_Y(y_i\mid \lambda) = \lambda e^{-\lambda y_i} \quad y_i > 0, \lambda > 0
+    $$
+    \begin{enumerate}
+        \item Recall that $\sum_{i = 1}^n Y_i \sim Gamma(n, \lambda)$. Explain why you cannot directly use the quantiles of \textit{this} Gamma distribution to construct a confidence interval for $\lambda$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We cannot directly use the quantiles of this Gamma distribution to construct a confidence interval for $\lambda$, because the distribution \textit{depends} on $\lambda$ (the unknown parameter that we are trying to construct an interval for).
+\end{tcolorbox}
+        
+        \item Show that $W = \frac{\lambda}{n} \sum_{i = 1}^n Y_i \sim Gamma(n, n)$, and explain why you \textit{can} use the quantiles of this distribution to construct a confidence interval for $\lambda$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Let $X = \sum_{i = 1}^n Y_i$. From part (a) we are given that $X \sim Gamma(n, \lambda)$. Then note that $W = g(X)$, where $g(a) =  \frac{\lambda}{n}a$. We can apply a transformation of variables to get the distribution of $W$. Note that $g^{-1}(a) = \frac{n}{\lambda}a$, and $\frac{\partial}{\partial a} g^{-1}(a) = \frac{n}{\lambda}$. Then,
+\begin{align*}
+    f_W(w) & = f_X(g^{-1}(w)) \frac{\partial}{\partial w} g^{-1}(w) \\
+    & = \frac{\lambda^n}{\Gamma(n)} \left(\frac{nw}{\lambda}\right)^{n-1} e^{-\lambda nw / \lambda} \left(\frac{n}{\lambda} \right) \\
+    & = \frac{\lambda^{n-n + 1 - 1}}{\Gamma(n)} \left(nw\right)^{n-1} e^{- nw} \left(n \right) \\
+    & = \frac{n^{n}}{\Gamma(n)} w^{n-1} e^{-nw}
+\end{align*}
+which is the pdf of a $Gamma(n, n)$, as desired.
+\end{tcolorbox}
+        
+        \item Make a probability statement involving $W$, and use it to derive a formula for a $100(1 - \alpha)$\% confidence interval for $\lambda$. Use the notation $\Phi_a$ to represent the $a$th quantile of a $Gamma(n,n)$ distribution.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We can write
+\begin{align*}
+    \Pr(\Phi_{\alpha/2} \leq W \leq \Phi_{1 - \alpha/2}) & = 1 - \alpha \\
+    \Pr(\Phi_{\alpha/2} \leq \frac{\lambda}{n} \sum_{i = 1}^n Y_i \leq \Phi_{1 - \alpha/2}) & = 1 - \alpha \\
+    \Pr(\frac{\Phi_{\alpha/2}}{\overline{Y}} \leq \lambda \leq \frac{\Phi_{1 - \alpha/2}}{\overline{Y}}) & = 1 - \alpha 
+\end{align*}
+and so a $100(1 - \alpha)$\% confidence interval for $\lambda$ is given by $\left( \frac{\Phi_{\alpha/2}}{\overline{Y}}, \frac{\Phi_{1 - \alpha/2}}{\overline{Y}}\right)$.
+\end{tcolorbox}
+        
+    \end{enumerate}
+    \item This problem walks you through comparing the asymptotic efficiency of the sample mean and the sample median as estimators for $\mu$, for observations $X_i, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$. (Note that, for a symmetric distribution, either seems like a ``reasonable" estimator for $\mu$!)
+    \begin{enumerate}
+        \item Suppose $Y_1, \dots, Y_n$ are an iid sample from an \textit{unknown} probability distribution with support $(-\infty, \infty)$, and our goal is to estimate the theoretical CDF $F(y)$ based on what we observe. Write an equation for the \textit{empirical} (sample) CDF $F_n(y)$ based on the observations $Y_1, \dots, Y_n$. (Hint: probabilities are just expectations of indicator functions)
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We can write
+\begin{align*}
+    F(y) & = \Pr(Y \leq y) \\
+    & = E[I\{ Y \leq y \}]
+\end{align*}
+and note that theoretical expectations can be estimated with sample averages. Then we can write
+$$
+F_n(y) = \frac{1}{n} \sum_{i = 1}^n I\{ Y_i \leq y \}.
+$$
+\end{tcolorbox}
+        
+        \item Determine the distribution of $nF_n(y)$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We have
+$$
+nF_n(y) = \sum_{i = 1}^n I\{ Y_i \leq y \},
+$$
+and so $nF_n(y)$ is a sum of indicator variables (0's and 1's). This means that $nF_n(y) \sim Binomial(n, F(y))$, since the probability that one of the indicators is equal to 1 is the value of the CDF evaluated at $y$.
+\end{tcolorbox}
+
+        \item Using what you solved for in part (b), determine the asymptotic distribution of $F_n(y)$ by applying the central limit theorem. \\
+        \item[] This set-up will allow us to determine the asymptotic distribution of sample quantiles (necessary for determining the asymptotic efficiency of the sample median). We'll skip a good bit of the math here and save it for a further course in statistical theory.\\
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Note that this is the same problem as Worked Example 2 in the asymptotics section of the course notes, since $I\{Y_i \leq y\} \sim Bernoulli(F(y))$. Then the MLE for $F(y)$ is given by $F_n(y)$, and the CLT tells us that
+
+\begin{align*}
+    \sqrt{n}(F_n(y) - F(y)) \overset{d}{\to} N(0, F(y) (1 - F(y)))
+\end{align*}
+\end{tcolorbox}
+
+        \item For $0 < p < 1$, the asymptotic distribution of the $p$th sample quantile $X_{([n+1]p)}$ is given by
+        $$
+        \sqrt{n} (X_{([n + 1]p)} - F^{-1}(p)) \overset{d}{\to} N\left(0, \frac{p(1 - p)}{[f(F^{-1}(p)]^2}\right)
+        $$
+        Confirm that when $p = 1/2$, $X_{([n + 1]p)}$ is indeed the sample median (recall that this is defined in the MLE section of our course notes), assuming $n$ is odd.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+When $p = 1/2$, $X_{([n + 1]p)}= X_{([n + 1]/2)}$. From the course notes, the sample median is given by $X_{(m + 1)}$ where $n = 2m + 1$. Rearranging, we see that
+\begin{align*}
+    n & = 2m + 1 \\
+    \frac{n-1}{2} & = m \\
+    \frac{n + 1}{2} & = m + 1
+\end{align*}
+and so $X_{([n + 1]/2)} = X{(m + 1)}$, and therefore is indeed the sample median.
+\end{tcolorbox}
+        
+        \item Let $m = F^{-1}(1/2)$ denote the \textit{population} median, and simplify the asymptotic distribution in part (d) when $X_{([n + 1]p)}$ is the sample median. For notation, you may let the sample median be denoted $\tilde{X}$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+Replacing what we know in part (d), we obtain
+\begin{align*}
+    \sqrt{n} (X_{([n + 1]p)} - F^{-1}(p)) & \overset{d}{\to} N\left(0, \frac{p(1 - p)}{[f(F^{-1}(p)]^2}\right) \\
+    \sqrt{n} (\tilde{X} - m) & \overset{d}{\to} N\left(0, \frac{(1/2)(-1/2)}{[f(m)]^2}\right) \\
+    \sqrt{n} (\tilde{X} - m) & \overset{d}{\to} N\left(0, \frac{(1/2)(1/2)}{[f(m)]^2}\right) \\
+    \sqrt{n} (\tilde{X} - m) & \overset{d}{\to} N\left(0, \frac{1}{4[f(m)]^2}\right)
+\end{align*}
+where $f(m)$ is the value of the density function at the population median.
+\end{tcolorbox}
+
+        \item Recall that $X_i, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$. Calculate the relative asymptotic efficiency of the sample median to the sample mean when $\sigma^2 = 1$. (Hint: First calculate the asymptotic variance of the sample median and the sample mean, using the CLT and plugging things in)
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+The asymptotic variance of the sample median depends on $f(m)$. Note that the theoretical median will occur when $X_i = \mu$. Then looking at the density function for $X$,
+\begin{align*}
+    f_{X}(x) & = \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2} (X - \mu)^2) \\
+    f_{X}(m) & = \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2} (0)^2) \\
+    & = \frac{1}{\sqrt{2\pi\sigma^2}}
+\end{align*}
+and when $\sigma^2 = 1$, $f(m) = \frac{1}{\sqrt{2\pi}}$. Then the asymptotic variance of the sample median is $\frac{\sqrt{2\pi}^2}{4} = \pi/2$. The asymptotic variance of the sample \textit{mean} is given directly from the CLT, which states
+\begin{align*}
+    \sqrt{n}(\overline{X} - \mu) \overset{d}{\to} N(0, \sigma^2)
+\end{align*}
+so when $\sigma^2 = 1$, the asymptotic variance of the sample mean is equal to 1. Thus, the relative asymptotic efficiency of the sample median to the sample mean is
+$$
+\frac{2}{\pi} = 0.6366199,
+$$
+and so the sample median is \textit{less} efficient than the sample mean! If you instead calculated $\pi/2 = 1.570796$, that's correct as well, so long as you note which estimator is in the numerator.
+\end{tcolorbox}
+
+    \end{enumerate}
+    *Fun Fact: Parts (a) through (c) are some of the building blocks of nonparametric statistics! 
+\end{enumerate}
+
+
+
+
+\end{document}
