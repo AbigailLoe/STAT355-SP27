@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, tikz}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 4} \\
+\large Asymptotics \& the CLT, Retakes for Sufficiency \& Consistency}
+\author{Prof. Taylor Okonek}
+\date{March 31, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+
+\section*{Instructions}
+
+This quiz has 3 questions, each with multiple parts. \\
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+
+\vspace{1cm}
+
+\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: Asymptotics \& the CLT}
+
+\noindent a) Categorize the following tools in our asymptotic ``toolkit," filling in the diagram appropriately:
+
+\begin{itemize}
+    \item Continuous Mapping Theorem
+    \item Weak Law of Large Numbers
+    \item Central Limit Theorem
+    \item Delta-Method
+    \item Consistency
+    \item Slutsky's Theorem
+\end{itemize}
+
+\vspace{2cm}
+
+
+\begin{tikzpicture}[scale = 5]
+\centering
+% outline
+\draw (0,0) circle (1) (0,1)  node [text=black,above] {Convergence in Distribution}
+      (1.2,0) circle (1) (1.2,1)  node [text=black,above] {Convergence in Probability};
+\end{tikzpicture}
+
+\newpage
+
+\noindent b) Suppose we observe $Y_1, \dots, Y_n \overset{iid}{\sim} Gamma(\alpha, \beta)$, where $\alpha$ is known. The MLE for $\beta$ is given by $\hat{\beta} = \alpha / \overline{Y}$. \\ 
+
+
+
+\noindent Find the asymptotic distribution of $\hat{\beta}$, noting all theorems/methods you use along the way. You may use without proof that $E[Y_i] = \alpha / \beta$, and $Var[Y_i] = \alpha / \beta^2$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) Construct a 95\% confidence interval using the CLT for $\beta$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 6in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 2: Sufficiency Retakes}
+
+\noindent a) Suppose we have iid observations $X_1, \dots, X_n$ from a pdf $f(x \mid \boldsymbol{\theta})$.. Explain why the set of all order statistics ($X_{(1)}, \dots, X{(n)}$) will \textit{always} be a sufficient statistic for $\boldsymbol{\theta}$. If it useful, you can use either math or words (or both) to justify your answer.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox}
+
+\noindent b) Consider an iid random sample $X_1, \dots, X_n \sim \text{NegativeBinomial}(r, p)$, where $r$ is \textbf{known}. Show that $\sum_{i = 1}^n x_i $ a sufficient statistic for $p$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) Assume that the statistic you found in part b is also \textit{complete}. Using this result, find a UMVUE for the \textit{odds ratio}, $\frac{1-p}{p}$. \\
+
+\noindent You may use without proof that $E[X_i] = \frac{r (1-p)}{p}$. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 5in] 
+
+\end{tcolorbox}
+
+\newpage
+
+
+\section*{Question 3: Consistency Retakes}
+
+\noindent a) Explain (using colloquial language) the difference between asymptotic unbiasedness and consistency.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\noindent b) List, using mathematical notation, two properties you need for an estimator to be consistent. (Note that there are \textit{two} possible correct answers to this problem, based on what we've covered in this course)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) If $Y$ is a random variable whose logarithm is normally distributed, (i.e. $\log(Y) \sim N(\mu, \sigma^2)$), then $Y$ is said to have a \textit{lognormal distribution}. The pdf of a lognormal distribution with parameters $\mu$ and $\sigma^2$ is given by
+$$
+f_Y(y \mid \mu, \sigma^2) = \frac{1}{y \sqrt{2\pi \sigma^2}} \exp(- \frac{1}{2\sigma^2} (\log(y) - \mu)^2), \quad y \geq 0 
+$$
+Suppose we obtain an iid sample $Y_1, \dots, Y_n$ from this pdf. Assume that $\sigma^2$ is \textbf{known}, but $\mu$ is \textbf{unknown}. The MLE for $\mu$ is $\hat{\mu} = \frac{1}{n}\sum_{i = 1}^n \log(Y_i)$. Prove that $\hat{\mu}$ is a consistent estimator for $\mu$. \\
+
+\noindent (Recall: If $Z \sim N(\mu, \sigma^2)$, then $E[Z] = \mu$ and $Var[Z] = \sigma^2$)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\end{document}
