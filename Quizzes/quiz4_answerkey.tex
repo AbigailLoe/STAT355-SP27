@@ -10,8 +10,8 @@
 \usetikzlibrary{arrows}
 \usetikzlibrary{shapes}
 \newcommand{\mymk}[1]{%
-  \tikz[baseline=(char.base)]\node[anchor=south west, draw,rectangle, rounded corners, inner sep=2pt, minimum size=7mm,
-    text height=2mm](char){\ensuremath{#1}} ;}
+	\tikz[baseline=(char.base)]\node[anchor=south west, draw,rectangle, rounded corners, inner sep=2pt, minimum size=7mm,
+	text height=2mm](char){\ensuremath{#1}} ;}
 
 % define any shortcuts you want for yourself
 \def\sumn{{\sum_{i = 1}^n}}
@@ -19,209 +19,209 @@
 
 % set title, author, date
 \title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 4} \\
-\large Asymptotics \& the CLT, Retakes for Sufficiency \& Consistency}
+	\large Asymptotics \& the CLT, Retakes for Sufficiency \& Consistency}
 \author{Prof. Taylor Okonek}
 \date{March 31, 2025}
 
 \begin{document}
-
-\maketitle
-
-\noindent \textbf{Name:} \textbf{\textcolor{blue}{ANSWER KEY}}
-
-\section*{Instructions}
-
-This quiz has 3 questions, each with multiple parts. \\
-
-\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
-
-\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
-
-\vspace{1cm}
-
-\noindent Signed: \rule{16.5cm}{0.4pt}
-
-\newpage
-
-\section*{Question 1: Asymptotics \& the CLT}
-
-\noindent a) Categorize the following tools in our asymptotic ``toolkit," filling in the diagram appropriately:
-
-\begin{itemize}
-    \item Continuous Mapping Theorem \textcolor{blue}{--- Convergence in Probability (technically, this should be in the middle, but I didn't expect you to know that for this quiz since we haven't used the CMT anywhere for convergence in distribution questions!)}
-    \item Weak Law of Large Numbers \textcolor{blue}{--- Convergence in Probability}
-    \item Central Limit Theorem \textcolor{blue}{--- Convergence in Distribution}
-    \item Delta-Method \textcolor{blue}{--- Convergence in Distribution}
-    \item Consistency \textcolor{blue}{--- Convergence in Probability}
-    \item Slutsky's Theorem \textcolor{blue}{--- Convergence in Distribution \textbf{AND} Convergence in Probability}
-\end{itemize}
-
-\vspace{2cm}
-
-
-\begin{tikzpicture}[scale = 5]
-\centering
-% outline
-\draw (0,0) circle (1) (0,1)  node [text=black,above] {Convergence in Distribution}
-      (1.2,0) circle (1) (1.2,1)  node [text=black,above] {Convergence in Probability};
-\end{tikzpicture}
-
-\newpage
-
-\noindent b) Suppose we observe $Y_1, \dots, Y_n \overset{iid}{\sim} Gamma(\alpha, \beta)$, where $\alpha$ is known. The MLE for $\beta$ is given by $\hat{\beta} = \alpha / \overline{Y}$. \\ 
-
-
-
-\noindent Find the asymptotic distribution of $\hat{\beta}$, noting all theorems/methods you use along the way. You may use without proof that $E[Y_i] = \alpha / \beta$, and $Var[Y_i] = \alpha / \beta^2$.
-
-\begin{tcolorbox}[sharp corners, height = 8in] 
-
-The Central Limit Theorem tells us that 
-\begin{align*}
-    \sqrt{n} (\overline{Y} - E[Y_i]) & \overset{d}{\to} N(0, Var[Y_i]) \\
-    \sqrt{n} \left( \overline{Y} - \frac{\alpha}{\beta} \right) & \overset{d}{\to} N\left(0, \frac{\alpha}{\beta^2}\right)
-\end{align*}
-We can then apply the Delta-method using the function $g(x) = \frac{\alpha}{x}$, noting that $g'(x) = -\frac{\alpha}{x^2}$. We then have
-\begin{align*}
-    \sqrt{n} \left( g(\overline{Y}) - g \left( \frac{\alpha}{\beta} \right) \right) & \overset{d}{\to} N \left( 0, \left[g' \left( \frac{\alpha}{\beta} \right) \right]^2 \frac{\alpha}{\beta^2}\right) \\
-\sqrt{n} \left( \frac{\alpha}{\overline{Y}} - \frac{\alpha \beta}{\alpha} \right) & \overset{d}{\to} N \left( 0, \left( - \frac{\beta^2}{\alpha}\right)^2 \frac{\alpha}{\beta^2}\right) \\
-\sqrt{n} (\hat{\beta} - \beta) & \overset{d}{\to} N\left( 0, \frac{\beta^4 \alpha}{\alpha^2 \beta^2}\right) \\
-\sqrt{n} (\hat{\beta} - \beta) & \overset{d}{\to} N\left( 0, \frac{\beta^2}{\alpha} \right)
-\end{align*}
-\textbf{Alternative Solution:} You could note that $\hat{\beta}$ is an MLE, and therefore is asymptotically efficient. Hence, the asymptotic variance of $\hat{\beta}$ is the CR-lower bound. You could have solved for this and arrived at the same answer!
-
-\end{tcolorbox}
-
-\newpage
-
-\noindent c) Construct a 95\% confidence interval using the CLT for $\beta$.
-
-\begin{tcolorbox}[sharp corners, height = 6in] 
-Note that Slutksy's theorem gives us
-$$
-\left( \frac{\hat{\beta} - \beta}{\beta/\sqrt{n\alpha}}\right) \overset{d}{\to} N(0,1)
-$$
-Then we can write
-\begin{align*}
-    \Pr(-1.96 \leq \frac{\hat{\beta} - \beta}{\beta / \sqrt{n\alpha}} \leq 1.96) & = 0.95 \\
-    \Pr(-1.96 \leq \frac{\hat{\beta}}{\beta / \sqrt{n\alpha}} - \frac{\beta}{\beta / \sqrt{n\alpha}}\leq 1.96) & = 0.95 \\
-    \Pr(-1.96 \leq \frac{\hat{\beta}}{\beta / \sqrt{n\alpha}} - \sqrt{n\alpha} \leq 1.96) & = 0.95 \\
-    \Pr(-1.96 + \sqrt{n\alpha} \leq \frac{\hat{\beta}}{\beta / \sqrt{n\alpha}} \leq 1.96 + \sqrt{n\alpha}) & = 0.95 \\
-    \Pr(\frac{-1.96 + \sqrt{n\alpha}}{\sqrt{n \alpha}} \leq \frac{\hat{\beta}}{\beta} \leq \frac{1.96 + \sqrt{n\alpha}}{\sqrt{n\alpha}}) & = 0.95 \\
-    \Pr(\frac{\sqrt{n\alpha}}{-1.96 + \sqrt{n \alpha}} \leq \frac{\beta}{\hat{\beta}} \leq \frac{ \sqrt{n\alpha}}{1.96 +\sqrt{n\alpha}}) & = 0.95 \\
-    \Pr(\frac{\hat{\beta} \sqrt{n\alpha}}{-1.96 + \sqrt{n \alpha}} \leq \beta \leq \frac{ \hat{\beta}\sqrt{n\alpha}}{1.96 +\sqrt{n\alpha}}) & = 0.95
-\end{align*}
-and so our confidence interval for $\beta$ is given by $\left( \frac{\hat{\beta} \sqrt{n\alpha}}{-1.96 + \sqrt{n \alpha}}, \frac{ \hat{\beta}\sqrt{n\alpha}}{1.96 +\sqrt{n\alpha}})\right).$
-\end{tcolorbox}
-
-
-\newpage
-
-\section*{Question 2: Sufficiency Retakes}
-
-\noindent a) Suppose we have iid observations $X_1, \dots, X_n$ from a pdf $f(x \mid \boldsymbol{\theta})$.. Explain why the set of all order statistics ($X_{(1)}, \dots, X{(n)}$) will \textit{always} be a sufficient statistic for $\boldsymbol{\theta}$. If it useful, you can use either math or words (or both) to justify your answer.
-
-\begin{tcolorbox}[sharp corners, height = 3in] 
-In words, this is because the order statistics contain every single observation that we have (just ordered!). If we have access to \textit{all} of our information, this is certainly sufficient. We can usually minimize the amount of information we need, but technically speaking, the set of all order statistics is always trivially sufficient. \\
-
-In math, by the factorization criterion we can always write our joint pdf as
-$$
-f(x_1, \dots, x_n \mid \boldsymbol{\theta}) = f(x_{(1)}, \dots, x_{(n)} \mid \boldsymbol{\theta})
-$$
-and so if $T(x) = \{x_{(1)}, \dots, x_{(n)}\}$ and $h(x) = 1$, then by the Factoziation criterion, we're done!
-
-\end{tcolorbox}
-
-\noindent b) Consider an iid random sample $X_1, \dots, X_n \sim \text{NegativeBinomial}(r, p)$, where $r$ is \textbf{known}. Show that $\sum_{i = 1}^n x_i $ a sufficient statistic for $p$.
-
-\begin{tcolorbox}[sharp corners,  height = 3.5in] 
-We can write
-\begin{align*}
-    f(x_1, \dots, x_n \mid p) & = \prod_{i = 1}^n \binom{x_i + r - 1}{x_i} (1-p)^{x_i} p^{r} \\
-    & = \left[ \prod_{i = 1}^n \binom{x_i + r - 1}{x_i} \right] (1 - p)^{\sum_{i =1}^n x_i} p^{nr}
-\end{align*}
-and so if we let $g(T(x) \mid p) = (1 - p)^{T(x)} p^{nr}$ and $h(x) = \prod_{i = 1}^n \binom{x_i + r - 1}{x_i}$, then by the factorization criterion, $\sum_{i = 1}^n x_i$ is sufficient for $p$, as desired.
-
-\end{tcolorbox}
-
-\newpage
-
-\noindent c) Assume that the statistic you found in part b is also \textit{complete}. Using this result, find a UMVUE for the \textit{odds ratio}, $\frac{1-p}{p}$. \\
-
-\noindent You may use without proof that $E[X_i] = \frac{r (1-p)}{p}$. 
-
-\begin{tcolorbox}[sharp corners, height = 5in] 
-We have that 
-\begin{align*}
-    E[T(X)] & = E[\sum_{i = 1}^n X_i ] \\
-    & = \sum_{i =1}^n E[X_i] \\
-    & = \frac{nr(1-p)}{p}
-\end{align*}
-and also that
-\begin{align*}
-    E\left[\frac{1}{nr} T(X)\right] & = \left( \frac{1}{nr}\right) \frac{nr(1-p)}{p} \\
-    & = \frac{1-p}{p}
-\end{align*}
-and so by RBLS, $\frac{1}{nr} \sum_{i = 1}^n X_i$ is the UMVUE for the odds ratio, $\frac{1-p}{p}$.
-
-\end{tcolorbox}
-
-\newpage
-
-
-\section*{Question 3: Consistency Retakes}
-
-\noindent a) Explain (using colloquial language) the difference between asymptotic unbiasedness and consistency.
-
-\begin{tcolorbox}[sharp corners,  height = 2in] 
-
-Asymptotic unbiasedness is a property of a point estimate, while consistency tells us something about the behavior of entire sampling distributions for estimators as sample sizes get large.
-
-\end{tcolorbox}
-
-\noindent b) List, using mathematical notation, two properties you need for an estimator to be consistent. (Note that there are \textit{two} possible correct answers to this problem, based on what we've covered in this course)
-
-\begin{tcolorbox}[sharp corners, height = 2in] 
-
-Two possible correct answers:
-
-\begin{enumerate}
-    \item $E[\hat{\theta}] = \theta$, $\underset{n \to \infty}{\lim} Var(\hat{\theta}) = 0$
-    \item $\underset{n \to \infty}{\lim} E[\hat{\theta}] = \theta$, $\underset{n \to \infty}{\lim} Var(\hat{\theta}) = 0$
-\end{enumerate}
-
-\end{tcolorbox}
-
-\newpage
-
-\noindent c) If $Y$ is a random variable whose logarithm is normally distributed, (i.e. $\log(Y) \sim N(\mu, \sigma^2)$), then $Y$ is said to have a \textit{lognormal distribution}. The pdf of a lognormal distribution with parameters $\mu$ and $\sigma^2$ is given by
-$$
-f_Y(y \mid \mu, \sigma^2) = \frac{1}{y \sqrt{2\pi \sigma^2}} \exp(- \frac{1}{2\sigma^2} (\log(y) - \mu)^2), \quad y \geq 0 
-$$
-Suppose we obtain an iid sample $Y_1, \dots, Y_n$ from this pdf. Assume that $\sigma^2$ is \textbf{known}, but $\mu$ is \textbf{unknown}. The MLE for $\mu$ is $\hat{\mu} = \frac{1}{n}\sum_{i = 1}^n \log(Y_i)$. Prove that $\hat{\mu}$ is a consistent estimator for $\mu$. \\
-
-\noindent (Recall: If $Z \sim N(\mu, \sigma^2)$, then $E[Z] = \mu$ and $Var[Z] = \sigma^2$)
-
-\begin{tcolorbox}[sharp corners, height = 7in] 
-Note that
-\begin{align*}
-    E[\hat{\mu}] & = E\left[ \frac{1}{n} \sum_{i = 1}^n \log(Y_i)\right] \\
-    & = \frac{1}{n} \sum_{i = 1}^n E[\log(Y_i)] \\
-    & = \frac{1}{n} \sum_{i = 1}^n \mu \\
-    & = \mu
-\end{align*}
-and so $\hat{\mu}$ is unbiased. Now if we can show that $\underset{n \to \infty}{\lim} Var(\hat{\mu}) = 0$, we apply Chebyshev's first corollary and we're done!
-
-We can write
-\begin{align*}
-    \underset{n \to \infty}{\lim} Var(\hat{\mu}) & = \underset{n \to \infty}{\lim} Var \left[ \frac{1}{n} \sum_{i = 1}^n \log(Y_i) \right] \\
-    & = \underset{n \to \infty}{\lim} \frac{1}{n^2} \sum_{i = 1}^n Var  \left[  \log(Y_i) \right] \\
-    & = \underset{n \to \infty}{\lim} \frac{1}{n^2} \sum_{i = 1}^n \sigma^2 \\
-    & = \underset{n \to \infty}{\lim} \frac{\sigma^2}{n}  \\ 
-    & = 0
-\end{align*}
-as desired. Therefore, $\hat{\mu}$ is consistent for $\mu$.
-
-\end{tcolorbox}
-
+	
+	\maketitle
+	
+	\noindent \textbf{Name:} \textbf{\textcolor{blue}{ANSWER KEY}}
+	
+	\section*{Instructions}
+	
+	This quiz has 3 questions, each with multiple parts. \\
+	
+	\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+	
+	\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+	
+	\vspace{1cm}
+	
+	\noindent Signed: \rule{16.5cm}{0.4pt}
+	
+	\newpage
+	
+	\section*{Question 1: Asymptotics \& the CLT}
+	
+	\noindent a) Categorize the following tools in our asymptotic ``toolkit," filling in the diagram appropriately:
+	
+	\begin{itemize}
+		\item Continuous Mapping Theorem \textcolor{blue}{--- Convergence in Probability (technically, this should be in the middle, but I didn't expect you to know that for this quiz since we haven't used the CMT anywhere for convergence in distribution questions!)}
+		\item Weak Law of Large Numbers \textcolor{blue}{--- Convergence in Probability}
+		\item Central Limit Theorem \textcolor{blue}{--- Convergence in Distribution}
+		\item Delta-Method \textcolor{blue}{--- Convergence in Distribution}
+		\item Consistency \textcolor{blue}{--- Convergence in Probability}
+		\item Slutsky's Theorem \textcolor{blue}{--- Convergence in Distribution \textbf{AND} Convergence in Probability}
+	\end{itemize}
+	
+	\vspace{2cm}
+	
+	
+	\begin{tikzpicture}[scale = 5]
+		\centering
+		% outline
+		\draw (0,0) circle (1) (0,1)  node [text=black,above] {Convergence in Distribution}
+		(1.2,0) circle (1) (1.2,1)  node [text=black,above] {Convergence in Probability};
+	\end{tikzpicture}
+	
+	\newpage
+	
+	\noindent b) Suppose we observe $Y_1, \dots, Y_n \overset{iid}{\sim} Gamma(\alpha, \beta)$, where $\alpha$ is known. The MLE for $\beta$ is given by $\hat{\beta} = \alpha / \overline{Y}$. \\ 
+	
+	
+	
+	\noindent Find the asymptotic distribution of $\hat{\beta}$, noting all theorems/methods you use along the way. You may use without proof that $E[Y_i] = \alpha / \beta$, and $Var[Y_i] = \alpha / \beta^2$.
+	
+	\begin{tcolorbox}[sharp corners, height = 8in] 
+		
+		The Central Limit Theorem tells us that 
+		\begin{align*}
+			\sqrt{n} (\overline{Y} - E[Y_i]) & \overset{d}{\to} N(0, Var[Y_i]) \\
+			\sqrt{n} \left( \overline{Y} - \frac{\alpha}{\beta} \right) & \overset{d}{\to} N\left(0, \frac{\alpha}{\beta^2}\right)
+		\end{align*}
+		We can then apply the Delta-method using the function $g(x) = \frac{\alpha}{x}$, noting that $g'(x) = -\frac{\alpha}{x^2}$. We then have
+		\begin{align*}
+			\sqrt{n} \left( g(\overline{Y}) - g \left( \frac{\alpha}{\beta} \right) \right) & \overset{d}{\to} N \left( 0, \left[g' \left( \frac{\alpha}{\beta} \right) \right]^2 \frac{\alpha}{\beta^2}\right) \\
+			\sqrt{n} \left( \frac{\alpha}{\overline{Y}} - \frac{\alpha \beta}{\alpha} \right) & \overset{d}{\to} N \left( 0, \left( - \frac{\beta^2}{\alpha}\right)^2 \frac{\alpha}{\beta^2}\right) \\
+			\sqrt{n} (\hat{\beta} - \beta) & \overset{d}{\to} N\left( 0, \frac{\beta^4 \alpha}{\alpha^2 \beta^2}\right) \\
+			\sqrt{n} (\hat{\beta} - \beta) & \overset{d}{\to} N\left( 0, \frac{\beta^2}{\alpha} \right)
+		\end{align*}
+		\textbf{Alternative Solution:} You could note that $\hat{\beta}$ is an MLE, and therefore is asymptotically efficient. Hence, the asymptotic variance of $\hat{\beta}$ is the CR-lower bound. You could have solved for this and arrived at the same answer!
+		
+	\end{tcolorbox}
+	
+	\newpage
+	
+	\noindent c) Construct a 95\% confidence interval using the CLT for $\beta$.
+	
+	\begin{tcolorbox}[sharp corners, height = 6in] 
+		Note that Slutksy's theorem gives us
+		$$
+		\left( \frac{\hat{\beta} - \beta}{\beta/\sqrt{n\alpha}}\right) \overset{d}{\to} N(0,1)
+		$$
+		Then we can write
+		\begin{align*}
+			\Pr(-1.96 \leq \frac{\hat{\beta} - \beta}{\beta / \sqrt{n\alpha}} \leq 1.96) & = 0.95 \\
+			\Pr(-1.96 \leq \frac{\hat{\beta}}{\beta / \sqrt{n\alpha}} - \frac{\beta}{\beta / \sqrt{n\alpha}}\leq 1.96) & = 0.95 \\
+			\Pr(-1.96 \leq \frac{\hat{\beta}}{\beta / \sqrt{n\alpha}} - \sqrt{n\alpha} \leq 1.96) & = 0.95 \\
+			\Pr(-1.96 + \sqrt{n\alpha} \leq \frac{\hat{\beta}}{\beta / \sqrt{n\alpha}} \leq 1.96 + \sqrt{n\alpha}) & = 0.95 \\
+			\Pr(\frac{-1.96 + \sqrt{n\alpha}}{\sqrt{n \alpha}} \leq \frac{\hat{\beta}}{\beta} \leq \frac{1.96 + \sqrt{n\alpha}}{\sqrt{n\alpha}}) & = 0.95 \\
+			\Pr(\frac{\sqrt{n\alpha}}{-1.96 + \sqrt{n \alpha}} \leq \frac{\beta}{\hat{\beta}} \leq \frac{ \sqrt{n\alpha}}{1.96 +\sqrt{n\alpha}}) & = 0.95 \\
+			\Pr(\frac{\hat{\beta} \sqrt{n\alpha}}{-1.96 + \sqrt{n \alpha}} \geq \beta \geq \frac{ \hat{\beta}\sqrt{n\alpha}}{1.96 +\sqrt{n\alpha}}) & = 0.95 
+		\end{align*}
+		where in the last step, the inequalities change direction because we are taking a reciprocal and both sides have the same sign. Therefore, our confidence interval for $\beta$ is given by $\left(\frac{ \hat{\beta}\sqrt{n\alpha}}{1.96 +\sqrt{n\alpha}},  \frac{\hat{\beta} \sqrt{n\alpha}}{-1.96 + \sqrt{n \alpha}}\right).$
+	\end{tcolorbox}
+	
+	
+	\newpage
+	
+	\section*{Question 2: Sufficiency Retakes}
+	
+	\noindent a) Suppose we have iid observations $X_1, \dots, X_n$ from a pdf $f(x \mid \boldsymbol{\theta})$.. Explain why the set of all order statistics ($X_{(1)}, \dots, X{(n)}$) will \textit{always} be a sufficient statistic for $\boldsymbol{\theta}$. If it useful, you can use either math or words (or both) to justify your answer.
+	
+	\begin{tcolorbox}[sharp corners, height = 3in] 
+		In words, this is because the order statistics contain every single observation that we have (just ordered!). If we have access to \textit{all} of our information, this is certainly sufficient. We can usually minimize the amount of information we need, but technically speaking, the set of all order statistics is always trivially sufficient. \\
+		
+		In math, by the factorization criterion we can always write our joint pdf as
+		$$
+		f(x_1, \dots, x_n \mid \boldsymbol{\theta}) = f(x_{(1)}, \dots, x_{(n)} \mid \boldsymbol{\theta})
+		$$
+		and so if $T(x) = \{x_{(1)}, \dots, x_{(n)}\}$ and $h(x) = 1$, then by the Factoziation criterion, we're done!
+		
+	\end{tcolorbox}
+	
+	\noindent b) Consider an iid random sample $X_1, \dots, X_n \sim \text{NegativeBinomial}(r, p)$, where $r$ is \textbf{known}. Show that $\sum_{i = 1}^n x_i $ a sufficient statistic for $p$.
+	
+	\begin{tcolorbox}[sharp corners,  height = 3.5in] 
+		We can write
+		\begin{align*}
+			f(x_1, \dots, x_n \mid p) & = \prod_{i = 1}^n \binom{x_i + r - 1}{x_i} (1-p)^{x_i} p^{r} \\
+			& = \left[ \prod_{i = 1}^n \binom{x_i + r - 1}{x_i} \right] (1 - p)^{\sum_{i =1}^n x_i} p^{nr}
+		\end{align*}
+		and so if we let $g(T(x) \mid p) = (1 - p)^{T(x)} p^{nr}$ and $h(x) = \prod_{i = 1}^n \binom{x_i + r - 1}{x_i}$, then by the factorization criterion, $\sum_{i = 1}^n x_i$ is sufficient for $p$, as desired.
+		
+	\end{tcolorbox}
+	
+	\newpage
+	
+	\noindent c) Assume that the statistic you found in part b is also \textit{complete}. Using this result, find a UMVUE for the \textit{odds ratio}, $\frac{1-p}{p}$. \\
+	
+	\noindent You may use without proof that $E[X_i] = \frac{r (1-p)}{p}$. 
+	
+	\begin{tcolorbox}[sharp corners, height = 5in] 
+		We have that 
+		\begin{align*}
+			E[T(X)] & = E[\sum_{i = 1}^n X_i ] \\
+			& = \sum_{i =1}^n E[X_i] \\
+			& = \frac{nr(1-p)}{p}
+		\end{align*}
+		and also that
+		\begin{align*}
+			E\left[\frac{1}{nr} T(X)\right] & = \left( \frac{1}{nr}\right) \frac{nr(1-p)}{p} \\
+			& = \frac{1-p}{p}
+		\end{align*}
+		and so by RBLS, $\frac{1}{nr} \sum_{i = 1}^n X_i$ is the UMVUE for the odds ratio, $\frac{1-p}{p}$.
+		
+	\end{tcolorbox}
+	
+	\newpage
+	
+	
+	\section*{Question 3: Consistency Retakes}
+	
+	\noindent a) Explain (using colloquial language) the difference between asymptotic unbiasedness and consistency.
+	
+	\begin{tcolorbox}[sharp corners,  height = 2in] 
+		
+		Asymptotic unbiasedness is a property of a point estimate, while consistency tells us something about the behavior of entire sampling distributions for estimators as sample sizes get large.
+		
+	\end{tcolorbox}
+	
+	\noindent b) List, using mathematical notation, two properties you need for an estimator to be consistent. (Note that there are \textit{two} possible correct answers to this problem, based on what we've covered in this course)
+	
+	\begin{tcolorbox}[sharp corners, height = 2in] 
+		
+		Two possible correct answers:
+		
+		\begin{enumerate}
+			\item $E[\hat{\theta}] = \theta$, $\underset{n \to \infty}{\lim} Var(\hat{\theta}) = 0$
+			\item $\underset{n \to \infty}{\lim} E[\hat{\theta}] = \theta$, $\underset{n \to \infty}{\lim} Var(\hat{\theta}) = 0$
+		\end{enumerate}
+		
+	\end{tcolorbox}
+	
+	\newpage
+	
+	\noindent c) If $Y$ is a random variable whose logarithm is normally distributed, (i.e. $\log(Y) \sim N(\mu, \sigma^2)$), then $Y$ is said to have a \textit{lognormal distribution}. The pdf of a lognormal distribution with parameters $\mu$ and $\sigma^2$ is given by
+	$$
+	f_Y(y \mid \mu, \sigma^2) = \frac{1}{y \sqrt{2\pi \sigma^2}} \exp(- \frac{1}{2\sigma^2} (\log(y) - \mu)^2), \quad y \geq 0 
+	$$
+	Suppose we obtain an iid sample $Y_1, \dots, Y_n$ from this pdf. Assume that $\sigma^2$ is \textbf{known}, but $\mu$ is \textbf{unknown}. The MLE for $\mu$ is $\hat{\mu} = \frac{1}{n}\sum_{i = 1}^n \log(Y_i)$. Prove that $\hat{\mu}$ is a consistent estimator for $\mu$. \\
+	
+	\noindent (Recall: If $Z \sim N(\mu, \sigma^2)$, then $E[Z] = \mu$ and $Var[Z] = \sigma^2$)
+	
+	\begin{tcolorbox}[sharp corners, height = 7in] 
+		Note that
+		\begin{align*}
+			E[\hat{\mu}] & = E\left[ \frac{1}{n} \sum_{i = 1}^n \log(Y_i)\right] \\
+			& = \frac{1}{n} \sum_{i = 1}^n E[\log(Y_i)] \\
+			& = \frac{1}{n} \sum_{i = 1}^n \mu \\
+			& = \mu
+		\end{align*}
+		and so $\hat{\mu}$ is unbiased. Now if we can show that $\underset{n \to \infty}{\lim} Var(\hat{\mu}) = 0$, we apply Chebyshev's first corollary and we're done!
+		
+		We can write
+		\begin{align*}
+			\underset{n \to \infty}{\lim} Var(\hat{\mu}) & = \underset{n \to \infty}{\lim} Var \left[ \frac{1}{n} \sum_{i = 1}^n \log(Y_i) \right] \\
+			& = \underset{n \to \infty}{\lim} \frac{1}{n^2} \sum_{i = 1}^n Var  \left[  \log(Y_i) \right] \\
+			& = \underset{n \to \infty}{\lim} \frac{1}{n^2} \sum_{i = 1}^n \sigma^2 \\
+			& = \underset{n \to \infty}{\lim} \frac{\sigma^2}{n}  \\ 
+			& = 0
+		\end{align*}
+		as desired. Therefore, $\hat{\mu}$ is consistent for $\mu$.
+		
+	\end{tcolorbox}
+	
 \end{document}
