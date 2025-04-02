@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 5}}
+\author{Prof. Taylor Okonek}
+\date{Due: April 18, 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Hypothesis Testing}
+
+\begin{enumerate}
+    \item Suppose we observe a random sample $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is known, and recall that the MLE for $\mu$ is given by $\hat{\mu}_{MLE} = \overline{X}$. Let our null and alternative hypotheses be specified by $H_0: \mu = 0$, $H_1: \mu \neq 0$.
+    \begin{enumerate}
+        \item Derive the Wald test statistic, and show that the asymptotic distribution of the Wald test statistic is $\chi^2_1$ when $H_0$ is true.
+        \item Derive the LRT statistic, and show that the asymptotic distribution of the LRT statistic is $\chi^2_1$ when $H_0$ is true.
+        \item Derive the score test statistic, and show that the asymptotic distribution of the score test statistic is $\chi^2_1$ when $H_0$ is true.
+    \end{enumerate}
+    \item[]*Note: These three test statistics are asymptotically equivalent for more than just normally distributed random variables, we're just using it as one example here!
+    \item Suppose we have iid observations $X_1, \dots, X_n$, and an MLE given by $\overline{X}$, where $E[X_i] = \theta$, and $Var[X_i] = \sigma^2$, where $\sigma^2$ is known. For this question, let $\sigma^2 = 10$, $n = 5$, $\{X_1, X_2, X_3, X_4, X_5\} = \{3.5, 7, 8, 2.75, 6\}$, and assume $\theta > 0$.
+    
+    One downside to the Wald test statistic is that is \textit{non-invariant to reparameterizations}. This means that the test statistic may have a different value if we reparameterize our hypotheses, even if they are technically testing the same thing. Demonstrate this property, by showing that the following two sets of hypotheses lead to different Wald test statistics in this scenario:
+    \begin{enumerate}
+        \item[i. ] $H_0: \theta = 1$, $H_1: \theta \neq 1$
+        \item[ii. ] $H_0: \log(\theta) = 0$, $H_1: \log(\theta) \neq 0$
+    \end{enumerate}
+    \item Suppose $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where both $\mu$ \textit{and} $\sigma$ are unknown. Recall that we have previously shown 
+    $$
+    \sqrt{n} \left( \frac{\overline{X} - \mu}{s_n}\right) \overset{d}{\to} N(0,1)
+    $$
+    where $s_n$ is the sample standard deviation, given by $s_n = \sqrt{\frac{1}{n-1}\sum_{i = 1}^n (X_i - \overline{X})^2}$. 
+    \begin{enumerate}
+        \item Write $\sqrt{n} \left( \frac{\overline{X} - \mu}{s_n}\right)$ as $\frac{\sqrt{n-1}Y}{\sqrt{Z}}$, noting what distributions $Y$ and $Z$ have.
+        \item Let $W = \frac{\sqrt{n-1}Y}{\sqrt{Z}}$. Use the result from part (a) to show that, in \textit{finite} samples (i.e. no asymptotics, no convergence, etc.), $W \sim t_{n-1}$.* 
+    \end{enumerate}
+    \item[]*This is why, when you fit a linear regression model in \texttt{R}, you get a t-statistic instead of a z-statistic! When we don't assume the variance of our observations is known and instead \textit{estimate} it using the sample variance (more realistic), our test statistic follows a $t$-distribution rather than a normal distribution, in finite samples.
+\end{enumerate}
+
+
+
+
+
+
+\section*{Bayesian Statistics}
+
+\begin{enumerate}
+\item Suppose we have a random sample $Y_1, \dots, Y_n \overset{iid}{\sim} Exponential(\lambda)$ where our prior distribution for $\lambda$ is Gamma($\alpha,\beta$). Find the posterior distribution for $\lambda$.
+
+    \item Suppose we have a random sample $X_1, \dots, X_n \overset{iid}{\sim} Normal(\mu, \sigma^2)$ with \textit{known} mean $\mu$, and an $\text{Inverse-Gamma}(\alpha, \beta)$ prior on $\sigma^2$. The pdf of a random variable $W \sim \text{Inverse-Gamma}(\alpha, \beta)$ is given by
+    $$
+    \pi(w \mid \alpha, \beta) = \frac{\beta^\alpha}{\Gamma(
+    \alpha)} \left( \frac{1}{w} \right)^{\alpha + 1} e^{-\beta / w}.
+    $$
+    Find the posterior distribution for $\sigma^2$. 
+    \item The purpose of this problem is to demonstrate the idea of sequentially updating our beliefs using a Bayesian model. Prof. Kristin Heysse and Taylor often flip their favorite coins in their spare time (ha!), and decide to compete to see who can get the most ``heads" in 50 coin flips. Taylor gets 23 heads, and Kristin gets 38 heads, which causes Taylor to suspect that Kristin's coin isn't fair! 
+    \item[] You will need to use \texttt{R} for this question. Just paste the few lines of code you need into your \LaTeX document for your problem set submission. You may also use Wolfram Alpha, or something similar, to solve a system of equations in parts (b) and (c).
+    \begin{enumerate}
+        \item Derive the posterior distribution for $\theta$, the probability of heads, using a $Beta(\alpha, \beta)$ (plugging in actual numbers for coin flips, etc., as you go).
+        \item Calculate the posterior probability that Kristin would have flipped \textit{at least} 38 out of 50 heads, given a prior belief that her coin was fair (i.e., 50\% chance of heads) \textit{and} that the variation in her coin flips was only 10\% (i.e., $Var(X) = 0.1$, where $X$ denotes a single coin flip). Assume a Beta prior distribution. 
+        \item Calculate the posterior probability that Kristin would have flipped between 20 and 30 heads, given a prior belief that her coin has a 76\% chance of heads, and the variation in her coin flips was again 10\%.* Again, assume a Beta prior distribution.
+        \item Suppose Kristin (frustrated with Taylor's disbelief) flips her favorite coin 30 more times, and this time observes 18 heads. Update your posterior probability that Kristin would have originally flipped \textit{at least} 38 out of 50 heads, in light of this new information. (Hint: treat the posterior probability calculated in Part b as a new \textit{prior} distribution).
+        \item[] *Note: This is called an \textit{empirical} Bayesian approach, where the prior beliefs we specify are calculated from the data we observe. A fun fact: empirical Bayesian hierarchical models are mathematically equivalent to frequentist mixed effects models!)
+    \end{enumerate}
+    \item This problem will walk you through one way to construct a Frequentist confidence interval in a Bayesian framework. \vspace{0.3cm}
+    
+    Suppose we have data $Y_1, \dots, Y_n \sim f(\textbf{y} \mid \theta)$ for some probability density function $f$. Let $C(\textbf{y})$ denote a $1 - \alpha$ level confidence region for $\theta$, such that
+    $$
+    \Pr(\theta \in C(\textbf{y})) = \int I\{ \theta \in C\} f(\textbf{y} \mid \theta) d\textbf{y} \geq 1 - \alpha.
+    $$
+    Additionally, suppose we have a prior for $\theta$, $f(\theta)$. Define the prior-posterior ratio as
+    $$
+    R(\theta) = \frac{f(\theta)}{f(\theta \mid \textbf{y})}.
+    $$
+    Show that the confidence region $C_R(\textbf{y}) = \{ \theta \mid R(\theta) \leq 1 / \alpha \}$ is a $1 - \alpha$ level confidence region. (Hint: Markov's inequality)
+\end{enumerate}
+
+
+
+\end{document}

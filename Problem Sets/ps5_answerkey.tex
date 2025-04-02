@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 455: Problem Set 5 ANSWER KEY}}
+\author{Prof. Taylor Okonek}
+\date{Due: April 15, 2024}
+
+\begin{document}
+
+\maketitle
+
+\section*{Hypothesis Testing}
+
+\begin{enumerate}
+    \item Suppose we observe a random sample $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is known, and recall that the MLE for $\mu$ is given by $\hat{\mu}_{MLE} = \overline{X}$. Let our null and alternative hypotheses be specified by $H_0: \mu = 0$, $H_1: \mu \neq 0$.
+
+\item[]\textcolor{blue}{Note: for this question, the \textit{finite sample} distributions of the test statistics are actually \textit{also} $\chi^2_1$, since we assumed the random sample $X_1, \dots, X_n$ followed a normal distribution.}
+    
+    \begin{enumerate}
+        \item Derive the Wald test statistic, and show that the asymptotic distribution of the Wald test statistic is $\chi^2_1$ when $H_0$ is true.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    When $H_0$ is true, $E[X_i] = 0$. The CLT (and Slutsky) tells us that
+    \begin{align*}
+        \sqrt{n} \left( \overline{X} - 0\right) & \overset{d}{\to} N(0, \sigma^2) \\
+        \frac{\overline{X}}{\sigma/\sqrt{n}} &\overset{d}{\to} N(0,1)
+    \end{align*}
+    where we can note that the left-hand side is $\sqrt{\lambda_W}$, the square root of the Wald test statistic, under the null hypothesis. Recall that the continuous mapping theorem applies to convergence in distribution as well as convergence in probability. Then we have
+    $$
+    \lambda_{W} = \left( \frac{\overline{X}}{\sigma/\sqrt{n}}\right)^2 \overset{d}{\to} [N(0,1)]^2 \overset{d}{=} \chi^2_1
+    $$
+    since we have previously shown (on PS1) that a random variable that follows a standard normal distribution squared follows a $\chi^2_1$ distribution.
+\end{tcolorbox}
+        
+        \item Derive the LRT statistic, and show that the asymptotic distribution of the LRT statistic is $\chi^2_1$ when $H_0$ is true.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+When $H_0$ is true, we have the pdf
+$$
+f_X(x \mid \mu = 0, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp( - \frac{x^2}{2\sigma^2}).
+$$
+The form of the LRT statistic is then given by
+\begin{align*}
+    \lambda_{LRT} & = -2 \log\left(\frac{ L(\mu_0)}{ L(\hat{\mu}_{MLE})} \right) \\
+    & = -2 \log( \frac{ \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp( - \frac{X_i^2}{2\sigma^2})}{ \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp( - \frac{(X_i - \overline{X})^2}{2\sigma^2})} ) \\
+    & = -2 \log( \frac{\exp(\frac{- \sum_{i = 1}^n X_i^2}{2\sigma^2})}{\exp(- \frac{\sum_{i = 1}^n (X_i - \overline{X})^2}{2\sigma^2})}  ) \\
+    & = -2 \log( \frac{\exp(- \frac{1}{2\sigma^2}\sum_{i = 1}^n X_i^2)}{\exp(- \frac{1}{2\sigma^2} \sum_{i = 1}^n (X_i - \overline{X})^2)}  ) \\
+    & = -2 \log( \exp(- \frac{1}{2\sigma^2}\sum_{i = 1}^n X_i^2 + \frac{1}{2\sigma^2}\sum_{i = 1}^n (X_i - \overline{X})^2)) \\
+    & = \frac{1}{\sigma^2}\sum_{i = 1}^n X_i^2 -\frac{1}{\sigma^2} \sum_{i = 1}^n (X_i - \overline{X})^2 \\
+    & = \frac{1}{\sigma^2}\sum_{i = 1}^n X_i^2 -\frac{1}{\sigma^2} \sum_{i = 1}^n ( X_i^2 - 2 \overline{X} X_i + \overline{X}^2) \\
+    & = \frac{2}{\sigma^2} \overline{X} \sum_{i = 1}^n X_i - \frac{n}{\sigma^2} \overline{X}^2 \\
+    & = \frac{2n}{\sigma^2} \overline{X}^2 -  \frac{n}{\sigma^2} \overline{X}^2 \\
+    & = \frac{n}{\sigma^2} \overline{X}^2 \\
+    & = \left(\frac{\overline{X}}{\sigma/\sqrt{n}} \right)^2
+\end{align*}
+and by the same arguments as in part $a$, $\lambda_{LRT} \overset{d}{\to} \chi^2_1$.
+
+\end{tcolorbox}
+        
+        \item Derive the score test statistic, and show that the asymptotic distribution of the score test statistic is $\chi^2_1$ when $H_0$ is true.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We can write
+\begin{align*}
+    L(\mu_0) & = \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu_0)^2) \\
+    \log L(\mu_0) & = \sum_{i = 1}^n \left[-\frac{1}{2}\log(2\pi\sigma^2) -\frac{1}{2\sigma^2} (x_i - \mu_0)^2 \right] \\
+    \frac{\partial}{\partial \mu_0} \log L(\mu_0) & = \frac{\partial}{\partial \mu_0} \sum_{i = 1}^n \left[-\frac{1}{2}\log(2\pi\sigma^2) -\frac{1}{2\sigma^2} (x_i - \mu_0)^2 \right] \\
+    & = \frac{\partial}{\partial \mu_0} \left( -\frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu_0)^2 \right) \\
+    & = \frac{1}{2\sigma^2} \left( 2\sum_{i = 1}^n x_i - 2 n\mu_0\right) \\
+    & = \frac{1}{\sigma^2} \sum_{i = 1}^n x_i - \frac{1}{\sigma^2} n \mu_0 \\
+    \left( \frac{\partial}{\partial \mu_0} \log L(\mu_0) \right)^2 & = \left( \frac{1}{\sigma^2} \sum_{i = 1}^n x_i - \frac{1}{\sigma^2} n \mu_0 \right)^2 \\
+\end{align*}
+And
+\begin{align*}
+    -\frac{\partial^2}{\partial \mu_0^2} \log L(\mu_0) & = -\frac{\partial}{\partial \mu_0} \left( \frac{1}{\sigma^2} \sum_{i = 1}^n x_i - \frac{1}{\sigma^2} n \mu_0 \right) \\
+    & = \frac{n}{\sigma^2}
+\end{align*}
+Then $I(\mu_0) = n/\sigma^2$, and plugging in $\mu_0 = 0$ in the numerator we at last have,
+\begin{align*}
+    \lambda_{S} & = \frac{\left( \frac{1}{\sigma^2} \sum_{i = 1}^n x_i - \frac{1}{\sigma^2} n 0 \right)^2}{n/\sigma^2} \\
+    & = \frac{\sigma^2 \left( \frac{1}{\sigma^2} \sum_{i = 1}^n x_i\right)^2 }{n} \\
+    & = \frac{\sigma^2 \left( \frac{n \overline{X}}{\sigma^2} \right)^2 }{n} \\
+    & = \frac{n^2 \overline{X}^2}{n \sigma^2} \\
+    & = \frac{\overline{X}^2}{\sigma^2/n} \\
+    & = \left( \frac{\overline{X}}{\sigma / \sqrt{n}}\right)^2
+\end{align*}
+and by the same arguments as in part $a$, $\lambda_{S} \overset{d}{\to} \chi^2_1$.
+\end{tcolorbox}
+        
+    \end{enumerate}
+    \item[]*Note: These three test statistics are asymptotically equivalent for more than just normally distributed random variables, we're just using it as one example here!  
+
+
+\item Suppose we have iid observations $X_1, \dots, X_n$, and an MLE given by $\overline{X}$, where $E[X_i] = \theta$, and $Var[X_i] = \sigma^2$, where $\sigma^2$ is known. For this question, let $\sigma^2 = 10$, $n = 5$, $\{X_1, X_2, X_3, X_4, X_5\} = \{3.5, 7, 8, 2.75, 6\}$, and assume $\theta > 0$.
+    
+    One downside to the Wald test statistic is that is \textit{non-invariant to reparameterizations}. This means that the test statistic may have a different value if we reparameterize our hypotheses, even if they are technically testing the same thing. Demonstrate this property, by showing that the following two sets of hypotheses lead to different Wald test statistics in this scenario:
+    \begin{enumerate}
+        \item[i. ] $H_0: \theta = 1$, $H_1: \theta \neq 1$
+        \item[ii. ] $H_0: \log(\theta) = 0$, $H_1: \log(\theta) \neq 0$
+    \end{enumerate}
+
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Since $\overline{X}$ is a sample mean, we can write
+        $$
+        \sqrt{n} (\overline{X} - \theta) \overset{d}{\to} N(0, \sigma^2)
+        $$
+        by the CLT. Slutksy's gives us that
+        $$
+        \left( \frac{\overline{X} - \theta}{\sigma / \sqrt{n}} \right) \overset{d}{\to} N(0,1),
+        $$
+        and so our Wald test statistic for Hypotheses (i) is given by
+        $$
+        \lambda_{W,i} = \left( \frac{\overline{X} - 1}{\sigma / \sqrt{n}} \right)^2.
+        $$
+        For our second Hypothesis (ii), note that on PS4 we showed that if $\sqrt{n}(Y_n - \mu) \overset{d}{\to} N(0, \sigma^2)$, then $\sqrt{n}(\log(Y_n) - \log(\mu)) \overset{d}{\to} N(0, \sigma^2 / \mu^2)$, when $\mu > 0$. Applying this to our setting, we then have
+        $$
+        \sqrt{n}(\log(\overline{X}) - \log(\theta)) \overset{d}{\to} N(0, \sigma^2 / \theta^2)
+        $$
+        and then Slutsky's gives us that
+        $$
+        \left( \frac{\log(\overline{X}) - \log(\theta)}{\sigma / (\theta \sqrt{n})} \right) \overset{d}{\to} N(0,1).
+        $$
+        Then our Wald test statistic for Hypothesis (ii) is given by
+        $$
+        \lambda_{W, ii} = \left( \frac{\log(\overline{X}) - 0}{\sigma /  \sqrt{n}} \right)^2.
+        $$
+        Finally, we can plug in numbers for this specific scenario to see that $\lambda_{W, i} \neq \lambda_{W, ii}$. We have
+        \begin{align*}
+            \lambda_{W,i} & =  \left( \frac{\overline{X} - 1}{\sigma / \sqrt{n}} \right)^2 \\
+            & = \left( \frac{5.45 - 1}{\sqrt{10} / \sqrt{5}} \right)^2 \\
+            & \approx 9.90125
+        \end{align*}
+        and
+        \begin{align*}
+            \lambda_{W,ii} & =  \left( \frac{\log(\overline{X}) - 0}{\sigma /  \sqrt{n}} \right)^2 \\
+            & = \left( \frac{\log(5.45)}{\sqrt{10} / \sqrt{5}} \right)^2 \\
+            & \approx 1.437556
+        \end{align*}
+        which are very different numbers! \textbf{Note:} $\lambda_{W,i}$ and $\lambda_{W,ii}$ will actually only be equal when $\overline{X} = 1$ (if our MLE is \textit{exactly} equal to our assumed value of our null hypothesis!).
+    \end{tcolorbox}
+
+
+    
+
+    
+    \item Suppose $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where both $\mu$ \textit{and} $\sigma$ are unknown. Recall that we have previously shown 
+    $$
+    \sqrt{n} \left( \frac{\overline{X} - \mu}{s_n}\right) \overset{d}{\to} N(0,1)
+    $$
+    where $s_n$ is the sample standard deviation, given by $s_n = \sqrt{\frac{1}{n-1}\sum_{i = 1}^n (X_i - \overline{X})^2}$. 
+    \begin{enumerate}
+        \item Write $\sqrt{n} \left( \frac{\overline{X} - \mu}{s_n}\right)$ as $\frac{\sqrt{n-1}Y}{\sqrt{Z}}$, noting what distributions $Y$ and $Z$ have.
+
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    \noindent We've previously shown that $\frac{(n-1)s_n^2}{\sigma^2} \sim \chi^2_{n-1}$. We can also write $\overline{X} \sim N(\mu, \sigma^2/n)$, and therefore
+$$
+\frac{\overline{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1).
+$$
+Then we can write
+$$
+\frac{\overline{X} - \mu}{s_n/\sqrt{n}} \equiv \frac{\sqrt{n-1} Y}{\sqrt{Z}}
+$$
+where 
+\begin{align*}
+    Y & = \frac{\overline{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1) \\
+    Z & = \frac{(n-1)s_n^2}{\sigma^2} \sim \chi^2_{n-1}
+\end{align*} 
+\end{tcolorbox}
+
+        
+        \item Let $W = \frac{\sqrt{n-1}Y}{\sqrt{Z}}$. Use the result from part (a) to show that, in \textit{finite} samples (i.e. no asymptotics, no convergence, etc.), $W \sim t_{n-1}$.* 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    \noindent Let $W = \frac{\sqrt{n-1}Y}{\sqrt{Z}}$. To figure out the distribution of $W$, note that
+$$
+\pi\left(W \mid Z \right) \sim N(0, \frac{n-1}{Z})
+$$
+by properties of the Normal distribution, and
+\begin{align*}
+    & \pi\left( W \right) \\
+    & = \int \pi\left( W \mid Z \right) \pi(Z) dz \\
+    & = \int \frac{1}{\sqrt{2\pi(n-1)/z}} \exp(-\frac{w^2}{2(n-1)/z})  \frac{2^{-(n-1)/2}}{\Gamma((n-1)/2)} z^{(n-1)/2 - 1} \exp(-z/2) dz \\
+    & = \frac{2^{-(n-1)/2}}{\sqrt{2\pi(n-1)} \Gamma((n-1)/2)} \int z^{1/2 + (n-1)/2 - 1} \exp(-\frac{w^2}{2(n-1)/z} - \frac{z}{2}) dz \\
+    & = \frac{2^{-n/2} \sqrt{2}}{\sqrt{2} \sqrt{\pi(n-1)} \Gamma((n-1)/2)} \int z^{1/2 + n/2 - 1/2 - 1} \exp(-z \left( \frac{w^2}{2(n-1)} + \frac{1}{2}\right)) dz \\
+    & = \frac{2^{-n/2} }{\sqrt{\pi(n-1)} \Gamma((n-1)/2)} \int z^{n/2 - 1} \exp(-z \left( \frac{w^2}{2(n-1)} + \frac{1}{2}\right)) dz 
+\end{align*}
+Recognizing the kernel of a $Gamma(n/2,\frac{w^2}{2(n-1)} + \frac{1}{2})$, we have
+
+\begin{align*}
+    & \pi\left( W \right) \\
+    & = \frac{2^{-n/2} }{\sqrt{\pi(n-1)} \Gamma((n-1)/2)} \int z^{n/2 - 1} \exp(-z \left( \frac{w^2}{2(n-1)} + \frac{1}{2}\right)) dz \\
+    & = \frac{2^{-n/2} }{\sqrt{\pi(n-1)} \Gamma((n-1)/2)} \int \frac{\left( \frac{w^2}{2(n-1)} + \frac{1}{2}\right)^{n/2} \Gamma(n/2)}{\left( \frac{w^2}{2(n-1)} + \frac{1}{2}\right)^{n/2} \Gamma(n/2)}  z^{n/2 - 1} \exp(-z \left( \frac{w^2}{2(n-1)} + \frac{1}{2}\right)) dz \\
+    & = \frac{2^{-n/2} \Gamma(n/2)}{\sqrt{\pi(n-1)} \Gamma((n-1)/2)} \left( \frac{w^2}{2(n-1)} + \frac{1}{2}\right)^{-n/2} \\
+    & = \frac{2^{-n/2} \Gamma(n/2)}{\sqrt{\pi(n-1)} \Gamma((n-1)/2)} \left( \frac{w^2}{n-1} + 1\right)^{-n/2} \left(\frac{1}{2} \right)^{-n/2} \\
+    & = \frac{\Gamma(n/2)}{\sqrt{\pi(n-1)} \Gamma((n-1)/2)} \left( \frac{w^2}{n-1} + 1\right)^{-n/2} 
+\end{align*}
+and this is the density of a $t_{n-1}$ distributed random variable, as desired.
+
+\end{tcolorbox}
+
+    \end{enumerate}
+    \item[]*This is why, when you fit a linear regression model in \texttt{R}, you get a t-statistic instead of a z-statistic! When we don't assume the variance of our observations is known and instead \textit{estimate} it using the sample variance (more realistic), our test statistic follows a $t$-distribution rather than a normal distribution, in finite samples.
+\end{enumerate}
+
+
+
+
+
+
+\section*{Bayesian Statistics}
+
+\begin{enumerate}
+\item Suppose we have a random sample $Y_1, \dots, Y_n \overset{iid}{\sim} Exponential(\lambda)$ where our prior distribution for $\lambda$ is Gamma($\alpha,\beta$). Find the posterior distribution for $\lambda$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We can write,
+$$
+\begin{aligned}
+f(\lambda \mid y_1, \dots, y_n) &\propto f(y_1, \dots, y_n \mid \lambda) f(\lambda) \\
+& = \left[ \prod_{i=1}^n f(y_i \mid \lambda) \right] f(\lambda) \\
+&= \left[ \prod_{i=1}^n \lambda e^{-\lambda y_i} \right] \left[ \frac{\beta^\alpha}{\Gamma(\alpha)}\lambda^{\alpha-1}e^{-\lambda\beta}\right] \\
+&= \lambda^n e^{-\lambda\sum_{i=1}^n y_i} \frac{\beta^\alpha}{\Gamma(\alpha)}\lambda^{\alpha-1}e^{-\lambda\beta} \\
+&\propto \lambda^{n+\alpha-1} e^{-\lambda\sum_{i=1}^n y_i -\lambda\beta}, \\
+& = \lambda^{n+\alpha-1} e^{-\lambda\left(\sum_{i=1}^n y_i +\beta\right)},
+\end{aligned}
+$$
+
+which we recognize as the kernel of a Gamma pdf with parameters $n + \alpha$, $\sum_{i=1}^n Y_i + \beta$. Thus, $$f(\lambda \mid \mathbf{y}) = \text{Gamma}\left(n + \alpha, \sum_{i=1}^n Y_i + \beta\right)$$
+\end{tcolorbox}
+
+    \item Suppose we have a random sample $X_1, \dots, X_n \overset{iid}{\sim} Normal(\mu, \sigma^2)$ with \textit{known} mean $\mu$, and an $\text{Inverse-Gamma}(\alpha, \beta)$ prior on $\sigma^2$. The pdf of a random variable $W \sim \text{Inverse-Gamma}(\alpha, \beta)$ is given by
+    $$
+    \pi(w \mid \alpha, \beta) = \frac{\beta^\alpha}{\Gamma(
+    \alpha)} \left( \frac{1}{w} \right)^{\alpha + 1} e^{-\beta / w}.
+    $$
+    Find the posterior distribution for $\sigma^2$. 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    For simplicity of notation, let $\sigma^2 = \theta$. Then we can write
+    \begin{align*}
+        \pi(\theta \mid x_1, \dots, x_n) & \propto \left( \prod_{i = 1}^n \pi(x_i \mid \theta) \right) \pi(\theta) \\
+        & = \left( \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\theta}} \exp(-\frac{1}{2\theta} (x_i - \mu)^2) \right) \frac{\beta^\alpha}{\Gamma(\alpha)} \left(\frac{1}{\theta}\right)^{\alpha + 1} \exp(-\frac{\beta}{\theta}) \\
+        & \propto (2\pi\theta)^{-n/2} (\theta)^{-\alpha - 1} \exp(-\frac{1}{2\theta}\sum_{i = 1}^n (x_i - \mu)^2 - \frac{\beta}{\theta}) \\
+        & \propto \theta^{-n/2- \alpha - 1} \exp(-\frac{1}{\theta} \left[ \frac{1}{2} \sum_{i = 1}^n (x_i - \mu)^2 + \beta \right]) \\
+        & = \left( \frac{1}{\theta} \right)^{n/2 + \alpha + 1} \exp(-\frac{1}{\theta} \left[ \frac{1}{2} \sum_{i = 1}^n (x_i - \mu)^2 + \beta \right])
+    \end{align*}
+    and we recognize the kernel of an Inverse-Gamma($n/2 + \alpha$, $\frac{1}{2} \sum_{i = 1}^n (x_i - \mu)^2 + \beta$) distribution, thus this is the posterior distribution of $\theta$.
+\end{tcolorbox}
+
+    \item The purpose of this problem is to demonstrate the idea of sequentially updating our beliefs using a Bayesian model. Prof. Kristin Heysse and Taylor often flip their favorite coins in their spare time (ha!), and decide to compete to see who can get the most ``heads" in 50 coin flips. Taylor gets 23 heads, and Kristin gets 38 heads, which causes Taylor to suspect that Kristin's coin isn't fair! (You will need to use \texttt{R} for this question. Just paste the few lines of code you need into your \LaTeX document for your problem set submission.)
+    \begin{enumerate}
+        \item Derive the posterior distribution for $\theta$, the probability of heads, using a $Beta(\alpha, \beta)$ (plugging in actual numbers for coin flips, etc., as you go).
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Let the coin flips be denoted $X_1, X_2, \dots, X_n$. Since coin flips are Bernoulli random variables, we know from Worked Example 1 in the Bayesian Statistics chapter of the course notes that the posterior for $\theta$ is given by
+    $$
+    \pi(\theta \mid \textbf{x}) \sim Beta(\alpha + \sum_{i = 1}^n x_i, \beta + n - \sum_{i = 1}^n x_i)
+    $$
+    which, in this case, is $Beta(\alpha + 38, \beta + 50 - 38)$.
+\end{tcolorbox}
+
+        \item Calculate the posterior probability that Kristin would have flipped \textit{at least} 38 out of 50 heads, given a prior belief that her coin was fair (i.e., 50\% chance of heads) \textit{and} that the variation in her coin flips was only 10\% (i.e., $Var(X) = 0.1$, where $X$ denotes a single coin flip). Assume a Beta prior distribution. 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    First we must calculate the prior parameters $\alpha$ and $\beta$. We know the mean and variance of random variable $X$ that follows a $Beta(\alpha, \beta)$ distribution are $E[X] = \frac{\alpha}{\alpha + \beta}$, and $Var[X] = \frac{\alpha \beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)}$. Then we can solve the following set of equations to get $\alpha$ and $\beta$:
+
+    \begin{align*}
+        0.5 & = \frac{\alpha}{\alpha + \beta}  \\
+        0.1 & = \frac{\alpha \beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)} 
+    \end{align*}
+
+    Solving this sytem of equations, we obtain $\alpha = \beta = 0.75$. Then our posterior distribution (plugging in our prior beliefs) is given by
+    $$
+    \pi(\theta \mid \textbf{x}) \sim Beta(38.75, 12.75).
+    $$
+    We calculate the probability that Kristin flipped \textit{at least} 38 heads using the following \texttt{R} code: 
+    
+    \texttt{> 1 - pbeta(38/50, 38.75, 12.75)}
+    
+    \texttt{[1] 0.4714706}
+
+    And so the posterior probability that Kristin flipped \textit{at least} 38 heads is 47\%.    
+\end{tcolorbox}
+
+        \item Calculate the posterior probability that Kristin would have flipped between 20 and 30 heads, given a prior belief that her coin has a 76\% chance of heads, and the variation in her coin flips was again $10$\%.* Again, assume a Beta prior distribution.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We again need to solve a system of equations to obtain $\alpha$ and $\beta$:
+
+\begin{align*}
+        .76 & = \frac{\alpha}{\alpha + \beta}  \\
+        .1 & = \frac{\alpha \beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)} 
+    \end{align*}
+    Solving this system of equations, we obtain $\alpha = 1957/3125 \approx 0.626$ and $\beta = 618/3125 \approx 0.198$. Then our posterior distribution is given by
+    $$
+    \pi(\theta \mid \textbf{x}) \sim Beta(38+ 1957/3125, 12 + 618/3125)
+    $$
+    We calculate the probability that Kristin flipped \textit{between} 20 and 30 heads using the following \texttt{R} code: 
+    
+    \texttt{> pbeta(30/50, 38+ 1957/3125, 12 + 618/3125) - pbeta(20/50, 38+ 1957/3125, 12 + 618/3125)}
+    
+    \texttt{[1] 0.007113252}
+
+    And so the posterior probability that Kristin flipped between 20 and 30 heads is 0.7\%. 
+\end{tcolorbox}
+        
+        \item Suppose Kristin (frustrated with Taylor's disbelief) flips her favorite coin 30 more times, and this time observes 18 heads. Update your posterior probability that Kristin would have originally flipped \textit{at least} 38 out of 50 heads, in light of this new information. (Hint: treat the posterior probability calculated in Part b as a new \textit{prior} distribution).
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Note that we still have Bernoulli observations and a Beta prior, but in this case, our prior is our \textit{previous posterior}. Let these new coin flips be denoted $Y_1, Y_2, \dots, Y_m$. Then our posterior for $\theta$ is given by
+
+    $$
+    \pi(\theta \mid \textbf{y}, \textbf{x}) \sim Beta\left(\alpha + \sum_{i = 1}^n x_i + \sum_{j = 1}^m y_i, \beta + n - \sum_{i = 1}^n x_i + m - \sum_{j = 1}^m y_i\right)
+    $$
+    Plugging in what we observe (and our prior believes as in part b), we have
+    $$
+     \pi(\theta \mid \textbf{y}, \textbf{x}) \sim Beta(56.75, 24.75)
+    $$
+    We calculate the probability that Kristin flipped \textit{at least} 38 heads using the following \texttt{R} code:
+
+    \texttt{> 1 - pbeta(38/50, 56.75, 24.75)}
+    
+    \texttt{[1] 0.1012613}
+
+    And so the posterior probability that Kristin flipped \textit{at least} 38 heads is 10\%. In light of this \textit{new} information, the original result is less likely! This should make intuitive sense, as the additional information was more consistent with the prior belief that the coin was fair.
+\end{tcolorbox}
+        
+        \item[] *Note: This is called an \textit{empirical} Bayesian approach, where the prior beliefs we specify are calculated from the data we observe. A fun fact: empirical Bayesian hierarchical models are mathematically equivalent to frequentist mixed effects models!)
+    \end{enumerate}
+    \item This problem will walk you through one way to construct a Frequentist confidence interval in a Bayesian framework. \vspace{0.3cm}
+    
+    Suppose we have data $Y_1, \dots, Y_n \sim f(\textbf{y} \mid \theta)$ for some probability density function $f$. Let $C(\textbf{y})$ denote a $1 - \alpha$ level confidence region for $\theta$, such that
+    $$
+    \Pr(\theta \in C(\textbf{y})) = \int I\{ \theta \in C\} f(\textbf{y} \mid \theta) d\textbf{y} \geq 1 - \alpha.
+    $$
+    Additionally, suppose we have a prior for $\theta$, $f(\theta)$. Define the prior-posterior ratio as
+    $$
+    R(\theta) = \frac{f(\theta)}{f(\theta \mid \textbf{y})}.
+    $$
+    Show that the confidence region $C_R(\textbf{y}) = \{ \theta \mid R(\theta) \leq 1 / \alpha \}$ is a $1 - \alpha$ level confidence region. (Hint: Markov's inequality)
+
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Note that the definition of a $1 - \alpha$ confidence region for $\theta$ can also be written as
+    $$
+    \Pr(\theta \notin C(\textbf{y}))  \leq \alpha
+    $$
+        where we're not worried about the strict inequality since the probability that $\theta$ falls at a specific point is zero. Then we can write,
+        \begin{align*}
+            \Pr(\theta \notin C_R(\textbf{y})) & = \Pr(R(\theta) \geq 1/\alpha) \\
+            & \leq \alpha E[R(\theta)] \quad\quad \text{(Markov's Inequality)}
+        \end{align*}
+        and so if we can show that $E[R(\theta)] = 1$, we will then have $\Pr(\theta \notin C_R(\textbf{y})) \leq \alpha$, as desired. We have
+        \begin{align*}
+            E[R(\theta)] & = \int R(\theta) f(\textbf{y} \mid \theta) d\textbf{y} \\
+            & = \int \frac{f(\theta)}{f(\theta \mid \textbf{y})} f(\textbf{y} \mid \theta) d\textbf{y} \\
+            & = \int \frac{f(\theta)f(\textbf{y})}{f(\textbf{y} \mid \theta) f(\theta)} f(\textbf{y} \mid \theta) d\textbf{y} \quad \quad \text{(Bayes' rule)} \\
+            & = \int f(\textbf{y}) d\textbf{y} \\
+            & = 1 
+        \end{align*}
+        and therefore, $C_R(\textbf{y})$ is a $1 - \alpha$ level confidence region for $\theta$, as desired.
+    \end{tcolorbox}
+\end{enumerate}
+
+
+\end{document}
