@@ -35,7 +35,56 @@
 
 \newpage
 
-\section*{Question 1: Asymptotics \& the CLT}
+\section*{Question 1: Hypothesis Testing}
+
+\noindent a) Suppose we are interested in testing the simple hypotheses $H_0: \theta = \theta_0$ vs. $H_1: \theta = \theta_1$. Which test statistic would you prefer? (Circle one)
+
+\begin{itemize}
+    \item Wald test statistic
+    \item Likelihood ratio test statistic
+    \item Score test statistic
+\end{itemize}
+
+\noindent Justify your answer.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\noindent b) Suppose we are interested in testing the hypotheses $H_0: \theta = \theta_0$ vs. $H_1: \theta \neq \theta_0$, and our estimator of $\theta$ is the \textit{maximum order statistic}. Which test statistic would you prefer? (Circle one)
+
+\begin{itemize}
+    \item Wald test statistic
+    \item Likelihood ratio test statistic
+    \item Score test statistic
+\end{itemize}
+
+\noindent Justify your answer.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) Suppose we observe $X_1, \dots, X_n \overset{iid}{\sim} Gamma(\alpha, \beta)$, where $\alpha$ is known. The MLE for $\beta$ is given by $\hat{\beta} = \alpha / \overline{X}$. On Quiz 3 we showed that
+$$
+\sqrt{n} (\hat{\beta} - \beta)  \overset{d}{\to} N\left(0, \frac{\beta^2}{\alpha}\right)
+$$
+You may use that $\hat{\beta} \overset{p}{\to} \beta$ without proof. Construct a Wald test statistic for the following hypothesis test:
+\begin{itemize}
+    \item $H_0: \beta = \alpha$
+    \item $H_1: \beta \neq \alpha$
+\end{itemize}
+(Note: your test statistic \textit{cannot} depend on any unknown parameters)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 6in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 2: Asymptotics \& the CLT}
 
 \noindent a) Suppose I observe iid observations $X_1, \dots, X_n$, where $E[X_i] = \mu$, where $\mu \neq 0$, and I want to show that 
 $$
@@ -92,55 +141,6 @@ Find the asymptotic distribution of $\hat{\theta}$, noting all theorems/methods 
 
 \end{tcolorbox}
 
-\newpage
-
-
-\section*{Question 2: Hypothesis Testing}
-
-\noindent a) Suppose we are interested in testing the simple hypotheses $H_0: \theta = \theta_0$ vs. $H_1: \theta = \theta_1$. Which test statistic would you prefer? (Circle one)
-
-\begin{itemize}
-    \item Wald test statistic
-    \item Likelihood ratio test statistic
-    \item Score test statistic
-\end{itemize}
-
-\noindent Justify your answer.
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
-
-\end{tcolorbox}
-
-\noindent b) Suppose we are interested in testing the hypotheses $H_0: \theta = \theta_0$ vs. $H_1: \theta \neq \theta_0$, and our estimator of $\theta$ is the \textit{maximum order statistic}. Which test statistic would you prefer? (Circle one)
-
-\begin{itemize}
-    \item Wald test statistic
-    \item Likelihood ratio test statistic
-    \item Score test statistic
-\end{itemize}
-
-\noindent Justify your answer.
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
-
-\end{tcolorbox}
-
-\newpage
-
-\noindent c) Suppose we observe $X_1, \dots, X_n \overset{iid}{\sim} Gamma(\alpha, \beta)$, where $\alpha$ is known. The MLE for $\beta$ is given by $\hat{\beta} = \alpha / \overline{X}$. On Quiz 3 we showed that
-$$
-\sqrt{n} (\hat{\beta} - \beta)  \overset{d}{\to} N\left(0, \frac{\beta^2}{\alpha}\right)
-$$
-You may use that $\hat{\beta} \overset{p}{\to} \beta$ without proof. Construct a Wald test statistic for the following hypothesis test:
-\begin{itemize}
-    \item $H_0: \beta = \alpha$
-    \item $H_1: \beta \neq \alpha$
-\end{itemize}
-(Note: your test statistic \textit{cannot} depend on any unknown parameters)
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 6in] 
-
-\end{tcolorbox}
 
 \newpage
 
