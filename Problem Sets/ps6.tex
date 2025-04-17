@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 6}}
+\author{Prof. Taylor Okonek}
+\date{Due: May 2, 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Ridge Regression}
+
+Recall all the way back from PS2 that we derived the MLE for $\hat{\beta}$ in a linear regression framework using matrix notation as
+$$
+\hat{\beta}_{MLE} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{Y}
+$$
+where $\textbf{Y}$ be a vector of dimension $n$, $\textbf{X}$ be a matrix of dimension $n \times p$, and our regression coefficients $\boldsymbol{\beta}$ are a vector of unknown parameters of dimension $p$. We had the set-up that $\textbf{Y} = \textbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$ with multivariate normally distributed errors, or equivalently,
+$$
+\textbf{Y} \mid \boldsymbol{\beta} \sim MVN(\textbf{X} \boldsymbol{\beta}, \sigma^2 \textbf{I}_n)
+$$
+where $\sigma^2 > 0$ is known, and the identity matrix $\textbf{I}_n$ is of dimension $n\times n$. \\
+
+\noindent \textit{Now}, suppose that we approach regression from a Bayesian framework. In particular, suppose we put a Multivariate normal prior on $\boldsymbol{\beta}$ such that $\boldsymbol{\beta} \sim MVN(0, \lambda \textbf{I}_p)$. Show that the \textit{posterior mean} for $\beta$ is the Ridge regression estimator,
+
+$$
+\hat{\beta}_R = \left(\textbf{X}^\top \textbf{X} + \frac{\sigma^2}{\lambda} \textbf{I}\right)^{-1} \textbf{X}^\top \textbf{Y}
+$$
+\vspace{0.5cm}
+
+\noindent \textbf{Hint:} The matrix ``version" of completing the square can be written as
+\begin{align*}
+    \textbf{Y} & =  \textbf{X}^\top \textbf{A} \textbf{X} + \textbf{B} \textbf{X} + \textbf{C} \\
+    & = (\textbf{X} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top)^\top \textbf{A}(\textbf{X} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top) + \textbf{C} - \frac{1}{4}\textbf{B}^\top \textbf{A}^{-1}\textbf{B}
+\end{align*}
+
+\noindent \textbf{Fun Fact:} If you instead set the prior on $\boldsymbol{\beta}$ to be such that $\boldsymbol{\beta} \sim Laplace(0, \lambda \textbf{I})$, you end up with the Lasso regression estimator! Wow! Connections to Stat 253!
+
+\section*{Jeffreys prior}
+
+Jeffreys prior is a less informative prior that has the form, for a single parameter $\theta$,
+    $$
+    \pi(\theta) \propto \sqrt{I(\theta)}
+    $$
+    where $I(\theta)$ denotes the information matrix. One of the nice properties of Jeffreys prior is that the posteriors derived using it are \textit{invariant} to reparameterizations. \\
+
+    \noindent Suppose we have $X_1, \dots, X_n \overset{iid}{\sim} Bernoulli(p)$. 
+    \begin{enumerate}
+        \item Derive Jeffreys prior $\pi(p)$ for this data. What common distribution does the prior follow?
+        \item Derive the posterior distribution for $p$ under Jeffreys prior.
+        \item Use the posterior distribution you derived to construct an \textit{exact}, 95\% confidence interval for a binomial proportion $p$.* 
+    \end{enumerate}
+
+\noindent *Note that this is sometimes called the \textit{Jeffreys interval} for a binomial proportion, which has some nice properties in terms of \textbf{coverage}. We'll cover this in class when we do simulation studies! 
+
+
+\section*{Decision Theory}
+
+\begin{enumerate}
+    \item Show that the posterior mean is the decision rule that minimizes risk with respect to MSE loss, $L(\hat{\theta}, \theta) = (\hat{\theta} - \theta)^2$.
+    \item Suppose we observe $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is known. 
+    \begin{enumerate}
+        \item Find the posterior distribution of $\mu \mid X_1, \dots, X_n$ where $\mu \sim N(\theta, \tau^2)$. (Note: You \textit{cannot} cite Wikipedia for this question. I need to see actual math!)
+        \item Determine what value for $\tau$ would give you a posterior mean equal to $\overline{X}$, and use this to come up with a heuristic* argument that the sample mean is admissible for $\mu$ given a specific prior.
+    \end{enumerate}
+    \item[] *You can show that the sample mean is admissible without a heuristic argument, but it is much more complex mathematically. Additionally, note that we only have a \textit{univariate} normal distribution here, not multivariate. As stated in the course notes, the sample mean is \textit{not} admissible for the mean of a multivariate normal distribution with mean of dimension 3 or more!
+\end{enumerate}
+
+
+\end{document}

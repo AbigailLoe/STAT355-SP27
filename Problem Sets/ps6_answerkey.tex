@@ -1,0 +1,263 @@
+
+
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 6 ANSWER KEY}}
+\author{Prof. Taylor Okonek}
+\date{Due: May 2, 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Ridge Regression}
+
+Recall all the way back from PS2 that we derived the MLE for $\hat{\beta}$ in a linear regression framework using matrix notation as
+$$
+\hat{\beta}_{MLE} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{Y}
+$$
+where $\textbf{Y}$ be a vector of dimension $n$, $\textbf{X}$ be a matrix of dimension $n \times p$, and our regression coefficients $\boldsymbol{\beta}$ are a vector of unknown parameters of dimension $p$. We had the set-up that $\textbf{Y} = \textbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$ with multivariate normally distributed errors, or equivalently,
+$$
+\textbf{Y} \mid \boldsymbol{\beta} \sim MVN(\textbf{X} \boldsymbol{\beta}, \sigma^2 \textbf{I}_n)
+$$
+where $\sigma^2 > 0$ is known, and the identity matrix $\textbf{I}_n$ is of dimension $n\times n$. \\
+
+\noindent \textit{Now}, suppose that we approach regression from a Bayesian framework. In particular, suppose we put a Multivariate normal prior on $\boldsymbol{\beta}$ such that $\boldsymbol{\beta} \sim MVN(0, \lambda \textbf{I}_p)$. Show that the \textit{posterior mean} for $\beta$ is the Ridge regression estimator,
+
+$$
+\hat{\beta}_R = \left(\textbf{X}^\top \textbf{X} + \frac{\sigma^2}{\lambda} \textbf{I}\right)^{-1} \textbf{X}^\top \textbf{Y}
+$$
+\vspace{0.5cm}
+
+\noindent \textbf{Hint:} The matrix ``version" of completing the square can be written as
+\begin{align*}
+    \textbf{Y} & =  \textbf{X}^\top \textbf{A} \textbf{X} + \textbf{B} \textbf{X} + \textbf{C} \\
+    & = (\textbf{X} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top)^\top \textbf{A}(\textbf{X} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top) + \textbf{C} - \frac{1}{4}\textbf{B}^\top \textbf{A}^{-1}\textbf{B}
+\end{align*}
+
+\noindent \textbf{Fun Fact:} If you instead set the prior on $\boldsymbol{\beta}$ to be such that $\boldsymbol{\beta} \sim Laplace(0, \lambda \textbf{I})$, you end up with the Lasso regression estimator! Wow! Connections to Stat 253!
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+We can write
+\begin{align*}
+    \pi(\boldsymbol{\beta} \mid \textbf{Y}) & \propto \pi(\textbf{Y} \mid \boldsymbol{\beta}) \pi(\boldsymbol{\beta}) \\
+    & = (2\pi)^{-n/2} |\sigma^2 \textbf{I}_n |^{-1/2} \exp(-\frac{1}{2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\sigma^2 \textbf{I}_n)^{-1}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
+    & \quad \times (2\pi)^{-p/2} | \lambda \textbf{I}_p|^{-1/2} \exp(-\frac{1}{2} \boldsymbol{\beta}^\top (\lambda \textbf{I}_p)^{-1} \boldsymbol{\beta}) \\
+    & \propto \exp(-\frac{1}{2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\sigma^2 \textbf{I}_n)^{-1}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \exp(-\frac{1}{2} \boldsymbol{\beta}^\top (\lambda \textbf{I}_p)^{-1} \boldsymbol{\beta}) \\
+    & =  \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta}) -\frac{1}{2\lambda} \boldsymbol{\beta}^\top \boldsymbol{\beta}) \\
+    & = \exp(-\frac{1}{2\sigma^2}(\textbf{Y}^\top \textbf{Y} - 2  \textbf{Y}^\top \textbf{X} \boldsymbol{\beta} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}) -\frac{1}{2\lambda} \boldsymbol{\beta}^\top \boldsymbol{\beta}) \\
+    & \propto \exp(\frac{1}{\sigma^2} \textbf{Y}^\top \textbf{X} \boldsymbol{\beta} - \frac{1}{2 \sigma^2} \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta} - \frac{1}{2\lambda} \boldsymbol{\beta}^\top \boldsymbol{\beta}) \\
+    & = \exp(\frac{1}{\sigma^2} \textbf{Y}^\top \textbf{X} \boldsymbol{\beta} - \frac{1}{2} \boldsymbol{\beta}^\top (\sigma^{-2} \textbf{X}^\top \textbf{X} + \lambda^{-1}\textbf{I}_n) \boldsymbol{\beta}) 
+\end{align*}
+Where now we'll complete the square. Using the hint, let $\textbf{A} = (-\frac{1}{2\sigma^{2}} \textbf{X}^\top \textbf{X} - \frac{1}{2\lambda}\textbf{I}_n)$, $\textbf{B} = \frac{1}{\sigma^2} \textbf{Y}^\top \textbf{X}$, and $\textbf{C} = 0$. First, notice that $\textbf{C} - \frac{1}{4}\textbf{B}^\top \textbf{A}^{-1}\textbf{B}$ does not depend on $\boldsymbol{\beta}$. Then we can write,
+\begin{align*}
+    \pi(\boldsymbol{\beta} \mid \textbf{Y}) & \propto \exp(\textbf{B} \boldsymbol{\beta}  - \boldsymbol{\beta}^\top \textbf{A} \boldsymbol{\beta}) \\
+    & = \exp((\boldsymbol{\beta} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top)^\top \textbf{A}(\boldsymbol{\beta} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top) + \textbf{C} - \frac{1}{4}\textbf{B}^\top \textbf{A}^{-1}\textbf{B}) \\
+    & \propto \exp((\boldsymbol{\beta} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top)^\top \textbf{A}(\boldsymbol{\beta} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top)) \\
+    & = \exp \bigg( (\boldsymbol{\beta} + \frac{1}{2}(-\frac{1}{2\sigma^{2}} \textbf{X}^\top \textbf{X} - \frac{1}{2\lambda}\textbf{I}_n)^{-1} (\frac{1}{\sigma^2} \textbf{Y}^\top \textbf{X})^\top)^\top \\
+    & \quad \quad (-\frac{1}{2\sigma^{2}} \textbf{X}^\top \textbf{X} - \frac{1}{2\lambda}\textbf{I}_n)(\boldsymbol{\beta} + \frac{1}{2}(-\frac{1}{2\sigma^{2}} \textbf{X}^\top \textbf{X} - \frac{1}{2\lambda}\textbf{I}_n)^{-1} (\frac{1}{\sigma^2} \textbf{Y}^\top \textbf{X})^\top) \bigg)
+\end{align*}
+where we recognize the kernel of a Normal distribution with variance 
+$$
+\Sigma = (-\frac{1}{2\sigma^{2}} \textbf{X}^\top \textbf{X} - \frac{1}{2\lambda}\textbf{I}_n)^{-1}
+$$ and mean 
+$$
+\boldsymbol{\mu} = -\frac{1}{2}(-\frac{1}{2\sigma^{2}} \textbf{X}^\top \textbf{X} - \frac{1}{2\lambda}\textbf{I}_n)^{-1} (\frac{1}{\sigma^2} \textbf{Y}^\top \textbf{X})^\top.
+$$
+Simplifying the mean, we can write
+\begin{align*}
+    -\frac{1}{2}(-\frac{1}{2\sigma^{2}} \textbf{X}^\top \textbf{X} - \frac{1}{2\lambda}\textbf{I}_n)^{-1} (\frac{1}{\sigma^2} \textbf{Y}^\top \textbf{X})^\top & = -\frac{1}{2\sigma^2} (-\frac{1}{2\sigma^{2}} \textbf{X}^\top \textbf{X} - \frac{1}{2\lambda}\textbf{I}_n)^{-1} \textbf{X}^\top \textbf{Y} \\
+    & = \frac{1}{\sigma^2} (\frac{1}{\sigma^2} \textbf{X}^\top \textbf{X} + \frac{1}{\lambda} \textbf{I}_n)^{-1} \textbf{X}^\top \textbf{Y} \\
+    & = ( \textbf{X}^\top \textbf{X} + \frac{\sigma^2}{\lambda} \textbf{I}_n)^{-1} \textbf{X}^\top \textbf{Y}
+\end{align*}
+as desired.
+\end{tcolorbox}
+
+\section*{Jeffreys prior}
+
+Jeffreys prior is a less informative prior that has the form, for a single parameter $\theta$,
+    $$
+    \pi(\theta) \propto \sqrt{I(\theta)}
+    $$
+    where $I(\theta)$ denotes the information matrix. One of the nice properties of Jeffreys prior is that the posteriors derived using it are \textit{invariant} to reparameterizations. \\
+
+    \noindent Suppose we have $X_1, \dots, X_n \overset{iid}{\sim} Bernoulli(p)$. 
+    \begin{enumerate}
+        \item Derive Jeffreys prior $\pi(p)$ for this data. What common distribution does the prior follow?
+
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+To derive Jeffreys prior, we need to calculate the information. We have
+\begin{align*}
+    L(p) & = \prod_{i = 1}^n p^{x_i} (1-p)^{1 - x_i} \\
+    & = p^{\sum_{i = 1}^n x_i} (1-p)^{n - \sum_{i =1}^n x_i} \\
+    \log L(p) & = \sum_{i = 1}^n x_i \log(p) + (n - \sum_{i = 1}^n x_i) \log(1-p) \\
+    \frac{\partial}{\partial p} \log L(p) & = \frac{\sum_{i = 1}^n x_i}{p} - \frac{n - \sum_{i = 1}^n x_i}{1-p} \\
+    \frac{\partial^2}{\partial p^2} \log L(p) & = - \frac{\sum_{i = 1}^n x_i}{p^2} - \frac{n - \sum_{i = 1}^n x_i}{(1-p)^2} \\
+    I(p) = -E \left[ \frac{\partial^2}{\partial p^2} \log L(p) \right] &  = -E \left[ - \frac{\sum_{i = 1}^n x_i}{p^2}\right] - E \left[ - \frac{n - \sum_{i = 1}^n x_i}{(1-p)^2} \right] \\
+    & = \frac{\sum_{i = 1}^n E[x_i]}{p^2} + \frac{n - \sum_{i = 1}^n E[x_i]}{(1-p)^2} \\
+    & = \frac{np}{p^2} + \frac{n -np}{(1-p)^2} \\
+    & = \frac{n}{p} + \frac{n}{1-p} \\
+    & = n\left( \frac{1}{p} + \frac{1}{1-p} \right) \\
+    & = n\left( \frac{1-p + p}{p(1-p)} \right) \\
+    & = n p^{-1}(1-p)^{-1}
+\end{align*}
+And so Jeffreys prior is given by
+\begin{align*}
+    \pi(p) & \propto \sqrt{I(p)} \\
+    & = \sqrt{n} p^{-1/2}(1-p)^{-1/2} \\
+    & \propto p^{-1/2}(1-p)^{-1/2}
+\end{align*}
+where we recognize the kernel of a $Beta(1/2,1/2)$ distribution, and therefore $p \sim Beta(1/2,1/2)$.
+\end{tcolorbox}
+        
+        \item Derive the posterior distribution for $p$ under Jeffreys prior.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+From Worked Example 1 in the Bayesian chapter of the course notes, we have that
+$$
+p \mid \textbf{X} \sim Beta\left(\sum_{i = 1}^n X_i + \frac{1}{2}, n - \sum_{i = 1}^n X_i + \frac{1}{2}\right).
+$$
+\end{tcolorbox}
+        
+        \item Use the posterior distribution you derived to construct an \textit{exact}, 95\% confidence interval for a binomial proportion $p$.* 
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+
+Let $\Phi_{\alpha; a, b}$ denote the $\alpha$th quantile of a Beta distribution, with parameters $a$ and $b$. Then we can write
+\begin{align*}
+    \Pr(\Phi_{\frac{\alpha}{2}; \sum_{i = 1}^n X_i + \frac{1}{2}, n - \sum_{i = 1}^n X_i + \frac{1}{2}} \leq p \leq \Phi_{1 - \frac{\alpha}{2}; \sum_{i = 1}^n X_i + \frac{1}{2}, n - \sum_{i = 1}^n X_i + \frac{1}{2}}) = 0.95
+\end{align*}
+and so our confidence interval is given by
+$$
+\left( \Phi_{\frac{\alpha}{2}; \sum_{i = 1}^n X_i + \frac{1}{2}, n - \sum_{i = 1}^n X_i + \frac{1}{2}}, \Phi_{1 - \frac{\alpha}{2}; \sum_{i = 1}^n X_i + \frac{1}{2}, n - \sum_{i = 1}^n X_i + \frac{1}{2}}\right).
+$$
+
+\end{tcolorbox}
+
+    \end{enumerate}
+
+
+
+\section*{Decision Theory}
+
+\begin{enumerate}
+    \item Show that the posterior mean is the decision rule that minimizes risk with respect to MSE loss, $L(\hat{\theta}, \theta) = (\hat{\theta} - \theta)^2$.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+		We can write
+		\begin{align*}    
+			R(\theta_0, \theta) & = E[L(\theta_0, \theta) \mid \textbf{Y}] \\    
+			& = \int L(\theta_0, \theta) \pi(\theta \mid \textbf{y}) d\textbf{y} \\    
+			& = \int (\theta_0 - \theta)^2 \pi(\theta \mid \textbf{y}) d\textbf{y} \\    
+			& = \int (\theta_0^2 - 2 \theta_0 \theta + \theta^2) \pi(\theta \mid \textbf{y}) d\textbf{y} \\
+			& = \theta_0^2 \int \pi(\theta \mid \textbf{y}) d\textbf{y} - 2 \theta_0 \int \theta \pi(\theta \mid \textbf{y}) d\textbf{y} + \int \theta^2 \pi(\theta \mid \textbf{y}) d\textbf{y} 
+		\end{align*}
+		and taking the derivative and setting it equal to zero, we obtain
+		\begin{align*}
+			0 & \equiv \frac{\partial}{\partial \theta_0} 	R(\theta_0, \theta) \\
+			& = \frac{\partial}{\partial \theta_0} \left( \theta_0^2 \int \pi(\theta \mid \textbf{y}) d\textbf{y} - 2 \theta_0 \int \theta \pi(\theta \mid \textbf{y}) d\textbf{y} + \int \theta^2 \pi(\theta \mid \textbf{y}) d\textbf{y}  \right) \\
+			& = 2\theta_0  \int  \pi(\theta \mid \textbf{y}) d\textbf{y} - 2  \int \theta \pi(\theta \mid \textbf{y}) d\textbf{y} \\
+			& = \theta_0  -   \int \theta \pi(\theta \mid \textbf{y}) d\textbf{y} \\
+			\theta_0 & =  \int \theta \pi(\theta \mid \textbf{y}) d\textbf{y}
+		\end{align*}
+		and so $\hat{\theta}$ is equal to the posterior mean, as desired.
+		
+	\end{tcolorbox}
+	
+
+\item Suppose we observe $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is known. 
+    \begin{enumerate}
+        \item Find the posterior distribution of $\mu \mid X_1, \dots, X_n$ where $\mu \sim N(\theta, \tau^2)$. (Note: You \textit{cannot} cite Wikipedia for this question. I need to see actual math!)
+
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    When we have normal observations with known variance, the conjugate prior for the mean will also follow a normal distribution. Let $\pi(\mu) \sim N(\theta, \tau^2)$. Then we can write,
+    \begin{align*}
+        \pi(\mu \mid x_1, \dots, x_n) & \propto \left( \prod_{i = 1}^n f(x_i \mid \mu) \right) \pi(\mu) \\
+        & = \left( \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu)^2)\right) \frac{1}{\sqrt{2\pi\tau^2}} \exp(-\frac{1}{2\tau^2} (\mu - \theta)^2) \\
+        & \propto \exp(-\frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu)^2 - \frac{1}{2\tau^2}(\mu - \theta)^2) \\
+        & = \exp(-\frac{\sum_{i = 1}^n (x_i^2 - 2 \mu x_i + \mu^2)}{2\sigma^2} - \frac{\mu^2 - 2 \mu \theta + \theta^2}{2\tau^2}) \\
+        & \propto \exp(-\frac{ - 2 \mu \sum_{i = 1}^n x_i + n\mu^2}{2\sigma^2} - \frac{\mu^2 - 2 \mu \theta}{2\tau^2}) \\
+        & = \exp(\frac{\sum_{i = 1}^n x_i}{\sigma^2} \mu - \frac{n}{2\sigma^2} \mu^2 - \frac{1}{2\tau^2} \mu^2 + \frac{\theta}{\tau^2}\mu) \\
+        & = \exp(\left( -\frac{n}{2\sigma^2} - \frac{1}{2\tau^2}\right) \mu^2 + \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2}\right)\mu) 
+    \end{align*}
+
+    and now we must complete the square. Recall that
+    $$
+    ax^2 + bx + c = a(x + d)^2 + e
+    $$
+    where $d = b/(2a)$ and $e = c - b^2/(4a)$. 
+
+    Let $a = -\frac{n}{2\sigma^2} - \frac{1}{2\tau^2}$, $b = \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2}$, and $c = 0$. Then we have
+   \begin{align*}
+       d & = \frac{b}{2a} \\
+       & = \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2} \right) \left( -\frac{n}{\sigma^2} - \frac{1}{\tau^2}\right)^{-1}
+   \end{align*}
+   and
+   \begin{align*}
+       e & = - \frac{b^2}{4a} \\
+       & = \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2} \right)^2 \left( -\frac{2n}{\sigma^2} - \frac{2}{\tau^2}\right)
+   \end{align*}
+   Importantly, note that $e$ does not depend on $\mu$ at all (we will be able to ``remove this" using proportionality!) Returning to what we had previously we can write,
+   \begin{align*}
+       \pi(\mu \mid x_1, \dots, x_n) & \propto \exp(\left( -\frac{n}{2\sigma^2} - \frac{1}{2\tau^2}\right) \mu^2 + \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2}\right)\mu)  \\
+       & = \text{exp} \bigg( \left( -\frac{n}{2\sigma^2} - \frac{1}{2\tau^2} \right) \left( \mu + \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2} \right) \left( -\frac{n}{\sigma^2} - \frac{1}{\tau^2}\right)^{-1}\right)^2  \\
+       & \quad \quad + \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2}  + \frac{\theta}{\tau^2} \right)^2 \left( -\frac{2n}{\sigma^2} - \frac{2}{\tau^2}\right) \bigg) \\
+       & \propto \exp( \left( -\frac{n}{2\sigma^2} - \frac{1}{2\tau^2} \right) \left( \mu - \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2} \right) \left( \frac{n}{\sigma^2} + \frac{1}{\tau^2}\right)^{-1}\right)^2) \\
+       & = \exp( \left( -\frac{1}{2}\left[ \frac{n}{\sigma^2} + \frac{1}{\tau^2} \right]\right) \left( \mu - \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2} \right) \left( \frac{n}{\sigma^2} + \frac{1}{\tau^2}\right)^{-1}\right)^2)
+   \end{align*}
+    and finally, we recognize the kernel of a Normal distribution with mean and variance given as follows:
+    $$
+    \mu \mid x_1, \dots, x_n \sim N\left( \left( \frac{\sum_{i = 1}^n x_i}{\sigma^2} + \frac{\theta}{\tau^2} \right) \left( \frac{n}{\sigma^2} + \frac{1}{\tau^2}\right)^{-1} , \left( \frac{n}{\sigma^2} + \frac{1}{\tau^2} \right)^{-1}\right)
+    $$
+
+\end{tcolorbox}
+        
+        \item Determine what value for $\tau$ would give you a posterior mean equal to $\overline{X}$, and use this to come up with a heuristic* argument that the sample mean is admissible for $\mu$ given a specific prior.
+
+\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We know that the posterior mean is the Bayes estimate under MSE loss. Further, we know this is a unique Bayes rule because MSE loss is used, and therefore, the posterior mean is an admissible estimator for $\mu$. The posterior mean is given by
+    $$
+    \left( \frac{n\overline{X}}{\sigma^2} + \frac{\theta}{\tau^2} \right) \left( \frac{n}{\sigma^2} + \frac{1}{\tau^2}\right)^{-1}
+    $$
+    which is a function of $\overline{X}$. Note than when $\tau^2 = \infty$, the posterior mean simplifies to
+    \begin{align*}
+        \left( \frac{n\overline{X}}{\sigma^2} + \frac{\theta}{\tau^2} \right) \left( \frac{n}{\sigma^2} + \frac{1}{\tau^2}\right)^{-1} & = \left( \frac{n\overline{X}}{\sigma^2} \right) \left( \frac{n}{\sigma^2} \right)^{-1} \\
+        & = \overline{X}
+    \end{align*}
+    since $\theta/\tau^2 = 0$ and $1/\tau^2 = 0$. Then this implies that if the prior distribution for $\mu$ is \textit{improper}, and given by $\mu \sim N(\theta, \infty)$, $\overline{X}$ will be an admissible estimator. This is the limit of the Bayes estimate, taking the prior variance to infinity! 
+\end{tcolorbox}
+        
+        \item[] *You can show that the sample mean is admissible without a heuristic argument, but it is much more complex mathematically. Additionally, note that we only have a \textit{univariate} normal distribution here, not multivariate. As stated in the course notes, the sample mean is \textit{not} admissible for the mean a of multivariate normal distribution with mean of dimension 3 or more!
+    \end{enumerate}
+    
+
+
+
+    
+\end{enumerate}
+
+
+
+\end{document}
+
+
+
+
+
