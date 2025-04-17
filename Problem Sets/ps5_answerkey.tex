@@ -130,13 +130,13 @@ and by the same arguments as in part $a$, $\lambda_{S} \overset{d}{\to} \chi^2_1
         $$
         \sqrt{n}(\log(\overline{X}) - \log(\theta)) \overset{d}{\to} N(0, \sigma^2 / \theta^2)
         $$
-        and then Slutsky's gives us that
+        and then Slutsky's gives us (noting that $\overline{X} \overset{p}{\to} \theta$)that
         $$
-        \left( \frac{\log(\overline{X}) - \log(\theta)}{\sigma / (\theta \sqrt{n})} \right) \overset{d}{\to} N(0,1).
+        \left( \frac{\log(\overline{X}) - \log(\theta)}{\sigma / (\overline{X} \sqrt{n})} \right) \overset{d}{\to} N(0,1).
         $$
         Then our Wald test statistic for Hypothesis (ii) is given by
         $$
-        \lambda_{W, ii} = \left( \frac{\log(\overline{X}) - 0}{\sigma /  \sqrt{n}} \right)^2.
+        \lambda_{W, ii} = \left( \frac{\log(\overline{X}) - 0}{\sigma /  \overline{X} \sqrt{n}} \right)^2.
         $$
         Finally, we can plug in numbers for this specific scenario to see that $\lambda_{W, i} \neq \lambda_{W, ii}$. We have
         \begin{align*}
@@ -146,9 +146,9 @@ and by the same arguments as in part $a$, $\lambda_{S} \overset{d}{\to} \chi^2_1
         \end{align*}
         and
         \begin{align*}
-            \lambda_{W,ii} & =  \left( \frac{\log(\overline{X}) - 0}{\sigma /  \sqrt{n}} \right)^2 \\
-            & = \left( \frac{\log(5.45)}{\sqrt{10} / \sqrt{5}} \right)^2 \\
-            & \approx 1.437556
+            \lambda_{W,ii} & =  \left( \frac{\log(\overline{X}) - 0}{\sigma / \overline{X} \sqrt{n}} \right)^2 \\
+            & = \left( \frac{\log(5.45)}{\sqrt{10} / (5.45 \sqrt{5})} \right)^2 \\
+            & \approx 42.699
         \end{align*}
         which are very different numbers! \textbf{Note:} $\lambda_{W,i}$ and $\lambda_{W,ii}$ will actually only be equal when $\overline{X} = 1$ (if our MLE is \textit{exactly} equal to our assumed value of our null hypothesis!).
     \end{tcolorbox}
