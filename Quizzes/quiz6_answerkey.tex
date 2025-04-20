@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, tikz}
+
+\onehalfspacing
+
+\usetikzlibrary{arrows}
+\usetikzlibrary{shapes}
+\newcommand{\mymk}[1]{%
+  \tikz[baseline=(char.base)]\node[anchor=south west, draw,rectangle, rounded corners, inner sep=2pt, minimum size=7mm,
+    text height=2mm](char){\ensuremath{#1}} ;}
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 6} \\
+\large Bayesian Statistics, Retakes for Hypothesis Testing}
+\author{Prof. Taylor Okonek}
+\date{April 25, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \textbf{\textcolor{blue}{ANSWER KEY}}
+
+\section*{Instructions}
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+
+\vspace{1cm}
+
+\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: Hypothesis Testing}
+
+\noindent a) The Wald test statistic, likelihood ratio test statistic, and score test statistic will result in the same hypothesis testing decision (reject null, fail to reject null), in \textit{finite} samples. (Circle one)
+
+\begin{itemize}
+    \item TRUE
+    \item \mymk{\text{FALSE}}
+\end{itemize}
+
+\noindent b) The Wald test statistic, likelihood ratio test statistic, and score test statistic will \textit{eventually} result in the same hypothesis testing decision (reject null, fail to reject null), as $n \to \infty$. (Circle one)
+
+\begin{itemize}
+    \item \mymk{\text{TRUE}}
+    \item FALSE
+\end{itemize}
+
+\newpage
+
+\noindent c) Suppose we observe $X_1, \dots, X_n \overset{iid}{\sim} Gamma(\alpha, \beta)$, where $\alpha$ is known. The MLE for $\beta$ is given by $\hat{\beta} = \alpha / \overline{X}$. On Quiz 3 we showed that
+$$
+\sqrt{n} (\hat{\beta} - \beta)  \overset{d}{\to} N\left(0, \frac{\beta^2}{\alpha}\right)
+$$
+Construct a \textbf{Likelihood ratio} test statistic for the following hypothesis test:
+\begin{itemize}
+    \item $H_0: \beta = \alpha$
+    \item $H_1: \beta \neq \alpha$
+\end{itemize}
+(Note: your test statistic \textit{cannot} depend on any unknown parameters)
+
+\begin{tcolorbox}[sharp corners, height = 6in] 
+We can write
+\begin{align*}
+    \lambda_{LRT} & = -2 \log(\frac{L(\alpha)}{L(\hat{\beta})}) \\
+    & = -2 \log(\frac{ \prod_{i = 1}^n \frac{\alpha^\alpha}{\Gamma(\alpha)}x_i^{\alpha - 1} e^{-\alpha x_i}}{\prod_{i = 1}^n  \frac{\hat{\beta}^\alpha}{\Gamma(\alpha)}x_i^{\alpha - 1} e^{-\hat{\beta} x_i}}) \\
+    & = -2 \log(\frac{\alpha^{n\alpha} \prod_{i = 1}^n e^{-\alpha x_i}}{\hat{\beta}^{n\alpha} \prod_{i = 1}^n e^{-\hat{\beta} x_i}}) \\
+    & = -2 \log(\left( \frac{\alpha}{\hat{\beta}}\right)^{n\alpha}) - 2 \sum_{i = 1}^n (-\alpha x_i) + 2 \sum_{i = 1}^n (-\hat{\beta} x_i) \\
+    & = -2 n\alpha \log(\overline{x}) - 2 \alpha \sum_{i = 1}^n x_i +\frac{2\alpha}{\overline{x}} \sum_{i = 1}^n x_i \\
+    & = -2 n\alpha \log(\overline{X}) - 2 \alpha n \overline{x} +\frac{2\alpha n}{\overline{x}} \overline{x} \\
+    & = -2 n\alpha \log(\overline{X}) - 2 \alpha n \overline{x} + 2 \alpha n \\
+    & = -2 n \alpha \left( \log(\overline{x}) + \overline{x} - 1\right)
+\end{align*}
+Note: As long as you knew the form of the test statistic, and which values ($\alpha$ and $\hat{\beta}$) to plug in for $\beta$, you're good. No need to simplify this much.
+\end{tcolorbox}
+
+
+\section*{Question 2: Bayesian Statistics}
+
+\noindent a) Explain the difference in interpretation between Bayesian credible intervals and Frequentist confidence intervals.
+
+\begin{tcolorbox}[sharp corners, height = 3in] 
+Frequentist confidence intervals rely on the concept of repeated sampling, and a single confidence interval cannot be directly interpreted with probability statements. A (100 - $\alpha$)\% confidence interval means that, under repeated sampling, (100 - $\alpha$)\% \textit{of the confidence intervals} created will contain the true parameter value. A Bayesian credible interval is instead interpreted as ``The probability the parameter lies within these bounds is (100 - $\alpha$)\%." The reason for this is that we assume a distribution for the unknown parameter, rather than treating it as fixed. 
+\end{tcolorbox}
+
+\noindent b) State (in math) Bayes' theorem.
+
+\begin{tcolorbox}[sharp corners,  height = 2in] 
+$$
+\pi(A \mid B) = \frac{\pi(B \mid A) \pi(A)}{\pi(B)}
+$$
+\end{tcolorbox}
+
+\noindent b) State (in words) Bayes' theorem.
+
+\begin{tcolorbox}[sharp corners, height = 2in] 
+A fully correct answer is given by:
+$$
+\text{Posterior}  = \frac{\text{Likelihood} \times \text{Prior}}{\text{Normalizing Constant}}
+$$
+I am also okay with the following (since practically this is what we use / care about):
+$$
+\text{Posterior} \propto \text{Likelihood} \times \text{Prior}
+$$
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) Suppose we observe iid observations $Y_1, \dots, Y_n \sim Gamma(\alpha, \beta)$ where $\alpha$ is known, and we assume a $Gamma(\lambda, \theta)$ prior on $\beta$. Find the posterior distribution for $\beta$.
+
+\begin{tcolorbox}[sharp corners,  height = 6in] 
+We can write
+\begin{align*}
+    f(\beta \mid y_1, \dots, y_n) & \propto \left( \prod_{i = 1}^n f(y_i \mid \beta) \right) f(\beta) \\
+    & = \left( \prod_{i = 1}^n \frac{\beta^\alpha}{\Gamma(\alpha)} y_i^{\alpha - 1} e^{-\beta y_i}\right) \frac{\theta^\lambda}{\Gamma(\lambda)} \beta^{\lambda - 1} e^{-\theta \beta} \\
+    & \propto \beta^{n\alpha} e^{-\beta \sum_{i = 1}^n y_i} \beta^{\lambda - 1} e^{-\theta \beta} \\
+    & = \beta^{n\alpha + \lambda - 1} e^{-\beta(\sum_{i = 1}^n y_i + \theta)}
+\end{align*}
+where we recognize the kernel of a $Gamma(n\alpha + \lambda, \sum_{i = 1}^n y_i + \theta)$ distribution, and therefore this is the posterior distribution for $\beta$.
+\end{tcolorbox}
+
+
+\end{document}
