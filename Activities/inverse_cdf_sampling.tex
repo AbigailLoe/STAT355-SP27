@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, hyperref}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{Inverse CDF Sampling}}
+\author{Prof. Taylor Okonek}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\noindent \texttt{R} has convenient functions for obtaining random samples from a variety of distributions (\texttt{rnorm, runif, rgamma} \dots), but what if we want to generate random samples from a distribution that doesn't have a convenient, built-in function? \\
+
+\noindent It turns out that, if we know the \textit{inverse CDF} of the distribution we want to sample from, we're good to go! If we generate random samples from a $U_i \sim Uniform(0,1)$ distribution and transform them via $X_i = F^{-1}(U_i)$, then $X_i$ will be samples from a distribution with $F(x)$ as its CDF! \\
+
+\noindent First we'll prove it. Then we'll test it in \texttt{R}.
+
+\section*{Prove it!}
+
+ \noindent \textit{Claim:} If $U \sim Uniform(0,1)$, then $X = F^{-1}(U)$ has $F$ as its CDF. \\
+
+ \noindent \textbf{Step 1:} Show that if $U \sim Uniform(0,1)$, $\Pr(U \leq t) = t$.
+
+ \begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox} 
+
+\noindent \textbf{Step 2:} Show that $\Pr(X \leq x) = F(x)$, by going through $F^{-1}(U)$.
+
+ \begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\section*{Test it!}
+
+\begin{enumerate}
+    \item Use the inverse CDF method to obtain $i = 1, \dots, 1000$ samples from $X_i \sim Exponential(5)$, in \texttt{R}. Compare the resulting samples to those from \texttt{rexp(1000, 5)} (these should be the same!).
+    \item Use the inverse CDF method to obtain $i = 1, \dots, 1000$ samples from $X_i \sim Weibull(\lambda = 1, k = 0.5)$, where
+    $$
+    f(x \mid k, \lambda) = \frac{k}{\lambda} \left( \frac{x}{\lambda} \right)^{k-1} e^{-(x/\lambda)^k}.
+    $$
+    Compare the resulting samples to those from \texttt{rweibull(1000, shape = 0.5, scale = 1)} (these should be the same!).
+\end{enumerate}
+
+\section*{Bonus stuff!}
+
+\textit{Another} benefit of Inverse CDF sampling is that it allows us to sample from a \textit{truncated} distribution in a \textbf{computationally efficient} way. Suppose, for example, I want to generate random samples from a \textit{truncated Weibull} distribution. Weibull random variables have a support from $[0, \infty)$, but suppose I want to use this distribution to model random variables that I know only vary from $[10, \infty)$. To get a better understanding of what the distribution of my variables might look like, I could do one of the following:
+
+\begin{itemize}
+    \item Randomly sample $1000$ times from a Weibull distribution with specified parameters, and \textbf{get rid of} all samples that are $< 10$. This is referred to as a \textit{rejection sampler}.
+    \item Random sample $1000$ times from a $Uniform(F(10),1)$, where $F(10)$ is the CDF of my Weibull distribution evaluated at 10, and use the inverse CDF method to transform these back to samples from a truncated Weibull!
+\end{itemize}
+
+\noindent The computational benefit of the \textit{second} approach is that I actually get to \textit{keep} all of the samples I generated! I don't need to throw anything away (i.e. ``reject" it), and so it takes less computational power to get the same number of samples. \\
+
+\noindent Try it out on your own! Pick a value for $k$ and $\lambda$, and then test both the inverse CDF approach and the rejection sampling approach. Confirm that they produce roughly the same distribution of generated samples. \textbf{Bonus bonus:} Compare \textit{how long} it takes to get the same number of samples from the rejection sampling approach!
+
+
+\end{document}

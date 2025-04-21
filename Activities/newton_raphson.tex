@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, hyperref}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{Newton-Raphson}}
+\author{Prof. Taylor Okonek}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\noindent From the course notes: Newton-Raphson is a root-finding algorithm, and hence useful when trying to maximize a function (or a likelihood!). Suppose we want to find a root (i.e., the value of $x$ such that $f(x) = 0$) of the function $f$ with derivative denoted $f'$. Newton-Raphson takes the following steps:
+
+\begin{enumerate}
+    \item Start with an initial guess $x_0$
+    \item Update your guess according to $x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}$
+    \item Repeat step 2 according to $x_n = x_{n-1} - \frac{f(x_{n-1})}{f'(x_{n-1})}$ until your guesses have ``converged" (i.e. are very very similar)
+\end{enumerate}
+
+\noindent This activity will provide you with ``pseudo-code" to run the Newton-Raphson algorithm in \texttt{R}. For each activity, we'll use the \texttt{iris} dataset in \texttt{R} to test things out.
+
+\section*{Exponential distribution}
+
+Recall that the pdf of an exponentially distributed random variable $X$ is given by
+$$
+f(x \mid \beta) = \beta e^{-\beta x}, \quad x \geq 0, \beta > 0.
+$$
+We've previously shown that the MLE for $\beta$ is given by $1/\overline{X}$ for iid samples $X_1, \dots, X_n$ from this distribution. We'll now confirm that Newton-Raphson gives the same resulting MLE as the analytical solution! \\
+
+\noindent For our samples $X_1, \dots, X_n$, use the \texttt{Sepal.Length} column in the \texttt{iris} dataset. 
+
+\noindent (i.e. \texttt{x <- iris\$Sepal.Length}) \\
+\newpage
+\noindent Steps:
+
+\begin{enumerate}
+    \item Set an initial guess for $\beta$ (\textbf{Note}: The algorithm may not converge if you pick a ``bad" initial guess, so you may have to try a few out)
+    \item[] \texttt{beta0 <- \_\_\_}
+    \item Create a function that evaluates the score for given values of $X_1, \dots, X_n$ and $\beta$
+    \item[] \texttt{score <- function(x, beta) \{}
+    \item[] \texttt{\quad \# fill in}
+    \item[] \}   
+    \item Create a function that evaluates the derivative of the score for given values of $X_1, \dots, X_n$ and $\beta$
+    \item[] \texttt{score\_prime <- function(x, beta) \{}
+    \item[] \texttt{\quad \# fill in}
+    \item[] \}
+    \item Write a function to update your guesses
+    \item[] \texttt{update\_guess <- function(x, old\_guess) \{}
+    \item[] \texttt{\quad \# fill in}
+    \item[] \}
+    \item Run a ``for" loop to update your guesses many times
+    \item[] \texttt{current\_guess <- beta0}
+    \item[] \texttt{for (i in 1:100) \{}
+    \item[] \quad \texttt{current\_guess <- update\_guess(x, current\_guess)}
+    \item[] \}
+\end{enumerate}
+
+\noindent Check: Is the estimate from Newton-Raphson (\texttt{current\_guess}) the same as $1/\overline{X}$?
+
+
+
+\end{document}
