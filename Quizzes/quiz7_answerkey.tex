@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox, tikz}
+
+\onehalfspacing
+
+\usetikzlibrary{arrows}
+\usetikzlibrary{shapes}
+\newcommand{\mymk}[1]{%
+  \tikz[baseline=(char.base)]\node[anchor=south west, draw,rectangle, rounded corners, inner sep=2pt, minimum size=7mm,
+    text height=2mm](char){\ensuremath{#1}} ;}
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 7} \\
+\large Bayesian Statistics, Retakes for Hypothesis Testing}
+\author{Prof. Taylor Okonek}
+\date{May 2, 2025}
+
+\begin{document}
+
+\maketitle
+
+\noindent \textbf{Name:} \textbf{\textcolor{blue}{ANSWER KEY}}
+
+\section*{Instructions}
+
+\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+
+\vspace{1cm}
+
+\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: Bayesian Statistics}
+
+\noindent a) Posterior means can often be written as a weighted average of which of the following two quantities? Circle the two quantities.
+
+\begin{itemize}
+    \item Maximum order statistics
+    \item Method of moments estimators
+    \item \mymk{\text{Maximum likelihood estimators}}
+    \item Sample averages
+    \item \mymk{\text{Prior means}}
+    \item Prior variances
+\end{itemize}
+
+\noindent b) Describe \textit{subjectivity} in the context of Bayesian and Frequentist inference (two-sentence maximum).
+
+\begin{tcolorbox}[sharp corners, height = 3in] 
+Bayesian inference is often considered more subjective than Frequentist inference, as it requires the incorporation of prior knowledge into a statistical model. However, both Bayesian \textit{and} Frequentist inference are typically accepted as subjective these days, as modeling decisions, choice of significance thresholds, etc. are all subjective, and inherent to both frameworks.
+\end{tcolorbox}
+
+\newpage
+
+\noindent c) Suppose we observe $X_1, \dots, X_n \overset{iid}{\sim} Poisson(\lambda)$. We place a $Gamma(k, \theta)$ prior on $\lambda$, where the Gamma distribution for a random variable $X$ is parameterized as
+$$
+f(x \mid k, \theta) = \frac {1}{\Gamma (k)\theta ^{k}} x^{k-1}e^{-x/\theta }
+$$
+\textbf{Note that this parameterization is \textit{different} than the one in the course notes.} Find the posterior distribution for $\lambda$, using this alternative parameterization of the Gamma distribution.
+
+\begin{tcolorbox}[sharp corners, height = 7in] 
+We can write
+\begin{align*}
+    \pi(\lambda \mid \textbf{x}) & \propto \left( \prod_{i = 1}^n  \pi(x_i \mid \lambda) \right) \pi(\lambda) \\
+    & = \left( \prod_{i = 1}^n  \frac{\lambda^{x_i} e^{-\lambda}}{x_i!}\right) \frac{1}{\Gamma(k) \theta^k} \lambda^{k - 1} e^{-\lambda/\theta} \\
+    & \propto \lambda^{\sum_{i = 1}^n x_i} e^{-n \lambda} \lambda^{k-1} e^{-\lambda/\theta} \\
+    & = \lambda^{\sum_{i = 1}^n x_i + k - 1} e^{-\lambda(n + 1/\theta)}
+\end{align*}
+where we recognize the kernel of a Gamma distribution (parameterized as described in the problem set-up) with parameters $\sum_{i = 1}^n x_i + k$ and $1/(n + 1/\theta)$. Therefore, the posterior distribution of $\lambda$ is given by
+$$
+\pi(\lambda \mid \textbf{x}) \sim Gamma\left(\sum_{i = 1}^n x_i + k, \frac{1}{n + 1/\theta}\right)
+$$
+Alternatively, you could note that this is the kernel of a Gamma distribution (parameterized according to the distributions cheat sheet) with parameters $\sum_{i = 1}^n x_i + k$ and $n + 1/\theta$. This is also correct, but you should note (if you choose this one) that it is an alternative parameterization of the Gamma distribution than the one given in the problem set-up.
+
+\end{tcolorbox}
+
+
+
+
+\end{document}
