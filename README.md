@@ -2,28 +2,27 @@
 
 Course Materials for Statistical Theory!
 
-Below is a rough schedule for a M/W/F schedule (will be updated throughout Spring 2025). Emphasis on "rough" because I (Taylor) chalk-talk for this course so things are a bit more free-form.
+Below is the schedule for a M/W/F class (updated to align with Spring 2025). A detailed version of what I (Taylor) went through each day (and notes) is available [here](https://docs.google.com/document/d/1K4OXnuUypxeezyCJc6Dh-VlmiL9X8vHuHpGkWM993io/edit?usp=sharing).
 
 -   Link to [Course Notes](https://mac-stat.github.io/MathStat355Notes/)
 
 -   Link to [Course Website](https://taylorokonek.github.io/mathstat355_sp25/) for Spring 2025 (contains syllabus)
 
 | Week | Monday | Wednesday | Friday | Homework |
-|----|----|----|----|----|
+|---------------|---------------|---------------|---------------|---------------|
 | 1 (1/20 - 1/24) |  |  | Syllabus / Intro Day |  |
 | 2 | Prob Review | Prob Review | MLE |  |
-| 3 | MLE | MLE | MOM |  |
-| 4 | Quiz 1: Probability & MLE | Properties | Properties | PS1: Probability & MLE |
-| 5 | Properties: Card Activity | Properties: Card Activity | Properties |  |
-| 6 | Consistency | Quiz 2: MOM & some Properties, Probability & MLE Retakes | Capstone Days (no Class) | PS2: MOM & Properties of Estimators |
-| 7 | Asymptotics & CLT | Asymptotics & CLT | Quiz 3: Some Properties & Consistency, MOM and some Properties Retakes |  |
-| 8 | Asymptotics & CLT | Asymptotics & CLT | Influence Functions (?) | PS3: Consistency & some Asymptotics |
-| Spring Break |  |  |  |  |
-| 9 | Asymptotics & CLT | Asymptotics & CLT | Quiz 4: Asymptotics & CLT, Properties & Consistency Retakes |  |
-| 10 | Hypothesis Testing | Hypothesis Testing | Hypothesis Testing | PS4: More Asymptotics |
-| 11 | Bayesian Inference | Bayesian Inference | Quiz 5: Hypothesis Testing, Asymptotics & CLT Retakes |  |
-| 12 | Bayesian Inference | Decision Theory | Decision Theory | PS5: Hypothesis Testing & Bayesian Inference |
-| 13 | Quiz 6: Bayes, Hypothesis Testing Retakes | Simulation Studies | Simulation Studies |  |
-| 14 | Computation: Inverse CDF Sampling | Computation: Gibbs Sampling | Computation: Gibbs Sampling | PS6: Decision Theory & Computation |
-| 15 | Computation | Computation | Final Quiz: Bayes Retakes |  |
-| 16 (5/5 - 5/9) | Last Day of Class (Review for Final Exam) |  |  |  |
+| 3 | MLE | MLE | Out of town - class cancelled |  |
+| 4 | Quiz 1: Probability & MLE | MOM | Properties: Bias, Variance, MLE | PS1: Probability & MLE |
+| 5 | Properties: CR Lower Bound | Properties: Card Activity | Properties: Card Activity |  |
+| 6 | Properties: Sufficiency | Review Day | Capstone Days (no Class) | PS2: MLE, MOM & Properties of Estimators |
+| 7 | Quiz 2: MOM & Properties (Bias, Variance, MSE), Probability & MLE Retakes | Properties: Sufficiency | Consistency |  |
+| 8 | Asymptotics & CLT: Types of Convergence | Asymptotics & CLT: Asymptotic Normality & CLT Proof | Quiz 3: Sufficiency & Consistency, MOM & Properties Retakes | PS3: Sufficiency, Consistency |
+| 9 Spring Break |  |  |  |  |
+| 10 | Asymptotics & CLT: Slutsky, CMT, Delta-method | Asymptotics & CLT: Review Day & CIs (Exact and Asymptotic) | Asymptotics & CLT: Prove asymptotic normality/efficiency of MLEs |  |
+| 11 | Quiz 4: Asymptotics, Sufficiency & Consistency Retakes | Hypothesis Testing | Hypothesis Testing | PS4: Asymptotics |
+| 12 | Review Day | Bayesian Inference | Out of town - class cancelled |  |
+| 13 | Quiz 5: Hypothesis Testing, Asymptotics & CLT Retakes | Bayesian Inference / Work Day | Decision Theory | PS5: Hypothesis Testing & Bayesian Inference |
+| 14 | Decision Theory | Computation: Newton-Raphson and Inverse CDF Sampling | Quiz 6: Bayes, Hypothesis Testing Retakes |  |
+| 15 | Simulation Studies | Simulation Studies | Quiz 7: Bayes Retakes | PS6: Decision Theory |
+| 16 | Last Day of Class (Grad School quals, for fun) |  |  |  |
