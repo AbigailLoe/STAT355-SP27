@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{\vspace{-2cm}\textbf{MATH/STAT 355: Final Exam}}
+\author{Prof. Taylor Okonek}
+\date{May 9, 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Instructions}
+
+This exam has \textbf{four} questions, some with multiple parts. Write your name and which problem(s) you are completing on the separate answer sheets provided to you along with the exam. \\
+
+\noindent As you work through this exam, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+
+\newpage
+
+\section*{Question 1}
+Let $X_1, \dots, X_n \overset{iid}{\sim} Beta(\theta, 1)$. Throughout this question, you may take without proof that the expectation and variance of a Gamma($\alpha, \beta$)-distributed random variable are equal to $\alpha/\beta$, and $\alpha/\beta^2$, respectively.
+\begin{enumerate}
+    \item[(a)]  Find the maximum likelihood estimator of $1/\theta$. 
+    \item[] \textbf{Hint}: Rewrite the likelihood in terms of $\lambda$, and proceed from there.
+    \item[] \textbf{Hint}: $\Gamma(n) = (n-1)!$, and $\Gamma(1) = 1$
+    \item[(b)] You may take without proof that, if $X_i \sim Beta(\theta, 1)$,
+\begin{itemize}
+    \item $Y_i = -\log X_i \sim Exponential(\theta)$ 
+    \item $W = \sum_{i = 1}^n Y_i \sim Gamma(n, \theta)$
+\end{itemize}
+Show whether or not the MLE you calculated in part (a) is an unbiased estimator for $\lambda$. 
+\item[(c)] Show whether or not the MLE is a consistent estimator. % Consistency
+\item[(d)] Show whether or not the MLE achieves the Cram\'er-Rao lower bound. You do not need to re-do math from previous parts of this question, you may cite something you've already derived if it is relevant. %Properties
+\item[(e)]  Is $\hat{\lambda}_{MLE}$ the UMVUE for $\lambda$? Explain why or not, based on your answers to the previous parts of this problem.
+\end{enumerate}
+
+\newpage
+
+\section*{Question 2} %Hypothesis Testing
+
+\noindent Let $X_1, \dots, X_n$ be independent and identically distributed random variables from the probability density function
+$$
+f(x \mid \theta) = \frac{1}{\theta} e^{-x/\theta}, \quad x > 0, \theta > 0.
+$$
+
+\noindent Show that the uniformly most powerful test statistic for the following null and alternative hypothesis
+\begin{itemize}
+    \item $H_0: \theta = 2$ 
+    \item $H_1: \theta = 1$
+\end{itemize}
+is equal to $-2n\log(1/2) - \sum_{i = 1}^n x_i$
+
+
+\newpage
+
+\section*{Question 3} %Asymptotics
+Suppose we have random variables $X_1, \dots, X_n \overset{iid}{\sim}Exponential(\lambda)$. Instead of observing $X_1, \dots, X_n$, we instead observe indicator variables $Y_1, \dots, Y_n$, where
+
+$$
+Y_i = \begin{cases}
+  0 & \text{ if } X_i \leq c  \\
+  1 & \text{ if } X_i > c 
+\end{cases}
+$$
+where $c > 0$ is a known constant. You may take without proof that $E[X_i] = 1/\lambda$.
+
+\begin{enumerate}
+    \item [(a)] Let $W = \sum_{i = 1}^n Y_i$. What is the distribution of $W$, expressed in terms of $\lambda$?
+    \item[] \textbf{Hint:} You will need to use u-substitution to complete this question.
+    \item[(b)] Show that the MLE of $\lambda$ is given by $\hat{\lambda}_{MLE} = -\frac{1}{c}\log(\overline{Y})$
+    \item[(c)] Determine the asymptotic distribution of $\hat{\lambda}_{MLE}$. You may use without proof that the variance of a Bernoulli($p$)-distributed random variable is given by $p (1-p)$.
+    \item[(d)] Describe how you would construct a 95\% confidence interval for $\hat{\lambda}_{MLE}$ in no more than three sentences. State any theorems or properties you would need to construct such an interval.
+\end{enumerate}
+
+
+\newpage
+
+\section*{Question 4} %Bayesian-ish
+Suppose we have random variables $X_1, \dots, X_n \overset{iid}{\sim} Poisson(\lambda)$, and we place a Gamma$(\alpha, \beta)$ prior on $\lambda$. \\
+
+\begin{enumerate}
+    \item[(a)] Find the posterior distribution for $\lambda$ based on the random sample $X_1, \dots, X_n$.
+    \item[(b)] Show that the posterior mean of $\pi(\lambda \mid x_1, \dots, x_n)$ can be written as a weighted sum of the MLE for $\lambda$ and the prior mean. You may use without proof that if the expectation of a Gamma$(\alpha, \beta)$-distributed random variable is $\alpha/\beta$, and that the MLE for $\lambda$ is given by $\overline{X}$.
+\end{enumerate}
+
+
+\end{document}
+
