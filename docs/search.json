@@ -2,11 +2,11 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "CourseNotes",
+    "title": "MATH/STAT 355: Statistical Theory",
     "section": "",
-    "text": "Preface\nThis is a Quarto book.\nTo learn more about Quarto books visit https://quarto.org/docs/books.\n\n1 + 1\n\n[1] 2",
+    "text": "Welcome!\nThis is the course website for Statistical Theory (MATH/STAT 355) at Macalester College for the Spring 2026 semester.\nThe site was built by Kelsey Grinde. It draws heavily upon materials prepared by current and former Macalester colleagues Taylor Okonek, Brianna Heggeseth, and Vittorio Addona. This course does not have a designated textbook, but many of these materials are inspired by texts such as Statistical Inference (Casella and Berger, 2002), An Introduction to Mathematical Statistics and Its Applications (Larsen and Marx, 2018), Probability and Statistics (Degroot and Schervish, 2012), and course notes from the University of Washington courses STAT 512 and STAT 513 (Perlman, 2014).\n\n\n\n\n\n\nThis page will be under active construction throughout the Spring 2026 semester. If you encounter any typos or other issues, please email kgrinde@macalester.edu.\n\n\n\n \n\nThis work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.",
     "crumbs": [
-      "Preface"
+      "Welcome!"
     ]
   },
   {
