@@ -1,9 +1,29 @@
-# Preface {.unnumbered}
+---
+author: "Prof. Kelsey Grinde"
+affiliation: "Macalester College"
+date-modified: today
+---
 
-This is a Quarto book.
+# Welcome! {.unnumbered}
 
-To learn more about Quarto books visit <https://quarto.org/docs/books>.
+This is the course website for Statistical Theory (MATH/STAT 355) at 
+Macalester College for the Spring 2026 semester. 
 
-```{r}
-1 + 1
-```
+The site was built by [Kelsey Grinde](https://kegrinde.github.io).
+It draws heavily upon materials prepared by current and former Macalester colleagues [Taylor Okonek](https://taylorokonek.github.io/), [Brianna Heggeseth](https://bcheggeseth.github.io), and [Vittorio Addona](https://sites.google.com/macalester.edu/vittorioaddonahomepage/home). 
+This course does not have a designated textbook, but many of these materials are inspired by texts such as *Statistical Inference* (Casella and Berger, 2002), *An Introduction to Mathematical Statistics and Its Applications* (Larsen and Marx, 2018), *Probability and Statistics* (Degroot and Schervish, 2012), and course notes from the University of Washington courses *STAT 512* and *STAT 513* (Perlman, 2014).
+
+
+:::{.callout-caution appearance="simple"}
+This page will be under active construction throughout the Spring 2026 semester.
+If you encounter any typos or other issues, please email [kgrinde@macalester.edu](mailto:kgrinde@macalester.edu).
+:::
+
+
+<br>
+<br>
+
+![](images/cc_license_button.png)
+
+This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
