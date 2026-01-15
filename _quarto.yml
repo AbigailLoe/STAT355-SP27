@@ -3,9 +3,15 @@ project:
   output-dir: docs
 
 book:
-  title: "CourseNotes"
-  author: "Norah Jones"
-  date: "1/15/2026"
+  title: "MATH/STAT 355: Statistical Theory"
+  subtitle: "Spring 2026 Course Notes"
+  favicon: "images/favicon-32x32.png"
+  page-footer:
+    left: |
+      Copyright 2026 Kelsey Grinde, CC BY-NC-SA 4.0
+  sidebar: 
+    collapse-level: 1
+  page-navigation: true
   chapters:
     - index.qmd
     - intro.qmd
@@ -16,9 +22,7 @@ bibliography: references.bib
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
+    theme: yeti
   pdf:
     documentclass: scrreprt
 
