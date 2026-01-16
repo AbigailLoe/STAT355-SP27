@@ -1,0 +1,130 @@
+############################################
+################## Onboarding ##############
+############################################
+
+- Date: "01/23"
+  Topic: "Onboarding"
+  Before: ""
+  During: "Introductions"
+  After: "Start PS0"
+    
+- Date: "01/26"
+  Topic: "Onboarding"
+  Before: "CP0"
+  During: "Probability & Calculus Review"
+  After: "Continue PS0"
+  
+- Date: "01/28"
+  Topic: "Onboarding"
+  Before: ""
+  During: "Probability & Calculus Review (continued)"
+  After: "Finish PS0 (due 01/30)"
+          
+############################################
+################## MLE #####################
+############################################
+
+- Date: "01/30"
+  Topic: "Estimation"
+  Before: "CP1"
+  During: "MLE"
+  After: "Start PS1"
+  
+- Date: "02/02"
+  Topic: "Estimation"
+  Before: ""
+  During: "MLE (continued)"
+  After: "Continue PS1"
+  
+- Date: "02/04"
+  Topic: "Estimation"
+  Before: "CP2"
+  During: "MLE & OLS"
+  After: "Finish PS1 (due 02/06)"
+  
+- Date: "02/06"
+  Topic: "Estimation"
+  Before: "CP3"
+  During: "MLE via Numerical Optimization"
+  After: "Study for Quiz 1"  
+    
+
+############################################
+################## MOM #####################
+############################################
+
+- Date: "02/08"
+  Topic: "Estimation"
+  Before: "CP4"
+  During: "MOM"
+  After: "Start PS2<br>
+          Study for Quiz 1"  
+
+- Date: "02/10"
+  Topic: "Estimation"
+  Before: ""
+  During: "Proofs"
+  After: "Continue PS2<br>
+          Study for Quiz 1"  
+
+############################################
+################## Quiz ####################
+############################################
+
+- Date: "02/12"
+  Topic: "Estimation"
+  Before: "study!"
+  During: "[**Quiz 1**]{.mark} (MLE + OLS)"
+  After: "Continue PS2"  
+  
+############################################
+################## Outline #################
+############################################
+
+- Date: "02/16 to 03/06"
+  Topic: "Finite Sample Properties"
+  Before: ""
+  During: "[**Quiz 2**]{.mark}: 02/27 <br>
+          Capstone Days: 03/06"
+  After: ""
+
+- Date: "03/09 to 03/27"
+  Topic: "Asymptotic Properties"
+  Before: ""
+  During: "[**Quiz 3**]{.mark}: 03/13 <br>
+          Spring Break: 03/16 -- 03/20"
+  After: ""
+
+- Date: "03/30 to 04/15"
+  Topic: "Inference"
+  Before: ""
+  During: "[**Quiz 4**]{.mark}: 04/03"
+  After: ""
+  
+- Date: "04/17 to 05/04"
+  Topic: "Special Topics"
+  Before: ""
+  During: "[**Quiz 5**]{.mark}: 04/24 <br>
+          [**Quiz 6**]{.mark}: 05/04"
+  After: ""
+  
+- Date: "05/07 to 05/11"
+  Topic: "Finals"
+  Before: ""
+  During: "[**Final Exam**]{.mark}: 05/09 (Sat), 8--10am <br>"
+  After: ""
+
+######################################## 
+########## TEMPLATE ####################  
+######################################## 
+# - Date: "MM/DD"
+#   Topic: "Unit #: Topic"
+#   Before: "
+#     [Concept Video 1](link)
+#       ([script](link)) <br>
+#     [Concept Video 2](link)
+#       ([script](link)) <br>
+#     CP#"
+#   During: "[Topic](../activities/L##-topic.html)
+#               ([QMD](../template_qmds/##-topic-notes.qmd))"
+#   After: "Finish HW#"
