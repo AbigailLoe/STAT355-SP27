@@ -26,6 +26,12 @@ book:
     #- intro.qmd
     #- summary.qmd
     #- references.qmd
+  appendices: 
+    - text: "Algebra & Calc Review"
+      href: resources/calc_algebra_practice_problems.pdf
+    - text: "Distributions Cheat Sheet"
+      href: resources/distributions_cheat_sheet.pdf
+    
 
 bibliography: references.bib
 
