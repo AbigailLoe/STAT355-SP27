@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>References – MATH/STAT 355: Statistical Theory</title>
+<title>Schedule – MATH/STAT 355: Statistical Theory</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,26 +20,7 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -49,8 +30,10 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./summary.html" rel="prev">
+<link href="./syllabus.html" rel="prev">
 <link href="./images/favicon-32x32.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -89,7 +72,65 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-Date','listing-Topic','listing-Before','listing-During','listing-After',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-Date","listing-Topic","listing-Before","listing-During","listing-After"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -102,7 +143,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./syllabus.html">Logistics</a></li><li class="breadcrumb-item"><a href="./schedule.html">Schedule</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -135,24 +176,49 @@ div.csl-indent {
  <span class="menu-text">Welcome!</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Logistics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  <a href="./syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  <a href="./schedule.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Schedule</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">References</span></a>
-  </div>
-</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Onboarding</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Estimation</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Properties of Estimators</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Inference</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Special Topics</span></span>
+  </li>
     </ul>
     </div>
 </nav>
@@ -164,9 +230,9 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./syllabus.html">Logistics</a></li><li class="breadcrumb-item"><a href="./schedule.html">Schedule</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">References</h1>
+<h1 class="title">Schedule</h1>
 </div>
 
 
@@ -183,16 +249,379 @@ div.csl-indent {
 </header>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
-<div id="ref-knuth84" class="csl-entry" role="listitem">
-Knuth, Donald E. 1984. <span>“Literate Programming.”</span> <em>Comput.
-J.</em> 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97">https://doi.org/10.1093/comjnl/27.2.97</a>.
+<p>The schedule below provides an outline of our plans for the semester.</p>
+<!--
+**Before**: For many class periods, you will be asked to prepare for class by watching short lecture videos, reading the [MATH/STAT 355 Notes](https://mac-stat.github.io/MathStat355Notes/) or other provided materials, and then completing a corresponding "checkpoint" quiz on Moodle. 
+On days without a checkpoint, prepare for class by reviewing notes from the previous class(es).
+
+**During**: This pre-class preparation will allow us to spend our class time reviewing particularly difficult concepts and working through practice problems and other activities in small groups. 
+
+**After**: After class, you will  review your notes...
+-->
+<p>Deadlines are also posted on the <a href="https://calendar.google.com/calendar/embed?src=c_5ecbb6d8e4fd7b5f479ef44017dc4caf65271c011e1353eff980d0459fd081cf%40group.calendar.google.com&amp;ctz=America%2FChicago">MATH/STAT 355 Google Calendar</a>. If you notice any discrepancies between these two sources, please let me know!</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This schedule is subject to change. Any changes will be communicated to you as soon as possible in class and/or via Slack.</p>
 </div>
 </div>
 
 
 
-</main> <!-- /main -->
+
+<div class="quarto-listing quarto-listing-container-table" id="listing-listing">
+<div class="listing-actions-group">
+   <div class="input-group input-group-sm quarto-listing-sort">
+    <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
+    <select id="listing-listing-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-listing'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
+      <option value="" disabled="" selected="" hidden="">Order By</option>
+      <option value="index" data-direction="asc">Default</option>
+      <option value="listing-Date" data-direction="asc">
+        Date
+      </option>
+      <option value="listing-Topic" data-direction="asc">
+        Topic
+      </option>
+      <option value="listing-Before" data-direction="asc">
+        Before
+      </option>
+      <option value="listing-During" data-direction="asc">
+        During
+      </option>
+      <option value="listing-After" data-direction="asc">
+        After
+      </option>
+    </select>
+  </div>
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
+<table class="quarto-listing-table table table-striped">
+<thead>
+<tr>
+
+<th>
+<a class="sort" data-sort="listing-Date" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Date</a>
+</th>
+
+<th>
+<a class="sort" data-sort="listing-Topic" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Topic</a>
+</th>
+
+<th>
+<a class="sort" data-sort="listing-Before" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Before</a>
+</th>
+
+<th>
+<a class="sort" data-sort="listing-During" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">During</a>
+</th>
+
+<th>
+<a class="sort" data-sort="listing-After" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">After</a>
+</th>
+
+</tr>
+</thead>
+<tbody class="list">
+
+<tr data-index="0">
+<td>
+<span class="listing-Date">01/23</span>
+</td>
+<td>
+<span class="listing-Topic">Onboarding</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During">Introductions</span>
+</td>
+<td>
+<span class="listing-After">Start PS0</span>
+</td>
+
+</tr>
+
+<tr data-index="1">
+<td>
+<span class="listing-Date">01/26</span>
+</td>
+<td>
+<span class="listing-Topic">Onboarding</span>
+</td>
+<td>
+<span class="listing-Before">CP0</span>
+</td>
+<td>
+<span class="listing-During">Probability &amp; Calculus Review</span>
+</td>
+<td>
+<span class="listing-After">Continue PS0</span>
+</td>
+
+</tr>
+
+<tr data-index="2">
+<td>
+<span class="listing-Date">01/28</span>
+</td>
+<td>
+<span class="listing-Topic">Onboarding</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During">Probability &amp; Calculus Review (continued)</span>
+</td>
+<td>
+<span class="listing-After">Finish PS0 (due 01/30)</span>
+</td>
+
+</tr>
+
+<tr data-index="3">
+<td>
+<span class="listing-Date">01/30</span>
+</td>
+<td>
+<span class="listing-Topic">Estimation</span>
+</td>
+<td>
+<span class="listing-Before">CP1</span>
+</td>
+<td>
+<span class="listing-During">MLE</span>
+</td>
+<td>
+<span class="listing-After">Start PS1</span>
+</td>
+
+</tr>
+
+<tr data-index="4">
+<td>
+<span class="listing-Date">02/02</span>
+</td>
+<td>
+<span class="listing-Topic">Estimation</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During">MLE (continued)</span>
+</td>
+<td>
+<span class="listing-After">Continue PS1</span>
+</td>
+
+</tr>
+
+<tr data-index="5">
+<td>
+<span class="listing-Date">02/04</span>
+</td>
+<td>
+<span class="listing-Topic">Estimation</span>
+</td>
+<td>
+<span class="listing-Before">CP2</span>
+</td>
+<td>
+<span class="listing-During">MLE &amp; OLS</span>
+</td>
+<td>
+<span class="listing-After">Finish PS1 (due 02/06)</span>
+</td>
+
+</tr>
+
+<tr data-index="6">
+<td>
+<span class="listing-Date">02/06</span>
+</td>
+<td>
+<span class="listing-Topic">Estimation</span>
+</td>
+<td>
+<span class="listing-Before">CP3</span>
+</td>
+<td>
+<span class="listing-During">MLE via Numerical Optimization</span>
+</td>
+<td>
+<span class="listing-After">Study for Quiz 1</span>
+</td>
+
+</tr>
+
+<tr data-index="7">
+<td>
+<span class="listing-Date">02/08</span>
+</td>
+<td>
+<span class="listing-Topic">Estimation</span>
+</td>
+<td>
+<span class="listing-Before">CP4</span>
+</td>
+<td>
+<span class="listing-During">MOM</span>
+</td>
+<td>
+<span class="listing-After">Start PS2<br> Study for Quiz 1</span>
+</td>
+
+</tr>
+
+<tr data-index="8">
+<td>
+<span class="listing-Date">02/10</span>
+</td>
+<td>
+<span class="listing-Topic">Estimation</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During">Proofs</span>
+</td>
+<td>
+<span class="listing-After">Continue PS2<br> Study for Quiz 1</span>
+</td>
+
+</tr>
+
+<tr data-index="9">
+<td>
+<span class="listing-Date">02/12</span>
+</td>
+<td>
+<span class="listing-Topic">Estimation</span>
+</td>
+<td>
+<span class="listing-Before">study!</span>
+</td>
+<td>
+<span class="listing-During"><mark><strong>Quiz 1</strong></mark> (MLE + OLS)</span>
+</td>
+<td>
+<span class="listing-After">Continue PS2</span>
+</td>
+
+</tr>
+
+<tr data-index="10">
+<td>
+<span class="listing-Date">02/16 to 03/06</span>
+</td>
+<td>
+<span class="listing-Topic">Finite Sample Properties</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During"><mark><strong>Quiz 2</strong></mark>: 02/27 <br> Capstone Days: 03/06</span>
+</td>
+<td>
+<span class="listing-After">&nbsp;</span>
+</td>
+
+</tr>
+
+<tr data-index="11">
+<td>
+<span class="listing-Date">03/09 to 03/27</span>
+</td>
+<td>
+<span class="listing-Topic">Asymptotic Properties</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During"><mark><strong>Quiz 3</strong></mark>: 03/13 <br> Spring Break: 03/16 – 03/20</span>
+</td>
+<td>
+<span class="listing-After">&nbsp;</span>
+</td>
+
+</tr>
+
+<tr data-index="12">
+<td>
+<span class="listing-Date">03/30 to 04/15</span>
+</td>
+<td>
+<span class="listing-Topic">Inference</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During"><mark><strong>Quiz 4</strong></mark>: 04/03</span>
+</td>
+<td>
+<span class="listing-After">&nbsp;</span>
+</td>
+
+</tr>
+
+<tr data-index="13">
+<td>
+<span class="listing-Date">04/17 to 05/04</span>
+</td>
+<td>
+<span class="listing-Topic">Special Topics</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During"><mark><strong>Quiz 5</strong></mark>: 04/24 <br> <mark><strong>Quiz 6</strong></mark>: 05/04</span>
+</td>
+<td>
+<span class="listing-After">&nbsp;</span>
+</td>
+
+</tr>
+
+<tr data-index="14">
+<td>
+<span class="listing-Date">05/07 to 05/11</span>
+</td>
+<td>
+<span class="listing-Topic">Finals</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During"><mark><strong>Final Exam</strong></mark>: 05/09 (Sat), 8–10am <br></span>
+</td>
+<td>
+<span class="listing-After">&nbsp;</span>
+</td>
+
+</tr>
+
+</tbody>
+</table>
+<div class="listing-no-matching d-none">No matching items</div>
+</div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -595,8 +1024,8 @@ J.</em> 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97">https
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./summary.html" class="pagination-link" aria-label="Summary">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Summary</span></span>
+      <a href="./syllabus.html" class="pagination-link" aria-label="Syllabus">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Syllabus</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

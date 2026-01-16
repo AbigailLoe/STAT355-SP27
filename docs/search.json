@@ -10,33 +10,25 @@
     ]
   },
   {
-    "objectID": "intro.html",
-    "href": "intro.html",
-    "title": "1  Introduction",
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Syllabus",
     "section": "",
-    "text": "This is a book created from markdown and executable code.\nSee Knuth (1984) for additional discussion of literate programming.\n\n1 + 1\n\n[1] 2\n\n\n\n\n\n\nKnuth, Donald E. 1984. “Literate Programming.” Comput. J. 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
+    "text": "Coming soon!",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+      "Logistics",
+      "Syllabus"
     ]
   },
   {
-    "objectID": "summary.html",
-    "href": "summary.html",
-    "title": "2  Summary",
+    "objectID": "schedule.html",
+    "href": "schedule.html",
+    "title": "Schedule",
     "section": "",
-    "text": "In summary, this book has no content whatsoever.\n\n1 + 1\n\n[1] 2",
+    "text": "The schedule below provides an outline of our plans for the semester.\n\nDeadlines are also posted on the MATH/STAT 355 Google Calendar. If you notice any discrepancies between these two sources, please let me know!\n\n\n\n\n\n\nNote\n\n\n\nThis schedule is subject to change. Any changes will be communicated to you as soon as possible in class and/or via Slack.\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Date\n      \n      \n        Topic\n      \n      \n        Before\n      \n      \n        During\n      \n      \n        After\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nTopic\n\n\n\nBefore\n\n\n\nDuring\n\n\n\nAfter\n\n\n\n\n\n\n\n\n01/23\n\n\nOnboarding\n\n\n \n\n\nIntroductions\n\n\nStart PS0\n\n\n\n\n\n\n01/26\n\n\nOnboarding\n\n\nCP0\n\n\nProbability & Calculus Review\n\n\nContinue PS0\n\n\n\n\n\n\n01/28\n\n\nOnboarding\n\n\n \n\n\nProbability & Calculus Review (continued)\n\n\nFinish PS0 (due 01/30)\n\n\n\n\n\n\n01/30\n\n\nEstimation\n\n\nCP1\n\n\nMLE\n\n\nStart PS1\n\n\n\n\n\n\n02/02\n\n\nEstimation\n\n\n \n\n\nMLE (continued)\n\n\nContinue PS1\n\n\n\n\n\n\n02/04\n\n\nEstimation\n\n\nCP2\n\n\nMLE & OLS\n\n\nFinish PS1 (due 02/06)\n\n\n\n\n\n\n02/06\n\n\nEstimation\n\n\nCP3\n\n\nMLE via Numerical Optimization\n\n\nStudy for Quiz 1\n\n\n\n\n\n\n02/08\n\n\nEstimation\n\n\nCP4\n\n\nMOM\n\n\nStart PS2 Study for Quiz 1\n\n\n\n\n\n\n02/10\n\n\nEstimation\n\n\n \n\n\nProofs\n\n\nContinue PS2 Study for Quiz 1\n\n\n\n\n\n\n02/12\n\n\nEstimation\n\n\nstudy!\n\n\nQuiz 1 (MLE + OLS)\n\n\nContinue PS2\n\n\n\n\n\n\n02/16 to 03/06\n\n\nFinite Sample Properties\n\n\n \n\n\nQuiz 2: 02/27  Capstone Days: 03/06\n\n\n \n\n\n\n\n\n\n03/09 to 03/27\n\n\nAsymptotic Properties\n\n\n \n\n\nQuiz 3: 03/13  Spring Break: 03/16 – 03/20\n\n\n \n\n\n\n\n\n\n03/30 to 04/15\n\n\nInference\n\n\n \n\n\nQuiz 4: 04/03\n\n\n \n\n\n\n\n\n\n04/17 to 05/04\n\n\nSpecial Topics\n\n\n \n\n\nQuiz 5: 04/24  Quiz 6: 05/04\n\n\n \n\n\n\n\n\n\n05/07 to 05/11\n\n\nFinals\n\n\n \n\n\nFinal Exam: 05/09 (Sat), 8–10am \n\n\n \n\n\n\n\n\n\nNo matching items",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Summary</span>"
-    ]
-  },
-  {
-    "objectID": "references.html",
-    "href": "references.html",
-    "title": "References",
-    "section": "",
-    "text": "Knuth, Donald E. 1984. “Literate Programming.” Comput.\nJ. 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
-    "crumbs": [
-      "References"
+      "Logistics",
+      "Schedule"
     ]
   }
 ]
