@@ -18,7 +18,7 @@
   Topic: "Onboarding"
   Before: ""
   During: "Probability & Calculus Review (continued)"
-  After: "Finish PS0 (due 01/30)"
+  After: "**Finish PS0** (due 01/30)"
           
 ############################################
 ################## MLE #####################
@@ -40,7 +40,7 @@
   Topic: "Estimation"
   Before: "CP2"
   During: "MLE & OLS"
-  After: "Finish PS1 (due 02/06)"
+  After: "**Finish PS1** (due 02/06)"
   
 - Date: "02/06"
   Topic: "Estimation"
@@ -57,15 +57,15 @@
   Topic: "Estimation"
   Before: "CP4"
   During: "MOM"
-  After: "Start PS2<br>
-          Study for Quiz 1"  
+  After: "Study for Quiz 1<br><br>
+          Start PS2"  
 
 - Date: "02/10"
   Topic: "Estimation"
   Before: ""
   During: "Proofs"
-  After: "Continue PS2<br>
-          Study for Quiz 1"  
+  After: "Study for Quiz 1<br><br>
+          Continue PS2"  
 
 ############################################
 ################## Quiz ####################
@@ -86,27 +86,28 @@
   Before: ""
   During: "[**Quiz 2**]{.mark}: 02/27 <br>
           Capstone Days: 03/06"
-  After: ""
+  After: "PS2 due 02/20"
 
 - Date: "03/09 to 03/27"
   Topic: "Asymptotic Properties"
   Before: ""
   During: "[**Quiz 3**]{.mark}: 03/13 <br>
           Spring Break: 03/16 -- 03/20"
-  After: ""
+  After: "PS3 due 03/06"
 
 - Date: "03/30 to 04/15"
   Topic: "Inference"
   Before: ""
   During: "[**Quiz 4**]{.mark}: 04/03"
-  After: ""
+  After: "PS4 due 03/27"
   
 - Date: "04/17 to 05/04"
   Topic: "Special Topics"
   Before: ""
   During: "[**Quiz 5**]{.mark}: 04/24 <br>
           [**Quiz 6**]{.mark}: 05/04"
-  After: ""
+  After: "PS5 due 04/24<br>
+          PS6 due 04/29"
   
 - Date: "05/07 to 05/11"
   Topic: "Finals"
