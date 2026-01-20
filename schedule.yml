@@ -3,21 +3,21 @@
 ############################################
 
 - Date: "01/23"
-  Topic: "Onboarding"
+  Topic: ""
   Before: ""
-  During: "Introductions"
+  During: "**NO CLASS TODAY**"
   After: "Start PS0"
     
 - Date: "01/26"
   Topic: "Onboarding"
   Before: "CP0"
-  During: "Probability & Calculus Review"
+  During: "[Introductions](notes/01-introductions.qmd)"
   After: "Continue PS0"
   
 - Date: "01/28"
   Topic: "Onboarding"
   Before: ""
-  During: "Probability & Calculus Review (continued)"
+  During: "Probability & Calculus Review"
   After: "**Finish PS0** (due 01/30)"
           
 ############################################
