@@ -4,7 +4,7 @@ project:
 
 book:
   title: "MATH/STAT 355: Statistical Theory"
-  subtitle: "Spring 2026 Course Notes"
+  subtitle: "Spring 2026 Course Website"
   favicon: "images/favicon-32x32.png"
   page-footer:
     left: |
@@ -19,21 +19,23 @@ book:
         - syllabus.qmd
         - schedule.qmd
     - part: "Onboarding"
+      chapters: 
+        - notes/01-introductions.qmd
     - part: "Estimation"
     - part: "Properties of Estimators"
     - part: "Inference"
     - part: "Special Topics"
     #- intro.qmd
     #- summary.qmd
-    #- references.qmd
   appendices: 
+    - references.qmd
     - text: "Algebra & Calc Review"
       href: resources/calc_algebra_practice_problems.pdf
     - text: "Distributions Cheat Sheet"
       href: resources/distributions_cheat_sheet.pdf
     
 
-bibliography: references.bib
+bibliography: resources/references.bib
 
 format:
   html:

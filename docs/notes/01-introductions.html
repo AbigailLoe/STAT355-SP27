@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Introductions – MATH/STAT 355: Statistical Theory</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../references.html" rel="next">
+<link href="../schedule.html" rel="prev">
+<link href="../images/favicon-32x32.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8a1abf3b56f0fb35c20bbdbe101e9af5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/01-introductions.html">Onboarding</a></li><li class="breadcrumb-item"><a href="../notes/01-introductions.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductions</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">MATH/STAT 355: Statistical Theory</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome!</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Logistics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../schedule.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schedule</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Onboarding</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/01-introductions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Estimation</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Properties of Estimators</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Inference</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Special Topics</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/calc_algebra_practice_problems.pdf" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Algebra &amp; Calc Review</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/distributions_cheat_sheet.pdf" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Distributions Cheat Sheet</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#settling-in" id="toc-settling-in" class="nav-link active" data-scroll-target="#settling-in">Settling In</a></li>
+  <li><a href="#welcome-to-statistical-theory" id="toc-welcome-to-statistical-theory" class="nav-link" data-scroll-target="#welcome-to-statistical-theory">Welcome to Statistical Theory!</a>
+  <ul class="collapse">
+  <li><a href="#meet-your-classmates" id="toc-meet-your-classmates" class="nav-link" data-scroll-target="#meet-your-classmates">Meet Your Classmates</a></li>
+  <li><a href="#meet-your-instructor" id="toc-meet-your-instructor" class="nav-link" data-scroll-target="#meet-your-instructor">Meet Your Instructor</a></li>
+  <li><a href="#course-overview" id="toc-course-overview" class="nav-link" data-scroll-target="#course-overview">Course Overview</a></li>
+  <li><a href="#meet-your-classmates-cont." id="toc-meet-your-classmates-cont." class="nav-link" data-scroll-target="#meet-your-classmates-cont.">Meet Your Classmates (cont.)</a></li>
+  <li><a href="#course-structure" id="toc-course-structure" class="nav-link" data-scroll-target="#course-structure">Course Structure</a></li>
+  </ul></li>
+  <li><a href="#least-squares-estimation" id="toc-least-squares-estimation" class="nav-link" data-scroll-target="#least-squares-estimation">Least Squares Estimation</a>
+  <ul class="collapse">
+  <li><a href="#motivating-example" id="toc-motivating-example" class="nav-link" data-scroll-target="#motivating-example">Motivating Example</a></li>
+  <li><a href="#definition-method-of-least-squares" id="toc-definition-method-of-least-squares" class="nav-link" data-scroll-target="#definition-method-of-least-squares">Definition: Method of Least Squares</a></li>
+  <li><a href="#useful-techniques-minimizing-functions" id="toc-useful-techniques-minimizing-functions" class="nav-link" data-scroll-target="#useful-techniques-minimizing-functions">Useful Techniques: Minimizing Functions</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a>
+  <ul class="collapse">
+  <li><a href="#debrief" id="toc-debrief" class="nav-link" data-scroll-target="#debrief">Debrief</a></li>
+  <li><a href="#scavengerhunt" id="toc-scavengerhunt" class="nav-link" data-scroll-target="#scavengerhunt">Scavenger Hunt</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/01-introductions.html">Onboarding</a></li><li class="breadcrumb-item"><a href="../notes/01-introductions.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductions</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- 
+Goals for today: 
+- introductions
+- course/syllabus highlights 
+- least squares exercises
+-->
+<section id="settling-in" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h2>
+<ul>
+<li>Sit anywhere you want!</li>
+<li>Get out a notebook and pen/pencil</li>
+<li>Start exploring the course website: <a href="https://mac-stat.github.io/MATHSTAT355/">https://mac-stat.github.io/MATHSTAT355/</a></li>
+<li>Join our Slack channel <!-- TODO: add link --></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="welcome-to-statistical-theory" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="welcome-to-statistical-theory">Welcome to Statistical Theory!</h2>
+<section id="meet-your-classmates" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="meet-your-classmates">Meet Your Classmates</h3>
+<p>At your table:</p>
+<ol type="1">
+<li><p><strong>introduce yourselves</strong>: name, pronouns, class year, major, hometown, highlights from your winter break, why you’re interested in taking <em>Stat Theory</em>, etc.</p></li>
+<li><p><strong>brainstorm</strong> a list of statistical techniques or concepts that you’ve come across in previous courses where the underlying mathematical details were simplified or skipped altogether. which are you particularly curious to learn more about?</p></li>
+<li><p>prepare to share with the class</p></li>
+</ol>
+<p><br>
+</p>
+</section>
+<section id="meet-your-instructor" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="meet-your-instructor">Meet Your Instructor</h3>
+<ul>
+<li><p><strong>Name:</strong> “Kelsey” or “Professor Grinde”</p></li>
+<li><p><strong>Pronouns:</strong> she/her/hers</p></li>
+<li><p><strong>Hometown(s):</strong></p>
+<ul>
+<li>Plymouth, MN (30 min drive from Mac)</li>
+<li>St.&nbsp;Paul, MN (20 min walk from Mac)</li>
+</ul></li>
+<li><p><strong>Major(s):</strong></p>
+<ul>
+<li>BA in Math @ St.&nbsp;Olaf College</li>
+<li>PhD in Biostatistics @ University of Washington</li>
+</ul></li>
+<li><p><strong>Why <em>Stat Theory</em>:</strong></p>
+<ul>
+<li>Finally put the pieces of your major together! (math prereqs + stat methods)</li>
+<li>This was one of the most formative classes I took as a student: concepts like confidence intervals and p-values finally “clicked”, convinced (and prepared) me to go to grad school in statistics</li>
+</ul></li>
+</ul>
+<!-- TODO: add a few photos -->
+<p><br>
+</p>
+</section>
+<section id="course-overview" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="course-overview">Course Overview</h3>
+<p>In this course we will…</p>
+<ul>
+<li>build a deeper understanding of methods you’ve come across in earlier statistics courses by exploring their mathematical underpinnings</li>
+<li>develop skills that will be useful for future study/work in statistics (writing proofs, conducting simulation studies, typesetting in LaTeX, etc.)</li>
+<li>see topics that are often covered in graduate-level statistics courses</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This course will has a different feel and focus than other stats classes you’ve taken at Mac! We will do a lot of math, some computation, and almost no data application.</p>
+</div>
+</div>
+<p><br>
+</p>
+</section>
+<section id="meet-your-classmates-cont." class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="meet-your-classmates-cont.">Meet Your Classmates (cont.)</h3>
+<p>At your table, discuss:</p>
+<ol type="1">
+<li><p>What’s one thing you are good at <em>outside of school</em>?</p></li>
+<li><p>How did you get good at that thing?</p></li>
+</ol>
+<p>Once you’ve discussed as a table, share (and upvote) responses to Question #2 here:</p>
+<!-- activity link: https://www.polleverywhere.com/discourses/QsdIF143813HTPR7yPIGv -->
+<!-- response link: -->
+<iframe src="https://pollev-embeds.com/discourses/oS2kxkMUquRfKurlEqfT1/respond" width="600px" height="600px">
+</iframe>
+<p><br>
+</p>
+</section>
+<section id="course-structure" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="course-structure">Course Structure</h3>
+<p>This is a <strong>challenging</strong> course. To help support you in that challenge, we will:</p>
+<ol type="1">
+<li><p>Devote a lot of class time to <em>practice</em>.</p></li>
+<li><p>Have lots of opportunities to engage in <em>feedback loops</em>.</p></li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/feedback_loop.png" class="img-fluid figure-img"></p>
+<figcaption>Robert Talbert, <a href="https://gradingforgrowth.com/p/planning-for-grading-for-growth-fleshing">Grading for Growth</a>, 2022.</figcaption>
+</figure>
+</div>
+<p><br>
+</p>
+<p>Implications for course structure:</p>
+<ol type="1">
+<li>partially flipped classroom
+<ul>
+<li>before some (but not all) classes: watch videos, read, complete corresponding “checkpoint” quizzes</li>
+<li>during class time: work on practice problems in small groups</li>
+</ul></li>
+<li>“standards-based” testing
+<ul>
+<li>quizzes approx. every other week</li>
+<li>for each topic, you’ll get a score of <em>pass</em>, <em>revise</em>, or <em>retake</em>
+<ul>
+<li>revise –&gt; reattempt during office hours</li>
+<li>retake –&gt; try again on the next quiz (same concept, new question)</li>
+</ul></li>
+<li>final quiz grade determined by the proportion of topics that you pass by the 2nd attempt</li>
+</ul></li>
+</ol>
+<p><br>
+</p>
+<!-- TODO: add link to syllabus -->
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Questions about this or anything else on the Course Syllabus?</p>
+</div>
+</div>
+</div>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="least-squares-estimation" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="least-squares-estimation">Least Squares Estimation</h2>
+<div class="callout callout-style-simple callout-caution">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>This section is under construction.</p>
+</div>
+</div>
+</div>
+<p>The first part of this course will focus on the topic of <em>estimation</em>, exploring different techniques for estimating the value of unknown parameters in probability models.</p>
+<p>You’re already familiar with one such technique—<strong>least squares estimation</strong>—from STAT 155 and STAT 253. In future classes we’ll explore two other widely used estimation techniques: <em>maximum likelihood estimation</em> (MLE) and the <em>method of moments</em> (MOM).</p>
+<p><br>
+</p>
+<section id="motivating-example" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="motivating-example">Motivating Example</h3>
+<p>Forced expiratory volume (FEV) is a measure of lung capacity. Higher values indicate higher lung capacity—the ability to blow out more air in one second—and therefore indicate better lung function.</p>
+<p>The <code>fev.csv</code> dataset contains data on lung function for a total of 654 children, ages 3-19. Each row in the dataset corresponds to a single child’s visit to a doctor’s clinic. All children participating in this study attended the same pediatric clinic. The exact date of the study is unknown, but we at least know that it took place before 2005. Variables collected include:</p>
+<ul>
+<li><code>age</code> at time of measurement (years)</li>
+<li>measured forced expiratory volume <code>fev</code> (liters per second)</li>
+<li><code>height</code> at time of measurement (inches)</li>
+<li>binary <code>sex</code> (male/female)</li>
+<li>indicator of smoking habits <code>smoke</code> (smoker/nonsmoker)</li>
+</ul>
+<p>Load the dataset into R and look at the first six rows by running the following code chunk:</p>
+<!-- TODO: add data to Mac Stat repo -->
+<!-- TODO: update code to read from URL -->
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fev <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'fev.csv'</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fev)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Suppose we wanted to understand the relationship between height and lung function. We could do this by fitting a simple linear regression model</p>
+<p><span class="math display">\[E[FEV \mid height] = \beta_0 + \beta_1 height,\]</span></p>
+<p>where <code>fev</code> is our outcome and <code>height</code> is our explanatory variable. We can fit this model in R by running the code below:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(fev <span class="sc">~</span> height, <span class="at">data =</span> fev)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As you learned in <em>STAT 155</em>, R is using <strong>least squares estimation</strong> to estimate the intercept (<span class="math inline">\(\hat\beta_0\)</span> = -5.433) and slope (<span class="math inline">\(\hat\beta_1\)</span> = 0.132). In the rest of this activity, you’ll derive the least squares estimates by hand.</p>
+<p><br>
+</p>
+</section>
+<section id="definition-method-of-least-squares" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="definition-method-of-least-squares">Definition: Method of Least Squares</h3>
+<p>In fitting a simple linear regression, our goal is to find the line that provides the “best” fit to our data. More specifically, we hope to find the values of the intercept <span class="math inline">\(\beta_0\)</span> and slope <span class="math inline">\(\beta_1\)</span> that <strong>minimize</strong> the sum of <strong>squared</strong> residuals:</p>
+<p><span class="math display">\[\sum_{i=1}^n r_i^2 = \sum_{i=1}^n (y_i - \hat{y}_i)^2 = \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2\]</span></p>
+<p>In general, suppose that we have a polynomial <span class="math inline">\(p(x) = a + \sum_{j=1}^m b_j x^j\)</span> where <span class="math inline">\(a, b_1, ..., b_m\)</span> are coefficients that need to be determined. The <strong>method of least squares</strong> aims to find the coefficient values that minimize the sum of squares of the vertical distances from the data points <span class="math inline">\((x_i, y_i)\)</span> to the fitted values <span class="math inline">\((x_i, \hat{y}_i = p(x_i))\)</span>. In other words, the least squares estimates <span class="math inline">\(\hat{a}, \hat{b}_1, ..., \hat{b}_m\)</span> are the values of <span class="math inline">\(a, b_1, ..., b_m\)</span> that minimize the function <span class="math inline">\(L\)</span>, where <span class="math display">\[L = \sum_{i=1}^n [y_i - p(x_i)]^2.\]</span></p>
+<p><br>
+</p>
+</section>
+<section id="useful-techniques-minimizing-functions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="useful-techniques-minimizing-functions">Useful Techniques: Minimizing Functions</h3>
+<p>In order to find the least squares estimates for the intercept and slope of our simple linear regression model, we need to <em>minimize</em> a function—the sum of squared residuals. To do this, we can use techniques from multivariable calculus!</p>
+<p>Remember from calculus that if we want to find the value of <span class="math inline">\(x\)</span> that minimizes the function <span class="math inline">\(f(x)\)</span>, then we need to:</p>
+<ol type="1">
+<li>take the derivative <span class="math inline">\(f'(x) = \frac{d}{dx} f(x)\)</span></li>
+<li>set the derivative equal to zero and solve for <span class="math inline">\(x\)</span></li>
+<li>(technically, we should then also find the second derivative <span class="math inline">\(f''(x)\)</span>, evaluate at the solution to step #2, and check if it’s positive in order to confirm we have a minimum)</li>
+</ol>
+<p><br>
+</p>
+</section>
+<section id="exercises" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h3>
+<!-- TODO: rewrite this so we do the partial wrt beta0 together, then they do beta1 in groups -->
+<!-- TODO: encourage them to take photos of boardwork and post on slack, then re-write in notebook after class -->
+<p><strong>Find some space at the whiteboards. You’ll work on these exercises in small groups from there.</strong></p>
+<p>To find the least squares estimates <span class="math inline">\(\hat\beta_0, \hat\beta_1\)</span>, start by finding the partial derivatives <span class="math inline">\(\frac{\partial}{\partial\beta_0}\)</span> and <span class="math inline">\(\frac{\partial}{\partial\beta_1}\)</span> of the sum of squared residuals:</p>
+<ol type="1">
+<li><span class="math display">\[\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??\]</span></li>
+</ol>
+<details>
+<summary>
+Solutions
+</summary>
+<span class="math display">\[\begin{align*}
+\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &amp;= \sum_{i=1}^n 2(y_i - [\beta_0 + \beta_1 x_i])(-1) \\
+&amp; = \sum_{i=1}^n -2y_i + \sum_{i=1}^n 2\beta_0 + \sum_{i=1}^n 2\beta_1 x_i \\
+&amp;= -2 n \bar{y} + 2n \beta_0 + 2 \beta_1 n \bar{x}, \text{ where } \bar{y} = \frac{1}{n} \sum_{i=1}^n y_i \text{ and } \bar{x} = \sum_{i=1}^n x_i   \\
+&amp;= 2n(\beta_0 + \beta_1 \bar{x} - \bar{y})
+\end{align*}\]</span>
+</details>
+<ol start="2" type="1">
+<li><span class="math display">\[\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??\]</span></li>
+</ol>
+<details>
+<summary>
+Solutions
+</summary>
+<span class="math display">\[\begin{align*}
+\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &amp;= \sum_{i=1}^n 2(y_i - [\beta_0 + \beta_1 x_i])(-x_i) \\
+&amp;= -2 \sum_{i=1}^n y_ix_i + 2\beta_0 \sum_{i=1}^n x_i + 2\beta_1 \sum_{i=1}^n x_i^2 \\
+&amp;= -2 \sum_{i=1}^n y_i x_i + 2\beta_0 n\bar{x} + 2 \beta_1 \sum_{i=1}^n x_i^2 \\
+&amp; = 2(n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i)
+\end{align*}\]</span>
+</details>
+<ol start="3" type="1">
+<li>Then, set both of these partial derivatives equal to zero and solve for <span class="math inline">\(\beta_0, \beta_1\)</span>:</li>
+</ol>
+<details>
+<summary>
+Solutions
+</summary>
+<p><span class="math display">\[\begin{align*}
+\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &amp;\stackrel{set}{=} 0 \\
+2n(\beta_0 + \beta_1 \bar{x} - \bar{y}) &amp; = 0, \text{ plugging in the partial derivative from above} \\
+\beta_0 + \beta_1 \bar{x} - \bar{y} &amp; = 0 \\
+\beta_0 &amp;= \bar{y} - \beta_1 \bar{x}
+\end{align*}\]</span></p>
+<p>This is as far as we can simplify for now. Let’s switch to looking at the other partial derivative:</p>
+<p><span class="math display">\[\begin{align*}
+\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &amp;\stackrel{set}{=} 0 \\
+2(n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i) &amp;= 0, \text{ plugging in the partial derivative from above} \\
+n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &amp;= 0 \\
+n(\bar{y} - \beta_1 \bar{x}) \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &amp;= 0, \text{ plugging in } \beta_0 = \bar{y} - \beta_1 \bar{x} \text{ from above} \\
+n\bar{y}\bar{x} - n\beta_1 \bar{x}^2 + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &amp;= 0 \\
+n\bar{y}\bar{x} + \beta_1\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right) -\sum_{i=1}^n y_i x_i &amp;= 0 \\
+\beta_1\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right) &amp;= \sum_{i=1}^n y_i x_i - n\bar{y}\bar{x} \\
+\implies \hat\beta_1 &amp; = \frac{\sum_{i=1}^n y_i x_i - n\bar{y}\bar{x}}{\sum_{i=1}^n x_i^2 - n\bar{x}^2} \\
+\end{align*}\]</span></p>
+From here, we can plug our slope estimate <span class="math inline">\(\hat\beta_1\)</span> back into the equation for <span class="math inline">\(\beta_0\)</span> above to get our estimate for the intercept <span class="math display">\[\hat\beta_0 = \bar{y} - \hat\beta_1 \bar{x}\]</span>
+</details>
+<ol start="4" type="1">
+<li>Once you have a formula for <span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat\beta_1\)</span>, check your work by comparing your estimates for the FEV data to the ones we got from <code>lm</code> above:</li>
+</ol>
+<!-- TODO: create starter chunk -->
+<details>
+<summary>
+Solutions
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set up</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> fev<span class="sc">$</span>fev</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> fev<span class="sc">$</span>height</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(y)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># enter formula to get beta1hat by hand</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>beta1hat <span class="ot">&lt;-</span> (<span class="fu">sum</span>(y<span class="sc">*</span>x) <span class="sc">-</span> n<span class="sc">*</span><span class="fu">mean</span>(y)<span class="sc">*</span><span class="fu">mean</span>(x))<span class="sc">/</span>(<span class="fu">sum</span>(x<span class="sc">^</span><span class="dv">2</span>) <span class="sc">-</span> n <span class="sc">*</span> <span class="fu">mean</span>(x)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(beta1hat)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># enter formula to get beta0hat by hand</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>beta0hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(y) <span class="sc">-</span> beta1hat <span class="sc">*</span> <span class="fu">mean</span>(x)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(beta0hat)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># compare to results from lm</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(fev <span class="sc">~</span> height, <span class="at">data =</span> fev)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>We get the same answer! You now know how to derive the estimate of the intercept and slope of a simple linear regression model by hand :)</p>
+</details>
+<p><br>
+Finished with all of the questions, above?</p>
+<ul>
+<li>take a picture of your board work and post it on the #board-work channel on Slack</li>
+<li>move on to the <a href="#scavengerhunt">Scavenger Hunt</a> below!</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="wrapping-up" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="wrapping-up">Wrapping Up</h2>
+<section id="debrief" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="debrief">Debrief</h3>
+<div class="callout callout-style-simple callout-caution">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>This section is under construction.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="scavengerhunt" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="scavengerhunt">Scavenger Hunt</h3>
+<!-- TODO: refine list -->
+<p>Working with your table, take a few minutes to find all of the following. Bookmark any important sites.</p>
+<ul>
+<li>course website</li>
+<li>syllabus</li>
+<li>MATH/STAT 355 Notes</li>
+<li>Slack</li>
+<li>office hour times and locations</li>
+<li>assignment deadlines</li>
+<li>information on what you need to complete before, during, and after class each day</li>
+<li>homework assignments</li>
+<li>checkpoint videos, readings, and questions</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../schedule.html" class="pagination-link" aria-label="Schedule">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Schedule</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Copyright 2026 Kelsey Grinde, CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
