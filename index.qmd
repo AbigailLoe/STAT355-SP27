@@ -10,8 +10,9 @@ This is the course website for Statistical Theory (MATH/STAT 355) at
 Macalester College for the Spring 2026 semester. 
 
 The site was built by [Kelsey Grinde](https://kegrinde.github.io).
-It draws heavily upon materials prepared by current and former Macalester colleagues [Taylor Okonek](https://taylorokonek.github.io/), [Brianna Heggeseth](https://bcheggeseth.github.io), and [Vittorio Addona](https://sites.google.com/macalester.edu/vittorioaddonahomepage/home). 
-This course does not have a designated textbook, but many of these materials are inspired by texts such as *Statistical Inference* (Casella and Berger, 2002), *An Introduction to Mathematical Statistics and Its Applications* (Larsen and Marx, 2018), *Probability and Statistics* (Degroot and Schervish, 2012), and course notes from the University of Washington courses *STAT 512* and *STAT 513* (Perlman, 2014).
+It draws heavily upon materials prepared by Macalester colleagues [Taylor Okonek](https://taylorokonek.github.io/), [Brianna Heggeseth](https://bcheggeseth.github.io), and [Vittorio Addona](https://sites.google.com/macalester.edu/vittorioaddonahomepage/home). 
+
+This course does not have a designated textbook, but many of our course materials are inspired by texts such as @CasellaBerger, @LarsenMarx, @DegrootSchervish, and course notes from the University of Washington's *STAT 512--513* course sequence (Perlman, 2014).
 
 
 :::{.callout-caution appearance="simple"}
