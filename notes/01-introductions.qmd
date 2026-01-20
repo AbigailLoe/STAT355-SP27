@@ -1,0 +1,347 @@
+# Introductions
+
+<!-- 
+Goals for today: 
+- introductions
+- course/syllabus highlights 
+- least squares exercises
+--> 
+
+## Settling In {-}
+
+- Sit anywhere you want! 
+- Get out a notebook and pen/pencil
+- Start exploring the course website: [https://mac-stat.github.io/MATHSTAT355/](https://mac-stat.github.io/MATHSTAT355/)
+- Join our Slack channel <!-- TODO: add link -->
+
+
+
+\
+\
+
+## Welcome to Statistical Theory! {.unnumbered}
+
+
+### Meet Your Classmates {-}
+
+At your table: 
+
+1. **introduce yourselves**: name, pronouns, class year, major, hometown, highlights from your winter break, why you're interested in taking *Stat Theory*, etc.
+
+2. **brainstorm** a list of statistical techniques or concepts that you've come across in previous courses where the underlying mathematical details were simplified or skipped altogether. which are you particularly curious to learn more about?  
+
+3. prepare to share with the class
+
+
+\
+
+
+### Meet Your Instructor {-}
+
+- **Name:** "Kelsey" or "Professor Grinde"
+
+- **Pronouns:** she/her/hers
+
+- **Hometown(s):**  
+    - Plymouth, MN (30 min drive from Mac)
+    - St. Paul, MN (20 min walk from Mac)
+    
+- **Major(s):**
+    - BA in Math @ St. Olaf College
+    - PhD in Biostatistics @ University of Washington
+
+- **Why *Stat Theory*:**
+    - Finally put the pieces of your major together! (math prereqs + stat methods)
+    - This was one of the most formative classes I took as a student: concepts like confidence intervals and p-values finally "clicked", convinced (and prepared) me to go to grad school in statistics
+
+<!-- TODO: add a few photos -->
+
+
+\
+
+### Course Overview {-}
+
+In this course we will...
+
+- build a deeper understanding of methods you've come across in earlier statistics courses by exploring their mathematical underpinnings
+- develop skills that will be useful for future study/work in statistics (writing proofs, conducting simulation studies, typesetting in LaTeX, etc.)
+- see topics that are often covered in graduate-level statistics courses
+
+:::{.callout-note}
+This course will has a different feel and focus than other stats classes you've taken at Mac! We will do a lot of math, some computation, and almost no data application. 
+:::
+
+
+\
+
+### Meet Your Classmates (cont.) {-}
+
+At your table, discuss: 
+
+1. What's one thing you are good at *outside of school*?
+
+2. How did you get good at that thing? 
+
+
+Once you've discussed as a table, share (and upvote) responses to Question #2 here:
+
+<!-- activity link: https://www.polleverywhere.com/discourses/QsdIF143813HTPR7yPIGv -->
+
+
+<!-- response link: -->
+<iframe src="https://pollev-embeds.com/discourses/oS2kxkMUquRfKurlEqfT1/respond" width="600px" height="600px"></iframe>
+
+
+\
+
+### Course Structure {-}
+
+This is a **challenging** course. 
+To help support you in that challenge, we will: 
+
+1. Devote a lot of class time to *practice*.
+
+2. Have lots of opportunities to engage in *feedback loops*.
+
+![Robert Talbert, [Grading for Growth](https://gradingforgrowth.com/p/planning-for-grading-for-growth-fleshing), 2022.](../images/feedback_loop.png)
+
+
+
+\
+
+Implications for course structure: 
+
+1. partially flipped classroom
+    - before some (but not all) classes: watch videos, read, complete  corresponding "checkpoint" quizzes
+    - during class time: work on practice problems in small groups  
+    
+2. "standards-based" testing
+    - quizzes approx. every other week
+    - for each topic, you'll get a score of *pass*, *revise*, or *retake*
+        - revise --> reattempt during office hours
+        - retake --> try again on the next quiz (same concept, new question)
+    - final quiz grade determined by the proportion of topics that you pass by the 2nd attempt
+    
+    
+\
+
+
+<!-- TODO: add link to syllabus -->
+
+:::{.callout-note appearance="simple"}  
+Questions about this or anything else on the Course Syllabus?
+:::
+  
+
+\
+\
+
+## Least Squares Estimation {.unnumbered} 
+
+:::{.callout-caution appearance="simple"}
+This section is under construction.
+:::
+
+The first part of this course will focus on the topic of *estimation*, exploring different techniques for estimating the value of unknown parameters in probability models. 
+
+You're already familiar with one such technique---**least squares estimation**---from STAT 155 and STAT 253. 
+In future classes we'll explore two other widely used estimation techniques: *maximum likelihood estimation* (MLE) and the *method of moments* (MOM).
+
+\
+
+### Motivating Example {-}
+
+Forced expiratory volume (FEV) is a measure of lung capacity. Higher values indicate higher lung capacity---the ability to blow out more air in one second---and therefore indicate better lung function. 
+
+The `fev.csv` dataset contains data on lung function for a total of 654 children, ages 3-19. Each row in the dataset corresponds to a single child's visit to a doctor's clinic. All children participating in this study attended the same pediatric clinic. The exact date of the study is unknown, but we at least know that it took place before 2005. Variables collected include:
+
+- `age` at time of measurement (years)
+- measured forced expiratory volume `fev` (liters per second)
+- `height` at time of measurement (inches)
+- binary `sex` (male/female)
+- indicator of smoking habits `smoke` (smoker/nonsmoker)
+
+Load the dataset into R and look at the first six rows by running the following code chunk:
+
+<!-- TODO: add data to Mac Stat repo --> 
+<!-- TODO: update code to read from URL -->
+
+```{r load-data}
+#| eval: false
+fev <- read.csv('fev.csv')
+head(fev)
+```
+
+
+Suppose we wanted to understand the relationship between height and lung function. We could do this by fitting a simple linear regression model
+
+$$E[FEV \mid height] = \beta_0 + \beta_1 height,$$
+
+where `fev` is our outcome and `height` is our explanatory variable. We can fit this model in R by running the code below:
+
+```{r fit-linear-model}
+#| eval: false
+lm(fev ~ height, data = fev)
+```
+
+As you learned in *STAT 155*, R is using **least squares estimation** to estimate the intercept ($\hat\beta_0$ = -5.433) and slope ($\hat\beta_1$ = 0.132). In the rest of this activity, you'll derive the least squares estimates by hand.
+
+\
+
+### Definition: Method of Least Squares {-}
+
+In fitting a simple linear regression, our goal is to find the line that provides the "best" fit to our data. More specifically, we hope to find the values of the intercept $\beta_0$ and slope $\beta_1$ that **minimize** the sum of **squared** residuals:
+
+$$\sum_{i=1}^n r_i^2 = \sum_{i=1}^n (y_i - \hat{y}_i)^2 = \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2$$
+
+In general, suppose that we have a polynomial $p(x) = a + \sum_{j=1}^m b_j x^j$ where $a, b_1, ..., b_m$ are coefficients that need to be determined. The **method of least squares** aims to find the coefficient values that minimize the sum of squares of the vertical distances from the data points $(x_i, y_i)$ to the fitted values $(x_i, \hat{y}_i = p(x_i))$. In other words, the least squares estimates $\hat{a}, \hat{b}_1, ..., \hat{b}_m$ are the values of $a, b_1, ..., b_m$ that minimize the function $L$, where $$L = \sum_{i=1}^n [y_i - p(x_i)]^2.$$
+
+
+\
+
+### Useful Techniques: Minimizing Functions {-}
+
+In order to find the least squares estimates for the intercept and slope of our simple linear regression model, we need to *minimize* a function---the sum of squared residuals. To do this, we can use techniques from multivariable calculus! 
+
+Remember from calculus that if we want to find the value of $x$ that minimizes the function $f(x)$, then we need to:
+
+1. take the derivative $f'(x) = \frac{d}{dx} f(x)$
+2. set the derivative equal to zero and solve for $x$
+3. (technically, we should then also find the second derivative $f''(x)$, evaluate at the solution to step #2, and check if it's positive in order to confirm we have a minimum)
+
+\
+
+### Exercises {-}
+
+<!-- TODO: rewrite this so we do the partial wrt beta0 together, then they do beta1 in groups -->
+<!-- TODO: encourage them to take photos of boardwork and post on slack, then re-write in notebook after class -->
+
+**Find some space at the whiteboards. You'll work on these exercises in small groups from there.**
+
+To find the least squares estimates $\hat\beta_0, \hat\beta_1$, start by finding the partial derivatives $\frac{\partial}{\partial\beta_0}$ and $\frac{\partial}{\partial\beta_1}$ of the sum of squared residuals:
+
+1. $$\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??$$
+
+<details>
+<summary>Solutions</summary>
+\begin{align*}
+\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &= \sum_{i=1}^n 2(y_i - [\beta_0 + \beta_1 x_i])(-1) \\ 
+& = \sum_{i=1}^n -2y_i + \sum_{i=1}^n 2\beta_0 + \sum_{i=1}^n 2\beta_1 x_i \\
+&= -2 n \bar{y} + 2n \beta_0 + 2 \beta_1 n \bar{x}, \text{ where } \bar{y} = \frac{1}{n} \sum_{i=1}^n y_i \text{ and } \bar{x} = \sum_{i=1}^n x_i   \\ 
+&= 2n(\beta_0 + \beta_1 \bar{x} - \bar{y})
+\end{align*}
+</details>
+
+
+
+2. $$\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??$$
+
+<details>
+<summary>Solutions</summary>
+\begin{align*}
+\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &= \sum_{i=1}^n 2(y_i - [\beta_0 + \beta_1 x_i])(-x_i) \\ 
+&= -2 \sum_{i=1}^n y_ix_i + 2\beta_0 \sum_{i=1}^n x_i + 2\beta_1 \sum_{i=1}^n x_i^2 \\
+&= -2 \sum_{i=1}^n y_i x_i + 2\beta_0 n\bar{x} + 2 \beta_1 \sum_{i=1}^n x_i^2 \\
+& = 2(n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i)
+\end{align*}
+</details>
+
+3. Then, set both of these partial derivatives equal to zero and solve for $\beta_0, \beta_1$: 
+
+<details>
+<summary>Solutions</summary>
+\begin{align*}
+\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &\stackrel{set}{=} 0 \\
+2n(\beta_0 + \beta_1 \bar{x} - \bar{y}) & = 0, \text{ plugging in the partial derivative from above} \\
+\beta_0 + \beta_1 \bar{x} - \bar{y} & = 0 \\
+\beta_0 &= \bar{y} - \beta_1 \bar{x}
+\end{align*}
+
+This is as far as we can simplify for now. Let's switch to looking at the other partial derivative:
+
+\begin{align*}
+\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &\stackrel{set}{=} 0 \\
+2(n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i) &= 0, \text{ plugging in the partial derivative from above} \\
+n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &= 0 \\
+n(\bar{y} - \beta_1 \bar{x}) \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &= 0, \text{ plugging in } \beta_0 = \bar{y} - \beta_1 \bar{x} \text{ from above} \\
+n\bar{y}\bar{x} - n\beta_1 \bar{x}^2 + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &= 0 \\
+n\bar{y}\bar{x} + \beta_1\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right) -\sum_{i=1}^n y_i x_i &= 0 \\
+\beta_1\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right) &= \sum_{i=1}^n y_i x_i - n\bar{y}\bar{x} \\
+\implies \hat\beta_1 & = \frac{\sum_{i=1}^n y_i x_i - n\bar{y}\bar{x}}{\sum_{i=1}^n x_i^2 - n\bar{x}^2} \\
+\end{align*}
+
+From here, we can plug our slope estimate $\hat\beta_1$ back into the equation for $\beta_0$ above to get our estimate for the intercept $$\hat\beta_0 = \bar{y} - \hat\beta_1 \bar{x}$$
+</details>
+
+4. Once you have a formula for $\hat\beta_0$ and $\hat\beta_1$, check your work by comparing your estimates for the FEV data to the ones we got from `lm` above: 
+
+<!-- TODO: create starter chunk -->
+
+<details>
+<summary>Solutions</summary>
+```{r lm-by-hand}
+#| eval: false
+# set up
+y <- fev$fev
+x <- fev$height
+n <- length(y)
+
+# enter formula to get beta1hat by hand
+beta1hat <- (sum(y*x) - n*mean(y)*mean(x))/(sum(x^2) - n * mean(x)^2)
+print(beta1hat)
+
+# enter formula to get beta0hat by hand
+beta0hat <- mean(y) - beta1hat * mean(x)
+print(beta0hat)
+
+# compare to results from lm
+lm(fev ~ height, data = fev)
+```
+
+We get the same answer! You now know how to derive the estimate of the intercept and slope of a simple linear regression model by hand :) 
+
+</details>
+
+
+
+
+\
+Finished with all of the questions, above? 
+
+- take a picture of your board work and post it on the #board-work channel on Slack
+- move on to the [Scavenger Hunt](#scavengerhunt) below!
+
+\
+\
+
+## Wrapping Up {-}
+
+
+### Debrief {-}
+
+:::{.callout-caution appearance="simple"}
+This section is under construction.
+:::
+
+### Scavenger Hunt {.unnumbered #scavengerhunt}
+
+<!-- TODO: refine list -->
+
+Working with your table, take a few minutes to find all of the following. 
+Bookmark any important sites.
+
+- course website
+- syllabus
+- MATH/STAT 355 Notes
+- Slack
+- office hour times and locations
+- assignment deadlines
+- information on what you need to complete before, during, and after class each day 
+- homework assignments
+- checkpoint videos, readings, and questions
+
+
+
+<!-- debrief -->
+
+<!-- what's next -->
