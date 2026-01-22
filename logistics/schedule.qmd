@@ -4,7 +4,7 @@ listing:
   type: table
   table-striped: true
   table-hover: false
-  fields: [Date, Topic, Before, During, After]
+  fields: [Date, Topic, Before, During, After, Resources]
 ---
 
 # Schedule {.unnumbered}

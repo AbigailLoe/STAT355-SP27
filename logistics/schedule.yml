@@ -7,18 +7,21 @@
   Before: ""
   During: "**NO CLASS TODAY**"
   After: "Start PS0"
+  Resources: ""
     
 - Date: "01/26"
   Topic: "Onboarding"
   Before: "CP0"
   During: "[Introductions](notes/01-introductions.qmd)"
   After: "Continue PS0"
+  Resources: ""
   
 - Date: "01/28"
   Topic: "Onboarding"
   Before: ""
   During: "Probability & Calculus Review"
   After: "**Finish PS0** (due 01/30)"
+  Resources: ""
           
 ############################################
 ################## MLE #####################
@@ -29,24 +32,28 @@
   Before: "CP1"
   During: "MLE"
   After: "Start PS1"
+  Resources: ""
   
 - Date: "02/02"
   Topic: "Estimation"
   Before: ""
   During: "MLE (continued)"
   After: "Continue PS1"
+  Resources: ""
   
 - Date: "02/04"
   Topic: "Estimation"
   Before: "CP2"
   During: "MLE & OLS"
   After: "**Finish PS1** (due 02/06)"
+  Resources: ""
   
 - Date: "02/06"
   Topic: "Estimation"
   Before: "CP3"
   During: "MLE via Numerical Optimization"
   After: "Study for Quiz 1"  
+  Resources: ""
     
 
 ############################################
@@ -59,13 +66,15 @@
   During: "MOM"
   After: "Study for Quiz 1<br><br>
           Start PS2"  
+  Resources: ""
 
 - Date: "02/10"
   Topic: "Estimation"
   Before: ""
   During: "Proofs"
   After: "Study for Quiz 1<br><br>
-          Continue PS2"  
+          Continue PS2" 
+  Resources: "" 
 
 ############################################
 ################## Quiz ####################
@@ -75,7 +84,8 @@
   Topic: "Estimation"
   Before: "study!"
   During: "[**Quiz 1**]{.mark} (MLE + OLS)"
-  After: "Continue PS2"  
+  After: "Continue PS2" 
+  Resources: "" 
   
 ############################################
 ################## Outline #################
@@ -87,6 +97,7 @@
   During: "[**Quiz 2**]{.mark}: 02/27 <br>
           Capstone Days: 03/06"
   After: "PS2 due 02/20"
+  Resources: ""
 
 - Date: "03/09 to 03/27"
   Topic: "Asymptotic Properties"
@@ -94,12 +105,14 @@
   During: "[**Quiz 3**]{.mark}: 03/13 <br>
           Spring Break: 03/16 -- 03/20"
   After: "PS3 due 03/06"
+  Resources: ""
 
 - Date: "03/30 to 04/15"
   Topic: "Inference"
   Before: ""
   During: "[**Quiz 4**]{.mark}: 04/03"
   After: "PS4 due 03/27"
+  Resources: ""
   
 - Date: "04/17 to 05/04"
   Topic: "Special Topics"
@@ -108,12 +121,14 @@
           [**Quiz 6**]{.mark}: 05/04"
   After: "PS5 due 04/24<br>
           PS6 due 04/29"
+  Resources: ""
   
 - Date: "05/07 to 05/11"
   Topic: "Finals"
   Before: ""
   During: "[**Final Exam**]{.mark}: 05/09 (Sat), 8--10am <br>"
   After: ""
+  Resources: ""
 
 ######################################## 
 ########## TEMPLATE ####################  
@@ -129,3 +144,4 @@
 #   During: "[Topic](../activities/L##-topic.html)
 #               ([QMD](../template_qmds/##-topic-notes.qmd))"
 #   After: "Finish HW#"
+#   Resources: ""
