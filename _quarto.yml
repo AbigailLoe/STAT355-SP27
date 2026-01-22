@@ -11,13 +11,16 @@ book:
       Copyright 2026 Kelsey Grinde, CC BY-NC-SA 4.0
   sidebar: 
     collapse-level: 1
+    pinned: true
   page-navigation: true
   chapters:
     - index.qmd
-    - part: "Logistics"
+    - part: "Course Logistics"
       chapters: 
-        - syllabus.qmd
-        - schedule.qmd
+        - icon: asterisk
+          href: logistics/syllabus.qmd
+        - icon: calendar3
+          href: logistics/schedule.qmd
     - part: "Onboarding"
       chapters: 
         - notes/01-introductions.qmd
@@ -28,11 +31,13 @@ book:
     #- intro.qmd
     #- summary.qmd
   appendices: 
-    - references.qmd
+    - resources/r_setup.qmd
+    - resources/latex.qmd
     - text: "Algebra & Calc Review"
       href: resources/calc_algebra_practice_problems.pdf
     - text: "Distributions Cheat Sheet"
       href: resources/distributions_cheat_sheet.pdf
+    - references.qmd
     
 
 bibliography: resources/references.bib
