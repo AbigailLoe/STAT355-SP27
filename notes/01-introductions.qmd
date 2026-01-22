@@ -1,5 +1,11 @@
 # Introductions
 
+:::{.callout-caution}
+This page is under construction! Check back soon for updates.
+:::
+
+\
+
 <!-- 
 Goals for today: 
 - introductions
@@ -27,6 +33,9 @@ Goals for today:
 At your table: 
 
 1. **introduce yourselves**: name, pronouns, class year, major, hometown, highlights from your winter break, why you're interested in taking *Stat Theory*, etc.
+
+<!-- move this to a "small group discussion" later -->
+<!-- replace with "what are you good at" icebreaker -->
 
 2. **brainstorm** a list of statistical techniques or concepts that you've come across in previous courses where the underlying mathematical details were simplified or skipped altogether. which are you particularly curious to learn more about?  
 
