@@ -334,21 +334,12 @@ From here, we can plug our slope estimate $\hat\beta_1$ back into the equation f
 
 4. Check your work! Compare the formulas you derived for $\hat\beta_0$ and $\hat\beta_1$ to the esimates we get from `lm`.  
 
-<!-- TODO: fix this code -->
-
-```{r webr-data-setup}
-#| echo: false
-#| message: false
-url <- 'https://mac-stat.github.io/MATHSTAT355/data/fev.csv'
-download.file(url, "fev.csv")
-```
-
 ```{webr-r}
 # read data
-fevdata <- read.csv("fev.csv")
+fevdata <- read.csv("https://mac-stat.github.io/MATHSTAT355/data/fev.csv")
 
-# calculate beta0hat, beta1hat by hand
-# (add your code below)
+# calculate estimates by hand
+# (add your code below!)
 
 
 # compare to results from lm
@@ -359,6 +350,9 @@ lm(fev ~ height, data = fevdata)
 
 <details>
 <summary>Solutions</summary>
+
+Here's one way to do it (among many!): 
+
 ```{r lm-by-hand}
 # set up
 y <- fev$fev
@@ -372,9 +366,6 @@ print(beta1hat)
 # enter formula to get beta0hat by hand
 beta0hat <- mean(y) - beta1hat * mean(x)
 print(beta0hat)
-
-# compare to results from lm
-lm(fev ~ height, data = fev)
 ```
 
 We get the same answer! You now know how to derive the estimate of the intercept and slope of a simple linear regression model by hand :) 
@@ -384,10 +375,31 @@ We get the same answer! You now know how to derive the estimate of the intercept
 
 
 \
-Finished with all of the questions, above? 
 
-- take a picture of your board work and post it on the #board-work channel on Slack
-- move on to the [Scavenger Hunt](#scavengerhunt) below!
+Done with Exercises 1--4? Take a picture of your board work and post it on the #board-work channel on Slack. 
+
+Head back to your table for the last question. 
+
+
+
+\
+
+5. **Scavenger Hunt.** Working with your table, take a few minutes to find all of the following. 
+Bookmark any important sites.
+
+    - course website
+    - syllabus
+    - MATH/STAT 355 Notes (online "textbook")
+    - Slack
+    - office hour times and locations
+    - assignment deadlines
+    - info on what you need to complete before class each day 
+    - in-class notes and activities
+    - homework assignments
+
+
+
+
 
 \
 \
@@ -395,29 +407,39 @@ Finished with all of the questions, above?
 ## Wrapping Up {-}
 
 
-### Debrief {-}
+- **If you didn’t finish the exercises during class time today, no problem!**
+You won't turn these in. 
+Just be sure to complete them outside of class, review the solutions, and ask any outstanding questions on Slack or in office hours.
 
-:::{.callout-caution appearance="simple"}
-This section is under construction.
-:::
+- This class builds on concepts and techniques from previous courses (calc, linear algebra, probability, 155)
 
-<!-- TODO: re-write boardwork in notebook after class -->
+    - Next class: **brief** probability and calculus review
+    - Check out this website's appendix and stop by office hours for other resources as needed!
+    
+- Least squares is just *one* of many techniques for estimating unknown parameters
+
+    - Later this week: **Maximum Likelihood Estimation**
 
 
-### Scavenger Hunt {.unnumbered #scavengerhunt}
+\
+\
 
-<!-- TODO: refine list -->
+### What's Next? {-}
 
-Working with your table, take a few minutes to find all of the following. 
-Bookmark any important sites.
 
-- course website
-- syllabus
-- MATH/STAT 355 Notes
-- Slack
-- office hour times and locations
-- assignment deadlines
-- information on what you need to complete before, during, and after class each day 
-- homework assignments
-- checkpoint videos, readings, and questions
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Complete CP0** (Info Gathering Survey) by 11:59 pm TONIGHT.
+
+- [ ] **Review Chapter 1** in the [MATH/STAT 355 Notes](https://mac-stat.github.io/MathStat355Notes/). (Skip the parts related to Jacobians!)
+
+- [ ] **Start PS0**, due Friday.
+
+- [ ] **Set up Slack** [(invite link)](https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ), **R** and **RStudio** [(update your versions)](../resources/r_setup.qmd), and **LaTeX** [(more info here)](../resources/latex.qmd)
+
+
+
+
+
+
 

@@ -405,7 +405,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"# read data\nfevdata <- read.csv(\"fev.csv\")\n\n# calculate beta0hat, beta1hat by hand\n# (add your code below)\n\n\n# compare to results from lm\nlm(fev ~ height, data = fevdata)","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qwebrCellDetails = [{"code":"# read data\nfevdata <- read.csv(\"https://mac-stat.github.io/MATHSTAT355/data/fev.csv\")\n\n# calculate estimates by hand\n# (add your code below!)\n\n\n# compare to results from lm\nlm(fev ~ height, data = fevdata)","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 </script>
 <script type="module">
@@ -1869,8 +1869,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a>
   <ul class="collapse">
-  <li><a href="#debrief" id="toc-debrief" class="nav-link" data-scroll-target="#debrief">Debrief</a></li>
-  <li><a href="#scavengerhunt" id="toc-scavengerhunt" class="nav-link" data-scroll-target="#scavengerhunt">Scavenger Hunt</a></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s Next?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -2501,13 +2500,13 @@ From here, we can plug our slope estimate <span class="math inline">\(\hat\beta_
 <ol start="4" type="1">
 <li>Check your work! Compare the formulas you derived for <span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat\beta_1\)</span> to the esimates we get from <code>lm</code>.</li>
 </ol>
-<!-- TODO: fix this code -->
 <div id="qwebr-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <details>
 <summary>
 Solutions
 </summary>
+<p>Here’s one way to do it (among many!):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set up</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> fev<span class="sc">$</span>fev</span>
@@ -2526,26 +2525,29 @@ Solutions
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -5.432679</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># compare to results from lm</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(fev <span class="sc">~</span> height, <span class="at">data =</span> fev)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = fev ~ height, data = fev)
-
-Coefficients:
-(Intercept)       height  
-     -5.433        0.132  </code></pre>
-</div>
 </div>
 <p>We get the same answer! You now know how to derive the estimate of the intercept and slope of a simple linear regression model by hand :)</p>
 </details>
 <p><br>
-Finished with all of the questions, above?</p>
+</p>
+<p>Done with Exercises 1–4? Take a picture of your board work and post it on the #board-work channel on Slack.</p>
+<p>Head back to your table for the last question.</p>
+<p><br>
+</p>
+<ol start="5" type="1">
+<li><p><strong>Scavenger Hunt.</strong> Working with your table, take a few minutes to find all of the following. Bookmark any important sites.</p>
 <ul>
-<li>take a picture of your board work and post it on the #board-work channel on Slack</li>
-<li>move on to the <a href="#scavengerhunt">Scavenger Hunt</a> below!</li>
-</ul>
+<li>course website</li>
+<li>syllabus</li>
+<li>MATH/STAT 355 Notes (online “textbook”)</li>
+<li>Slack</li>
+<li>office hour times and locations</li>
+<li>assignment deadlines</li>
+<li>info on what you need to complete before class each day</li>
+<li>in-class notes and activities</li>
+<li>homework assignments</li>
+</ul></li>
+</ol>
 <p><br>
 <br>
 </p>
@@ -2553,34 +2555,29 @@ Finished with all of the questions, above?</p>
 </section>
 <section id="wrapping-up" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="wrapping-up">Wrapping Up</h2>
-<section id="debrief" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="debrief">Debrief</h3>
-<div class="callout callout-style-simple callout-caution">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p>This section is under construction.</p>
-</div>
-</div>
-</div>
-<!-- TODO: re-write boardwork in notebook after class -->
-</section>
-<section id="scavengerhunt" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="scavengerhunt">Scavenger Hunt</h3>
-<!-- TODO: refine list -->
-<p>Working with your table, take a few minutes to find all of the following. Bookmark any important sites.</p>
 <ul>
-<li>course website</li>
-<li>syllabus</li>
-<li>MATH/STAT 355 Notes</li>
-<li>Slack</li>
-<li>office hour times and locations</li>
-<li>assignment deadlines</li>
-<li>information on what you need to complete before, during, and after class each day</li>
-<li>homework assignments</li>
-<li>checkpoint videos, readings, and questions</li>
+<li><p><strong>If you didn’t finish the exercises during class time today, no problem!</strong> You won’t turn these in. Just be sure to complete them outside of class, review the solutions, and ask any outstanding questions on Slack or in office hours.</p></li>
+<li><p>This class builds on concepts and techniques from previous courses (calc, linear algebra, probability, 155)</p>
+<ul>
+<li>Next class: <strong>brief</strong> probability and calculus review</li>
+<li>Check out this website’s appendix and stop by office hours for other resources as needed!</li>
+</ul></li>
+<li><p>Least squares is just <em>one</em> of many techniques for estimating unknown parameters</p>
+<ul>
+<li>Later this week: <strong>Maximum Likelihood Estimation</strong></li>
+</ul></li>
+</ul>
+<p><br>
+<br>
+</p>
+<section id="whats-next" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="whats-next">What’s Next?</h3>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Complete CP0</strong> (Info Gathering Survey) by 11:59 pm TONIGHT.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Review Chapter 1</strong> in the <a href="https://mac-stat.github.io/MathStat355Notes/">MATH/STAT 355 Notes</a>. (Skip the parts related to Jacobians!)</label></p></li>
+<li><p><label><input type="checkbox"><strong>Start PS0</strong>, due Friday.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Set up Slack</strong> <a href="https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ">(invite link)</a>, <strong>R</strong> and <strong>RStudio</strong> <a href="../resources/r_setup.html">(update your versions)</a>, and <strong>LaTeX</strong> <a href="../resources/latex.html">(more info here)</a></label></p></li>
 </ul>
 
 
