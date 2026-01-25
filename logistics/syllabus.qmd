@@ -93,7 +93,7 @@ Welcome to Math Stat!
 
 When I first started college (down the road at St. Olaf), I had absolutely no intention of taking a statistics course. But, in the spring of my sophomore year, I ended up taking *Statistical Modeling* on a whim. Much to my surprise, I loved it! The next fall, I took *Statistical Theory*, which ended up being a perfect course for a pure math major like myself with a new found interest in statistics. It was that class that **helped me truly understand the motivation behind fundamental concepts** like confidence intervals and p-values. And, it turned out to be **fantastic preparation for grad school**: during my first year in the Biostat PhD program at the University of Washington, my theory courses covered many of the same topics that I had seen in my undergraduate Statistical Theory course!
 
-Math Stat is an exciting class because we get to dig deeper into the concepts you’ve seen in previous stats courses and show why we use the tools that we use. You may love proving theorems, or you may feel that this is an important class to take before heading to grad school (it is). No matter your motivation, you belong in this class and I’m here to challenge and support you. I want all of you to have a positive learning experience in this course. **If something about the course is not working for you, please let me know.** II want to hear from you about how I can make adjustments. 
+Math Stat is an exciting class because we get to dig deeper into the concepts you’ve seen in previous stats courses and show why we use the tools that we use. No matter your motivation, you belong in this class and I'm here to challenge and support you. **If something about the course is not working for you, please let me know.** I want all of you to have a positive learning experience in this course. 
 
 I’m looking forward to a great semester with all of you!
 
@@ -156,7 +156,7 @@ Additional guidelines and expectations on how to interact with preceptors can be
 
 **RStudio**: We will not spend as much time in R this semester as you may be used to in other stats courses. However, we will still use it occasionally! At the start of the semester, please take some time to update your versions of R and RStudio. Instructions can be found here: [R and RStudio Setup](../resources/r_setup.qmd). 
 
-**LaTeX**: LaTeX is a document preparation system used to create high-quality scientific and technical communications. We will be using LaTeX to typeset homework assignments. It is freely available and can be used either within Quarto documents in RStudio, via a local TeX distribution, or via online editors like Overleaf. More info on getting setup here: [LaTeX Resources](../resoures/latex.qmd).
+**LaTeX**: LaTeX is a document preparation system used to create high-quality scientific and technical communications. We will be using LaTeX to typeset homework assignments. It is freely available and can be used either within Quarto documents in RStudio, via a local TeX distribution, or via online editors like Overleaf. More info on getting setup here: [LaTeX Resources](../resources/latex.qmd).
 
 
 
