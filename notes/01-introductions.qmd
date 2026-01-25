@@ -5,12 +5,6 @@ filters:
 
 # Introductions
 
-:::{.callout-caution}
-This page is under construction! Check back soon for updates.
-:::
-
-\
-
 <!-- 
 Goals for today: 
 - introductions
@@ -329,6 +323,14 @@ From here, we can plug our slope estimate $\hat\beta_1$ back into the equation f
 </details>
 
 
+
+
+\
+
+**Done with Exercises 1--3?** Take a picture of your board work and post it on the #board-work channel on Slack. 
+Head back to your table for the last two questions. 
+
+
 \
 
 
@@ -374,13 +376,6 @@ We get the same answer! You now know how to derive the estimate of the intercept
 
 
 
-\
-
-Done with Exercises 1--4? Take a picture of your board work and post it on the #board-work channel on Slack. 
-
-Head back to your table for the last question. 
-
-
 
 \
 
@@ -413,7 +408,7 @@ Just be sure to complete them outside of class, review the solutions, and ask an
 
 - This class builds on concepts and techniques from previous courses (calc, linear algebra, probability, 155)
 
-    - Next class: **brief** probability and calculus review
+    - Next class: ***brief* review**
     - Check out this website's appendix and stop by office hours for other resources as needed!
     
 - Least squares is just *one* of many techniques for estimating unknown parameters
