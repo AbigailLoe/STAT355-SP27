@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: docs
+  resources: 
+    - fev.csv
 
 book:
   title: "MATH/STAT 355: Statistical Theory"
@@ -24,6 +26,7 @@ book:
     - part: "Onboarding"
       chapters: 
         - notes/01-introductions.qmd
+        - notes/02-review.qmd
     - part: "Estimation"
     - part: "Properties of Estimators"
     - part: "Inference"

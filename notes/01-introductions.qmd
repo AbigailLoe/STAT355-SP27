@@ -1,3 +1,8 @@
+---
+filters:
+  - webr
+---
+
 # Introductions
 
 :::{.callout-caution}
@@ -15,10 +20,10 @@ Goals for today:
 
 ## Settling In {-}
 
-- Sit anywhere you want! 
+- Sit anywhere you want
 - Get out a notebook and pen/pencil
-- Start exploring the course website: [https://mac-stat.github.io/MATHSTAT355/](https://mac-stat.github.io/MATHSTAT355/)
-- Join our Slack channel <!-- TODO: add link -->
+- Explore the course website: [https://mac-stat.github.io/MATHSTAT355/](https://mac-stat.github.io/MATHSTAT355/)
+- Join our Slack channel: [invite link](https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ)
 
 
 
@@ -32,14 +37,12 @@ Goals for today:
 
 At your table: 
 
-1. **introduce yourselves**: name, pronouns, class year, major, hometown, highlights from your winter break, why you're interested in taking *Stat Theory*, etc.
+1. **introduce yourselves**: name, pronouns, class year, major, hometown, highlights from your winter break, something you're looking forward to this semester (in *Stat Theory* or otherwise!), etc.
 
-<!-- move this to a "small group discussion" later -->
-<!-- replace with "what are you good at" icebreaker -->
+2. **check in with each other**
 
-2. **brainstorm** a list of statistical techniques or concepts that you've come across in previous courses where the underlying mathematical details were simplified or skipped altogether. which are you particularly curious to learn more about?  
+3. **brainstorm** a list of statistical techniques or concepts that you've come across in previous courses where the underlying mathematical details were simplified or skipped altogether. which are you particularly curious to learn more about?  
 
-3. prepare to share with the class
 
 
 \
@@ -47,26 +50,44 @@ At your table:
 
 ### Meet Your Instructor {-}
 
-- **Name:** "Kelsey" or "Professor Grinde"
+- **Name:** call me "Kelsey" or "Professor Grinde" 
 
 - **Pronouns:** she/her/hers
 
 - **Hometown(s):**  
-    - Plymouth, MN (30 min drive from Mac)
-    - St. Paul, MN (20 min walk from Mac)
+    - Plymouth, MN ($\approx$ 20 years)
+    - St. Paul, MN (6.5 years)
     
 - **Major(s):**
     - BA in Math @ St. Olaf College
     - PhD in Biostatistics @ University of Washington
 
-- **Why *Stat Theory*:**
-    - Finally put the pieces of your major together! (math prereqs + stat methods)
-    - This was one of the most formative classes I took as a student: concepts like confidence intervals and p-values finally "clicked", convinced (and prepared) me to go to grad school in statistics
+- **Things I love about *Stat Theory*:**
+    - Familiar faces 😁
+    - Putting the pieces of your major together (math prereqs + stat methods)
+    - Learning the "why" behind concepts you've seen before
+    - Great prep for grad school
+    - *This was one of the most formative classes I took as a student!*
+    
+- **Some other things I love** (not necessarily in this order!):
+
 
 <!-- TODO: add a few photos -->
+![](../images/grinde_MNhiking.jpg){width=30%}
+![](../images/grinde_coffee.jpg){width=30%}
+![](../images/grinde_loons.jpg){width=30%}
+
+
+![](../images/grinde_dog.png){width=30%}
+![](../images/grinde_family.jpg){width=30%}
+![](../images/grinde_minneapolis.JPG){width=30%}
+
 
 
 \
+\
+
+## Syllabus Highlights {-}
 
 ### Course Overview {-}
 
@@ -83,11 +104,11 @@ This course will has a different feel and focus than other stats classes you've 
 
 \
 
-### Meet Your Classmates (cont.) {-}
+### Small Group Discussion {-}
 
 At your table, discuss: 
 
-1. What's one thing you are good at *outside of school*?
+1. What's one thing you're good at *outside of school*?
 
 2. How did you get good at that thing? 
 
@@ -120,11 +141,11 @@ To help support you in that challenge, we will:
 
 Implications for course structure: 
 
-1. partially flipped classroom
+1.  Devote a lot of class time to practice --> partially flipped classroom
     - before some (but not all) classes: watch videos, read, complete  corresponding "checkpoint" quizzes
     - during class time: work on practice problems in small groups  
     
-2. "standards-based" testing
+2. Have lots of opportunities to engage in feedback loops --> "standards-based" testing
     - quizzes approx. every other week
     - for each topic, you'll get a score of *pass*, *revise*, or *retake*
         - revise --> reattempt during office hours
@@ -137,8 +158,8 @@ Implications for course structure:
 
 <!-- TODO: add link to syllabus -->
 
-:::{.callout-note appearance="simple"}  
-Questions about this or anything else on the Course Syllabus?
+:::{.callout-important appearance="simple"}  
+Questions about this or anything else on the [Syllabus](../logistics/syllabus.qmd)?
 :::
   
 
@@ -147,14 +168,12 @@ Questions about this or anything else on the Course Syllabus?
 
 ## Least Squares Estimation {.unnumbered} 
 
-:::{.callout-caution appearance="simple"}
-This section is under construction.
-:::
-
 The first part of this course will focus on the topic of *estimation*, exploring different techniques for estimating the value of unknown parameters in probability models. 
 
 You're already familiar with one such technique---**least squares estimation**---from STAT 155 and STAT 253. 
+<!--
 In future classes we'll explore two other widely used estimation techniques: *maximum likelihood estimation* (MLE) and the *method of moments* (MOM).
+-->
 
 \
 
@@ -170,66 +189,84 @@ The `fev.csv` dataset contains data on lung function for a total of 654 children
 - binary `sex` (male/female)
 - indicator of smoking habits `smoke` (smoker/nonsmoker)
 
-Load the dataset into R and look at the first six rows by running the following code chunk:
-
 <!-- TODO: add data to Mac Stat repo --> 
 <!-- TODO: update code to read from URL -->
 
 ```{r load-data}
-#| eval: false
-fev <- read.csv('fev.csv')
+#| echo: false
+fev <- read.csv('../data/fev.csv')
+```
+
+```{r}
 head(fev)
 ```
 
 
-Suppose we wanted to understand the relationship between height and lung function. We could do this by fitting a simple linear regression model
+\
 
-$$E[FEV \mid height] = \beta_0 + \beta_1 height,$$
+Suppose we wanted to understand the relationship between **height** and **lung function**. We could do this by fitting a simple linear regression model
 
-where `fev` is our outcome and `height` is our explanatory variable. We can fit this model in R by running the code below:
+$$E[\text{FEV} \mid \text{height}] = \beta_0 + \beta_1 \text{height},$$
+
+where `fev` is our outcome and `height` is our explanatory variable. 
+
+We can fit this model in R by running the code below:
 
 ```{r fit-linear-model}
-#| eval: false
-lm(fev ~ height, data = fev)
+model1 <- lm(fev ~ height, data = fev)
+coef(model1)
 ```
 
-As you learned in *STAT 155*, R is using **least squares estimation** to estimate the intercept ($\hat\beta_0$ = -5.433) and slope ($\hat\beta_1$ = 0.132). In the rest of this activity, you'll derive the least squares estimates by hand.
+\
+
+As you learned in STAT 155 and STAT 253, R is using **least squares estimation** to estimate the intercept ($\hat\beta_0$ = `r round(coef(model1)[1],2)`) and slope ($\hat\beta_1$ = `r round(coef(model1)[2],2)`). 
+
+In the rest of this activity, you'll derive the least squares estimates by hand!
 
 \
 
-### Definition: Method of Least Squares {-}
+### Review: Least Squares Estimation {-}
 
-In fitting a simple linear regression, our goal is to find the line that provides the "best" fit to our data. More specifically, we hope to find the values of the intercept $\beta_0$ and slope $\beta_1$ that **minimize** the sum of **squared** residuals:
+In fitting this simple linear regression model, our goal is to find the line that provides the "best" fit to our data. 
 
+More specifically, we hope to find the values of the intercept $\beta_0$ and slope $\beta_1$ that **minimize**</span> the sum of **squared** residuals:
+
+
+<!-- write this on the board -->
 $$\sum_{i=1}^n r_i^2 = \sum_{i=1}^n (y_i - \hat{y}_i)^2 = \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2$$
 
-In general, suppose that we have a polynomial $p(x) = a + \sum_{j=1}^m b_j x^j$ where $a, b_1, ..., b_m$ are coefficients that need to be determined. The **method of least squares** aims to find the coefficient values that minimize the sum of squares of the vertical distances from the data points $(x_i, y_i)$ to the fitted values $(x_i, \hat{y}_i = p(x_i))$. In other words, the least squares estimates $\hat{a}, \hat{b}_1, ..., \hat{b}_m$ are the values of $a, b_1, ..., b_m$ that minimize the function $L$, where $$L = \sum_{i=1}^n [y_i - p(x_i)]^2.$$
-
 
 \
 
-### Useful Techniques: Minimizing Functions {-}
 
-In order to find the least squares estimates for the intercept and slope of our simple linear regression model, we need to *minimize* a function---the sum of squared residuals. To do this, we can use techniques from multivariable calculus! 
+### Review: Minimizing Functions {-}
 
-Remember from calculus that if we want to find the value of $x$ that minimizes the function $f(x)$, then we need to:
+In order to find the least squares estimates for the intercept and slope of our simple linear regression model, we need to *minimize* a function (the sum of squared residuals). 
+
+To do this, we can use techniques from multivariable calculus! 
+
+If we want to find the value of $x$ that minimizes the function $f(x)$, then we need to...
+
+<details>
 
 1. take the derivative $f'(x) = \frac{d}{dx} f(x)$
+
 2. set the derivative equal to zero and solve for $x$
-3. (technically, we should then also find the second derivative $f''(x)$, evaluate at the solution to step #2, and check if it's positive in order to confirm we have a minimum)
+
+3. find the second derivative $f''(x)$, evaluate at the solution to step #2, and check if it's positive in order to confirm we have a minimum
+
+4. (we should also check the endpoints!)
+</details>
 
 \
 
 ### Exercises {-}
 
-<!-- TODO: rewrite this so we do the partial wrt beta0 together, then they do beta1 in groups -->
-<!-- TODO: encourage them to take photos of boardwork and post on slack, then re-write in notebook after class -->
+To find the least squares estimates $\hat\beta_0, \hat\beta_1$, we start by finding the partial derivatives $\frac{\partial}{\partial\beta_0}$ and $\frac{\partial}{\partial\beta_1}$ of the sum of squared residuals. 
 
-**Find some space at the whiteboards. You'll work on these exercises in small groups from there.**
+1. Let's do the first one together...
 
-To find the least squares estimates $\hat\beta_0, \hat\beta_1$, start by finding the partial derivatives $\frac{\partial}{\partial\beta_0}$ and $\frac{\partial}{\partial\beta_1}$ of the sum of squared residuals:
-
-1. $$\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??$$
+$$\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??$$
 
 <details>
 <summary>Solutions</summary>
@@ -242,6 +279,12 @@ To find the least squares estimates $\hat\beta_0, \hat\beta_1$, start by finding
 </details>
 
 
+\
+
+**Find some space at the whiteboards.** 
+You'll work on the rest of these exercises in small groups from the boards.
+
+\
 
 2. $$\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??$$
 
@@ -255,7 +298,10 @@ To find the least squares estimates $\hat\beta_0, \hat\beta_1$, start by finding
 \end{align*}
 </details>
 
-3. Then, set both of these partial derivatives equal to zero and solve for $\beta_0, \beta_1$: 
+
+\
+
+3. Set both partial derivatives equal to zero and solve for $\beta_0, \beta_1$.
 
 <details>
 <summary>Solutions</summary>
@@ -282,14 +328,29 @@ n\bar{y}\bar{x} + \beta_1\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right) -\sum_{i=1
 From here, we can plug our slope estimate $\hat\beta_1$ back into the equation for $\beta_0$ above to get our estimate for the intercept $$\hat\beta_0 = \bar{y} - \hat\beta_1 \bar{x}$$
 </details>
 
-4. Once you have a formula for $\hat\beta_0$ and $\hat\beta_1$, check your work by comparing your estimates for the FEV data to the ones we got from `lm` above: 
+
+\
+
+
+4. Once we have a formula for $\hat\beta_0$ and $\hat\beta_1$, we can check our work by comparing our estimates for the FEV data to the ones we got from `lm` above. 
+
+```{webr-r}
+# compare to results from lm
+lm(fev ~ height, data = fev)
+
+# calculate beta1hat by hand
+
+
+# calculate beta0hat by hand
+
+```
 
 <!-- TODO: create starter chunk -->
 
 <details>
 <summary>Solutions</summary>
 ```{r lm-by-hand}
-#| eval: false
+
 # set up
 y <- fev$fev
 x <- fev$height
@@ -313,7 +374,6 @@ We get the same answer! You now know how to derive the estimate of the intercept
 
 
 
-
 \
 Finished with all of the questions, above? 
 
@@ -331,6 +391,9 @@ Finished with all of the questions, above?
 :::{.callout-caution appearance="simple"}
 This section is under construction.
 :::
+
+<!-- TODO: re-write boardwork in notebook after class -->
+
 
 ### Scavenger Hunt {.unnumbered #scavengerhunt}
 
