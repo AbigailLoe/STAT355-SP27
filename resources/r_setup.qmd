@@ -1,4 +1,4 @@
-# R and RStudio Setup {.unnumbered}
+# R and RStudio Resources {.unnumbered}
 
 Follow these instructions to set up the software that we'll be using throughout the semester.
 
@@ -25,7 +25,7 @@ Even if you've already downloaded both R and RStudio for a previous class, you n
 \
 
 
-## R & RStudio  {.unnumbered}
+## Installation and Updates {.unnumbered}
 
 **Required:** Install (or update) R and RStudio
 
@@ -133,3 +133,12 @@ Here's how to fix it:
 
 <br><br><br><br>
 -->
+
+
+## Using R {-}
+
+Here are a few other resources that may come in handy this semester: 
+
+- [Posit Cheatsheets](https://posit.co/resources/cheatsheets/)
+- [Interactive R Tutorials](https://posit.cloud/learn/recipes)
+- Quarto [basics](https://quarto.org/docs/authoring/markdown-basics.html) and [tutorial](https://quarto.org/docs/get-started/hello/rstudio.html)
