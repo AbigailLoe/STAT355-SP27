@@ -2,7 +2,7 @@ project:
   type: book
   output-dir: docs
   resources: 
-    - fev.csv
+    - data/fev.csv
 
 book:
   title: "MATH/STAT 355: Statistical Theory"

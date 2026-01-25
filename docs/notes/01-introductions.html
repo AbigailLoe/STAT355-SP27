@@ -405,7 +405,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"# compare to results from lm\nlm(fev ~ height, data = fev)\n\n# calculate beta1hat by hand\n\n\n# calculate beta0hat by hand","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
+globalThis.qwebrCellDetails = [{"code":"# read data\nfevdata <- read.csv(\"fev.csv\")\n\n# calculate beta0hat, beta1hat by hand\n# (add your code below)\n\n\n# compare to results from lm\nlm(fev ~ height, data = fevdata)","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
 
 </script>
 <script type="module">
@@ -2499,11 +2499,11 @@ From here, we can plug our slope estimate <span class="math inline">\(\hat\beta_
 <p><br>
 </p>
 <ol start="4" type="1">
-<li>Once we have a formula for <span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat\beta_1\)</span>, we can check our work by comparing our estimates for the FEV data to the ones we got from <code>lm</code> above.</li>
+<li>Check your work! Compare the formulas you derived for <span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat\beta_1\)</span> to the esimates we get from <code>lm</code>.</li>
 </ol>
+<!-- TODO: fix this code -->
 <div id="qwebr-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<!-- TODO: create starter chunk -->
 <details>
 <summary>
 Solutions

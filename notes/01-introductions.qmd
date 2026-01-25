@@ -332,25 +332,34 @@ From here, we can plug our slope estimate $\hat\beta_1$ back into the equation f
 \
 
 
-4. Once we have a formula for $\hat\beta_0$ and $\hat\beta_1$, we can check our work by comparing our estimates for the FEV data to the ones we got from `lm` above. 
+4. Check your work! Compare the formulas you derived for $\hat\beta_0$ and $\hat\beta_1$ to the esimates we get from `lm`.  
 
-```{webr-r}
-# compare to results from lm
-lm(fev ~ height, data = fev)
+<!-- TODO: fix this code -->
 
-# calculate beta1hat by hand
-
-
-# calculate beta0hat by hand
-
+```{r webr-data-setup}
+#| echo: false
+#| message: false
+url <- 'https://mac-stat.github.io/MATHSTAT355/data/fev.csv'
+download.file(url, "fev.csv")
 ```
 
-<!-- TODO: create starter chunk -->
+```{webr-r}
+# read data
+fevdata <- read.csv("fev.csv")
+
+# calculate beta0hat, beta1hat by hand
+# (add your code below)
+
+
+# compare to results from lm
+lm(fev ~ height, data = fevdata)
+```
+
+
 
 <details>
 <summary>Solutions</summary>
 ```{r lm-by-hand}
-
 # set up
 y <- fev$fev
 x <- fev$height
