@@ -9,6 +9,15 @@ If you're just getting started, I recommend either: using LaTeX within [Quarto](
 If you want to use LaTeX on your laptop (not online), you'll need to download some combination of [TinyTex](https://yihui.org/tinytex/) and [MacTeX](https://tug.org/mactex/) (Apple) or 
 [MiKTeX](https://miktex.org/) (Windows). 
 
+*Not sure if you have LaTeX on your computer?* 
+Create a new Quarto file in RStudio and select PDF as the output format.
+Click `Render`. 
+If it works, you already have LaTeX installed! 
+Otherwise, follow the instructions in the error message or click the links below to install.
+
+- [Install LaTeX](https://www.latex-project.org/get/)
+- [Install TinyTeX](https://yihui.org/tinytex/)
+
 
 ## Resources {-}
 
@@ -17,4 +26,8 @@ See [here](https://drive.google.com/file/d/1rBhNk6zMzGnjHpiqGW8h1PxNVTfDXOPA/vie
 **If you're new to LaTeX/Overleaf, you should review this primer.** 
 Most sections (except the one on Tikz) are relevant to our class.
 
-Google is also a great resource for learning (or remembering) LaTeX commands 😀
+Some other useful resources include: 
+
+- [LaTeX User Guide](https://www.latex-project.org/help/documentation/usrguide.pdf)
+- [Math in LaTeX Wikibook](https://en.wikibooks.org/wiki/LaTeX/Mathematics)
+- Google! 😀
