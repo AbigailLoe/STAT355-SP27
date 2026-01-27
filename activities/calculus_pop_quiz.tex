@@ -1,0 +1,102 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{Calculus Pop Quiz}
+\author{MATH/STAT 355: Statistical Theory}
+\date{Spring 2026}
+
+\begin{document}
+
+\maketitle
+
+\noindent 
+This brief ``quiz" is designed to give me (and you!) a sense of your symbolic 
+differentiation and integration skills as we start the semester. 
+You'll need to be able to do these sorts of calculations \textit{by hand} (i.e., 
+without the assistance of calculators or online tools) for many of the topics 
+that we will discuss this semester. 
+\textbf{This assignment will not be graded}. Do your best, and make note of any 
+areas that might need further review outside of class time!
+
+\section*{Derivatives}
+
+Calculate the derivative of the following functions. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+1. $f(x) = 3$ 
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+2. $f(x) = 3x$ 
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+3. $f(x) = x^3$ 
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+4. $f(x) = e^x$ 
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+5. $f(x) = \ln(x)$ 
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+6. $f(x) = x^3 + \ln(x)$ 
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+7. $f(x) = x^3 \ln(x)$ 
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+8. $f(x) = \ln(x^3)$ 
+\end{tcolorbox}
+
+\newpage
+
+\section*{Integration}
+
+Compute the following integrals. 
+For the \textit{indefinite} integrals (no bounds), just find the antiderivative. 
+For the \textit{definite} integrals, calculate the exact area under the curve. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+1. $\int_0^1 1 dx$
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+2. $\int_0^1 3x^2 dx$
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+3.  $\int_0^1 (1 + 3x^2) dx$
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+4. $\int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{1}{2\sigma^2}(x-\mu)^2} dx$, for some constants $-\infty < \mu < \infty$, $\sigma > 0$
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+5. $\int e^{-x} dx$ 
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+6. $\int u dv$ \quad (Hint: integration by parts)
+\end{tcolorbox}
+
+
+
+\end{document}
