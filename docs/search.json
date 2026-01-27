@@ -168,7 +168,62 @@
     "href": "notes/02-review.html",
     "title": "2  Review",
     "section": "",
-    "text": "Caution\n\n\n\nThis page is under construction! Check back soon for updates.",
+    "text": "Settling In",
+    "crumbs": [
+      "Onboarding",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Review</span>"
+    ]
+  },
+  {
+    "objectID": "notes/02-review.html#settling-in",
+    "href": "notes/02-review.html#settling-in",
+    "title": "2  Review",
+    "section": "",
+    "text": "Sit at a different table today! Introduce yourselves and check in with each other.\nCatch up on any recent Slack messages you might have missed.\nReview the solutions and #board-work from the least squares derivations we started last class.",
+    "crumbs": [
+      "Onboarding",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Review</span>"
+    ]
+  },
+  {
+    "objectID": "notes/02-review.html#syllabus-highlights",
+    "href": "notes/02-review.html#syllabus-highlights",
+    "title": "2  Review",
+    "section": "Syllabus Highlights",
+    "text": "Syllabus Highlights\n\n\n\n\n\n\nImportantReminder\n\n\n\nThe syllabus can be found here: Course Logistics &gt; Syllabus.\n\n\n\n\n\n\nMeet Your Preceptor\nSay hi to our preceptor, Nick! 👋\nFind a link to his office hours schedule and other info in the syllabus.\n\n\n\n\n\nProblem Sets\nGoals:\n\npractice and deepen your understanding of concepts introduced in class\nget feedback to further guide your learning\n\nSubmission Details:\n\nDue on Fridays (usually), about every 2 weeks\nSubmit in person at the start of class\nTyped (using Quarto or LaTeX), with the exception of PS0\n\nPolicies:\n\nSyllabus - Course Policies - Academic Integrity\n\nWorking with others is strongly encouraged!\nJust make sure you write up your final answers on your own and credit any sources (including people!) in the “Resource Reflection” at the end of the assignment.\n\nSyllabus - Course Policies - AI\n\nBe mindful of your use of AI and try to first use resources specific to our course (including your instructor, preceptor, and classmates!) whenever possible.\nIf you do use AI, make sure you cite it appropriately (in the aforementioned Resource Reflection) and write up your answers in your own words.\nWhen in doubt, ask me!\n\nSyllabus - Course Policies - Extensions\n\nIf you can’t meet a deadline, request an extension.\nEach person in this class will automatically be granted three 3-day extensions (no reason necessary!).\n\n\nGrading:\n\nYou’ll get feedback on most, if not all, questions.\n\nIf we don’t have time to grade all questions, I’ll post solutions!\n\nI’ll translate that qualitative feedback into an overall score of pass, attempt, or unable to assess.\n\npass = follow all submission instructions and course policies, effortful attempt on all questions, answers are correct or mostly correct on many (but not necessarily all!) of the questions\nattempt = submitted, but did not meet all criteria above\nunable to assess = no submission\n\n\nTips:\n\nMake time (start early!)\nForm study groups\nCome to office hours!\n\n\n\n\n\n\n\n\n\nImportantReminder\n\n\n\nYour first problem set, PS0, is due at the start of our next class!\n\n\n\n\n\n\n\nQuizzes, Course Grading System, Etc.\nComing up next time 😃",
+    "crumbs": [
+      "Onboarding",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Review</span>"
+    ]
+  },
+  {
+    "objectID": "notes/02-review.html#calculus-review",
+    "href": "notes/02-review.html#calculus-review",
+    "title": "2  Review",
+    "section": "Calculus Review",
+    "text": "Calculus Review\nWe’re going to need some tools from calculus in this class!\nHere’s the derivation we started last class:\n\n\\[\\begin{align*}\n\\frac{\\partial}{\\partial\\beta_0} \\sum_{i=1}^n (y_i - [\\beta_0 + \\beta_1 x_i])^2 &= \\sum_{i=1}^n 2(y_i - [\\beta_0 + \\beta_1 x_i])(-1) \\\\\n& = \\sum_{i=1}^n -2y_i + \\sum_{i=1}^n 2\\beta_0 + \\sum_{i=1}^n 2\\beta_1 x_i \\\\\n&= -2 n \\bar{y} + 2n \\beta_0 + 2 \\beta_1 n \\bar{x} \\\\\n&= 2n(\\beta_0 + \\beta_1 \\bar{x} - \\bar{y})\n\\end{align*}\\]\n\nTo do this derivation, we need to remember various things about how derivatives work (eg chain rule)!\nAt other points in the semester, we’ll also compute integrals.\n\n\n\n\nActivity\n\nI’ll pass out paper copies of our calculus review activity now.\n\nPart 1 (on your own): 10 minutes\nPart 2 (with your table): 5 minutes",
+    "crumbs": [
+      "Onboarding",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Review</span>"
+    ]
+  },
+  {
+    "objectID": "notes/02-review.html#probability-review",
+    "href": "notes/02-review.html#probability-review",
+    "title": "2  Review",
+    "section": "Probability Review",
+    "text": "Probability Review\nWork on PS0 with your table.\n\n\n\n\n\n\nNote\n\n\n\nThis problem set is not designed to be a comprehensive probability review. The focus is on topics that we’ll use during our first unit on estimation.\nFor a more comprehensive review, check out Chapter 1 in the MATH/STAT 355 Notes. We’ll need other parts of this review later in the semester, and will return to this resource then.",
+    "crumbs": [
+      "Onboarding",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Review</span>"
+    ]
+  },
+  {
+    "objectID": "notes/02-review.html#wrapping-up",
+    "href": "notes/02-review.html#wrapping-up",
+    "title": "2  Review",
+    "section": "Wrapping Up",
+    "text": "Wrapping Up\nAfter class today, please:\n\nPost your board work on Slack so your whole group can access those notes.\nRe-organize and review your notes to help deepen your understanding, solidify your learning, and make homework go more smoothly!\nFinish PS0, due Friday.\nComplete CP1 (Maximum Likelihood Estimation) before next class.",
     "crumbs": [
       "Onboarding",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Review</span>"

@@ -71,6 +71,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -118,13 +147,13 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
  <span class="menu-text">Course Logistics</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../logistics/syllabus.html" class="sidebar-item-text sidebar-link"><i class="bi bi-asterisk" role="img">
@@ -182,13 +211,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
  <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/r_setup.html" class="sidebar-item-text sidebar-link">
@@ -226,8 +255,26 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#settling-in" id="toc-settling-in" class="nav-link active" data-scroll-target="#settling-in">Settling In</a></li>
+  <li><a href="#syllabus-highlights" id="toc-syllabus-highlights" class="nav-link" data-scroll-target="#syllabus-highlights">Syllabus Highlights</a>
+  <ul class="collapse">
+  <li><a href="#meet-your-preceptor" id="toc-meet-your-preceptor" class="nav-link" data-scroll-target="#meet-your-preceptor">Meet Your Preceptor</a></li>
+  <li><a href="#problem-sets" id="toc-problem-sets" class="nav-link" data-scroll-target="#problem-sets">Problem Sets</a></li>
+  <li><a href="#quizzes-course-grading-system-etc." id="toc-quizzes-course-grading-system-etc." class="nav-link" data-scroll-target="#quizzes-course-grading-system-etc.">Quizzes, Course Grading System, Etc.</a></li>
+  </ul></li>
+  <li><a href="#calculus-review" id="toc-calculus-review" class="nav-link" data-scroll-target="#calculus-review">Calculus Review</a>
+  <ul class="collapse">
+  <li><a href="#activity" id="toc-activity" class="nav-link" data-scroll-target="#activity">Activity</a></li>
+  </ul></li>
+  <li><a href="#probability-review" id="toc-probability-review" class="nav-link" data-scroll-target="#probability-review">Probability Review</a></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -251,27 +298,204 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-caution callout-titled">
+<!-- 
+Goals for today: 
+- syllabus highlights (preceptor, homework policies, q's from CP0)
+- quick OLS debrief (higlight calculus techniques!)
+- calc pop quiz 
+- prob review (PS0 work time)
+-->
+<p><br>
+</p>
+<section id="settling-in" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h2>
+<ul>
+<li><strong>Sit at a different table today!</strong> Introduce yourselves and check in with each other.</li>
+<li>Catch up on any recent <a href="stattheorymac.slack.com">Slack</a> messages you might have missed.</li>
+<li>Review the <a href="../notes/01-introductions.html#exercises">solutions</a> and <a href="https://stattheorymac.slack.com/archives/C0AB9GV60KA">#board-work</a> from the least squares derivations we started last class.</li>
+</ul>
+<p><br>
+<br>
+<br>
+</p>
+</section>
+<section id="syllabus-highlights" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="syllabus-highlights">Syllabus Highlights</h2>
+<div class="callout callout-style-default callout-important callout-titled" title="Reminder">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Caution
+<span class="screen-reader-only">Important</span>Reminder
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This page is under construction! Check back soon for updates.</p>
+<p>The syllabus can be found here: <a href="../logistics/syllabus.html">Course Logistics &gt; Syllabus</a>.</p>
 </div>
 </div>
-<!-- 
-Goals for today: 
-- syllabus questions
-- calc pop quiz 
-- prob review 
+<p><br>
+<br>
+</p>
+<section id="meet-your-preceptor" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="meet-your-preceptor">Meet Your Preceptor</h3>
+<p>Say hi to our preceptor, Nick! 👋</p>
+<p>Find a link to his office hours schedule and other info in the <a href="../logistics/syllabus.html#preceptors">syllabus</a>.</p>
+<p><br>
+<br>
+</p>
+</section>
+<section id="problem-sets" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="problem-sets">Problem Sets</h3>
+<p><span class="smallcaps">Goals</span>:</p>
+<ul>
+<li>practice and deepen your understanding of concepts introduced in class</li>
+<li>get feedback to further guide your learning</li>
+</ul>
+<p><span class="smallcaps">Submission Details</span>:</p>
+<ul>
+<li>Due on Fridays (usually), about every 2 weeks</li>
+<li>Submit in person at the start of class</li>
+<li>Typed (using Quarto or LaTeX), with the exception of PS0</li>
+</ul>
+<p><span class="smallcaps">Policies</span>:</p>
+<ul>
+<li><a href="https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html#academic-integrity">Syllabus - Course Policies - Academic Integrity</a>
+<ul>
+<li>Working with others is strongly encouraged!</li>
+<li>Just make sure you write up your final answers <em>on your own</em> and credit any sources (including people!) in the “Resource Reflection” at the end of the assignment.</li>
+</ul></li>
+<li><a href="https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html#artificial-intelligence-ai">Syllabus - Course Policies - AI</a>
+<ul>
+<li>Be mindful of your use of AI and try to first use resources specific to our course (including your instructor, preceptor, and classmates!) whenever possible.</li>
+<li>If you do use AI, make sure you cite it appropriately (in the aforementioned <em>Resource Reflection</em>) and write up your answers in your own words.</li>
+<li><strong><em>When in doubt, ask me!</em></strong></li>
+</ul></li>
+<li><a href="https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html#extensions">Syllabus - Course Policies - Extensions</a>
+<ul>
+<li>If you can’t meet a deadline, request an extension.</li>
+<li>Each person in this class will automatically be granted three 3-day extensions (no reason necessary!).</li>
+</ul></li>
+</ul>
+<p><span class="smallcaps">Grading</span>:</p>
+<ul>
+<li>You’ll get feedback on most, if not all, questions.
+<ul>
+<li>If we don’t have time to grade all questions, I’ll post solutions!</li>
+</ul></li>
+<li>I’ll translate that qualitative feedback into an overall score of <em>pass</em>, <em>attempt</em>, or <em>unable to assess</em>.
+<ul>
+<li>pass = follow all submission instructions and course policies, effortful attempt on all questions, answers are correct or mostly correct on many (but not necessarily all!) of the questions</li>
+<li>attempt = submitted, but did not meet all criteria above</li>
+<li>unable to assess = no submission</li>
+</ul></li>
+</ul>
+<p><span class="smallcaps">Tips</span>:</p>
+<ul>
+<li>Make time (start early!)</li>
+<li>Form study groups</li>
+<li>Come to office hours!</li>
+</ul>
+<p><br>
+</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Reminder">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Reminder
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Your first problem set, PS0, is due at the start of our next class!</p>
+</div>
+</div>
+<p><br>
+<br>
+</p>
+</section>
+<section id="quizzes-course-grading-system-etc." class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quizzes-course-grading-system-etc.">Quizzes, Course Grading System, Etc.</h3>
+<p>Coming up next time 😃</p>
+<p><br>
+<br>
+<br>
+</p>
+</section>
+</section>
+<section id="calculus-review" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="calculus-review">Calculus Review</h2>
+<p>We’re going to need some tools from calculus in this class!</p>
+<p>Here’s the derivation we started <a href="../notes/01-introductions.html#least-squares-estimation">last class</a>:</p>
+<blockquote class="blockquote">
+<p><span class="math display">\[\begin{align*}
+\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &amp;= \sum_{i=1}^n 2(y_i - [\beta_0 + \beta_1 x_i])(-1) \\
+&amp; = \sum_{i=1}^n -2y_i + \sum_{i=1}^n 2\beta_0 + \sum_{i=1}^n 2\beta_1 x_i \\
+&amp;= -2 n \bar{y} + 2n \beta_0 + 2 \beta_1 n \bar{x} \\
+&amp;= 2n(\beta_0 + \beta_1 \bar{x} - \bar{y})
+\end{align*}\]</span></p>
+</blockquote>
+<p>To do this derivation, we need to remember various things about how <strong>derivatives</strong> work (eg chain rule)!</p>
+<p>At other points in the semester, we’ll also compute <strong>integrals</strong>.</p>
+<p><br>
+<br>
+</p>
+<section id="activity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="activity">Activity</h3>
+<!-- calc pop quiz -->
+<p>I’ll pass out paper copies of our calculus review activity now.</p>
+<ol type="1">
+<li>Part 1 (on your own): 10 minutes</li>
+<li>Part 2 (with your table): 5 minutes</li>
+</ol>
+<p><br>
+<br>
+<br>
+</p>
+</section>
+</section>
+<section id="probability-review" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="probability-review">Probability Review</h2>
+<p>Work on PS0 with your table.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This problem set is <em>not</em> designed to be a comprehensive probability review. The focus is on topics that we’ll use during our first unit on <strong>estimation</strong>.</p>
+<p>For a more comprehensive review, check out Chapter 1 in the <a href="https://mac-stat.github.io/MathStat355Notes/">MATH/STAT 355 Notes</a>. We’ll need other parts of this review later in the semester, and will return to this resource then.</p>
+</div>
+</div>
+<p><br>
+<br>
+<br>
+</p>
+</section>
+<section id="wrapping-up" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="wrapping-up">Wrapping Up</h2>
+<p>After class today, please:</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Finish PS0</strong>, due Friday.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Complete CP1</strong> (Maximum Likelihood Estimation) before next class.</label></p></li>
+</ul>
+<!-- TODO: add to day 03 -->
+<!--
+- [ ] Finish setting up **Slack** [(invite link)](https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ), **R** and **RStudio** [(update your versions)](../resources/r_setup.qmd), and **LaTeX** [(more info here)](../resources/latex.qmd)
 -->
+<p><br>
+<br>
+</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
