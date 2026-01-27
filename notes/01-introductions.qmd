@@ -254,7 +254,7 @@ If we want to find the value of $x$ that minimizes the function $f(x)$, then we 
 
 \
 
-### Exercises {-}
+### Exercises {.unnumbered #exercises}
 
 To find the least squares estimates $\hat\beta_0, \hat\beta_1$, we start by finding the partial derivatives $\frac{\partial}{\partial\beta_0}$ and $\frac{\partial}{\partial\beta_1}$ of the sum of squared residuals. 
 

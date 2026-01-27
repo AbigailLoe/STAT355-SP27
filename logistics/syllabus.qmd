@@ -108,7 +108,7 @@ Kelsey
 
 \
 
-### Preceptors {-}
+### Preceptors {.unnumbered #preceptors}
 
 We are *very* lucky to have a fantastic preceptor who will be working with us this semester! 
 Our preceptor will assist with grading, answer questions on Slack, and hold regular office hours. 
