@@ -12,7 +12,7 @@ book:
     left: |
       Copyright 2026 Kelsey Grinde, CC BY-NC-SA 4.0
   sidebar: 
-    collapse-level: 1
+    collapse-level: 2
     pinned: true
   page-navigation: true
   chapters:
