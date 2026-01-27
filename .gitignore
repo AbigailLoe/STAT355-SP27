@@ -3,3 +3,5 @@
 .Rproj.user
 .Rproj.user/
 **/.DS_Store
+problemsets/*.log
+problemsets/*.synctex.gz
