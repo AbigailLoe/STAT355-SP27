@@ -135,6 +135,7 @@ At other points in the semester, we'll also compute **integrals**.
 ### Activity {-}
 
 <!-- calc pop quiz -->
+<!-- TODO: add link after class -->
 
 I'll pass out paper copies of our calculus review activity now. 
 
