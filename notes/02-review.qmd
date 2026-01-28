@@ -15,7 +15,7 @@ Goals for today:
 
 - **Sit at a different table today!** 
 Introduce yourselves and check in with each other.
-- Catch up on any recent [Slack](stattheorymac.slack.com) messages you might have missed.
+- Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed.
 - Review the [solutions](01-introductions.qmd#exercises) and [#board-work](https://stattheorymac.slack.com/archives/C0AB9GV60KA) from the least squares derivations we started last class.
 
 
@@ -135,7 +135,8 @@ At other points in the semester, we'll also compute **integrals**.
 ### Activity {-}
 
 <!-- calc pop quiz -->
-<!-- TODO: add link after class -->
+<!-- TODO: print out paper copies before class, keep this link hidden -->
+<!-- ![](../activities/calculus_pop_quiz.pdf) -->
 
 I'll pass out paper copies of our calculus review activity now. 
 
@@ -143,6 +144,32 @@ I'll pass out paper copies of our calculus review activity now.
 2. Part 2 (with your table): 5 minutes
 
 
+<!-- TODO: hide until after class -->
+<details>
+<summary>Solutions</summary>
+![](../activities/calculus_pop_quiz_solutions.pdf){width=100% height=600px}
+</details>
+
+\
+
+<!-- TODO: hide until after class -->
+### Useful Techniques {-}
+
+- **Algebra:** 
+    - $\log(xy) = \log(x) + \log(y)$
+    - $\log(x^a) = a \log(x)$
+- **Derivatives:** 
+  - $\frac{d}{dx} [f(x) + g(x)] = \frac{d}{dx} f(x) + \frac{d}{dx}g(x) = f' + g'$
+  - $\frac{d}{dx} [f(x) * g(x)] = f' g + f g'$ (product rule)
+  - $\frac{d}{dx} f[g(x)] = f'[g(x)] * g'(x)$ (chain rule)
+- **Integrals:**
+  - finding an antiderivative
+  - $\int [f(x) + g(x)] dx = \int f(x) dx + \int g(x) dx$
+  - $\int f(x) dx = 1$ if $f(x)$ is a pdf and we're integrating it over its support
+  - integration by parts
+  
+We can keep track of these and others here: 
+  [Crowd-Sourced Useful Techniques](https://docs.google.com/document/d/14Xh8hNVTP91o1FpdNpwsIyDIhw-_DW0i96TWH3JQesA/edit?usp=sharing).
 
 \
 \
