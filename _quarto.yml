@@ -28,6 +28,8 @@ book:
         - notes/01-introductions.qmd
         - notes/02-review.qmd
     - part: "Estimation"
+      chapters: 
+        - notes/03-mle.qmd
     - part: "Properties of Estimators"
     - part: "Inference"
     - part: "Special Topics"

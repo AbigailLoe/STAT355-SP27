@@ -30,7 +30,7 @@
 - Date: "01/30"
   Topic: "Estimation"
   Before: "CP1"
-  During: "MLE"
+  During: "[MLE](../notes/03-mle.qmd)"
   After: "Start PS1"
   Resources: ""
   
