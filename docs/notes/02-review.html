@@ -270,6 +270,7 @@ window.Quarto = {
   <li><a href="#calculus-review" id="toc-calculus-review" class="nav-link" data-scroll-target="#calculus-review">Calculus Review</a>
   <ul class="collapse">
   <li><a href="#activity" id="toc-activity" class="nav-link" data-scroll-target="#activity">Activity</a></li>
+  <li><a href="#useful-techniques" id="toc-useful-techniques" class="nav-link" data-scroll-target="#useful-techniques">Useful Techniques</a></li>
   </ul></li>
   <li><a href="#probability-review" id="toc-probability-review" class="nav-link" data-scroll-target="#probability-review">Probability Review</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
@@ -311,7 +312,7 @@ Goals for today:
 <h2 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h2>
 <ul>
 <li><strong>Sit at a different table today!</strong> Introduce yourselves and check in with each other.</li>
-<li>Catch up on any recent <a href="stattheorymac.slack.com">Slack</a> messages you might have missed.</li>
+<li>Catch up on any recent <a href="https://stattheorymac.slack.com">Slack</a> messages you might have missed.</li>
 <li>Review the <a href="../notes/01-introductions.html#exercises">solutions</a> and <a href="https://stattheorymac.slack.com/archives/C0AB9GV60KA">#board-work</a> from the least squares derivations we started last class.</li>
 </ul>
 <p><br>
@@ -444,12 +445,47 @@ Goals for today:
 <section id="activity" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="activity">Activity</h3>
 <!-- calc pop quiz -->
-<!-- TODO: add link after class -->
+<!-- TODO: print out paper copies before class, keep this link hidden -->
+<!-- ![](../activities/calculus_pop_quiz.pdf) -->
 <p>I’ll pass out paper copies of our calculus review activity now.</p>
 <ol type="1">
 <li>Part 1 (on your own): 10 minutes</li>
 <li>Part 2 (with your table): 5 minutes</li>
 </ol>
+<!-- TODO: hide until after class -->
+<details>
+<summary>
+Solutions
+</summary>
+<embed src="../activities/calculus_pop_quiz_solutions.pdf" style="width:100.0%" height="600">
+</details>
+<p><br>
+</p>
+<!-- TODO: hide until after class -->
+</section>
+<section id="useful-techniques" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="useful-techniques">Useful Techniques</h3>
+<ul>
+<li><strong>Algebra:</strong>
+<ul>
+<li><span class="math inline">\(\log(xy) = \log(x) + \log(y)\)</span></li>
+<li><span class="math inline">\(\log(x^a) = a \log(x)\)</span></li>
+</ul></li>
+<li><strong>Derivatives:</strong>
+<ul>
+<li><span class="math inline">\(\frac{d}{dx} [f(x) + g(x)] = \frac{d}{dx} f(x) + \frac{d}{dx}g(x) = f' + g'\)</span></li>
+<li><span class="math inline">\(\frac{d}{dx} [f(x) * g(x)] = f' g + f g'\)</span> (product rule)</li>
+<li><span class="math inline">\(\frac{d}{dx} f[g(x)] = f'[g(x)] * g'(x)\)</span> (chain rule)</li>
+</ul></li>
+<li><strong>Integrals:</strong>
+<ul>
+<li>finding an antiderivative</li>
+<li><span class="math inline">\(\int [f(x) + g(x)] dx = \int f(x) dx + \int g(x) dx\)</span></li>
+<li><span class="math inline">\(\int f(x) dx = 1\)</span> if <span class="math inline">\(f(x)\)</span> is a pdf and we’re integrating it over its support</li>
+<li>integration by parts</li>
+</ul></li>
+</ul>
+<p>We can keep track of these and others here: <a href="https://docs.google.com/document/d/14Xh8hNVTP91o1FpdNpwsIyDIhw-_DW0i96TWH3JQesA/edit?usp=sharing">Crowd-Sourced Useful Techniques</a>.</p>
 <p><br>
 <br>
 <br>
