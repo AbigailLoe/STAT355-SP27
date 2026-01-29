@@ -12,46 +12,117 @@
 \def\prodn{{\prod_{i = 1}^n}}
 
 % set title, author, date
-\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 1}}
-\author{Prof. Taylor Okonek}
-\date{Due: February 14, 2024}
+\title{MATH/STAT 355: Problem Set 1}
+\author{Prof. Kelsey Grinde} % update to your name!
+\date{Due: February 6, 2026}
 
 \begin{document}
 
 \maketitle
 
-\section*{Probability Review}
-
-\begin{enumerate}
-    \item Suppose $X$ and $Y$ are random variables with probability mass functions $f_X(x) = \Pr(X = x)$ and $f_Y(y) = \Pr(Y = y)$, respectively. If $X$ and $Y$ are independent, write down an expression for the joint probability mass function of $X$ and $Y$, $f_{X,Y}(x,y) = \Pr(X = x, Y = y)$.
-    \item Does your expression for $f_{X,Y}(x,y)$ in Question 1 hold if $X$ and $Y$ are not independent? Explain your answer.
-    \item Suppose that $X$ and $Y$ now represent independent flips of a coin (0 = tails, 1 = heads) with probability $p$ of landing heads.
-    \begin{enumerate}
-        \item We can write: $f_X(x) = p^x(1-p)^{1-x}$ for $x = 0,1$ and $f_Y(y) = p^y (1-p)^{1-y}$ for $y = 0,1$. Explain why this makes sense in a couple of sentences.
-        \item The distributions of $X$ and $Y$ have a special name. What is it?
-        \item Write down an expression for $f_{X,Y}(x,y)$.
-        \item If $p = 0.7$, find the probability of observing $(X = 0, Y = 1)$.
-        \item If $p = 0.7$, what is the most likely $(X,Y)$ sequence?
-        \item If $p = 0.4$, find the probability of observing $(X = 0, Y = 1)$.
-        \item If $p = 0.4$, what is the most likely $(X,Y)$ sequence?
-        \item If you observed $(X = 0, Y = 1)$ and did not know the value of $p$, would you be more willing to believe that it is 0.7 or 0.4? Why?
-    \end{enumerate}
-    \item Prove the following theorem: If the distribution of $X$ is \textit{symmetric} about $0$, then the distribution of $Y = X^2$ can be written as $f_Y(y) = \frac{1}{\sqrt{y}} f_X(\sqrt{y})$. (hint: look at the proof in the course notes for transformations of variables to get started)
-    \item Use the theorem proved in Question 4 to show find the distribution of $Y = X^2$, where $X \sim N(0,1)$. Take a look through the course notes and additionally determine which common distribution this is (with appropriate parameter values). You may wish to use the fact that $\Gamma(1/2) = \sqrt{\pi}$ when simplifying.
-    \item Suppose we have $X \sim Gamma(\alpha, \lambda)$ and $Y \sim Gamma(\beta, \lambda)$, where $X \perp\!\!\!\perp Y$. Let $U = X + Y$ and $W = \frac{X}{X + Y}$. Show that $U$ and $W$ are independent. (hint: find the joint pdf of $(U, W)$, find the marginal pdfs of $U$ and $W$, and proceed from there)
-\end{enumerate}
-
-
 \section*{Maximum Likelihood Estimation}
 
 \begin{enumerate}
-    \item Suppose $X_1, X_2, \dots, X_n$ are a random sample (i.e., the $X_i$'s are independent and identically distributed) from the Exponential pdf with parameter $\beta$: $$f_X(x ; \beta) = \frac{1}{\beta} e^{-\frac{x}{\beta}},$$ for $x \ge 0$ and $\beta > 0$. Find the maximum likelihood estimator (MLE) of $\beta$.
-    \item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Uniform}(0,\theta)$, so $$f_Y(y;\theta) = \frac{1}{\theta}, \quad 0 \le y \le \theta.$$ Find the MLE of $\theta$. 
-    \item Suppose a random sample of size $n$ is independently drawn from the probability model with pmf $$p_X(x;\theta) = \frac{\theta^{2x}e^{-\theta^2}}{x!},\quad x = 0,1,2,....$$ Find a formula for the maximum likelihood estimator, $\hat{\theta}$.
-    \item Find the maximum likelihood estimate for $\theta$ based on independently drawn data $Y_1,...,Y_n$ from the pdf $$f_Y(y) = \frac{2y}{1-\theta^2},\quad 0 < \theta \leq y \leq 1$$ if a random sample of size 6 yielded the measurements 0.70, 0.63, 0.92, 0.86, 0.43, and 0.21.
-    \item Suppose $X_1, X_2, \dots, X_n$ are a random sample from the Normal pdf with parameters $\mu$ and $\sigma^2$: $$f_X(x ; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(x-\mu)^2},$$ for $-\infty < x < \infty, \ -\infty < \mu < \infty,$ and $\sigma^2 > 0$. Find the MLEs of $\mu$ and $\sigma^2$.
-    \item Suppose that $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, where $\beta_0, \beta_1$ are unknown; $x_1, \dots, x_n$ are known; and the error terms $\epsilon_1, \dots, \epsilon_n$ are a random sample from a Normal pdf with mean $\mu = 0$ and known variance $\sigma^2 > 0$. It follows that $Y_1, Y_2, \dots, Y_n$ are independent with the pdf $$f_Y(y_i ; \beta_0, \beta_1) =  \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2}.$$ Find the MLEs of $\beta_0$ and $\beta_1$.
+
+% Question 1
+\item Suppose $X_1, X_2, \dots, X_n$ are a random sample from the Exponential pdf with parameter $\lambda > 0$: 
+$$f_X(x ; \lambda) = \lambda e^{-\lambda x}, \quad x \ge 0$$
+Find the maximum likelihood estimator (MLE) of $\lambda$.
+
+  % Answer 1
+  % I recommend putting your answer in a colored box! this will help with grading 
+  % Uncomment the next three lines and type your answer within the tcolorbox environment
+  %\begin{tcolorbox}
+  %Type your answer here. 
+  %\end{tcolorbox}
+
+
+% Question 2
+\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Uniform}(0,\theta)$, so 
+$$f_Y(y;\theta) = \frac{1}{\theta}, \quad 0 \le y \le \theta.$$ 
+Find the MLE of $\theta$. 
+
+  % Answer 2
+  %\begin{tcolorbox}
+  %Type your answer here. 
+  %\end{tcolorbox}
+
+% Question 3
+\item Suppose a random sample of size $n$ is independently drawn from the probability model with pmf 
+$$p_X(x;\theta) = \frac{\theta^{2x}e^{-\theta^2}}{x!},\quad x = 0,1,2,....$$ 
+Find a formula for the maximum likelihood estimator, $\hat{\theta}$.
+
+  % Answer 3
+  %\begin{tcolorbox}
+  %Type your answer here. 
+  %\end{tcolorbox}
+
+
+% Question 4
+\item Find the maximum likelihood estimate for $\theta$ based on 
+independently drawn data $Y_1,...,Y_n$ from the pdf 
+$$f_Y(y) = \frac{2y}{1-\theta^2},\quad 0 < \theta \leq y \leq 1$$ 
+if a random sample of size 6 yielded the measurements 
+0.332, 0.217, 0.990, 0.333, 0.233, and 0.942.
+
+  % Answer 4
+  %\begin{tcolorbox}
+  %Type your answer here. 
+  %\end{tcolorbox}
+
+
+% Question 5
+\item Suppose $X_1, X_2, \dots, X_n$ are a random sample from the Normal pdf 
+with parameters $-\infty < \mu < \infty$ and $\sigma^2 > 0$: 
+$$f_X(x ; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(x-\mu)^2}, \quad -\infty < x < \infty$$ 
+Find the MLEs of $\mu$ and $\sigma^2$.
+
+  % Answer 5
+  %\begin{tcolorbox}
+  %Type your answer here. 
+  %\end{tcolorbox}
+
+
+% Question 6
+\item \textbf{(Simple Linear Regression)}
+Suppose that $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, 
+where $\beta_0, \beta_1$ are unknown; $x_1, \dots, x_n$ are known; and the error terms 
+$\epsilon_1, \dots, \epsilon_n$ are a random sample from a Normal pdf with mean $\mu = 0$ and known variance $\sigma^2 > 0$. 
+It follows that $Y_1, Y_2, \dots, Y_n$ are independent (but *not* identically distributed!) with the pdf 
+$$f_Y(y_i ; \beta_0, \beta_1) =  \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2}.$$ 
+Find the MLEs of $\beta_0$ and $\beta_1$.
+
+  % Answer 6
+  %\begin{tcolorbox}
+  %Type your answer here. 
+  %\end{tcolorbox}
+
+
+% Question 7
+\item \textbf{(Multiple Linear Regression)}
+Let $\textbf{Y}$ be a vector of dimension $n$, 
+$\textbf{X}$ be a matrix of dimension $n \times p$, 
+$\boldsymbol{\beta}$ be a vector of unknown parameters of dimension $p$, 
+and $\boldsymbol{\epsilon}$ be a random vector of dimension $n$ such that
+$$\textbf{Y} = \textbf{X} \boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim MVN(\textbf{0}, \sigma^2 \textbf{I}),$$
+where $\sigma^2 > 0$ is known. 
+Show that the MLE for $\boldsymbol\beta$ is given by 
+$$\hat{\boldsymbol{\beta}}_{MLE} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{Y}.$$
+
+  % Answer 7
+  %\begin{tcolorbox}
+  %Type your answer here. 
+  %\end{tcolorbox}
+  
+
+% Question 8
+\item \textbf{(Resource Reflection)} List the resources you used to complete this 
+assignment (e.g. course notes, office hours, classmates, AI) and comment on which 
+of these resources were the most useful in helping you complete the assignment.
+
 
 \end{enumerate}
+
+
 
 \end{document}
