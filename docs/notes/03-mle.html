@@ -282,7 +282,13 @@ window.Quarto = {
   <li><a href="#section-practice" id="toc-section-practice" class="nav-link" data-scroll-target="#section-practice">Practice Problems</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
+  <li><a href="#day2" id="toc-day2" class="nav-link" data-scroll-target="#day2">Day 2</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-1" id="toc-settling-in-1" class="nav-link" data-scroll-target="#settling-in-1">Settling In</a></li>
+  <li><a href="#practice-problems-cont" id="toc-practice-problems-cont" class="nav-link" data-scroll-target="#practice-problems-cont">Practice Problems (cont)</a></li>
+  <li><a href="#notes-mle" id="toc-notes-mle" class="nav-link" data-scroll-target="#notes-mle">Notes: MLE</a></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s Next?</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -579,7 +585,7 @@ Solutions
 <ul class="task-list">
 <li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
 <li><p><label><input type="checkbox">Finish setting up <strong>Slack</strong> <a href="https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ">(invite link)</a>, <strong>R</strong> and <strong>RStudio</strong> <a href="../resources/r_setup.html">(update your versions)</a>, and <strong>LaTeX</strong> <a href="../resources/latex.html">(more info here)</a></label></p></li>
-<li><p><label><input type="checkbox"><strong>Start PS1</strong>, due next Friday. <!-- TODO: add which questions they can start --></label></p>
+<li><p><label><input type="checkbox"><strong>Start PS1</strong>, due next Friday.</label></p>
 <ul>
 <li>I recommend that you try problems 1, 2, 3, and 5 over the weekend. We’ll talk about 2 (Practice Problem 3, above!) and 5 (a slight variation on Practice Problem 2) in class on Monday.</li>
 <li>If you finish all of those, try 4, 6, and 7. FYI: We’ll talk about the linear regression questions (6 and 7) in class on Wednesday.</li>
@@ -591,9 +597,8 @@ Solutions
 </p>
 </section>
 </section>
-<section id="day-2" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
-<p>Coming soon!</p>
+<section id="day2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="day2">Day 2</h2>
 <!--
 
 goals today: 
@@ -602,85 +607,146 @@ goals today:
 - PS1 work time
 
 -->
-<!--
-### Settling In {-}
+<section id="settling-in-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-1">Settling In</h3>
+<ul>
+<li>Check out the finalized OH schedules: <a href="https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck%40group.calendar.google.com&amp;ctz=America%2FChicago">Kelsey</a> | <a href="https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&amp;ctz=America%2FChicago">Nick</a>
+<ul>
+<li>If my office hours don’t work for you, please post questions on Slack and/or set up a one-on-one appointment!</li>
+</ul></li>
+<li>Check <a href="https://stattheorymac.slack.com">Slack</a> for recent messages</li>
+<li>Review your notes from last class and any practice problems you worked on over the weekend</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="practice-problems-cont" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practice-problems-cont">Practice Problems (cont)</h3>
+<p>Let’s finish the <a href="#section-practice">practice problems</a> from last class…</p>
+<ul>
+<li>Finish #1 on the board, as a class.</li>
+<li>Finish #2 in groups. Check your answer with Kelsey or Nick before moving on.</li>
+<li>Attempt #3 in groups. We’ll pause to discuss as a class when everyone’s ready.</li>
+<li>(If you’re done with all of the above, work on PS1!)</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="notes-mle" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="notes-mle">Notes: MLE</h3>
+<section id="goals" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="goals">Goals</h4>
+<p><strong>Estimation:</strong> use observed data to estimate the unknown parameter(s) in a probability model</p>
+<p><strong>Maximum Likelihood Estimation:</strong> find the value(s) of the unknown parameter(s) that makes our observed data as “likely” as possible</p>
+<p><br>
+</p>
+</section>
+<section id="definition" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="definition">Definition</h4>
+<p>Version 1:</p>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><span class="math inline">\(\theta_e\)</span> is an maximum likelihood estimate for <span class="math inline">\(\theta\)</span> if <span class="math display">\[L(\theta_e) \ge L(\theta) \quad \forall \theta\]</span></p>
+</div>
+</div>
+</div>
+<p>Version 2:</p>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><span class="math display">\[\hat\theta = \arg \max_\theta L(\theta)\]</span></p>
+</div>
+</div>
+</div>
+<p><br>
+</p>
+</section>
+<section id="usual-steps" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="usual-steps">Usual Steps</h4>
+<ol type="1">
+<li><p>Find the likelihood <span class="math inline">\(L(\theta)\)</span></p></li>
+<li><p>Find the log-likelihood <span class="math inline">\(\log(L(\theta))\)</span></p></li>
+<li><p>Take the derivative of the log-likelihood with respect to <span class="math inline">\(\theta\)</span></p></li>
+<li><p>Set that derivative equal to zero and solve</p></li>
+<li><p><strong>Recommended</strong>: pause and do an intuition check!</p>
+<ul>
+<li>Are there restrictions on the values that <span class="math inline">\(\theta\)</span> can take (eg must be positive, between 0 and 1)? If so, will your estimate respect those bounds?</li>
+<li>What does the parameter you are trying to estimate represent? (eg is it the mean of the distribution? the variance? the maximum?) Then, does your estimator seem like a reasonable way to make a guess about that feature of the distribution based on the data you’ve collected?</li>
+<li><strong>NOTE:</strong> MLEs won’t <em>always</em> pass these checks, but they often do. If your answer doesn’t pass these checks it could be a sign that something went wrong in your calculations!</li>
+</ul></li>
+</ol>
+<p><br>
+</p>
+</section>
+<section id="when-the-usual-steps-dont-work" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="when-the-usual-steps-dont-work">When the Usual Steps Don’t Work…</h4>
+<p><strong>Scenario 1:</strong> The support of the distribution depends on the parameter we are trying to estimate. In this case, your MLE will usually be an <em>order statistic</em> (or a function thereof!).</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Probability Review: Order Statistics">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Probability Review: Order Statistics
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(X_1, X_2, ..., X_n\)</span> be a random sample of size <span class="math inline">\(n\)</span>. Reorder the sample values from smallest to largest: <span class="math display">\[X_{(1)} \leq X_{(2)} \leq \dots \leq X_{(n)}\]</span> We call <span class="math inline">\(X_{(k)}\)</span> the <span class="math inline">\(k\)</span>th <strong><em>order statistic</em></strong>!</p>
+<p><br>
+</p>
+<p><strong>Examples:</strong></p>
+<p>The 1st order statistic, <span class="math inline">\(X_{(1)}\)</span>, is the sample <strong>minimum</strong> <span class="math display">\[X_{(1)} = X_{\min} = \min\{X_1, X_2, ..., X_n\}.\]</span></p>
+<p>The <span class="math inline">\(n\)</span>th order statistic, <span class="math inline">\(X_{(1)}\)</span>, is the sample <strong>maximum</strong> <span class="math display">\[X_{(n)} = X_{\max} = \max\{X_1, X_2, ..., X_n\}.\]</span></p>
+<p>The <strong>median</strong> is also an order statistic:</p>
+<p><span class="math display">\[
+M =
+\begin{cases}
+X_{(n+1)/2} &amp; \text{ if } n \text{ is odd } \\
+\frac{1}{2} \left(X_{\frac{n}{2}} + X_{\frac{n}{2} + 1} \right)  &amp; \text{ if } n \text{ is even } \\
+\end{cases}
+\]</span></p>
+</div>
+</div>
+<p>Example: <span class="math inline">\(X \sim \text{Unif}(0, \theta)\)</span></p>
+<p>Solution: look at likelihood (is it monotone increasing or decreasing? if so, check the endpoints)</p>
+<p>Tips: pay attention to the support, draw a picture!</p>
+<p><br>
+</p>
+<p><strong>Scenario 2</strong>: We have a lot of unknown parameters and we can’t get a closed form solution to the system of equations we are trying to solve.</p>
+<p>Example: logistic regression</p>
+<p>Solution: numerical optimization techniques! (more on this in a future class)</p>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="whats-next" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="whats-next">What’s Next?</h3>
+<ul>
+<li><p>Our next few classes will focus on how we can use MLE in <strong>linear</strong> and <strong>logistic</strong> regression!</p></li>
+<li><p>After class today, please:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></li>
+<li><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></li>
+<li><label><input type="checkbox"><strong>Continue PS1</strong>, due next Friday. (We’ll talk about 6 and 7 next class!)</label></li>
+<li><label><input type="checkbox"><strong>Complete CP2</strong> (Linear Algebra Review) before next class.</label></li>
+</ul></li>
+</ul>
+<p><br>
+<br>
+</p>
 
-- Check out the finalized OH schedules: [Kelsey](https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck%40group.calendar.google.com&ctz=America%2FChicago) | [Nick](https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&ctz=America%2FChicago)
-    - If my office hours don't work for you, please post questions on Slack and/or set up a one-on-one appointment!
-- Check [Slack](https://stattheorymac.slack.com) for recent messages
-- Review your notes from last class and any practice problems you worked on over the weekend
 
-
-\
-\
-
-### Practice Problems (cont) {-}
-
-Let's finish the [practice problems](#section-practice) from last class...
-
-- Finish #1 on the board, as a class. 
-- Finish #2 in groups. Check your answer with Kelsey or Nick before moving on.
-- Attempt #3 in groups. We'll pause to discuss as a class when everyone's ready.
-- (If you're done with all of the above, work on PS1!)
-
-
-
-\
-\
-
-### Notes: MLE {-}
-
-#### Goals {-}
-
-
-
-\
-
-#### Definition {-}
-
-
-
-
-\
-
-#### Usual Steps {-}
-
-
-
-(add intuition check to list)
-
-\
-
-#### When the Usual Steps Don't Work... {-}
-
-Unif(0, theta)
-
-- review order stats
-- signs to look for
-
-
-Logistic regression (more later this week!)
-
-
-
-
-
-
-
-
-
-\
-\
-
-### Wrapping Up {-}
--->
-<!-- 
-up next: 
-- linear regression (connecting MLE and OLS, using matrices!)
-- logistic regression (numerical opt techniques)
--->
-
-
+</section>
 </section>
 
 </main> <!-- /main -->

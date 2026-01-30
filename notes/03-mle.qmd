@@ -297,7 +297,7 @@ After class today, please:
 
 - [ ] Finish setting up **Slack** [(invite link)](https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ), **R** and **RStudio** [(update your versions)](../resources/r_setup.qmd), and **LaTeX** [(more info here)](../resources/latex.qmd)
 
-- [ ] **Start PS1**, due next Friday. <!-- TODO: add which questions they can start -->
+- [ ] **Start PS1**, due next Friday. 
     - I recommend that you try problems 1, 2, 3, and 5 over the weekend. We'll talk about 2 (Practice Problem 3, above!) and 5 (a slight variation on Practice Problem 2) in class on Monday. 
     - If you finish all of those, try 4, 6, and 7. FYI: We'll talk about the linear regression questions (6 and 7) in class on Wednesday. 
 
@@ -305,9 +305,9 @@ After class today, please:
 \
 \
 
-## Day 2 {-}
+## Day 2 {.unnumbered #day2}
 
-Coming soon!
+
 
 <!--
 
@@ -318,7 +318,7 @@ goals today:
 
 -->
 
-<!--
+
 ### Settling In {-}
 
 - Check out the finalized OH schedules: [Kelsey](https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck%40group.calendar.google.com&ctz=America%2FChicago) | [Nick](https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&ctz=America%2FChicago)
@@ -348,11 +348,29 @@ Let's finish the [practice problems](#section-practice) from last class...
 
 #### Goals {-}
 
+**Estimation:** use observed data to estimate the unknown parameter(s) in a probability model
 
+**Maximum Likelihood Estimation:** find the value(s) of the unknown parameter(s) that makes our observed data as "likely" as possible
 
 \
 
 #### Definition {-}
+
+Version 1: 
+
+:::{.callout-note appearance="minimal"}
+
+$\theta_e$ is an maximum likelihood estimate for $\theta$ if 
+$$L(\theta_e) \ge L(\theta) \quad \forall \theta$$
+:::
+
+
+
+Version 2: 
+
+:::{.callout-note appearance="minimal"}
+$$\hat\theta = \arg \max_\theta L(\theta)$$
+:::
 
 
 
@@ -361,24 +379,68 @@ Let's finish the [practice problems](#section-practice) from last class...
 
 #### Usual Steps {-}
 
+1. Find the likelihood $L(\theta)$
 
+2. Find the log-likelihood $\log(L(\theta))$
 
-(add intuition check to list)
+3. Take the derivative of the log-likelihood with respect to $\theta$
+
+4. Set that derivative equal to zero and solve
+
+5. **Recommended**: pause and do an intuition check!
+    - Are there restrictions on the values that $\theta$ can take (eg must be positive, between 0 and 1)? If so, will your estimate respect those bounds?
+    - What does the parameter you are trying to estimate represent? (eg is it the mean of the distribution? the variance? the maximum?) Then, does your estimator seem like a reasonable way to make a guess about that feature of the distribution based on the data you've collected? 
+    - **NOTE:** MLEs won't *always* pass these checks, but they often do. If your answer doesn't pass these checks it could be a sign that something went wrong in your calculations!
 
 \
 
 #### When the Usual Steps Don't Work... {-}
 
-Unif(0, theta)
+**Scenario 1:** The support of the distribution depends on the parameter we are trying to estimate. 
+In this case, your MLE will usually be an *order statistic* (or a function thereof!). 
 
-- review order stats
-- signs to look for
+:::{.callout-warning title="Probability Review: Order Statistics"}
+Let $X_1, X_2, ..., X_n$ be a random sample of size $n$. 
+Reorder the sample values from smallest to largest: 
+$$X_{(1)} \leq X_{(2)} \leq \dots \leq X_{(n)}$$
+We call $X_{(k)}$ the $k$th ***order statistic***!
+
+\
+
+**Examples:**
+
+The 1st order statistic, $X_{(1)}$, is the sample **minimum** $$X_{(1)} = X_{\min} = \min\{X_1, X_2, ..., X_n\}.$$
+
+The $n$th order statistic, $X_{(1)}$, is the sample **maximum** $$X_{(n)} = X_{\max} = \max\{X_1, X_2, ..., X_n\}.$$
+
+The **median** is also an order statistic:
+
+$$
+M = 
+\begin{cases}
+X_{(n+1)/2} & \text{ if } n \text{ is odd } \\
+\frac{1}{2} \left(X_{\frac{n}{2}} + X_{\frac{n}{2} + 1} \right)  & \text{ if } n \text{ is even } \\
+\end{cases}
+$$
+
+:::
 
 
-Logistic regression (more later this week!)
+Example: $X \sim \text{Unif}(0, \theta)$
+
+Solution: look at likelihood (is it monotone increasing or decreasing? if so, check the endpoints)
+
+Tips: pay attention to the support, draw a picture!
 
 
 
+\
+
+**Scenario 2**: We have a lot of unknown parameters and we can't get a closed form solution to the system of equations we are trying to solve. 
+
+Example: logistic regression
+
+Solution: numerical optimization techniques! (more on this in a future class)
 
 
 
@@ -388,11 +450,17 @@ Logistic regression (more later this week!)
 \
 \
 
-### Wrapping Up {-}
--->
+### What's Next? {-}
 
-<!-- 
-up next: 
-- linear regression (connecting MLE and OLS, using matrices!)
-- logistic regression (numerical opt techniques)
--->
+- Our next few classes will focus on how we can use MLE in **linear** and **logistic** regression!
+
+- After class today, please: 
+
+  - [ ] **Post your board work on Slack** so your whole group can access those notes.
+  - [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+  - [ ] **Continue PS1**, due next Friday. (We'll talk about 6 and 7 next class!)
+  - [ ] **Complete CP2** (Linear Algebra Review) before next class. 
+
+
+\
+\
