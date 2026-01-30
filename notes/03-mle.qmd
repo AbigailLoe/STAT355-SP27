@@ -199,7 +199,7 @@ At your table, discuss:
 <summary>Solutions</summary>
 
 1. ...
-    a. 0.7
+    a. 0.4
     b. 0.5
     c. this is just the sample proportion!
   
@@ -209,16 +209,23 @@ or equivalently, $\theta_e$ is a maximum likelihood estimate for $\theta$ if $$L
 
 
 3. Steps for finding an MLE typically include: 
-    a. Find the likelihood: $L(\theta) = \prod_{i=1}^n f_X(x_i \mid \theta)$, assuming $X_1, ..., X_n$ are a random sample from a distribution with pdf $f_X(x \mid \theta)$
+    a. Find the likelihood: $L(\theta) = \prod_{i=1}^n f_X(x_i; \theta)$, assuming $X_1, ..., X_n$ are a random sample from a distribution with pdf $f_X(x; \theta)$
     b. Find the log-likelihood $l(\theta) = \log\left(L(\theta)\right)$
     c. Take the derivative of the log-likelihood with respect to the unknown parameter
     d. Set that derivative equal to zero and solve for the unknown parameter
 
 4. Get the partial derivatives with respect to each unknown parameter. Set those equal to zero, and solve the resulting system of equations.
 
-5. It's often easier to work with the log-likelihood! (Consider how many probability density/mass functions involve $e^{...}$.) This is allowed because log is a monotone increasing function. (**Challenge:** can you prove this?)
+5. ... 
+    - *Why log?* It's often easier to work with the log-likelihood! Consider how many probability density/mass functions involve $e^{...}$. We can also avoid the product rule since $$\log\left(\prod_{i=1}^n f_X(x_i; \theta)\right) = \sum_{i=1}^n \log\left(f_X(x_i; \theta)\right).$$ (It's easier to take the derivative across a sum than a product.) 
+    - *Why allowed?* This is allowed because log is a monotone increasing function. (**Challenge:** can you prove this?)
 
 </details>
+
+<!-- TODO: ideas for next time
+- what's the conceptual difference between the likelihood and the joint pdf?
+- swap questions 4 and 5?
+-->
 
 
 
@@ -239,7 +246,7 @@ Find the MLE of $\lambda$.
 Let's do #1 together!
 
 1. Suppose $X_1, ..., X_n$ are a random sample from the Normal pdf with parameters $-\infty < \mu < \infty, \tau > 0$: 
-$$f_X(x; \mu, \sigma^2) = \sqrt{\frac{\tau}{2\pi}} e^{-\frac{\tau}{2}(x-\mu)^2}, \quad -\infty < x < \infty.$$
+$$f_X(x; \mu, \tau) = \sqrt{\frac{\tau}{2\pi}} e^{-\frac{\tau}{2}(x-\mu)^2}, \quad -\infty < x < \infty.$$
 Assume $\tau$ is **known**. Find the MLE of $\mu$. 
 
 
@@ -260,6 +267,12 @@ Work on the remaining exercises in small groups from the boards.
 
 <details>
 <summary>Solutions</summary>
+
+Check Slack for board notes!
+<!-- https://drive.google.com/file/d/1f9cK627i2cEUBBteTb5GIH5lFhUm8Wcr/view?usp=sharing -->
+<!-- https://drive.google.com/file/d/1dkXE9qcVz7baFt__m8zi27vJeFzDwa9s/view?usp=drive_link -->
+
+
 1. $\hat\mu = \overline{X} = \frac{1}{n} \sum_{i=1}^n X_i$
 
 2. $\hat\mu = \overline{X}$ and $\hat\tau = \left(\frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2 \right)^{-1}$
@@ -275,14 +288,18 @@ Work on the remaining exercises in small groups from the boards.
 
 After class today, please: 
 
+<!-- didn't make it far enough for this -->
+<!--
 - [ ] **Post your board work on Slack** so your whole group can access those notes.
+-->
 
 - [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
 
 - [ ] Finish setting up **Slack** [(invite link)](https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ), **R** and **RStudio** [(update your versions)](../resources/r_setup.qmd), and **LaTeX** [(more info here)](../resources/latex.qmd)
 
 - [ ] **Start PS1**, due next Friday. <!-- TODO: add which questions they can start -->
-
+    - I recommend that you try problems 1, 2, 3, and 5 over the weekend. We'll talk about 2 (Practice Problem 3, above!) and 5 (a slight variation on Practice Problem 2) in class on Monday. 
+    - If you finish all of those, try 4, 6, and 7. FYI: We'll talk about the linear regression questions (6 and 7) in class on Wednesday. 
 
 \
 \
