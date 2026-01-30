@@ -45,11 +45,11 @@ problems:
 
 ### Settling In {-}
 
-- Turn in PS0 at the front of the class.
+- Turn in PS0 at the front of the class
     - Is your **name** on front page?
     - Did you put a **staple** in top left corner?
-- Check in with the people at your table.
-- Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed.
+- Check in with the people at your table
+- Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed
 - Review your notes from **CP1: MLE** and prepare to discuss
 
 
@@ -232,7 +232,7 @@ or equivalently, $\theta_e$ is a maximum likelihood estimate for $\theta$ if $$L
 \
 \
 
-### Practice Problems {-}
+### Practice Problems {.unnumbered #section-practice}
 
 
 
@@ -311,47 +311,88 @@ Coming soon!
 
 <!--
 
-review: 
-- estimation goals
-- MLE definitions
-- usual steps
-- intuition chck
-
-Unif(0, theta) problem
-
-more work time
-
-
-### Settling In {-}
-
-share finalized OH schedule: [Kelsey](https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck%40group.calendar.google.com&ctz=America%2FChicago) | [Nick](https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&ctz=America%2FChicago)
-
-if my scheduled office hours don't work for you: 
-
-- post questions on Slack
-- set up a one-on-one appointment!
-
-### Notes {-}
-
-### Practice Problems {-}
-
-### Wrapping Up {-}
-
-summarize usual steps
-
-sometimes this doesn't work: 
-
-- Unif(0, theta)
-- Logistic regression (more later this week!)
+goals today: 
+- finish practice problems
+- order statistics
+- PS1 work time
 
 -->
 
+<!--
+### Settling In {-}
+
+- Check out the finalized OH schedules: [Kelsey](https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck%40group.calendar.google.com&ctz=America%2FChicago) | [Nick](https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&ctz=America%2FChicago)
+    - If my office hours don't work for you, please post questions on Slack and/or set up a one-on-one appointment!
+- Check [Slack](https://stattheorymac.slack.com) for recent messages
+- Review your notes from last class and any practice problems you worked on over the weekend
+
 
 \
 \
+
+### Practice Problems (cont) {-}
+
+Let's finish the [practice problems](#section-practice) from last class...
+
+- Finish #1 on the board, as a class. 
+- Finish #2 in groups. Check your answer with Kelsey or Nick before moving on.
+- Attempt #3 in groups. We'll pause to discuss as a class when everyone's ready.
+- (If you're done with all of the above, work on PS1!)
+
+
+
+\
+\
+
+### Notes: MLE {-}
+
+#### Goals {-}
+
+
+
+\
+
+#### Definition {-}
+
+
+
+
+\
+
+#### Usual Steps {-}
+
+
+
+(add intuition check to list)
+
+\
+
+#### When the Usual Steps Don't Work... {-}
+
+Unif(0, theta)
+
+- review order stats
+- signs to look for
+
+
+Logistic regression (more later this week!)
+
+
+
+
+
+
+
+
+
+\
+\
+
+### Wrapping Up {-}
+-->
 
 <!-- 
 up next: 
-- connecting MLE and OLS (and using matrices!)
-- numerical opt techniques
+- linear regression (connecting MLE and OLS, using matrices!)
+- logistic regression (numerical opt techniques)
 -->
