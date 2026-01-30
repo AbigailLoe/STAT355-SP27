@@ -136,7 +136,7 @@ Find the MLE of $\theta$.
 
 
 
-
+\pagebreak
 % Question 3
 \item Suppose a random sample of size $n$ is independently drawn from the probability model with pmf 
 $$p_X(x;\theta) = \frac{\theta^{2x}e^{-\theta^2}}{x!},\quad x = 0,1,2,....$$ 
@@ -175,6 +175,11 @@ Find a formula for the maximum likelihood estimator, $\hat{\theta}$.
   \end{tcolorbox}
 
 
+
+
+
+
+\pagebreak
 % Question 4
 \item Find the maximum likelihood estimate for $\theta$ based on 
 independently drawn data $Y_1,...,Y_n$ from the pdf 
@@ -189,135 +194,274 @@ if a random sample of size 6 yielded the measurements
   % I changed the observations (0.70, 0.63, 0.92, 0.86, 0.43, and 0.21)
   % Make note of any students who used the wrong data!
   
-  % TODO: finish this solution
+  Let's try the usual approach (but note from the form of the pdf I can tell this 
+  isn't going to work: the support depends on the parameter we're trying to estimate)...
   
-  Type your answer here.
+  \begin{align*}
+    L(\theta) & = \prod_{i = }^n \frac{2y_i}{1 - \theta^2} \\
+        & = \left(\frac{2}{1-\theta^2}\right)^n \prod_{i=1}^n y_i \\
+    \log(L(\theta)) & = n \log\left( \frac{2}{1-\theta^2} \right) + \sum_{i=1}^n \log(y_i) \\
+        & = n \left[\log(2) - \log\left( 1-\theta^2 \right)\right] + \sum_{i=1}^n \log(y_i) \\
+    \frac{\partial}{\partial \theta} \log(L(\theta)) & = n\left[0 - \frac{1}{1-\theta^2} (-2\theta) \right] + 0\\
+        & = \frac{2n\theta}{1-\theta^2} \\
+    \frac{2n\theta}{1-\theta^2} &\stackrel{set}{=} 0 \implies ???
+  \end{align*}
+  
+  So, let's look at the form of the likelihood, paying special attention to the support. 
+  We know, first of all, that $0 < \theta < 1$. 
+  As $\theta$ increases across this range, we know: 
+  
+      \begin{itemize}
+      \item $\theta^2$ will increase, thus
+      \item $1 - \theta^2$ will decrease (subtracting bigger numbers $\rightarrow$ smaller results), thus
+      \item $\frac{1}{1 - \theta^2}$ will increase (dividing by smaller numbers $\rightarrow$ larger results), thus
+      \item $\left(\frac{1}{1 - \theta^2}\right)^n$ will increase, since $n \ge 1$, thus
+      \item $L(\theta)$ will increase
+      \end{itemize}
+      
+  Thus, to maximize $L(\theta)$ we need to make $\theta$ as large as possible. 
+  \textit{How large can we make it?} 
+  Well, looking at the support of the pdf we know $\theta \le Y_i \ \forall i$. 
+  Thus $\theta \le Y_{(1)} \le  Y_{(2)} \le \dots \le Y_{(n)}$. 
+  So, $\theta$ cannot be any larger than our smallest observed sample value, $Y_{(1)}$. 
+  Putting this all together, $\hat\theta = Y_{(1)}$. \\
+  
+  Based on the data we saw above, this means we would estimate $\theta_e = 0.217$.
+  
   \end{tcolorbox}
   
 
-\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    We can write 
-    \begin{align*}
-        L(\theta) & = \prod_{i = }^n \frac{2y_i}{1 - \theta^2} \\
-        \log(L(\theta)) & = \sum_{i = 1}^n \left[ \log(2 y_i) + \log(1 - \theta^2) \right] \\
-        \frac{\partial}{\partial \theta} \log(L(\theta)) & = \frac{\partial}{\partial \theta} \sum_{i = 1}^n \left[ \log(2 y_i) + \log(1 - \theta^2) \right] \\
-        \frac{\partial}{\partial \theta} \log(L(\theta)) & = \frac{-2\theta}{1 - \theta^2} \equiv 0
-    \end{align*}
 
-Ah! Looks like the ``usual" method won't work, since the MLE of $\theta$ needs to be a function of our $y_i$'s. We'll need to instead consider order statistics. Note that from $(0,1]$, $L(\theta)$ is an \textit{increasing} function of $\theta$. This means $L(\theta)$ will be maximized when $\theta$ is \textit{as large as it can possibly be}. Since our observations can range from $\theta$ to 1, this means that the largest value for $\theta$ will be our \textit{minimum} order statistic. In this case, that value is 0.21, and so the MLE for $\theta$ is 0.21.
-\end{tcolorbox}
+
+
+
+% Question 5
+\item Suppose $X_1, X_2, \dots, X_n$ are a random sample from the Normal pdf 
+with parameters $-\infty < \mu < \infty$ and $\sigma^2 > 0$: 
+$$f_X(x ; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(x-\mu)^2}, \quad -\infty < x < \infty$$ 
+Find the MLEs of $\mu$ and $\sigma^2$.
+
+  % Answer 5
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  
+  The likelihood is
+  \begin{align*}
+  L(\mu, \sigma^2) & = \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu)^2)  \\
+      & = \prod_{i = 1}^n \left(2 \pi \sigma^2 \right)^{-\frac{1}{2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu)^2)  \\
+      & = \left(2 \pi \sigma^2 \right)^{-\frac{n}{2}} \exp(-\frac{1}{2\sigma^2} \sum_{i=1}^n (x_i - \mu)^2) 
+  \end{align*}
+  
+  Thus, the log-likelihood is
+  \begin{align*}
+    \log(L(\mu, \sigma^2)) & = -\frac{n}{2} \log\left(2 \pi \sigma^2 \right) -\frac{1}{2\sigma^2} \sum_{i=1}^n (x_i - \mu)^2
+  \end{align*}
+  
+  Now we need to find $\frac{\partial}{\partial \sigma^2}\log(L(\mu, \sigma^2))$ and $\frac{\partial}{\partial \mu}\log(L(\mu, \sigma^2))$. 
+  Let's make our lives a little bit easier by setting $\sigma^2 \equiv \theta$ (so we don't trip ourselves up with the exponent). 
+  We get
+  
+  \begin{align*}
+    \frac{\partial}{\partial \mu}\log(L(\mu, \theta)) 
+        & = \frac{\partial}{\partial \mu} \left( -\frac{n}{2} \log\left(2 \pi \theta \right) -\frac{1}{2\theta} \sum_{i=1}^n (x_i - \mu)^2\right) \\
+        & = 0 - \frac{1}{2\theta} \sum_{i=1}^n 2 (x_i - \mu)(-1)\\
+        & = \frac{1}{\theta} \sum_{i=1}^n (x_i - \mu) \\
+  \end{align*}
+  
+  and
+  \begin{align*}
+    \frac{\partial}{\partial \theta}\log(L(\mu, \theta)) 
+        & = \frac{\partial}{\partial \theta} \left( -\frac{n}{2} \log\left(2 \pi \theta \right) -\frac{1}{2\theta} \sum_{i=1}^n (x_i - \mu)^2\right) \\
+        & = \frac{\partial}{\partial \theta} \left( -\frac{n}{2} \log\left(2 \pi \theta \right) -  \left(\theta^{-1}\right) \left(\frac{1}{2} \right)\sum_{i=1}^n (x_i - \mu)^2\right) \\
+        & = -\frac{n}{2} \frac{1}{2\pi\theta} (2\pi) - \left((-1)\theta^{-2}\right) \left(\frac{1}{2} \right)\sum_{i=1}^n (x_i - \mu)^2 \\
+        & = -\frac{n}{2\theta} + \frac{1}{2\theta^2}\sum_{i=1}^n (x_i - \mu)^2 \\
+  \end{align*}
+  
+  We now have the following system of equations to solve:
+  \begin{align*}
+    \frac{1}{\theta} \sum_{i=1}^n (x_i - \mu) &\equiv 0 \\
+    -\frac{n}{2\theta} + \frac{1}{2\theta^2}\sum_{i=1}^n (x_i - \mu)^2 &\equiv 0 \\
+  \end{align*}
+  
+  Typically, we solve one of the equations for \textit{one} of the parameters, 
+  plug that into the other equation, and then go from there. 
+  We'll start by solving the first equation for $\mu$:
+  \begin{align*}
+    \frac{1}{\theta} \sum_{i=1}^n (x_i - \mu) &\equiv 0 \\
+    \implies \sum_{i=1}^n (x_i - \mu) & =  0 \\
+    \sum_{i=1}^n (x_i) - \sum_{i=1}^n (\mu) & = 0 \\
+    \sum_{i=1}^n (x_i) - n \mu & = 0 \\
+    \sum_{i=1}^n (x_i) & = n \mu \\
+    \frac{1}{n}\sum_{i=1}^n x_i & = \hat\mu \\
+  \end{align*}
+  
+  Well that's convenient! We already have the MLE for $\mu$ as being just the sample average. 
+  Plugging this into the second equation in our system we obtain:
+  \begin{align*}
+    -\frac{n}{2\theta} + \frac{1}{2\theta^2}\sum_{i=1}^n (x_i - \bar{x})^2 &\equiv 0, 
+        \text{ plugging in } \hat\mu = \frac{1}{n}\sum_{i=1}^n x_i = \bar{x} \text{ in place of } \mu \\
+    \implies \frac{1}{2\theta^2}\sum_{i=1}^n (x_i - \bar{x})^2 &= \frac{n}{2\theta} \\
+    \implies \sum_{i=1}^n (x_i - \bar{x})^2 &= n \theta,  
+        \text{ multiplying both sides by } 2\theta^2 \\
+    \implies \frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2 & = \hat\theta
+  \end{align*}
+
+  \textbf{Intuition Check:} Do these estimators look like formulas you have seen 
+  before as a way to estimate the mean and variance of a random variable? 
+  If not, how do they differ? 
+  
+  \end{tcolorbox}
+
     
-    \item Suppose $X_1, X_2, \dots, X_n$ are a random sample from the Normal pdf with parameters $\mu$ and $\sigma^2$: $$f_X(x ; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(x-\mu)^2},$$ for $-\infty < x < \infty, \ -\infty < \mu < \infty,$ and $\sigma^2 > 0$. Find the MLEs of $\mu$ and $\sigma^2$.
+\pagebreak
+% Question 6
+\item \textbf{(Simple Linear Regression)}
+Suppose that $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, 
+where $\beta_0, \beta_1$ are unknown; $x_1, \dots, x_n$ are known; and the error terms 
+$\epsilon_1, \dots, \epsilon_n$ are a random sample from a Normal pdf with mean $\mu = 0$ and known variance $\sigma^2 > 0$. 
+It follows that $Y_1, Y_2, \dots, Y_n$ are independent (but *not* identically distributed!) with the pdf 
+$$f_Y(y_i ; \beta_0, \beta_1) =  \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2}.$$ 
+Find the MLEs of $\beta_0$ and $\beta_1$.
 
-\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    Since we are dealing with a likelihood with two parameters, we'll need to solve a \textit{system} of equations to obtain the MLEs for $\mu$ and $\sigma^2$. We can write the log-likelihood as
+  % Answer 6
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  First, write down the likelihood
+  \begin{align*}
+    L(\beta_0, \beta_1) &= \prod_{i=1}^n (2\pi\sigma^2)^{-\frac{1}{2}} \exp\left(-\frac{1}{2\sigma^2}(y_i - \beta_0 - \beta_1 x_i)^2\right) \\
+        & =  (2\pi\sigma^2)^{-\frac{n}{2}} \exp\left(-\frac{1}{2\sigma^2} \sum(y_i - \beta_0 - \beta_1 x_i)^2\right)
+  \end{align*}
+  
+  
+  Then find the log-likelihood
+  \begin{align*}
+    \log L(\beta_0, \beta_1) &= -\frac{n}{2} \ln(2 \pi \sigma^2) - \frac{1}{2\sigma^2} \sum(y_i - \beta_0 - \beta_1 x_i)^2
+  \end{align*}
+  
+  Now we need to find $\frac{\partial}{\partial \beta_0} \log(L(\beta_0, \beta_1))$ 
+  and $\frac{\partial}{\partial \beta_1} \log(L(\beta_0, \beta_1))$.
+  \begin{align*}
+    \frac{\partial}{\partial\beta_0} \ln L(\beta_0, \beta_1) 
+        &= 0 - \frac{1}{2\sigma^2}\sum2(y_i - \beta_0 - \beta_1 x_i)(-1) \\
+        &=\frac{1}{\sigma^2} \sum (y_i - \beta_0 - \beta_1 x_i) \\
+        &=\frac{1}{\sigma^2} \left( \sum y_i - \sum \beta_0 - \sum \beta_1 x_i \right) \\
+        &=\frac{1}{\sigma^2} \left( \sum y_i - n \beta_0 - \beta_1 \sum x_i \right) \\
+        &=\frac{1}{\sigma^2} \left( n\bar{y} - n \beta_0 - \beta_1 n \bar{x} \right), 
+            \text{ where } \bar{y} = \frac{1}{n}\sum y_i \text{ and } \bar{x} = \frac{1}{n}\sum x_i \\
+    & \\
+    \frac{\partial}{\partial\beta_1} \ln L(\beta_0, \beta_1) 
+        & = - \frac{1}{2\sigma^2}\sum2(y_i - \beta_0 - \beta_1 x_i)(-x_i) \\
+        & = \frac{1}{\sigma^2}\left(\sum y_ix_i - \beta_0\sum x_i - \beta_1\sum x_i^2 \right) \\
+        & = \frac{1}{\sigma^2}\left(\sum y_ix_i - n \beta_0\bar{x} - \beta_1\sum x_i^2 \right) \\
+  \end{align*}
+  
+  Next, we set these partial derivatives equal to zero and solve. 
+  \begin{align*}
+    \frac{\partial}{\partial\beta_0} \ln L(\beta_0, \beta_1) & \equiv 0 \\
+    \frac{\partial}{\partial\beta_1} \ln L(\beta_0, \beta_1) & \equiv 0
+  \end{align*}
+  
+  Let's start by solving the first equation for $\beta_0$, plug that into the second, 
+  and go from there. 
+  
+  \begin{align*}
+  \frac{1}{\sigma^2} \left( n\bar{y} - n \beta_0 - \beta_1 n \bar{x} \right) & \equiv 0 \\ 
+  \implies n\bar{y} - n \beta_0 - \beta_1 n \bar{x} & = 0 \\
+  \implies n\bar{y} - \beta_1 n \bar{x} &= n \beta_0 \\
+  \implies \bar{y} - \beta_1 \bar{x} & = \beta_0
+  \end{align*}
+  
+  and plugging this in to the second equation, we get
+  \begin{align*}
+  \frac{1}{\sigma^2}\left(\sum y_ix_i - n \left[\bar{y} - \beta_1 \bar{x} \right] \bar{x}  - \beta_1\sum x_i^2 \right)  &\equiv 0 \\
+  \implies \left(\sum y_ix_i - n \left[\bar{y} - \beta_1 \bar{x} \right] \bar{x}  - \beta_1\sum x_i^2 \right) & = 0 \\
+  \implies \sum y_ix_i - n\bar{y}\bar{x} + n \beta_1 \bar{x}^2- \beta_1\sum x_i^2 & = 0 \\
+  \implies \sum y_ix_i - n\bar{y}\bar{x} & = \beta_1\sum x_i^2 - n \beta_1 \bar{x}^2 \\
+      & = \beta_1 \left(\sum x_i^2 -n \bar{x}^2 \right) \\
+  \implies \frac{\sum y_ix_i - n\bar{y}\bar{x}}{\sum x_i^2 -n \bar{x}^2} &= \hat\beta_1
+  \end{align*}
+  
+  So, we have the MLE for $\beta_1$. Returning to the first eqution, we can plug this in and get
+  $$\hat\beta_0 = \bar{y} - \hat\beta_1 \bar{x} = \bar{y} - \bar{x}\frac{\sum y_ix_i - n\bar{y}\bar{x}}{\sum x_i^2 -n \bar{x}^2}$$
 
-\begin{align*}
-    \log(L(\mu, \sigma^2)) & = \log( \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu)^2) ) \\
-    & = \sum_{i = 1}^n \left[ \log(\frac{1}{\sqrt{2\pi \sigma^2}})  - \frac{1}{2\sigma^2} (x_i - \mu)^2 \right] \\
-    & = \sum_{i = 1}^n \left[ -\frac{1}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2} (x_i - \mu)^2 \right] \\
-    & = \frac{-n}{2} \log(2\pi \sigma^2) - \frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu)^2
-\end{align*}
+  \textbf{Intuition Check:} Can you re-write the MLE for the slope in terms of the 
+  sample correlation between $y$ and $x$? Also: do the MLEs match the estimates we get for
+  $\beta_0, \beta_1$ using least squares estimation? (They do!)
 
-Now we need to find $\frac{\partial}{\partial \sigma^2}\log(L(\mu, \sigma^2))$ and $\frac{\partial}{\partial \mu}\log(L(\mu, \sigma^2))$. Let's make our lives a little bit easier by setting $\sigma^2 \equiv \theta$ (so we don't trip ourselves up with the exponent). We get
-
-\begin{align*}
-    \frac{\partial}{\partial \theta}\log(L(\mu, \theta)) & = \frac{\partial}{\partial \theta} \left(\frac{-n}{2} \log(2\pi \theta) - \frac{1}{2\theta} \sum_{i = 1}^n (x_i - \mu)^2 \right)\\
-    & = \frac{-2\pi n}{4 \pi \theta} + \frac{\sum_{i = 1}^n (x_i - \mu)^2 }{2 \theta^2} \\
-    & = \frac{-n}{2 \theta} + \frac{\sum_{i = 1}^n (x_i - \mu)^2 }{2 \theta^2}
-\end{align*}
-
-and
-
-\begin{align*}
-    \frac{\partial}{\partial \mu}\log(L(\mu, \theta)) & = \frac{\partial}{\partial \mu} \left(\frac{-n}{2} \log(2\pi \theta) - \frac{1}{2\theta} \sum_{i = 1}^n (x_i - \mu)^2 \right)\\
-    & = \frac{\partial}{\partial \mu} \left( -\frac{1}{2\theta} \sum_{i = 1}^n (x_i^2 - 2 \mu x_i + \mu^2)\right) \\
-    & = \frac{\partial}{\partial \mu} \left( -\frac{1}{2\theta} ( \sum_{i = 1}^n x_i^2 - 2 \mu \sum_{i = 1}^n x_i + n\mu^2 )\right) \\
-    & = \frac{\partial}{\partial \mu} \left( -\frac{1}{2\theta} (- 2 \mu \sum_{i = 1}^n x_i + n\mu^2 ) \right) \\
-    & = \frac{\partial}{\partial \mu} \left(   \frac{\sum_{i = 1}^n x_i}{\theta} \mu - \frac{n}{2\theta}\mu^2  \right) \\
-    & = \frac{\sum_{i = 1}^n x_i}{\theta} - \frac{n}{\theta} \mu
-\end{align*}
-
-We now have the following system of equations to solve:
-\begin{align*}
-    0 & \equiv \frac{-n}{2 \theta} + \frac{\sum_{i = 1}^n (x_i - \mu)^2 }{2 \theta^2} \\
-    0 & \equiv \frac{\sum_{i = 1}^n x_i}{\theta} - \frac{n}{\theta} \mu
-\end{align*}
-
-    Typically, we solve one of the equations for \textit{one} of the parameters, plug that into the other equation, and then go from there. We'll start by solving the second equation for $\mu$.
-
-\begin{align*}
-    0 & = \frac{\sum_{i = 1}^n x_i}{\theta} - \frac{n}{\theta} \mu \\
-    \frac{n}{\theta} \mu & = \frac{\sum_{i = 1}^n x_i}{\theta} \\
-    \mu & = \frac{1}{n} \sum_{i = 1}^n x_i
-\end{align*}
-
-Well that's convenient! We already have the MLE for $\mu$ as being just the sample average. Plugging this into the first equation in our system we obtain
-
-\begin{align*}
-    0 & = \frac{-n}{2 \theta} + \frac{\sum_{i = 1}^n (x_i - \mu)^2 }{2 \theta^2} \\
-    0 & = \frac{-n}{2 \theta} + \frac{\sum_{i = 1}^n (x_i - \frac{1}{n} \sum_{i = 1}^n x_i )^2 }{2 \theta^2} \\
-    \frac{n}{2 \theta} & = \frac{\sum_{i = 1}^n (x_i - \frac{1}{n} \sum_{i = 1}^n x_i )^2 }{2 \theta^2} \\
-    n & = \frac{\sum_{i = 1}^n (x_i - \frac{1}{n} \sum_{i = 1}^n x_i )^2 }{\theta} \\
-    \theta & = \frac{1}{n} \sum_{i = 1}^n (x_i - \frac{1}{n} \sum_{i = 1}^n x_i )^2] \\
-    \theta & = \frac{1}{n} \sum_{i = 1}^n (x_i - \bar{x} )^2
-\end{align*}
-
-where $\bar{x} = \frac{1}{n} \sum_{i = 1}^n x_i$. And so finally, we have that the MLE for $\sigma^2$ is given by $\frac{1}{n} \sum_{i = 1}^n (x_i - \bar{x} )^2$, and the MLE for $\mu$ is given by $\bar{x}$!
-
-\end{tcolorbox}
+  \end{tcolorbox}
     
-    \item Suppose that $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, where $\beta_0, \beta_1$ are unknown; $x_1, \dots, x_n$ are known; and the error terms $\epsilon_1, \dots, \epsilon_n$ are a random sample from a Normal pdf with mean $\mu = 0$ and known variance $\sigma^2 > 0$. It follows that $Y_1, Y_2, \dots, Y_n$ are independent with the pdf $$f_Y(y_i ; \beta_0, \beta_1) =  \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2}.$$ Find the MLEs of $\beta_0$ and $\beta_1$.
+    
+    
+    
+    
+\pagebreak  
+% Question 7
+\item \textbf{(Multiple Linear Regression)}
+Let $\textbf{Y}$ be a vector of dimension $n$, 
+$\textbf{X}$ be a matrix of dimension $n \times p$, 
+$\boldsymbol{\beta}$ be a vector of unknown parameters of dimension $p$, 
+and $\boldsymbol{\epsilon}$ be a random vector of dimension $n$ such that
+$$\textbf{Y} = \textbf{X} \boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim MVN(\textbf{0}, \sigma^2 \textbf{I}),$$
+where $\sigma^2 > 0$ is known. 
+Show that the MLE for $\boldsymbol\beta$ is given by 
+$$\hat{\boldsymbol{\beta}}_{MLE} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{Y}.$$
 
-\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    We can write
-    \begin{align*}
-        L(\beta_0, \beta_1) & = \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2} \\
-        \log(L(\beta_0, \beta_1)) & = \sum_{i = 1}^n \left[ -\frac{1}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2 \right] 
-    \end{align*}
-    and we now need to find $\frac{\partial}{\partial \beta_0} \log(L(\beta_0, \beta_1))$ and $\frac{\partial}{\partial \beta_1} \log(L(\beta_0, \beta_1))$, set these equal to zero, and solve this system of equations.
-    We have
-    \begin{align*}
-        \frac{\partial}{\partial \beta_0} \log(L(\beta_0, \beta_1)) & = \frac{\partial}{\partial \beta_0} \sum_{i = 1}^n \left[ -\frac{1}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2 \right] \\
-        & = \frac{\partial}{\partial \beta_0} \sum_{i = 1}^n \left[ -\frac{1}{2} \log(2 \pi \sigma^2) \right] + \frac{\partial}{\partial \beta_0} \sum_{i = 1}^n \left[- \frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2 \right] \\
-        & =   \frac{\partial}{\partial \beta_0} \sum_{i = 1}^n \left[- \frac{1}{2\sigma^2}(y_i-\beta_0 - \beta_1 x_i)^2 \right] \\
-        & = \frac{\partial}{\partial \beta_0} \left(- \frac{1}{2\sigma^2} \right)\sum_{i = 1}^n \left[ y_i^2 - 2 y_i \beta_0 - 2 y_i\beta_1 x_i + \beta_0^2 + 2\beta_0\beta_1 x_i + \beta_1^2 x_i^2\right] \\
-        & = \left( - \frac{1}{2\sigma^2} \right) \left(-2 \sum_{i = 1}^n y_i + 2n\beta_0 + 2\beta_1  \sum_{i = 1}^n x_i \right)
-    \end{align*}
-    and
-    \begin{align*}
-        \frac{\partial}{\partial \beta_1} \log(L(\beta_0, \beta_1)) & = \frac{\partial}{\partial \beta_1} \left( - \frac{1}{2\sigma^2} \right) \sum_{i = 1}^n \left[ y_i^2 - 2 y_i \beta_0 - 2 y_i\beta_1 x_i + \beta_0^2 + 2\beta_0\beta_1 x_i + \beta_1^2 x_i^2\right] \\
-        & = \left( - \frac{1}{2\sigma^2} \right) \left(-2 \sum_{i = 1}^n y_i x_i + 2 \beta_0 \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \right)
-    \end{align*}
- so our system of equations to solve is given by
- \begin{align*}
-     0 & \equiv \left( - \frac{1}{2\sigma^2} \right) \left( -2 \sum_{i = 1}^n y_i + 2n\beta_0 + 2\beta_1  \sum_{i = 1}^n x_i \right) \\
-     0 & \equiv \left( - \frac{1}{2\sigma^2} \right)-2 \left( \sum_{i = 1}^n y_i x_i + 2 \beta_0 \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \right)
- \end{align*}
- We'll proceed by solving the first equation for $\beta_0$, plug that into the second equation, and go from there. We have
-\begin{align*}
-   0 & = \left( - \frac{1}{2\sigma^2} \right) \left( -2 \sum_{i = 1}^n y_i + 2n\beta_0 + 2\beta_1  \sum_{i = 1}^n x_i \right) \\
-    0 & = -2 \sum_{i = 1}^n y_i + 2n\beta_0 + 2\beta_1  \sum_{i = 1}^n x_i \\
-    2n\beta_0 & = 2 \sum_{i = 1}^n y_i - 2\beta_1  \sum_{i = 1}^n x_i \\
-    \beta_0 & = \frac{1}{n}\sum_{i = 1}^n y_i - \beta_1 \frac{1}{n} \sum_{i = 1}^n x_i \\
-    & = \bar{y} - \beta_1 \bar{x}
-\end{align*}
-    and plugging this in to the second equation, we get
-    \begin{align*}
-    0 & =\left( - \frac{1}{2\sigma^2} \right) \left( -2 \sum_{i = 1}^n y_i x_i + 2 \beta_0 \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \right)\\
-        0 & = -2 \sum_{i = 1}^n y_i x_i + 2 \beta_0 \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \\
-        0 & =  -2 \sum_{i = 1}^n y_i x_i + 2 \left( \bar{y} - \beta_1 \bar{x} \right) \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \\
-        0 & = -2 \sum_{i = 1}^n y_i x_i + 2  \bar{y} \sum_{i = 1}^n x_i - 2 \beta_1 \bar{x} \sum_{i = 1}^n x_i + 2\beta_1 \sum_{i = 1}^n x_i^2 \\
-        \beta_1 \bar{x} \sum_{i = 1}^n x_i - \beta_1 \sum_{i = 1}^n x_i^2 & = - \sum_{i = 1}^n y_i x_i +   \bar{y} \sum_{i = 1}^n x_i \\
-        \beta_1 n \bar{x}^2 - \beta_1 \sum_{i = 1}^n x_i^2 & = - \sum_{i = 1}^n y_i x_i + n \bar{y} \bar{x} \\
-        \beta_1 \left( \bar{x}^2 - \sum_{i = 1}^n x_i^2 \right)& = - \sum_{i = 1}^n y_i x_i + n \bar{y} \bar{x}  \\
-        \beta_1 & = \frac{- \sum_{i = 1}^n y_i x_i + n \bar{y} \bar{x}} {\bar{x}^2 - \sum_{i = 1}^n x_i^2 } \\
-        & = \frac{\sum_{i = 1}^n y_i x_i -  n \bar{y} \bar{x}} {\sum_{i = 1}^n x_i^2 - n\bar{x}^2} 
-    \end{align*}
-    And so the MLE for $\beta_1$ is given by $\frac{\sum_{i = 1}^n y_i x_i -  n \bar{y} \bar{x}} {\sum_{i = 1}^n x_i^2 - n\bar{x}^2}$, and the MLE for $\beta_0$ is given by $\bar{y} - \bar{x} \hat{\beta}_{1,MLE} $, where $\hat{\beta}_{1,MLE}$ denotes the MLE for $\beta_1$.
-\end{tcolorbox}
+  % Answer 7
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  
+  We can write the likelihood of $\boldsymbol{\epsilon} = \textbf{Y} - \textbf{X} \boldsymbol{\beta}$ as,
+	\begin{align*}
+				L(\boldsymbol{\beta}) & = (2\pi)^{-n/2} |\sigma^2 \textbf{I} |^{-1/2} \exp(-\frac{1}{2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\sigma^2 \textbf{I})^{-1}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
+				& = (2\pi \sigma^2)^{-n/2}  \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
+				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
+				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}  - \textbf{Y}^\top \textbf{X} \boldsymbol{\beta} - \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y}  )  ) \\
+				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}   - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y} )  )
+	\end{align*}
+	
+	and the log-likelihood as
+	\begin{align*}
+				\log(L(\boldsymbol{\beta})) & = - \frac{n}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}   - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y} )
+	\end{align*}
+	
+	Then taking the derivative with respect to $\boldsymbol{\beta}$ and setting this equal to zero, we get
+	\begin{align*}
+				\frac{d\log L(\boldsymbol{\beta})}{d \boldsymbol{\beta}} & = -\frac{1}{2\sigma^2} (2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} ) \\
+				0 & \equiv -\frac{1}{2\sigma^2} (2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} ) \\
+				0 & = 2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} \\
+				0 & = \textbf{X}^\top \textbf{X} \boldsymbol{\beta} - \textbf{X}^\top \textbf{Y} \\
+				\textbf{X}^\top \textbf{Y} & =  \textbf{X}^\top \textbf{X} \boldsymbol{\beta} \\
+				(\textbf{X}^\top \textbf{X})^{-1} \textbf{X}^\top \textbf{Y} & =  (\textbf{X}^\top \textbf{X})^{-1}  \textbf{X}^\top \textbf{X} \boldsymbol{\beta} \\
+				(\textbf{X}^\top \textbf{X})^{-1} \textbf{X}^\top \textbf{Y} & = \hat{\boldsymbol{\beta}}
+	\end{align*}
+	as desired.
+  
+  \end{tcolorbox}
+		
+		
 
-% TODO: add other questions from updated PS1
+
+
+\pagebreak
+% Question 8
+\item \textbf{(Resource Reflection)} List the resources you used to complete this 
+assignment (e.g. course notes, office hours, classmates, AI) and comment on which 
+of these resources were the most useful in helping you complete the assignment.
+
+    % Answer 8
+    \begin{tcolorbox}
+    There is no ``correct" answer here. I'm just looking for a complete list of 
+    the resources you used (physical, human, etc.) to complete this assignment. 
+    Make note of any resources you found to be particulalry helpful! \\
+    
+    If you used AI, please be sure to appropriately cite it. I recommend that this 
+    include the AI tool you used (eg ChatGPT), the date accessed, and the exact 
+    prompt(s) that you entered. Check out the examples in this LibGuide: 
+    \href{https://libguides.macalester.edu/ailiteracy/students#s-lg-box-31130752}{AI Literacy and Critical Thinking}.
+    \\
+    
+    If I notice a pattern of frequent use of AI or other resources external to this 
+    course, I will follow up with you to discuss alternate study strategies!
+    
+    \end{tcolorbox}
+
 
 \end{enumerate}
 
