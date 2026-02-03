@@ -44,7 +44,7 @@
 - Date: "02/04"
   Topic: "Estimation"
   Before: "CP2"
-  During: "MLE & OLS"
+  During: "[Linear Regression](../notes/04-linear.qmd)"
   After: "**Finish PS1** (due 02/06)"
   Resources: ""
   
@@ -60,7 +60,7 @@
 ################## MOM #####################
 ############################################
 
-- Date: "02/08"
+- Date: "02/09"
   Topic: "Estimation"
   Before: "CP4"
   During: "MOM"
@@ -68,7 +68,7 @@
           Start PS2"  
   Resources: ""
 
-- Date: "02/10"
+- Date: "02/11"
   Topic: "Estimation"
   Before: ""
   During: "Proofs"
@@ -80,7 +80,7 @@
 ################## Quiz ####################
 ############################################
 
-- Date: "02/12"
+- Date: "02/13"
   Topic: "Estimation"
   Before: "study!"
   During: "[**Quiz 1**]{.mark} (MLE + OLS)"

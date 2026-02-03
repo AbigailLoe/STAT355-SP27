@@ -458,7 +458,7 @@ Solution: numerical optimization techniques! (more on this in a future class)
 
   - [ ] **Post your board work on Slack** so your whole group can access those notes.
   - [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
-  - [ ] **Continue PS1**, due next Friday. (We'll talk about 6 and 7 next class!)
+  - [ ] **Continue PS1**, due Friday. (We'll talk about 6 and 7 next class!)
   - [ ] **Complete CP2** (Linear Algebra Review) before next class. 
 
 
