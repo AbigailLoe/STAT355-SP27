@@ -30,6 +30,7 @@ book:
     - part: "Estimation"
       chapters: 
         - notes/03-mle.qmd
+        - notes/04-linear.qmd
     - part: "Properties of Estimators"
     - part: "Inference"
     - part: "Special Topics"
