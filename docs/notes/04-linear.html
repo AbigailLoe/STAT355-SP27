@@ -627,7 +627,25 @@ We solve this problem by finding the derivative of <span class="math inline">\((
 <summary>
 Proofs
 </summary>
-coming soon!
+<p><strong>Claim:</strong> <span class="math inline">\(\frac{\partial}{\partial \mathbf{x}} \mathbf{a}^\top \mathbf{x} = \mathbf{a} = \frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{a}\)</span></p>
+<p><strong>Proof:</strong></p>
+<p>Let <span class="math inline">\(\mathbf{a} = \begin{pmatrix} a_1 \\ \vdots \\ a_p \end{pmatrix}\)</span>, <span class="math inline">\(\mathbf{x} = \begin{pmatrix} x_1 \\ \vdots \\ x_p \end{pmatrix}\)</span> be vectors of length <span class="math inline">\(p\)</span>.</p>
+<p>Recall that, for a function <span class="math inline">\(f(\mathbf{x}) = f(x_1, \cdots, x_p)\)</span>, we define <span class="math inline">\(\frac{\partial}{\partial \mathbf{x}} f(\mathbf{x}) = \begin{pmatrix} \frac{\partial}{\partial x_1}f(\mathbf{x}) \\ \vdots \\ \frac{\partial}{\partial x_p}f(\mathbf{x}) \end{pmatrix}\)</span>.</p>
+<p>We know that <span class="math inline">\(\mathbf{a}^\top \mathbf{x} = \sum_{i=1}^p a_i x_i = a_1 x_1  + \cdots + a_p x_p\)</span>.</p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\partial}{\partial \mathbf{x}} \mathbf{a}^\top \mathbf{x} &amp; = \frac{\partial}{\partial \mathbf{x}} (a_1 x_1 + \cdots + a_px_p ) \\
+&amp; = \begin{pmatrix} \frac{\partial}{\partial x_1} (a_1 x_1 + \cdots +  a_p x_p) \\ \vdots \\ \frac{\partial}{\partial x_p} (a_1 x_1 + \cdots +  a_p x_p)) \end{pmatrix} \\
+&amp; = \begin{pmatrix} a_1 \\ \vdots \\ a_p \end{pmatrix} \\
+&amp; = \mathbf{a},
+\end{aligned}
+\]</span></p>
+<p>as desired.</p>
+<p><br>
+</p>
+<p><strong>Claim:</strong> <span class="math inline">\(\frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{A} \mathbf{x} = 2 \mathbf{A} \mathbf{x}\)</span></p>
+<p><strong>Proof:</strong> try this one on your own!</p>
 </details>
 <p><br>
 <br>
@@ -647,14 +665,51 @@ Use these properties to show <span class="math inline">\(\hat{\boldsymbol\beta} 
 <summary>
 Solution
 </summary>
-Coming soon!
+<p>First, we need to find the derivative of the SSE with respect to <span class="math inline">\(\boldsymbol\beta\)</span>:</p>
+<p><span class="math display">\[
+\begin{align*}
+\frac{\partial}{\partial{\boldsymbol\beta}} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta)
+  &amp; = \frac{\partial}{\partial{\boldsymbol\beta}} \left( \mathbf{y}^\top \mathbf{y} - 2\mathbf{y}^\top \mathbf{X}\boldsymbol\beta + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta \right), \\
+  &amp; \quad \quad \text{ from our work in the Checkpoint Discussion, above} \\
+  &amp; = \frac{\partial}{\partial{\boldsymbol\beta}} \left( \mathbf{y}^\top \mathbf{y} \right) - \frac{\partial}{\partial{\boldsymbol\beta}} \left( 2\mathbf{y}^\top \mathbf{X}\boldsymbol\beta \right) + \frac{\partial}{\partial{\boldsymbol\beta}} \left( \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta\right) \\
+  &amp; = \mathbf{0} - 2 \left( \mathbf{y}^\top \mathbf{X}\right)^\top + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta \\
+  &amp; = -2 \mathbf{X}^\top \mathbf{y} + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta
+\end{align*}
+\]</span></p>
+<p>Next, we can set this equal to <span class="math inline">\(\mathbf{0}\)</span> and solve for <span class="math inline">\(\boldsymbol\beta\)</span>:</p>
+<p><span class="math display">\[
+\begin{align*}
+-2 \mathbf{X}^\top \mathbf{y} + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta &amp; \stackrel{set}{=} \mathbf{0} \\
+\implies 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta &amp;=  2 \mathbf{X}^\top \mathbf{y} \\
+\implies (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta &amp;=   \mathbf{X}^\top \mathbf{y} \\
+\implies \hat{\boldsymbol\beta} &amp;=   (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}, \\
+\end{align*}
+\]</span></p>
+<p>as desired!</p>
 </details>
 Compute <span class="math inline">\(\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}\)</span> when we have just one predictor. Show that we get the same answer as we did on the 1st day of class.
 <details>
 <summary>
 Solution
 </summary>
-Coming soon!
+<p>If we just have one predictor, <span class="math inline">\(\mathbf{X}\)</span> becomes <span class="math display">\[\mathbf{X} = \begin{bmatrix} 1 &amp; x_{11} \\ 1 &amp; x_{12} \\ \vdots &amp; \vdots \\ 1 &amp; x_{1n} \end{bmatrix}.\]</span></p>
+<p>Let’s drop one of our subscripts to simplify our notation: <span class="math display">\[\mathbf{X} = \begin{bmatrix} 1 &amp; x_{1} \\ 1 &amp; x_{2} \\ \vdots &amp; \vdots \\ 1 &amp; x_{n} \end{bmatrix}.\]</span></p>
+<p>Now let’s compute <span class="math inline">\(\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}\)</span>:</p>
+<p><span class="math display">\[
+\begin{align*}
+\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}
+  &amp; = \left( \begin{bmatrix} 1 &amp; x_{1} \\ 1 &amp; x_{2} \\ \vdots &amp; \vdots \\ 1 &amp; x_{n} \end{bmatrix}^\top \begin{bmatrix} 1 &amp; x_{1} \\ 1 &amp; x_{2} \\ \vdots &amp; \vdots \\ 1 &amp; x_{n} \end{bmatrix} \right)^{-1} \begin{bmatrix} 1 &amp; x_{1} \\ 1 &amp; x_{2} \\ \vdots &amp; \vdots \\ 1 &amp; x_{n} \end{bmatrix}^\top \begin{bmatrix} y_{1} \\ y_{2} \\ \vdots \\ y_{n} \end{bmatrix} \\
+  &amp; = \left( \begin{bmatrix} 1 &amp; 1 &amp; \cdots &amp; 1 \\ x_{1} &amp; x_{2} &amp; \cdots &amp; x_{n} \end{bmatrix} \begin{bmatrix} 1 &amp; x_{1} \\ 1 &amp; x_{2} \\ \vdots &amp; \vdots \\ 1 &amp; x_{n} \end{bmatrix} \right)^{-1} \begin{bmatrix} 1 &amp; 1 &amp; \cdots &amp; 1 \\ x_{1} &amp; x_{2} &amp; \cdots &amp; x_{n} \end{bmatrix} \begin{bmatrix} y_{1} \\ y_{2} \\ \vdots \\ y_{n} \end{bmatrix} \\
+  &amp; = \begin{bmatrix} n &amp; \sum_{i=1}^n x_i \\ \sum_{i=1}^n x_i &amp; \sum_{i=1}^n x_i^2 \end{bmatrix}^{-1} \begin{bmatrix} \sum_{i=1}^n y_i \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  &amp; = \frac{1}{n \sum_{i=1}^n x_i^2 - \left(\sum_{i=1}^n x_i \right)\left(\sum_{i=1}^n x_i \right) } \begin{bmatrix} \sum_{i=1}^n x_i^2 &amp; -\sum_{i=1}^n x_i \\ -\sum_{i=1}^n x_i &amp; n \end{bmatrix} \begin{bmatrix} \sum_{i=1}^n y_i \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  &amp; = \frac{1}{n \sum_{i=1}^n x_i^2 - \left(n\bar{x} \right)\left(n\bar{x} \right) } \begin{bmatrix} \sum_{i=1}^n x_i^2 &amp; - n \bar{x} \\ - n \bar{x} &amp; n \end{bmatrix} \begin{bmatrix} n \bar{y} \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  &amp; = \frac{1}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2 } \begin{bmatrix} n\bar{y}\sum_{i=1}^n x_i^2 - n\bar{x}\sum_{i=1}^n x_i y_i \\ -n^2 \bar{x}\bar{y} + n \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  &amp; = \begin{bmatrix} \frac{n\bar{y}\sum_{i=1}^n x_i^2 - n\bar{x}\sum_{i=1}^n x_i y_i}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2} \\ \frac{-n^2 \bar{x}\bar{y} + n \sum_{i=1}^n x_i y_i}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2} \end{bmatrix} \\
+  &amp; = \begin{bmatrix} \frac{\bar{y}\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2} \\ \frac{-n \bar{x}\bar{y} + \sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2} \end{bmatrix}, \\
+\end{align*}
+\]</span></p>
+<p>In other words, <span class="math display">\[\hat\beta_0 = \frac{\bar{y}\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2}\]</span> and <span class="math display">\[\hat\beta_1 = \frac{-n \bar{x}\bar{y} + \sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2}\]</span></p>
+<p>This does, in fact, match what we got above! (After a bit of algebra… convince yourself this is true!)</p>
 </details>
 </div>
 </div>
@@ -724,7 +779,6 @@ Coming soon!
 <li><p>Coming up next class: <strong>logistic regression</strong>!</p></li>
 <li><p>After class today, please:</p>
 <ul class="task-list">
-<li><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></li>
 <li><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></li>
 <li><label><input type="checkbox"><strong>Finish PS1</strong>, <mark>due in class on Friday</mark>.</label></li>
 <li><label><input type="checkbox"><strong>Complete CP3</strong> (Numerical Optimization) before next class.</label></li>

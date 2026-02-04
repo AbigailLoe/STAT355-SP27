@@ -357,7 +357,36 @@ Useful Properties:
 
 <details>
 <summary>Proofs</summary>
-coming soon!
+**Claim:** $\frac{\partial}{\partial \mathbf{x}} \mathbf{a}^\top \mathbf{x} = \mathbf{a} = \frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{a}$
+
+**Proof:** 
+
+Let $\mathbf{a} = \begin{pmatrix} a_1 \\ \vdots \\ a_p \end{pmatrix}$, $\mathbf{x} = \begin{pmatrix} x_1 \\ \vdots \\ x_p \end{pmatrix}$ be vectors of length $p$. 
+
+Recall that, for a function $f(\mathbf{x}) = f(x_1, \cdots, x_p)$, we define $\frac{\partial}{\partial \mathbf{x}} f(\mathbf{x}) = \begin{pmatrix} \frac{\partial}{\partial x_1}f(\mathbf{x}) \\ \vdots \\ \frac{\partial}{\partial x_p}f(\mathbf{x}) \end{pmatrix}$. 
+
+We know that $\mathbf{a}^\top \mathbf{x} = \sum_{i=1}^p a_i x_i = a_1 x_1  + \cdots + a_p x_p$. 
+
+Thus,
+
+$$
+\begin{aligned}
+\frac{\partial}{\partial \mathbf{x}} \mathbf{a}^\top \mathbf{x} & = \frac{\partial}{\partial \mathbf{x}} (a_1 x_1 + \cdots + a_px_p ) \\
+& = \begin{pmatrix} \frac{\partial}{\partial x_1} (a_1 x_1 + \cdots +  a_p x_p) \\ \vdots \\ \frac{\partial}{\partial x_p} (a_1 x_1 + \cdots +  a_p x_p)) \end{pmatrix} \\
+& = \begin{pmatrix} a_1 \\ \vdots \\ a_p \end{pmatrix} \\
+& = \mathbf{a},
+\end{aligned}
+$$
+
+as desired.
+
+
+\
+
+**Claim:** $\frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{A} \mathbf{x} = 2 \mathbf{A} \mathbf{x}$
+
+**Proof:** try this one on your own!
+
 </details>
 
 
@@ -373,13 +402,70 @@ coming soon!
 Use these properties to show $\hat{\boldsymbol\beta} = \left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}$
 <details>
 <summary>Solution</summary>
-Coming soon!
+
+First, we need to find the derivative of the SSE with respect to $\boldsymbol\beta$: 
+
+$$
+\begin{align*}
+\frac{\partial}{\partial{\boldsymbol\beta}} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) 
+  & = \frac{\partial}{\partial{\boldsymbol\beta}} \left( \mathbf{y}^\top \mathbf{y} - 2\mathbf{y}^\top \mathbf{X}\boldsymbol\beta + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta \right), \\
+  & \quad \quad \text{ from our work in the Checkpoint Discussion, above} \\
+  & = \frac{\partial}{\partial{\boldsymbol\beta}} \left( \mathbf{y}^\top \mathbf{y} \right) - \frac{\partial}{\partial{\boldsymbol\beta}} \left( 2\mathbf{y}^\top \mathbf{X}\boldsymbol\beta \right) + \frac{\partial}{\partial{\boldsymbol\beta}} \left( \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta\right) \\
+  & = \mathbf{0} - 2 \left( \mathbf{y}^\top \mathbf{X}\right)^\top + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta \\
+  & = -2 \mathbf{X}^\top \mathbf{y} + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta
+\end{align*}
+$$
+
+Next, we can set this equal to $\mathbf{0}$ and solve for $\boldsymbol\beta$: 
+
+$$
+\begin{align*}
+-2 \mathbf{X}^\top \mathbf{y} + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta & \stackrel{set}{=} \mathbf{0} \\
+\implies 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta &=  2 \mathbf{X}^\top \mathbf{y} \\
+\implies (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta &=   \mathbf{X}^\top \mathbf{y} \\
+\implies \hat{\boldsymbol\beta} &=   (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}, \\
+\end{align*}
+$$
+
+as desired!
+
 </details>
+
+
 
 Compute $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}$ when we have just one predictor. Show that we get the same answer as we did on the 1st day of class. 
 <details>
 <summary>Solution</summary>
-Coming soon!
+
+If we just have one predictor, $\mathbf{X}$ becomes 
+$$\mathbf{X} = \begin{bmatrix} 1 & x_{11} \\ 1 & x_{12} \\ \vdots & \vdots \\ 1 & x_{1n} \end{bmatrix}.$$
+
+Let's drop one of our subscripts to simplify our notation: 
+$$\mathbf{X} = \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix}.$$
+
+Now let's compute $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}$: 
+
+$$
+\begin{align*}
+\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y} 
+  & = \left( \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix}^\top \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix} \right)^{-1} \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix}^\top \begin{bmatrix} y_{1} \\ y_{2} \\ \vdots \\ y_{n} \end{bmatrix} \\
+  & = \left( \begin{bmatrix} 1 & 1 & \cdots & 1 \\ x_{1} & x_{2} & \cdots & x_{n} \end{bmatrix} \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix} \right)^{-1} \begin{bmatrix} 1 & 1 & \cdots & 1 \\ x_{1} & x_{2} & \cdots & x_{n} \end{bmatrix} \begin{bmatrix} y_{1} \\ y_{2} \\ \vdots \\ y_{n} \end{bmatrix} \\
+  & = \begin{bmatrix} n & \sum_{i=1}^n x_i \\ \sum_{i=1}^n x_i & \sum_{i=1}^n x_i^2 \end{bmatrix}^{-1} \begin{bmatrix} \sum_{i=1}^n y_i \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  & = \frac{1}{n \sum_{i=1}^n x_i^2 - \left(\sum_{i=1}^n x_i \right)\left(\sum_{i=1}^n x_i \right) } \begin{bmatrix} \sum_{i=1}^n x_i^2 & -\sum_{i=1}^n x_i \\ -\sum_{i=1}^n x_i & n \end{bmatrix} \begin{bmatrix} \sum_{i=1}^n y_i \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  & = \frac{1}{n \sum_{i=1}^n x_i^2 - \left(n\bar{x} \right)\left(n\bar{x} \right) } \begin{bmatrix} \sum_{i=1}^n x_i^2 & - n \bar{x} \\ - n \bar{x} & n \end{bmatrix} \begin{bmatrix} n \bar{y} \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  & = \frac{1}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2 } \begin{bmatrix} n\bar{y}\sum_{i=1}^n x_i^2 - n\bar{x}\sum_{i=1}^n x_i y_i \\ -n^2 \bar{x}\bar{y} + n \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  & = \begin{bmatrix} \frac{n\bar{y}\sum_{i=1}^n x_i^2 - n\bar{x}\sum_{i=1}^n x_i y_i}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2} \\ \frac{-n^2 \bar{x}\bar{y} + n \sum_{i=1}^n x_i y_i}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2} \end{bmatrix} \\
+  & = \begin{bmatrix} \frac{\bar{y}\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2} \\ \frac{-n \bar{x}\bar{y} + \sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2} \end{bmatrix}, \\
+\end{align*}
+$$
+
+In other words, 
+$$\hat\beta_0 = \frac{\bar{y}\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2}$$
+and 
+$$\hat\beta_1 = \frac{-n \bar{x}\bar{y} + \sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2}$$
+
+This does, in fact, match what we got above! (After a bit of algebra... convince yourself this is true!)
+
 </details>
 :::
 
@@ -474,7 +560,6 @@ A few hints:
 
 - After class today, please: 
 
-  - [ ] **Post your board work on Slack** so your whole group can access those notes.
   - [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
   - [ ] **Finish PS1**, [due in class on Friday]{.mark}. 
   - [ ] **Complete CP3** (Numerical Optimization) before next class. 
