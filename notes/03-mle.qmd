@@ -17,25 +17,6 @@ Goals for Day 1:
 Goals for Day 2: 
 - what to do when usual derivative technique doesn't work 
 - more practice problems (eg order stats, two unknowns)
-
-problems: 
-- Taylor's worked examples: 1 (Bernoulli), 2 (Normal)
-- Uniform (0, \theta) or Uniform (\theta, 1)
-- video:
-  - bernoulli
-- problem sets:
-  - exponential(1/\beta): 2023 (PS and class), 2025
-  - uniform(0, \theta): 2023 (PS and class), 2025
-  - poisson(\theta^2): 2023, 2025
-  - 2y/(1- \theta^2), 0 < \theta < y < 1: 2023, 2025
-  - normal(\mu, \sigma^2): 2023 (PS and class), 2025 
-  - simple lin regression with normal errors (PS and class): 2023, 2025
-  - multiple lin regression with matrices
-  - geometric: 2023
-- quizzes:
-  - truncated beta-looking thing ba^bx^-(b+1): 2025
-  - another beta-looking thing (\theta+1)x^\theta: 2025
-  
 -->
 
 
