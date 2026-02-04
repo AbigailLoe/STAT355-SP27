@@ -1,0 +1,3676 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MATH/STAT 355: Statistical Theory},
+  pdfauthor={Prof.~Kelsey Grinde},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{MATH/STAT 355: Statistical Theory}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Spring 2026 Course Website}
+\author{Prof.~Kelsey Grinde}
+\date{}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\bookmarksetup{startatroot}
+
+\chapter*{Welcome!}\label{welcome}
+\addcontentsline{toc}{chapter}{Welcome!}
+
+\markboth{Welcome!}{Welcome!}
+
+This is the course website for Statistical Theory (MATH/STAT 355) at
+Macalester College for the Spring 2026 semester.
+
+The site was built by \href{https://kegrinde.github.io}{Kelsey Grinde}.
+It draws heavily upon materials prepared by Macalester colleagues
+\href{https://taylorokonek.github.io/}{Taylor Okonek},
+\href{https://bcheggeseth.github.io}{Brianna Heggeseth}, and
+\href{https://sites.google.com/macalester.edu/vittorioaddonahomepage/home}{Vittorio
+Addona}.
+
+This course does not have a designated textbook, but many of our course
+materials are inspired by texts such as Casella and Berger (2002),
+Larsen and Marx (2018), DeGroot and Schervish (2012), and course notes
+from the University of Washington's \emph{STAT 512--513} course sequence
+(Perlman, 2014).
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, colframe=quarto-callout-caution-color-frame, arc=.35mm, colback=white, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, toprule=.15mm]
+\begin{minipage}[t]{5.5mm}
+\textcolor{quarto-callout-caution-color}{\faFire}
+\end{minipage}%
+\begin{minipage}[t]{\textwidth - 5.5mm}
+
+This page will be under active construction throughout the Spring 2026
+semester. If you encounter any typos or other issues, please email
+\href{mailto:kgrinde@macalester.edu}{\nolinkurl{kgrinde@macalester.edu}}.
+
+\end{minipage}%
+\end{tcolorbox}
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/cc_license_button.png}}
+
+This work is licensed under a
+\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International License}.
+
+\part{Course Logistics}
+
+\chapter*{Syllabus}\label{syllabus}
+\addcontentsline{toc}{chapter}{Syllabus}
+
+\markboth{Syllabus}{Syllabus}
+
+MATH/STAT 355: Statistical Theory
+
+\hfill\break
+
+\hfill\break
+
+\section*{Course Overview}\label{course-overview}
+\addcontentsline{toc}{section}{Course Overview}
+
+\markright{Course Overview}
+
+This course explores the \emph{mathematics} and \emph{theory} underlying
+many of the modern statistical applications you have encountered in
+previous coursework.
+
+\hfill\break
+
+\subsection*{Learning Goals}\label{learning-goals}
+\addcontentsline{toc}{subsection}{Learning Goals}
+
+Throughout the semester, we will focus on the following topics:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{estimation}: understand and implement common estimation
+  methods in a variety of settings and models
+
+  \begin{itemize}
+  \tightlist
+  \item
+    specifically: maximum likelihood estimation, method of moments,
+    least squares
+  \end{itemize}
+\item
+  \textbf{properties of estimators}: evaluate properties of different
+  estimators and understand why you might choose one type of estimator
+  over another
+
+  \begin{itemize}
+  \tightlist
+  \item
+    specifically: bias, variance, mean squared error, efficiency,
+    sufficiency, consistency, asymptotic normality
+  \end{itemize}
+\item
+  \textbf{inference}: understand the mathematical foundation of, and
+  derive, techniques for using sample data to make generalizations,
+  taking into account variability of estimates
+
+  \begin{itemize}
+  \tightlist
+  \item
+    specifically: standard errors, confidence intervals, hypothesis
+    testing
+  \end{itemize}
+\item
+  as time allows, we'll also explore \textbf{special topics} such as
+  Bayesian statistics, theory of linear models, and more
+
+  \begin{itemize}
+  \tightlist
+  \item
+    stay tuned!
+  \end{itemize}
+\end{itemize}
+
+\hfill\break
+
+In addition to these statistical theory concepts, this course also aims
+to help you develop \textbf{general skills} that are useful for future
+study and work in the field of statistics, including:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{communication}: writing mathematical proofs, typesetting in
+  \href{https://www.latex-project.org/}{LaTeX}
+\item
+  \textbf{computing}: conducting simulation studies
+\item
+  \textbf{collaboration}: working effectively in a group setting
+\item
+  \textbf{ethical thinking}: understanding the history of mathematical
+  statistics and identify ethical issues associated with its application
+\item
+  being comfortable working through \textbf{challenges} and mistakes
+\end{itemize}
+
+\hfill\break
+
+\subsection*{Schedule}\label{schedule}
+\addcontentsline{toc}{subsection}{Schedule}
+
+This class will meet MWF, 9:40--10:40 am, in OLRI 254.
+
+For a detailed daily schedule, check out the
+\href{schedule.qmd}{Schedule} page on this website. Deadlines are also
+tracked in the
+\href{https://calendar.google.com/calendar/embed?src=c_5ecbb6d8e4fd7b5f479ef44017dc4caf65271c011e1353eff980d0459fd081cf\%40group.calendar.google.com&ctz=America\%2FChicago}{MATH/STAT
+355 Google Calendar}.
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Final Exam}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+This class will have a cumulative final exam. Our assigned final exam
+block is \textbf{Saturday, May 9, 8:00--10:00 am}. Save the date!
+
+\end{tcolorbox}
+
+\hfill\break
+
+\section*{Instructional Team}\label{instructional-team}
+\addcontentsline{toc}{section}{Instructional Team}
+
+\markright{Instructional Team}
+
+\subsection*{Instructor}\label{instructor}
+\addcontentsline{toc}{subsection}{Instructor}
+
+\pandocbounded{\includegraphics[keepaspectratio]{logistics/../images/Kelsey.jpeg}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Name}: Dr.~Kelsey Grinde (call me \emph{Kelsey} or
+  \emph{Professor Grinde})
+\item
+  \textbf{Pronunciation}: kell-see grin-dee
+  \href{https://namedrop.io/kelseygrinde}{(listen here)}
+\item
+  \textbf{Pronouns}: she/her/hers
+\item
+  \textbf{Email}:
+  \href{mailto:kgrinde@macalester.edu}{\nolinkurl{kgrinde@macalester.edu}}
+\item
+  \textbf{Office}: OLRI 226
+\item
+  \textbf{Office Hours:}
+  \href{https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck\%40group.calendar.google.com&ctz=America\%2FChicago}{Calendar}
+\end{itemize}
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Letter from Your Professor}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+Welcome to Math Stat!
+
+When I first started college (down the road at St.~Olaf), I had
+absolutely no intention of taking a statistics course. But, in the
+spring of my sophomore year, I ended up taking \emph{Statistical
+Modeling} on a whim. Much to my surprise, I loved it! The next fall, I
+took \emph{Statistical Theory}, which ended up being a perfect course
+for a pure math major like myself with a new found interest in
+statistics. It was that class that \textbf{helped me truly understand
+the motivation behind fundamental concepts} like confidence intervals
+and p-values. And, it turned out to be \textbf{fantastic preparation for
+grad school}: during my first year in the Biostat PhD program at the
+University of Washington, my theory courses covered many of the same
+topics that I had seen in my undergraduate Statistical Theory course!
+
+Math Stat is an exciting class because we get to dig deeper into the
+concepts you've seen in previous stats courses and show why we use the
+tools that we use. No matter your motivation, you belong in this class
+and I'm here to challenge and support you. \textbf{If something about
+the course is not working for you, please let me know.} I want all of
+you to have a positive learning experience in this course.
+
+I'm looking forward to a great semester with all of you!
+
+Kelsey
+
+\end{tcolorbox}
+
+\hfill\break
+
+\subsection*{Preceptors}\label{preceptors}
+\addcontentsline{toc}{subsection}{Preceptors}
+
+We are \emph{very} lucky to have a fantastic preceptor who will be
+working with us this semester! Our preceptor will assist with grading,
+answer questions on Slack, and hold regular office hours.
+
+\pandocbounded{\includegraphics[keepaspectratio]{logistics/../images/Nick.png}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Name}: Nick Kent
+\item
+  \textbf{Pronunciation}: \href{https://namedrop.io/nickkent}{listen
+  here}
+\item
+  \textbf{Pronouns}: he/him/his
+\item
+  \textbf{Major}: Statistics
+\item
+  \textbf{Minors}: Comp Sci, Econ
+\item
+  \textbf{Office Hours}:
+  \href{https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c\%40group.calendar.google.com&ctz=America\%2FChicago}{Calendar}
+\end{itemize}
+
+The role of an MSCS preceptor is to help students with content
+questions, assist in the navigation of available resources, advise on
+studying approaches for classes, and assist with concepts, tools, and
+skills needed for problem sets. \textbf{Students are accountable for
+their own learning}; as such, preceptors are not allowed to share
+answers to assignments (unless specifically directed by the instructor),
+are not expected to immediately know the right approach, or provide
+assistance outside of office hours. Additional guidelines and
+expectations on how to interact with preceptors can be found here:
+\href{https://docs.google.com/document/d/1USu-3R1NsGDVm0yU0HTzHuTpzCD3onBjNI5n8w9VBik/edit?usp=sharing}{MSCS
+Preceptor Expectations}.
+
+\hfill\break
+
+\section*{Course Details}\label{course-details}
+\addcontentsline{toc}{section}{Course Details}
+
+\markright{Course Details}
+
+\subsection*{Materials}\label{materials}
+\addcontentsline{toc}{subsection}{Materials}
+
+\textbf{Course Website}: You will access most materials for class
+(lecture notes, in-class activities and solutions, daily announcements,
+etc.) on this website.
+
+\textbf{Moodle}: We will use Moodle primarily to post and submit
+assignments (checkpoints, problem sets).
+
+\textbf{Textbook}: We do not have a required textbook for this course.
+Instead, I will frequently assign readings from the
+\href{https://mac-stat.github.io/MathStat355Notes/}{MATH/STAT 355 Course
+Notes} developed by Macalester faculty. I may occasionally assign
+readings from other sources; all such readings will be free and made
+available to you via the course website or Moodle.
+
+\begin{quote}
+If you're looking for a supplemental reading resource, check out the
+textbooks listed on the \hyperref[welcome]{welcome page} -- many of
+these are available at the Macalester Library!
+\end{quote}
+
+\textbf{RStudio}: We will not spend as much time in R this semester as
+you may be used to in other stats courses. However, we will still use it
+occasionally! At the start of the semester, please take some time to
+update your versions of R and RStudio. Instructions can be found here:
+\href{../resources/r_setup.qmd}{R and RStudio Setup}.
+
+\textbf{LaTeX}: LaTeX is a document preparation system used to create
+high-quality scientific and technical communications. We will be using
+LaTeX to typeset homework assignments. It is freely available and can be
+used either within Quarto documents in RStudio, via a local TeX
+distribution, or via online editors like Overleaf. More info on getting
+setup here: \href{../resources/latex.qmd}{LaTeX Resources}.
+
+\hfill\break
+
+\subsection*{Communication}\label{communication}
+\addcontentsline{toc}{subsection}{Communication}
+
+I will primarily use Slack to communicate with you outside of class
+time. Click
+\href{https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ}{this
+link} to join. Please get in the habit of checking regularly!
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-tip-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-tip-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+At the start of the semester, I \textbf{highly recommend} that you
+\href{https://slack.com/downloads}{download} the mobile app and/or
+desktop version of Slack and
+\href{https://slack.com/help/articles/201355156-Configure-your-Slack-notifications}{set
+up notifications} in a way that will best help you stay up-to-date with
+any content posted there.
+
+\end{tcolorbox}
+
+When \textbf{YOU} have a question\ldots{}
+
+\begin{itemize}
+\tightlist
+\item
+  Stop by Office Hours! (
+  \href{https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck\%40group.calendar.google.com&ctz=America\%2FChicago}{Kelsey}
+  \textbar{}
+  \href{https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c\%40group.calendar.google.com&ctz=America\%2FChicago}{Preceptor}
+  )
+\item
+  Use \href{https://stattheorymac.slack.com}{Slack} to ask questions
+  relevant to the entire class (content, homework, LaTeX, etc.)
+\item
+  Use email (or Slack DM) to send personal questions/updates
+  (attendance, accommodations, etc.) or to request a one-on-one
+  appointment
+\end{itemize}
+
+\emph{I do my best to respond to messages quickly. However, I also try
+hard to maintain a healthy work/life balance. With that in mind, please
+allow extra time for a response on evenings and weekends!}
+
+\hfill\break
+
+\subsection*{Philosophy}\label{philosophy}
+\addcontentsline{toc}{subsection}{Philosophy}
+
+\textbf{Learn by doing.} Our class time will be very active. A typical
+class session will include a short question and answer session in
+addition to a collaborative activity in which you will deepen your
+understanding of the statistical concepts. You will prepare for this
+work outside of class through a combination of readings, videos, and
+practice problems.
+
+\begin{quote}
+Please bring a notebook, writing utensil, and laptop with you to class
+each day.
+\end{quote}
+
+\textbf{Learn by making mistakes.} Learning by doing will entail making
+mistakes. This is OK! Learning from those mistakes will form some of
+your most valuable learning experiences.
+
+\begin{quote}
+I have designed the grading system for this course with this growth
+mindset in mind---more info below.
+\end{quote}
+
+\textbf{Learn by collaborating.} Working effectively in a group setting
+is an essential life skill that requires practice and demonstrably
+improves your learning
+(\href{https://ctl.wustl.edu/resources/benefits-of-group-work/}{evidence}).
+You will spend much of our class time working on activities with small
+groups.
+
+\begin{quote}
+If working with a specific person in this class would be a barrier to
+your learning, please let me know (no reason necessary!).
+\end{quote}
+
+\textbf{Old concepts in new light.} This course is an opportunity for
+you to deepen your understanding of the concepts to which you were first
+introduced in STAT 155. We will take new understandings from probability
+theory and use them to better understand why some statistical methods
+are standard. We'll also learn alternative approaches and see the
+commonality between different approaches. This will give you the ability
+to learn other advanced topics not covered in this course.
+
+\begin{quote}
+MATH/STAT 354: Probability is a strict prequisite for this course. If
+you have not yet completed that class, please let me know as soon as
+possible.
+\end{quote}
+
+\textbf{Theory with application.} This course emphasizes mathematical
+theory in conjunction with application. Why?
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Theory helps to serve the application.
+\item
+  Applications drive theory development.
+\item
+  Understanding can come from a variety of activities (derivations,
+  simulation, application to data).
+\end{enumerate}
+
+\hfill\break
+
+\subsection*{Learning Activities \&
+Assessments}\label{learning-activities-assessments}
+\addcontentsline{toc}{subsection}{Learning Activities \& Assessments}
+
+\textbf{Pre-Class Preparation.} This course will operate under a
+partially
+\href{https://flippedlearning.org/definition-of-flipped-learning/}{``flipped''}
+design. To prepare for class each day, you will be assigned readings,
+practice problems, and/or short pre-recorded lecture videos that you
+should complete before class. Most days, those assignments will be
+accompanied by a short Moodle \textbf{checkpoint}. The goal of these
+checkpoints is to assess which concepts need further discussion in
+class, and to help your long-term retention: the process of practicing
+information retrieval can help you more fully understand concepts (read
+\href{https://www.retrievalpractice.org/make-it-stick}{Make it Stick} to
+learn more!). See the \emph{Before} section of the
+\href{schedule.qmd}{Schedule} for details and deadlines.
+
+\textbf{In-Class Activities.} During class time, you will frequently
+work in small groups on exercises that practice, apply, and/or extend
+topics covered in the assigned readings and lectures. Although you will
+not formally submit these activities, attendance and participation in
+these activities is expected and will be beneficial to your learning.
+Please see the \hyperref[section-policies]{attendance policy}, below,
+for expectations around what to do if you ever have to miss class.
+
+\textbf{Problem Sets.} For each unit, you will complete one problem set
+with problems that include derivations that apply course concepts in
+novel settings, proofs that extend and deepen your understanding, and
+questions that challenge you to conduct simulations to support your
+mathematical understanding. Problem sets will be typed, using LaTeX.
+These assignments will typically be due on Fridays, approximately every
+other week. See the \emph{After} section of the
+\href{schedule.qmd}{Schedule} for details and deadlines.
+
+\textbf{Quizzes and Exams.} To assess individual understanding, there
+will be six quizzes and one final exam spaced throughout the semester:
+
+\begin{itemize}
+\tightlist
+\item
+  Quiz 1: Friday, February 13
+\item
+  Quiz 2: Friday, February 27
+\item
+  Quiz 3: Friday, March 13 (\textbf{note:} this is the last day of class
+  before spring break. plan accordingly!)
+\item
+  Quiz 4: Friday, April 3
+\item
+  Quiz 5: Friday, April 14
+\item
+  Quiz 6: Monday, May 4 (\textbf{note:} this is the last day of class!)
+\item
+  Final Exam: Saturday, May 9, 8--10 am
+\end{itemize}
+
+Quizzes and exams will be completed during class time and will be closed
+notes. Opportunities for \textbf{revision} will be built into the
+structure of the quizzes, with two opportunities to demonstrate your
+understanding of each topic.
+
+\hfill\break
+
+\subsection*{Grading}\label{grading}
+\addcontentsline{toc}{subsection}{Grading}
+
+This course will use a non-traditional grading system, designed with the
+goals of aligning your grades with our course learning objectives,
+providing feedback to guide your learning, and allowing space to make
+and learn from mistakes.
+
+\begin{itemize}
+\item
+  To earn an \textbf{A} in this course, you must \textbf{consistently}
+  demonstrate:
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    a genuine effort to \textbf{prepare} for class by completing
+    assigned readings, videos, and checkpoints;
+  \item[$\square$]
+    a genuine effort to \textbf{practice} course concepts by attending
+    class, actively engaging in in-class activities, and passing most
+    problem sets; \textbf{and}
+  \item[$\square$]
+    an accurate \textbf{understanding} of course concepts (by your
+    second attempt) on quizzes
+  \end{itemize}
+\item
+  To earn a \textbf{B}: frequently meet \emph{almost all} of these
+  criteria, and show meaningful progress on all others
+\item
+  To earn a \textbf{C}: frequently meet \emph{some} of these criteria OR
+  meet \emph{many} of the criteria but less often, and show progress
+  toward a few others.
+\item
+  (+ and - grades will be awarded in intermediate cases)
+\end{itemize}
+
+\hfill\break
+The \textbf{Final Exam} will act as a grade modifier:
+
+\begin{itemize}
+\tightlist
+\item
+  If you score above a 90\% on the final, I will bump your grade up one
+  level (eg B -\textgreater{} B+).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Note that Macalester does not give me the option to award an A+.
+    Thus, students who earn an A according to the criteria above
+    \textbf{and} score above 90\% on the final will still be awarded an
+    A. But I will write you a very strong letter of recommendation
+    should you need one :)
+  \end{itemize}
+\item
+  If you score between an 80\% and 90\%, your grade will remain the
+  same.
+\item
+  If you score between 70\% and 80\%, I will bump your grade down one
+  level (eg B -\textgreater{} B-).
+\item
+  Scores lower than 70\% will drop grades even further (eg B
+  -\textgreater{} C+). At minimum, you must take, and demonstrate
+  genuine effort on, the final exam in order to earn a passing grade in
+  the course.
+\end{itemize}
+
+\hfill\break
+
+\emph{More details, and resources to help you track your progress, will
+be provided in class. If you are \textbf{ever} concerned about your
+learning (or grade) in this class, please set up an appointment with me
+to discuss!}
+
+\hfill\break
+
+\section*{Course Policies}\label{section-policies}
+\addcontentsline{toc}{section}{Course Policies}
+
+\markright{Course Policies}
+
+\subsection*{Academic Integrity}\label{academic-integrity}
+\addcontentsline{toc}{subsection}{Academic Integrity}
+
+I expect you to be familiar with, and follow, the college standards on
+academic integrity:
+\href{https://www.macalester.edu/academic-programs/academicpolicies/academicintegrity/}{link}.
+\textbf{\emph{Review this policy if you haven't done so recently.}}
+
+I encourage you to form study groups early in the semester as a way to
+work with your classmates to discuss concepts and problem sets. In order
+for you to receive feedback on \emph{your} learning, you must:
+
+\begin{itemize}
+\tightlist
+\item
+  submit your own work (code and writing)
+\item
+  explicitly credit your sources (including AI, more details below)
+\end{itemize}
+
+I take academic integrity seriously and will schedule a meeting with you
+if I have concerns that this policy has been violated.
+
+\hfill\break
+
+\subsection*{Accommodations}\label{accommodations}
+\addcontentsline{toc}{subsection}{Accommodations}
+
+I am committed to creating an accessible and inclusive classroom for all
+students. If you need any accommodations, please contact the
+\href{https://www.macalester.edu/disabilityservices/}{Center for
+Disability Resources} to discuss your needs. Once you've met with them,
+please then set a time to meet with me to discuss your accommodation
+plan for this course. It is important to \textbf{\emph{arrange this
+meeting as early in the semester as possible}}: if you wait until later,
+I will be unable to accommodate you retroactively.
+
+\hfill\break
+
+\subsection*{Artificial Intelligence
+(AI)}\label{artificial-intelligence-ai}
+\addcontentsline{toc}{subsection}{Artificial Intelligence (AI)}
+
+AI can be a useful tool, when used thoughtfully. However, it is
+important to be aware of its limitations and to ensure you are not using
+it in a way that impedes your learning.
+
+\begin{itemize}
+\item
+  Some of the questions on your problem sets can be solved by AI tools
+  or otherwise found online. However, relying too heavily on these tools
+  will impede your learning and leave you ill-prepared for our in-class,
+  closed-notes quizzes and exams. \textbf{WHEN you get stuck} on a
+  problem, here's what I recommend instead:
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    review course materials and your own notes
+  \item
+    ask a friend, come to office hours, and/or post your question on
+    Slack
+  \item
+    take a break and come back to it the next day
+  \item
+    repeat!
+  \end{enumerate}
+\item
+  AI is not always correct. Even when correct, AI may use terminology or
+  syntax that is inappropriate for our course. \textbf{Never copy-paste
+  output from AI into your assignment}. Critically evaluate the response
+  and rewrite it in your own words (or code) before submitting.
+\item
+  Any ideas, language, or code generated by \textbf{AI must be cited},
+  just like any other resource. Failure to do so is a violation of
+  Macalester's Academic Integrity Policy (see above). Check out these
+  tips on how to cite AI:
+  \href{https://libguides.macalester.edu/ai-tools/citing}{link}.
+\item
+  The prompts you write, attachments you upload, etc. are providing data
+  to the AI tool. \textbf{Don't provide data you don't have permission
+  to share.} (Not sure? Ask me!)
+\item
+  Remember that AI has a \textbf{large environmental impact} (see
+  \href{https://www.nature.com/articles/s42256-020-0219-9}{here} and
+  \href{https://www.cfr.org/blog/artificial-intelligences-environmental-costs-and-promise}{here}
+  and
+  \href{https://www.eesi.org/articles/view/data-centers-and-water-consumption}{here}
+  and \href{https://www.mncenter.org/data-centers}{here}). If you can do
+  something in a more energy efficient way (e.g.~using the steps
+  recommend above), please do!
+\end{itemize}
+
+Long story short, please be mindful of your use of AI and try to first
+use resources specific to our course (including your instructor and
+preceptor!) whenever possible. If you do use AI, make sure you cite it
+appropriately. I'll provide space on problem sets for you to do so.
+
+\hfill\break
+
+\subsection*{Attendance}\label{attendance}
+\addcontentsline{toc}{subsection}{Attendance}
+
+You are warmly invited, encouraged, and expected to attend and
+participate in all class meetings. Participation means coming to class
+prepared, actively discussing material, engaging in the activities, and
+asking questions. This will be important not only for your own learning,
+but also for our ability to build a community and maintain a sense of
+connection and commitment to one another during the semester.
+
+There may be times you are unable to attend class. You NEVER owe me
+personal information about your health or otherwise, but \textbf{I
+appreciate a heads-up if you will be absent}. Frequent absences will
+impact your learning (and your grade). I will reach out if I am
+concerned about your attendance/participation, and I encourage you to do
+the same.
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{If You Miss Class}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+\begin{itemize}
+\tightlist
+\item
+  Check the daily schedule to find out what we're doing in class that
+  day.
+\item
+  Review the notes and complete the in-class activity on your own.
+\item
+  Check in with a friend in the class and/or come to office hours to ask
+  any follow-up questions.
+\item
+  Send me a quick email. Reminder: no details about the reason for your
+  absence needed! I appreciate hearing from you and it helps keep
+  communication lines open.
+\end{itemize}
+
+\end{tcolorbox}
+
+\hfill\break
+
+\subsection*{Extensions}\label{extensions}
+\addcontentsline{toc}{subsection}{Extensions}
+
+Deadlines are social contracts that allow all stakeholders the ability
+to plan their work. I strive to facilitate a balance between providing
+quick feedback, managing workloads (for you, preceptors, and me), and
+being flexible wherever possible.\\
+With that in mind\ldots{}
+
+\textbf{Checkpoints}: Except in exceptional circumstances, I will
+\textbf{NOT} grant extensions or accept late submissions for
+checkpoints. These assignments are important preparation for class.
+
+\textbf{Problem Sets}: Problem Sets will typically be due at the start
+of class (in person!) on Fridays. If you are worried about meeting one
+of these deadlines, please email me to request an extension. Each
+student will automatically (no reason necessary!) be granted the use of
+\textbf{three 3-day extensions} for problem sets. These extensions apply
+to late submissions as well: if you miss the deadline, you can use one
+of your remaining extensions to submit three days later, without
+penalty.
+
+\textbf{Quizzes and Exams}: If you have a conflict with a schedule quiz
+or exam date, please get in touch with me \textbf{at least one week in
+advance} for full consideration. I cannot guarantee that I will be able
+to accommodate all requests, but I will do my best to work with you in
+exceptional circumstances.
+
+\hfill\break
+
+\subsection*{MSCS Community Guidelines}\label{mscs-community-guidelines}
+\addcontentsline{toc}{subsection}{MSCS Community Guidelines}
+
+I expect you to be familiar with and adhere to the
+\href{https://docs.google.com/document/d/e/2PACX-1vSlLLWmyOf8WKGDKJ_qypgA_kQI1dNFGEKH0mtFoqfAUARZN7ypVCgivnmPjccks9jJzW1rgEzt7QMI/pub?urp=gmail_link}{MSCS
+Community Guidelines} in all of your interactions with classmates,
+preceptors, and instructors. This will include:
+
+\begin{itemize}
+\tightlist
+\item
+  Being inclusive
+\item
+  Being present
+\item
+  Asking for and offering help
+\item
+  Being collaborative
+\item
+  Being mindful of academic integrity
+\end{itemize}
+
+If you witness or experience any violations of these guidelines, I
+encourage you to come chat with me and/or follow the suggestions in the
+Community Guidelines document to report the issue.
+
+\hfill\break
+
+\subsection*{Religious Observance}\label{religious-observance}
+\addcontentsline{toc}{subsection}{Religious Observance}
+
+Students may wish to take part in religious observances that occur
+during this semester. I've done my best to schedule deadlines around
+major holidays, but if you have a religious observance/practice that
+conflicts with class or an assignment deadline, please let me know as
+soon as possible so we can discuss accommodations.
+
+\hfill\break
+
+\subsection*{Title IX}\label{title-ix}
+\addcontentsline{toc}{subsection}{Title IX}
+
+If you or anyone you know has experienced harassment or discrimination
+on the basis of sex or gender, know that you are not alone. Macalester
+provides staff and resources to help you and support you. More
+information is available on the
+\href{https://www.macalester.edu/title-ix/}{Title IX website}.
+
+\textbf{Please be aware that all Macalester faculty and preceptors are
+mandatory reporters}: if we become aware of incidents or allegations of
+sexual misconduct, we are required to share the matter with the Title IX
+Coordinator. Although we have to make that notification, you control how
+your case is handled, including whether or not you wish to pursue a
+formal complaint. If you'd like to speak to someone confidentially, see
+\href{https://www.macalester.edu/title-ix/find-support/}{here}.
+
+\hfill\break
+
+\section*{Tips for Success}\label{tips-for-success}
+\addcontentsline{toc}{section}{Tips for Success}
+
+\markright{Tips for Success}
+
+\subsection*{⏱️ Make Time}\label{make-time}
+\addcontentsline{toc}{subsection}{⏱️ Make Time}
+
+You will be asked to think, derive, compute, and write in this class.
+You \emph{will} get stuck, run into errors, and practice the skill of
+troubleshooting. Start your problem sets early so that you have the
+opportunity to ask questions in office hours and space to work through
+challenging problems.
+
+In addition to the 3 hours we spend together during our class meeting
+time, you should expect to spend on average about 7 hours per week on
+the academic and creative work related to class. If you find that you
+are spending considerably more (or considerably less!) time to engage
+with this course, please contact me so that we can determine the best
+course of action.
+
+\hfill\break
+
+\subsection*{❓ Ask Questions}\label{ask-questions}
+\addcontentsline{toc}{subsection}{❓ Ask Questions}
+
+When you have questions, please stop me during class, ask your neighbor,
+post on Slack, and come to office hours. Saying \emph{I don't
+understand} is an important part of learning and it helps others.
+
+Office hours are a great time to talk about course material and
+assignments, study strategies, selecting courses, declaring a major,
+grad school and/or career planning, or life. You don't need to have a
+specific question in order to attend office hours: it can also be a
+great space to review concepts, talk through examples, or just chat!
+
+\hfill\break
+
+\subsection*{✨ Prioritize Your
+Well-Being}\label{prioritize-your-well-being}
+\addcontentsline{toc}{subsection}{✨ Prioritize Your Well-Being}
+
+Remember that beyond being a student, you are a human being carrying
+your own experiences, thoughts, emotions, and identities with you. It is
+important to acknowledge any stressors you may be facing, which can be
+mental, emotional, physical, financial, etc., and how they can have an
+academic impact.
+
+During class time, eat when you are hungry, drink water, use the
+restroom, and step out if you are upset and need a break. Please do what
+is necessary so long as it does not impede your or others' ability to be
+mentally and emotionally present in the course.
+
+Outside of class time, sleeping, moving your body, and connecting with
+others can be strategies to help you be resilient at Macalester. If you
+are having difficulties maintaining your well-being, please don't
+hesitate to contact me and/or find support from other
+\href{https://docs.google.com/document/d/1iC-ykD8QJ-w2BVO1Gb0AobD-00Zq_8mznWR5C2mNiF0/edit?usp=sharing}{resources}.
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Stay Home When Sick}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+As part of prioritizing your well-being (and that of others around you),
+it is important that you \textbf{stay home if you are feeling sick}.
+This is particularly meaningful to me as someone with a severely
+immunocompromised family member. I will happily work with you to get you
+caught up!
+
+\end{tcolorbox}
+
+\hfill\break
+
+\section*{Questions?}\label{questions}
+\addcontentsline{toc}{section}{Questions?}
+
+\markright{Questions?}
+
+Do you have questions about anything contained in this syllabus? Are you
+wondering about something that you can't find here? Please reach out if
+so!
+
+\chapter*{Schedule}\label{schedule-1}
+\addcontentsline{toc}{chapter}{Schedule}
+
+\markboth{Schedule}{Schedule}
+
+The schedule below provides an outline of our plans for the semester.
+
+Deadlines are also posted on the
+\href{https://calendar.google.com/calendar/embed?src=c_5ecbb6d8e4fd7b5f479ef44017dc4caf65271c011e1353eff980d0459fd081cf\%40group.calendar.google.com&ctz=America\%2FChicago}{MATH/STAT
+355 Google Calendar}. If you notice any discrepancies between these two
+sources, please let me know!
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Note}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+This schedule is subject to change. Any changes will be communicated to
+you as soon as possible in class and/or via Slack.
+
+\end{tcolorbox}
+
+\part{Onboarding}
+
+\chapter{Introductions}\label{introductions}
+
+\section*{Settling In}\label{settling-in}
+\addcontentsline{toc}{section}{Settling In}
+
+\markright{Settling In}
+
+\begin{itemize}
+\tightlist
+\item
+  Sit anywhere you want
+\item
+  Get out a notebook and pen/pencil
+\item
+  Explore the course website:
+  \url{https://mac-stat.github.io/MATHSTAT355/}
+\item
+  Join our Slack channel:
+  \href{https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ}{invite
+  link}
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\section*{Welcome to Statistical
+Theory!}\label{welcome-to-statistical-theory}
+\addcontentsline{toc}{section}{Welcome to Statistical Theory!}
+
+\markright{Welcome to Statistical Theory!}
+
+\subsection*{Meet Your Classmates}\label{meet-your-classmates}
+\addcontentsline{toc}{subsection}{Meet Your Classmates}
+
+At your table:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{introduce yourselves}: name, pronouns, class year, major,
+  hometown, highlights from your winter break, something you're looking
+  forward to this semester (in \emph{Stat Theory} or otherwise!), etc.
+\item
+  \textbf{check in with each other}
+\item
+  \textbf{brainstorm} a list of statistical techniques or concepts that
+  you've come across in previous courses where the underlying
+  mathematical details were simplified or skipped altogether. which are
+  you particularly curious to learn more about?
+\end{enumerate}
+
+\hfill\break
+
+\subsection*{Meet Your Instructor}\label{meet-your-instructor}
+\addcontentsline{toc}{subsection}{Meet Your Instructor}
+
+\begin{itemize}
+\item
+  \textbf{Name:} call me ``Kelsey'' or ``Professor Grinde''
+\item
+  \textbf{Pronouns:} she/her/hers
+\item
+  \textbf{Hometown(s):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Plymouth, MN (\(\approx\) 20 years)
+  \item
+    St.~Paul, MN (6.5 years)
+  \end{itemize}
+\item
+  \textbf{Major(s):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    BA in Math @ St.~Olaf College
+  \item
+    PhD in Biostatistics @ University of Washington
+  \end{itemize}
+\item
+  \textbf{Things I love about \emph{Stat Theory}:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Familiar faces 😁
+  \item
+    Putting the pieces of your major together (math prereqs + stat
+    methods)
+  \item
+    Learning the ``why'' behind concepts you've seen before
+  \item
+    Great prep for grad school
+  \item
+    \emph{This was one of the most formative classes I took as a
+    student!}
+  \end{itemize}
+\item
+  \textbf{Some other things I love} (not necessarily in this order!):
+\end{itemize}
+
+\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{notes/../images/grinde_MNhiking.jpg}
+\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{notes/../images/grinde_coffee.jpg}
+\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{notes/../images/grinde_loons.jpg}
+
+\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{notes/../images/grinde_dog.png}
+\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{notes/../images/grinde_family.jpg}
+\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{notes/../images/grinde_minneapolis.JPG}
+
+\hfill\break
+\hfill\break
+
+\section*{Syllabus Highlights}\label{syllabus-highlights}
+\addcontentsline{toc}{section}{Syllabus Highlights}
+
+\markright{Syllabus Highlights}
+
+\subsection*{Course Overview}\label{course-overview-1}
+\addcontentsline{toc}{subsection}{Course Overview}
+
+In this course we will\ldots{}
+
+\begin{itemize}
+\tightlist
+\item
+  build a deeper understanding of methods you've come across in earlier
+  statistics courses by exploring their mathematical underpinnings
+\item
+  develop skills that will be useful for future study/work in statistics
+  (writing proofs, conducting simulation studies, typesetting in LaTeX,
+  etc.)
+\item
+  see topics that are often covered in graduate-level statistics courses
+\end{itemize}
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Note}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+This course will has a different feel and focus than other stats classes
+you've taken at Mac! We will do a lot of math, some computation, and
+almost no data application.
+
+\end{tcolorbox}
+
+\hfill\break
+
+\subsection*{Small Group Discussion}\label{small-group-discussion}
+\addcontentsline{toc}{subsection}{Small Group Discussion}
+
+At your table, discuss:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  What's one thing you're good at \emph{outside of school}?
+\item
+  How did you get good at that thing?
+\end{enumerate}
+
+Once you've discussed as a table, share (and upvote) responses to
+Question \#2 here:
+
+\hfill\break
+
+\subsection*{Course Structure}\label{course-structure}
+\addcontentsline{toc}{subsection}{Course Structure}
+
+This is a \textbf{challenging} course. To help support you in that
+challenge, we will:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Devote a lot of class time to \emph{practice}.
+\item
+  Have lots of opportunities to engage in \emph{feedback loops}.
+\end{enumerate}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{notes/../images/feedback_loop.png}}
+
+}
+
+\caption{Robert Talbert,
+\href{https://gradingforgrowth.com/p/planning-for-grading-for-growth-fleshing}{Grading
+for Growth}, 2022.}
+
+\end{figure}%
+
+\hfill\break
+
+Implications for course structure:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Devote a lot of class time to practice --\textgreater{} partially
+  flipped classroom
+
+  \begin{itemize}
+  \tightlist
+  \item
+    before some (but not all) classes: watch videos, read, complete
+    corresponding ``checkpoint'' quizzes
+  \item
+    during class time: work on practice problems in small groups
+  \end{itemize}
+\item
+  Have lots of opportunities to engage in feedback loops
+  --\textgreater{} ``standards-based'' testing
+
+  \begin{itemize}
+  \tightlist
+  \item
+    quizzes approx. every other week
+  \item
+    for each topic, you'll get a score of \emph{pass}, \emph{revise}, or
+    \emph{retake}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      revise --\textgreater{} reattempt during office hours
+    \item
+      retake --\textgreater{} try again on the next quiz (same concept,
+      new question)
+    \end{itemize}
+  \item
+    final quiz grade determined by the proportion of topics that you
+    pass by the 2nd attempt
+  \end{itemize}
+\end{enumerate}
+
+\hfill\break
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, colframe=quarto-callout-important-color-frame, arc=.35mm, colback=white, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, toprule=.15mm]
+\begin{minipage}[t]{5.5mm}
+\textcolor{quarto-callout-important-color}{\faExclamation}
+\end{minipage}%
+\begin{minipage}[t]{\textwidth - 5.5mm}
+
+Questions about this or anything else on the
+\hyperref[syllabus]{Syllabus}?
+
+\end{minipage}%
+\end{tcolorbox}
+
+\hfill\break
+\hfill\break
+
+\section*{Least Squares Estimation}\label{least-squares-estimation}
+\addcontentsline{toc}{section}{Least Squares Estimation}
+
+\markright{Least Squares Estimation}
+
+The first part of this course will focus on the topic of
+\emph{estimation}, exploring different techniques for estimating the
+value of unknown parameters in probability models.
+
+You're already familiar with one such technique---\textbf{least squares
+estimation}---from STAT 155 and STAT 253.
+
+\hfill\break
+
+\subsection*{Motivating Example}\label{motivating-example}
+\addcontentsline{toc}{subsection}{Motivating Example}
+
+Forced expiratory volume (FEV) is a measure of lung capacity. Higher
+values indicate higher lung capacity---the ability to blow out more air
+in one second---and therefore indicate better lung function.
+
+The \texttt{fev.csv} dataset contains data on lung function for a total
+of 654 children, ages 3-19. Each row in the dataset corresponds to a
+single child's visit to a doctor's clinic. All children participating in
+this study attended the same pediatric clinic. The exact date of the
+study is unknown, but we at least know that it took place before 2005.
+Variables collected include:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{age} at time of measurement (years)
+\item
+  measured forced expiratory volume \texttt{fev} (liters per second)
+\item
+  \texttt{height} at time of measurement (inches)
+\item
+  binary \texttt{sex} (male/female)
+\item
+  indicator of smoking habits \texttt{smoke} (smoker/nonsmoker)
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(fev)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  subjid age   fev height    sex     smoke
+1    301   9 1.708   57.0   male nonsmoker
+2    451   8 1.724   67.5   male nonsmoker
+3    501   7 1.720   54.5   male nonsmoker
+4    642   9 1.558   53.0 female nonsmoker
+5    901   9 1.895   57.0 female nonsmoker
+6   1701   8 2.336   61.0   male nonsmoker
+\end{verbatim}
+
+\hfill\break
+
+Suppose we wanted to understand the relationship between \textbf{height}
+and \textbf{lung function}. We could do this by fitting a simple linear
+regression model
+
+\[E[\text{FEV} \mid \text{height}] = \beta_0 + \beta_1 \text{height},\]
+
+where \texttt{fev} is our outcome and \texttt{height} is our explanatory
+variable.
+
+We can fit this model in R by running the code below:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model1 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(fev }\SpecialCharTok{\textasciitilde{}}\NormalTok{ height, }\AttributeTok{data =}\NormalTok{ fev)}
+\FunctionTok{coef}\NormalTok{(model1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+(Intercept)      height 
+ -5.4326788   0.1319756 
+\end{verbatim}
+
+\hfill\break
+
+As you learned in STAT 155 and STAT 253, R is using \textbf{least
+squares estimation} to estimate the intercept (\(\hat\beta_0\) = -5.43)
+and slope (\(\hat\beta_1\) = 0.13).
+
+In the rest of this activity, you'll derive the least squares estimates
+by hand!
+
+\hfill\break
+
+\subsection*{Review: Least Squares
+Estimation}\label{review-least-squares-estimation}
+\addcontentsline{toc}{subsection}{Review: Least Squares Estimation}
+
+In fitting this simple linear regression model, our goal is to find the
+line that provides the ``best'' fit to our data.
+
+More specifically, we hope to find the values of the intercept
+\(\beta_0\) and slope \(\beta_1\) that \textbf{minimize} the sum of
+\textbf{squared} residuals:
+
+\[\sum_{i=1}^n r_i^2 = \sum_{i=1}^n (y_i - \hat{y}_i)^2 = \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2\]
+
+\hfill\break
+
+\subsection*{Review: Minimizing
+Functions}\label{review-minimizing-functions}
+\addcontentsline{toc}{subsection}{Review: Minimizing Functions}
+
+In order to find the least squares estimates for the intercept and slope
+of our simple linear regression model, we need to \emph{minimize} a
+function (the sum of squared residuals).
+
+To do this, we can use techniques from multivariable calculus!
+
+If we want to find the value of \(x\) that minimizes the function
+\(f(x)\), then we need to\ldots{}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  take the derivative \(f'(x) = \frac{d}{dx} f(x)\)
+\item
+  set the derivative equal to zero and solve for \(x\)
+\item
+  find the second derivative \(f''(x)\), evaluate at the solution to
+  step \#2, and check if it's positive in order to confirm we have a
+  minimum
+\item
+  (we should also check the endpoints!)
+\end{enumerate}
+
+\hfill\break
+
+\subsection*{Exercises}\label{exercises}
+\addcontentsline{toc}{subsection}{Exercises}
+
+To find the least squares estimates \(\hat\beta_0, \hat\beta_1\), we
+start by finding the partial derivatives
+\(\frac{\partial}{\partial\beta_0}\) and
+\(\frac{\partial}{\partial\beta_1}\) of the sum of squared residuals.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Let's do the first one together\ldots{}
+\end{enumerate}
+
+\[\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??\]
+
+Solutions
+
+\begin{align*}
+\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &= \sum_{i=1}^n 2(y_i - [\beta_0 + \beta_1 x_i])(-1) \\ 
+& = \sum_{i=1}^n -2y_i + \sum_{i=1}^n 2\beta_0 + \sum_{i=1}^n 2\beta_1 x_i \\
+&= -2 n \bar{y} + 2n \beta_0 + 2 \beta_1 n \bar{x}, \text{ where } \bar{y} = \frac{1}{n} \sum_{i=1}^n y_i \text{ and } \bar{x} = \frac{1}{n}\sum_{i=1}^n x_i   \\ 
+&= 2n(\beta_0 + \beta_1 \bar{x} - \bar{y})
+\end{align*}
+
+\hfill\break
+
+\textbf{Find some space at the whiteboards.} You'll work on the rest of
+these exercises in small groups from the boards.
+
+\hfill\break
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \[\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 = ??\]
+\end{enumerate}
+
+Solutions
+
+\begin{align*}
+\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &= \sum_{i=1}^n 2(y_i - [\beta_0 + \beta_1 x_i])(-x_i) \\ 
+&= -2 \sum_{i=1}^n y_ix_i + 2\beta_0 \sum_{i=1}^n x_i + 2\beta_1 \sum_{i=1}^n x_i^2 \\
+&= -2 \sum_{i=1}^n y_i x_i + 2\beta_0 n\bar{x} + 2 \beta_1 \sum_{i=1}^n x_i^2 \\
+& = 2(n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i)
+\end{align*}
+
+\hfill\break
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Set both partial derivatives equal to zero and solve for
+  \(\beta_0, \beta_1\).
+\end{enumerate}
+
+Solutions
+
+\begin{align*}
+\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &\stackrel{set}{=} 0 \\
+2n(\beta_0 + \beta_1 \bar{x} - \bar{y}) & = 0, \text{ plugging in the partial derivative from above} \\
+\beta_0 + \beta_1 \bar{x} - \bar{y} & = 0 \\
+\beta_0 &= \bar{y} - \beta_1 \bar{x}
+\end{align*}
+
+This is as far as we can simplify for now. Let's switch to looking at
+the other partial derivative:
+
+\begin{align*}
+\frac{\partial}{\partial\beta_1} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &\stackrel{set}{=} 0 \\
+2(n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i) &= 0, \text{ plugging in the partial derivative from above} \\
+n\beta_0 \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &= 0 \\
+n(\bar{y} - \beta_1 \bar{x}) \bar{x} + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &= 0, \text{ plugging in } \beta_0 = \bar{y} - \beta_1 \bar{x} \text{ from above} \\
+n\bar{y}\bar{x} - n\beta_1 \bar{x}^2 + \beta_1 \sum_{i=1}^n x_i^2 -\sum_{i=1}^n y_i x_i &= 0 \\
+n\bar{y}\bar{x} + \beta_1\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right) -\sum_{i=1}^n y_i x_i &= 0 \\
+\beta_1\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right) &= \sum_{i=1}^n y_i x_i - n\bar{y}\bar{x} \\
+\implies \hat\beta_1 & = \frac{\sum_{i=1}^n y_i x_i - n\bar{y}\bar{x}}{\sum_{i=1}^n x_i^2 - n\bar{x}^2} \\
+\end{align*}
+
+From here, we can plug our slope estimate \(\hat\beta_1\) back into the
+equation for \(\beta_0\) above to get our estimate for the intercept
+\[\hat\beta_0 = \bar{y} - \hat\beta_1 \bar{x}\]
+
+\hfill\break
+
+\textbf{Done with Exercises 1--3?} Take a picture of your board work and
+post it on the \#board-work channel on Slack. Head back to your table
+for the last two questions.
+
+\hfill\break
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Check your work! Compare the formulas you derived for \(\hat\beta_0\)
+  and \(\hat\beta_1\) to the esimates we get from \texttt{lm}.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\# read data}
+\NormalTok{fevdata \textless{}{-} read.csv("https://mac{-}stat.github.io/MATHSTAT355/data/fev.csv")}
+
+\NormalTok{\# calculate estimates by hand}
+\NormalTok{\# (add your code below!)}
+
+
+\NormalTok{\# compare to results from lm}
+\NormalTok{lm(fev \textasciitilde{} height, data = fevdata)}
+\end{Highlighting}
+\end{Shaded}
+
+Solutions
+
+Here's one way to do it (among many!):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# set up}
+\NormalTok{y }\OtherTok{\textless{}{-}}\NormalTok{ fev}\SpecialCharTok{$}\NormalTok{fev}
+\NormalTok{x }\OtherTok{\textless{}{-}}\NormalTok{ fev}\SpecialCharTok{$}\NormalTok{height}
+\NormalTok{n }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(y)}
+
+\CommentTok{\# enter formula to get beta1hat by hand}
+\NormalTok{beta1hat }\OtherTok{\textless{}{-}}\NormalTok{ (}\FunctionTok{sum}\NormalTok{(y}\SpecialCharTok{*}\NormalTok{x) }\SpecialCharTok{{-}}\NormalTok{ n}\SpecialCharTok{*}\FunctionTok{mean}\NormalTok{(y)}\SpecialCharTok{*}\FunctionTok{mean}\NormalTok{(x))}\SpecialCharTok{/}\NormalTok{(}\FunctionTok{sum}\NormalTok{(x}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{) }\SpecialCharTok{{-}}\NormalTok{ n }\SpecialCharTok{*} \FunctionTok{mean}\NormalTok{(x)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\FunctionTok{print}\NormalTok{(beta1hat)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.1319756
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# enter formula to get beta0hat by hand}
+\NormalTok{beta0hat }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(y) }\SpecialCharTok{{-}}\NormalTok{ beta1hat }\SpecialCharTok{*} \FunctionTok{mean}\NormalTok{(x)}
+\FunctionTok{print}\NormalTok{(beta0hat)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] -5.432679
+\end{verbatim}
+
+We get the same answer! You now know how to derive the estimate of the
+intercept and slope of a simple linear regression model by hand :)
+
+\hfill\break
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\item
+  \textbf{Scavenger Hunt.} Working with your table, take a few minutes
+  to find all of the following. Bookmark any important sites.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    course website
+  \item
+    syllabus
+  \item
+    MATH/STAT 355 Notes (online ``textbook'')
+  \item
+    Slack
+  \item
+    office hour times and locations
+  \item
+    assignment deadlines
+  \item
+    info on what you need to complete before class each day
+  \item
+    in-class notes and activities
+  \item
+    homework assignments
+  \end{itemize}
+\end{enumerate}
+
+\hfill\break
+\hfill\break
+
+\section*{Wrapping Up}\label{wrapping-up}
+\addcontentsline{toc}{section}{Wrapping Up}
+
+\markright{Wrapping Up}
+
+\begin{itemize}
+\item
+  \textbf{If you didn't finish the exercises during class time today, no
+  problem!} You won't turn these in. Just be sure to complete them
+  outside of class, review the solutions, and ask any outstanding
+  questions on Slack or in office hours.
+\item
+  This class builds on concepts and techniques from previous courses
+  (calc, linear algebra, probability, 155)
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Next class: \textbf{\emph{brief} review}
+  \item
+    Check out this website's appendix and stop by office hours for other
+    resources as needed!
+  \end{itemize}
+\item
+  Least squares is just \emph{one} of many techniques for estimating
+  unknown parameters
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Later this week: \textbf{Maximum Likelihood Estimation}
+  \end{itemize}
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\subsection*{What's Next?}\label{whats-next}
+\addcontentsline{toc}{subsection}{What's Next?}
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Re-organize and review your notes} to help deepen your
+  understanding, solidify your learning, and make homework go more
+  smoothly!
+\item[$\square$]
+  \textbf{Complete CP0} (Info Gathering Survey) by 11:59 pm TONIGHT.
+\item[$\square$]
+  \textbf{Review Chapter 1} in the
+  \href{https://mac-stat.github.io/MathStat355Notes/}{MATH/STAT 355
+  Notes}. (Skip the parts related to Jacobians!)
+\item[$\square$]
+  \textbf{Start PS0}, due Friday.
+\item[$\square$]
+  \textbf{Set up Slack}
+  \href{https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ}{(invite
+  link)}, \textbf{R} and \textbf{RStudio}
+  \href{../resources/r_setup.qmd}{(update your versions)}, and
+  \textbf{LaTeX} \href{../resources/latex.qmd}{(more info here)}
+\end{itemize}
+
+\chapter{Review}\label{review}
+
+\hfill\break
+
+\section*{Settling In}\label{settling-in-1}
+\addcontentsline{toc}{section}{Settling In}
+
+\markright{Settling In}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sit at a different table today!} Introduce yourselves and
+  check in with each other.
+\item
+  Catch up on any recent \href{https://stattheorymac.slack.com}{Slack}
+  messages you might have missed.
+\item
+  Review the \hyperref[exercises]{solutions} and
+  \href{https://stattheorymac.slack.com/archives/C0AB9GV60KA}{\#board-work}
+  from the least squares derivations we started last class.
+\end{itemize}
+
+\hfill\break
+\hfill\break
+\hfill\break
+
+\section*{Syllabus Highlights}\label{syllabus-highlights-1}
+\addcontentsline{toc}{section}{Syllabus Highlights}
+
+\markright{Syllabus Highlights}
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Reminder}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+The syllabus can be found here: \hyperref[syllabus]{Course Logistics
+\textgreater{} Syllabus}.
+
+\end{tcolorbox}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Meet Your Preceptor}\label{meet-your-preceptor}
+\addcontentsline{toc}{subsection}{Meet Your Preceptor}
+
+Say hi to our preceptor, Nick! 👋
+
+Find a link to his office hours schedule and other info in the
+\hyperref[preceptors]{syllabus}.
+
+\hfill\break
+\hfill\break
+
+\subsection*{Problem Sets}\label{problem-sets}
+\addcontentsline{toc}{subsection}{Problem Sets}
+
+\textsc{Goals}:
+
+\begin{itemize}
+\tightlist
+\item
+  practice and deepen your understanding of concepts introduced in class
+\item
+  get feedback to further guide your learning
+\end{itemize}
+
+\textsc{Submission Details}:
+
+\begin{itemize}
+\tightlist
+\item
+  Due on Fridays (usually), about every 2 weeks
+\item
+  Submit in person at the start of class
+\item
+  Typed (using Quarto or LaTeX), with the exception of PS0
+\end{itemize}
+
+\textsc{Policies}:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html\#academic-integrity}{Syllabus
+  - Course Policies - Academic Integrity}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Working with others is strongly encouraged!
+  \item
+    Just make sure you write up your final answers \emph{on your own}
+    and credit any sources (including people!) in the ``Resource
+    Reflection'' at the end of the assignment.
+  \end{itemize}
+\item
+  \href{https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html\#artificial-intelligence-ai}{Syllabus
+  - Course Policies - AI}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Be mindful of your use of AI and try to first use resources specific
+    to our course (including your instructor, preceptor, and
+    classmates!) whenever possible.
+  \item
+    If you do use AI, make sure you cite it appropriately (in the
+    aforementioned \emph{Resource Reflection}) and write up your answers
+    in your own words.
+  \item
+    \textbf{\emph{When in doubt, ask me!}}
+  \end{itemize}
+\item
+  \href{https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html\#extensions}{Syllabus
+  - Course Policies - Extensions}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    If you can't meet a deadline, request an extension.
+  \item
+    Each person in this class will automatically be granted three 3-day
+    extensions (no reason necessary!).
+  \end{itemize}
+\end{itemize}
+
+\textsc{Grading}:
+
+\begin{itemize}
+\tightlist
+\item
+  You'll get feedback on most, if not all, questions.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    If we don't have time to grade all questions, I'll post solutions!
+  \end{itemize}
+\item
+  I'll translate that qualitative feedback into an overall score of
+  \emph{pass}, \emph{attempt}, or \emph{unable to assess}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    pass = follow all submission instructions and course policies,
+    effortful attempt on all questions, answers are correct or mostly
+    correct on many (but not necessarily all!) of the questions
+  \item
+    attempt = submitted, but did not meet all criteria above
+  \item
+    unable to assess = no submission
+  \end{itemize}
+\end{itemize}
+
+\textsc{Tips}:
+
+\begin{itemize}
+\tightlist
+\item
+  Make time (start early!)
+\item
+  Form study groups
+\item
+  Come to office hours!
+\end{itemize}
+
+\hfill\break
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Reminder}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+Your first problem set, PS0, is due at the start of our next class!
+
+\end{tcolorbox}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Quizzes, Course Grading System,
+Etc.}\label{quizzes-course-grading-system-etc.}
+\addcontentsline{toc}{subsection}{Quizzes, Course Grading System, Etc.}
+
+Coming up next time 😃
+
+\hfill\break
+\hfill\break
+\hfill\break
+
+\section*{Calculus Review}\label{calculus-review}
+\addcontentsline{toc}{section}{Calculus Review}
+
+\markright{Calculus Review}
+
+We're going to need some tools from calculus in this class!
+
+Here's the derivation we started
+\hyperref[least-squares-estimation]{last class}:
+
+\begin{quote}
+\begin{align*}
+\frac{\partial}{\partial\beta_0} \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_i])^2 &= \sum_{i=1}^n 2(y_i - [\beta_0 + \beta_1 x_i])(-1) \\ 
+& = \sum_{i=1}^n -2y_i + \sum_{i=1}^n 2\beta_0 + \sum_{i=1}^n 2\beta_1 x_i \\
+&= -2 n \bar{y} + 2n \beta_0 + 2 \beta_1 n \bar{x} \\ 
+&= 2n(\beta_0 + \beta_1 \bar{x} - \bar{y})
+\end{align*}
+\end{quote}
+
+To do this derivation, we need to remember various things about how
+\textbf{derivatives} work (eg chain rule)!
+
+At other points in the semester, we'll also compute \textbf{integrals}.
+
+\hfill\break
+\hfill\break
+
+\subsection*{Activity}\label{activity}
+\addcontentsline{toc}{subsection}{Activity}
+
+I'll pass out paper copies of our calculus review activity now.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Part 1 (on your own): 10 minutes
+\item
+  Part 2 (with your table): 5 minutes
+\end{enumerate}
+
+Solutions
+
+\includegraphics[width=1\linewidth,height=6.25in]{notes/../activities/calculus_pop_quiz_solutions.pdf}
+
+\hfill\break
+
+\subsection*{Useful Techniques}\label{useful-techniques}
+\addcontentsline{toc}{subsection}{Useful Techniques}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Algebra:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\log(xy) = \log(x) + \log(y)\)
+  \item
+    \(\log(x^a) = a \log(x)\)
+  \end{itemize}
+\item
+  \textbf{Derivatives:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\frac{d}{dx} [f(x) + g(x)] = \frac{d}{dx} f(x) + \frac{d}{dx}g(x) = f' + g'\)
+  \item
+    \(\frac{d}{dx} [f(x) * g(x)] = f' g + f g'\) (product rule)
+  \item
+    \(\frac{d}{dx} f[g(x)] = f'[g(x)] * g'(x)\) (chain rule)
+  \end{itemize}
+\item
+  \textbf{Integrals:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    finding an antiderivative
+  \item
+    \(\int [f(x) + g(x)] dx = \int f(x) dx + \int g(x) dx\)
+  \item
+    \(\int f(x) dx = 1\) if \(f(x)\) is a pdf and we're integrating it
+    over its support
+  \item
+    integration by parts
+  \end{itemize}
+\end{itemize}
+
+We can keep track of these and others here:
+\href{https://docs.google.com/document/d/14Xh8hNVTP91o1FpdNpwsIyDIhw-_DW0i96TWH3JQesA/edit?usp=sharing}{Crowd-Sourced
+Useful Techniques}.
+
+\hfill\break
+\hfill\break
+\hfill\break
+
+\section*{Probability Review}\label{probability-review}
+\addcontentsline{toc}{section}{Probability Review}
+
+\markright{Probability Review}
+
+Work on PS0 with your table.
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Note}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+This problem set is \emph{not} designed to be a comprehensive
+probability review. The focus is on topics that we'll use during our
+first unit on \textbf{estimation}.
+
+For a more comprehensive review, check out Chapter 1 in the
+\href{https://mac-stat.github.io/MathStat355Notes/}{MATH/STAT 355
+Notes}. We'll need other parts of this review later in the semester, and
+will return to this resource then.
+
+\end{tcolorbox}
+
+\hfill\break
+\hfill\break
+\hfill\break
+
+\section*{Wrapping Up}\label{wrapping-up-1}
+\addcontentsline{toc}{section}{Wrapping Up}
+
+\markright{Wrapping Up}
+
+After class today, please:
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Post your board work on Slack} so your whole group can access
+  those notes.
+\item[$\square$]
+  \textbf{Re-organize and review your notes} to help deepen your
+  understanding, solidify your learning, and make homework go more
+  smoothly!
+\item[$\square$]
+  \textbf{Finish PS0}, due Friday.
+\item[$\square$]
+  \textbf{Complete CP1} (Maximum Likelihood Estimation) before next
+  class.
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\part{Estimation}
+
+\chapter{Intro to MLE}\label{intro-to-mle}
+
+Maximum Likelihood Estimation
+
+\hfill\break
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Note}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+We'll spend two days on this topic!
+
+\end{tcolorbox}
+
+\hfill\break
+
+\section*{Day 1}\label{day-1}
+\addcontentsline{toc}{section}{Day 1}
+
+\markright{Day 1}
+
+\subsection*{Settling In}\label{settling-in-2}
+\addcontentsline{toc}{subsection}{Settling In}
+
+\begin{itemize}
+\tightlist
+\item
+  Turn in PS0 at the front of the class
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Is your \textbf{name} on front page?
+  \item
+    Did you put a \textbf{staple} in top left corner?
+  \end{itemize}
+\item
+  Check in with the people at your table
+\item
+  Catch up on any recent \href{https://stattheorymac.slack.com}{Slack}
+  messages you might have missed
+\item
+  Review your notes from \textbf{CP1: MLE} and prepare to discuss
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Syllabus Highlights}\label{syllabus-highlights-2}
+\addcontentsline{toc}{subsection}{Syllabus Highlights}
+
+\subsubsection*{Quizzes and Exams}\label{quizzes-and-exams}
+\addcontentsline{toc}{subsubsection}{Quizzes and Exams}
+
+Frequency:
+
+\begin{itemize}
+\tightlist
+\item
+  one quiz every 1--2 topics
+\item
+  typically on Fridays, approx. every other week, at least one week
+  after you turn in the problem set(s) on that topic
+\item
+  dates: see
+  \href{https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html\#learning-activities-assessments}{Syllabus}
+  and
+  \href{https://calendar.google.com/calendar/embed?src=c_5ecbb6d8e4fd7b5f479ef44017dc4caf65271c011e1353eff980d0459fd081cf\%40group.calendar.google.com&ctz=America\%2FChicago}{Math/Stat
+  355 Deadlines GCal}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{conflict with one of these dates?} contact me at least one
+    week in advance
+  \end{itemize}
+\end{itemize}
+
+``Standards-Based'' Structure:
+
+\begin{itemize}
+\tightlist
+\item
+  two attempts on each concept
+\item
+  on first attempt:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textsc{pass} = correct! --\textgreater{} you've done with this
+    topic
+  \item
+    \textsc{revise} = minor issue (eg algebra mistake) --\textgreater{}
+    come to office hours to revise; if you do so correctly, score will
+    be updated to \textsc{pass}
+  \item
+    \textsc{retake} = more major issue --\textgreater{} try again on
+    next quiz
+  \end{itemize}
+\item
+  on second attempt:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    skip any questions about topics you \textsc{pass}ed or successfully
+    \textsc{revise}d on first attempt
+  \item
+    complete any \textsc{retake}s
+  \item
+    there will also be questions about new topics: everyone should try
+    those!
+  \end{itemize}
+\end{itemize}
+
+Other Quiz Details:
+
+\begin{itemize}
+\tightlist
+\item
+  closed-notes (but I'll provide pdfs)
+\item
+  some questions about definitions/conceptual understanding, others will
+  be derivations/proofs
+\item
+  I'll write each portion (new, retakes) to take 30 mins or less
+\end{itemize}
+
+Final Exam:
+
+\begin{itemize}
+\tightlist
+\item
+  cumulative
+\item
+  during
+  \href{https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html\#schedule}{final
+  exam block}
+\item
+  will act as a
+  \href{https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html\#grading}{``grade
+  modifier''}
+\end{itemize}
+
+\hfill\break
+
+\subsubsection*{Grading System}\label{grading-system}
+\addcontentsline{toc}{subsubsection}{Grading System}
+
+Details here:
+\href{https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html\#grading}{Syllabus
+- Course Details - Grading}
+
+To earn an A:
+
+\begin{itemize}
+\tightlist
+\item
+  ``consistently demonstrate a genuine effort to prepare'': complete
+  almost all checkpoints, with most scores above \textasciitilde80\%
+\item
+  ``consistently demonstrate a genuine effort to practice'': attend and
+  actively participate in almost all classes, submit all problem sets
+  and \emph{pass} most
+\item
+  ``consistently demonstrate an accurate understanding of course
+  concepts'': \emph{pass} almost all topics by your second attempt on
+  quizzes
+\item
+  score at least 80\% on the final exam
+\end{itemize}
+
+\textbf{Coming soon:} spreadsheets to help you track your feedback and
+progress
+
+\hfill\break
+
+\subsubsection*{Attendance}\label{attendance-1}
+\addcontentsline{toc}{subsubsection}{Attendance}
+
+You are warmly \emph{invited}, \emph{encouraged}, and \emph{expected} to
+attend and participate in all class meetings.
+
+There will almost certainly be days you are unable to attend! I
+particularly support and \textbf{encourage} you to do so if you are
+feeling sick or concerned about your well-being or safety.
+
+Here's what I expect if you miss class:
+
+\begin{itemize}
+\tightlist
+\item
+  Check the schedule
+\item
+  Review the notes
+\item
+  Check in with a friend and/or come to office hours
+\item
+  Send me a quick email (no details needed!)
+\end{itemize}
+
+\hfill\break
+
+\subsubsection*{Questions?}\label{questions-1}
+\addcontentsline{toc}{subsubsection}{Questions?}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Estimation}\label{estimation-1}
+\addcontentsline{toc}{subsection}{Estimation}
+
+\textbf{Goal}: use observed data to estimate the unknown parameter(s) in
+a probability model
+
+\textbf{Techniques}:
+
+\begin{itemize}
+\tightlist
+\item
+  least squares
+\item
+  maximum likelihood estimation
+\item
+  method of moments
+\item
+  and more!
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Checkpoint Discussion}\label{checkpoint-discussion}
+\addcontentsline{toc}{subsection}{Checkpoint Discussion}
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Checkpoint 1}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+CP1 covers the following content:
+
+\begin{itemize}
+\tightlist
+\item
+  Intro to MLE Video
+  (\href{https://drive.google.com/file/d/1TOZpgxvyBfMsZqPvD0_CjgjqyHU4HPoc/view?usp=drive_link}{slides})
+\item
+  MLE Example Video
+  (\href{https://drive.google.com/file/d/14Sij5YcbHxZ_QT2F1SQZztHJxVpp6kWV/view?usp=drive_link}{slides})
+\item
+  Chapter 2 in the
+  \href{https://mac-stat.github.io/MathStat355Notes/mle.html}{MATH/STAT
+  355 Notes}
+\end{itemize}
+
+\end{tcolorbox}
+
+At your table, discuss:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Let \(X_i\) represent the result of a coin flip with probability \(p\)
+  of landing heads (\(X_i = 1\)) and probability \(1-p\) of landing
+  tails (\(X_i = 0\)).
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    If you observed \((X_1 = 0, X_2 = 1)\) and did not know the value of
+    \(p\), would you be more willing to believe that \(p = 0.7\) or
+    \(p = 0.4\)? Why? (\textbf{HINT:} You answered this on PS0!)
+  \item
+    What if \(p\) could be anywhere between 0 and 1? (\textbf{HINT:} We
+    answered this in the MLE Intro video!)
+  \item
+    If we instead we observe \(n\) coin flips, the \emph{maximum
+    likelihood estimate} for \(p\) is
+    \(\hat{p} = \frac{1}{n}\sum_{i=1}^n x_i\). (We derived this in the
+    MLE Example video!) Explain why this estimate makes intuitive sense.
+  \end{enumerate}
+\item
+  What's the goal / definition of (and intuition behind) Maximum
+  Likelihood Estimation (MLE)?
+\item
+  What are the usual steps to finding an MLE?
+\item
+  How should we modify this process if we have two (or more) unknown
+  parameters?
+\item
+  Why do these steps typically involve taking a \(\log\)? Why are we
+  allowed to do this?
+\end{enumerate}
+
+Solutions
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \ldots{}
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    0.4
+  \item
+    0.5
+  \item
+    this is just the sample proportion!
+  \end{enumerate}
+\item
+  Find the value of the parameter that makes our observed data most
+  likely. More specifically, the maximum likelihood estimator for an
+  unknown parameter \(\theta\) is defined:
+  \[\theta_e = \arg \max_\theta L(\theta),\] or equivalently,
+  \(\theta_e\) is a maximum likelihood estimate for \(\theta\) if
+  \[L(\theta_e) \ge L(\theta) \quad \forall \theta\]
+\item
+  Steps for finding an MLE typically include:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Find the likelihood: \(L(\theta) = \prod_{i=1}^n f_X(x_i; \theta)\),
+    assuming \(X_1, ..., X_n\) are a random sample from a distribution
+    with pdf \(f_X(x; \theta)\)
+  \item
+    Find the log-likelihood \(l(\theta) = \log\left(L(\theta)\right)\)
+  \item
+    Take the derivative of the log-likelihood with respect to the
+    unknown parameter
+  \item
+    Set that derivative equal to zero and solve for the unknown
+    parameter
+  \end{enumerate}
+\item
+  Get the partial derivatives with respect to each unknown parameter.
+  Set those equal to zero, and solve the resulting system of equations.
+\item
+  \ldots{}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Why log?} It's often easier to work with the log-likelihood!
+    Consider how many probability density/mass functions involve
+    \(e^{...}\). We can also avoid the product rule since
+    \[\log\left(\prod_{i=1}^n f_X(x_i; \theta)\right) = \sum_{i=1}^n \log\left(f_X(x_i; \theta)\right).\]
+    (It's easier to take the derivative across a sum than a product.)
+  \item
+    \emph{Why allowed?} This is allowed because log is a monotone
+    increasing function. (\textbf{Challenge:} can you prove this?)
+  \end{itemize}
+\end{enumerate}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Practice Problems}\label{section-practice}
+\addcontentsline{toc}{subsection}{Practice Problems}
+
+Let's do \#1 together!
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Suppose \(X_1, ..., X_n\) are a random sample from the Normal pdf with
+  parameters \(-\infty < \mu < \infty, \tau > 0\):
+  \[f_X(x; \mu, \tau) = \sqrt{\frac{\tau}{2\pi}} e^{-\frac{\tau}{2}(x-\mu)^2}, \quad -\infty < x < \infty.\]
+  Assume \(\tau\) is \textbf{known}. Find the MLE of \(\mu\).
+\end{enumerate}
+
+\hfill\break
+
+Now, find some whiteboard space. Work on the remaining exercises in
+small groups from the boards.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Repeat \#2, assuming \textbf{both} \(\mu\) and \(\tau\) are unknown.
+\item
+  Suppose
+  \(X_1, ..., X_n \stackrel{iid}{\sim} \text{Uniform}(0, \theta)\). Find
+  the MLE of \(\theta\).
+\end{enumerate}
+
+\hfill\break
+
+Solutions
+
+Check Slack for board notes!
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \(\hat\mu = \overline{X} = \frac{1}{n} \sum_{i=1}^n X_i\)
+\item
+  \(\hat\mu = \overline{X}\) and
+  \(\hat\tau = \left(\frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2 \right)^{-1}\)
+\item
+  This question is on your problem set this week. \textbf{Hint:} plot
+  it!
+\end{enumerate}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Wrapping Up}\label{wrapping-up-2}
+\addcontentsline{toc}{subsection}{Wrapping Up}
+
+After class today, please:
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Re-organize and review your notes} to help deepen your
+  understanding, solidify your learning, and make homework go more
+  smoothly!
+\item[$\square$]
+  Finish setting up \textbf{Slack}
+  \href{https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ}{(invite
+  link)}, \textbf{R} and \textbf{RStudio}
+  \href{../resources/r_setup.qmd}{(update your versions)}, and
+  \textbf{LaTeX} \href{../resources/latex.qmd}{(more info here)}
+\item[$\square$]
+  \textbf{Start PS1}, due next Friday.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    I recommend that you try problems 1, 2, 3, and 5 over the weekend.
+    We'll talk about 2 (Practice Problem 3, above!) and 5 (a slight
+    variation on Practice Problem 2) in class on Monday.
+  \item
+    If you finish all of those, try 4, 6, and 7. FYI: We'll talk about
+    the linear regression questions (6 and 7) in class on Wednesday.
+  \end{itemize}
+\end{itemize}
+
+\hfill\break
+\hfill\break
+\hfill\break
+
+\section*{Day 2}\label{day2}
+\addcontentsline{toc}{section}{Day 2}
+
+\markright{Day 2}
+
+\subsection*{Settling In}\label{settling-in-3}
+\addcontentsline{toc}{subsection}{Settling In}
+
+\begin{itemize}
+\tightlist
+\item
+  Check out the finalized OH schedules:
+  \href{https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck\%40group.calendar.google.com&ctz=America\%2FChicago}{Kelsey}
+  \textbar{}
+  \href{https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c\%40group.calendar.google.com&ctz=America\%2FChicago}{Nick}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    If my office hours don't work for you, please post questions on
+    Slack and/or set up a one-on-one appointment!
+  \end{itemize}
+\item
+  Check \href{https://stattheorymac.slack.com}{Slack} for recent
+  messages
+\item
+  Review your notes from last class and any practice problems you worked
+  on over the weekend
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Practice Problems (cont)}\label{practice-problems-cont}
+\addcontentsline{toc}{subsection}{Practice Problems (cont)}
+
+Let's finish the \hyperref[section-practice]{practice problems} from
+last class\ldots{}
+
+\begin{itemize}
+\tightlist
+\item
+  Finish \#1 on the board, as a class.
+\item
+  Finish \#2 in groups. Check your answer with Kelsey or Nick before
+  moving on.
+\item
+  Attempt \#3 in groups. We'll pause to discuss as a class when
+  everyone's ready.
+\item
+  (If you're done with all of the above, work on PS1!)
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Notes: MLE}\label{notes-mle}
+\addcontentsline{toc}{subsection}{Notes: MLE}
+
+\subsubsection*{Goals}\label{goals}
+\addcontentsline{toc}{subsubsection}{Goals}
+
+\textbf{Estimation:} use observed data to estimate the unknown
+parameter(s) in a probability model
+
+\textbf{Maximum Likelihood Estimation:} find the value(s) of the unknown
+parameter(s) that makes our observed data as ``likely'' as possible
+
+\hfill\break
+
+\subsubsection*{Definition}\label{definition}
+\addcontentsline{toc}{subsubsection}{Definition}
+
+Version 1:
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, colframe=quarto-callout-note-color-frame, arc=.35mm, colback=white, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, toprule=.15mm]
+
+\(\theta_e\) is an maximum likelihood estimate for \(\theta\) if
+\[L(\theta_e) \ge L(\theta) \quad \forall \theta\]
+
+\end{tcolorbox}
+
+Version 2:
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, colframe=quarto-callout-note-color-frame, arc=.35mm, colback=white, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, toprule=.15mm]
+
+\[\hat\theta = \arg \max_\theta L(\theta)\]
+
+\end{tcolorbox}
+
+\hfill\break
+
+\subsubsection*{Usual Steps}\label{usual-steps}
+\addcontentsline{toc}{subsubsection}{Usual Steps}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Find the likelihood \(L(\theta)\)
+\item
+  Find the log-likelihood \(\log(L(\theta))\)
+\item
+  Take the derivative of the log-likelihood with respect to \(\theta\)
+\item
+  Set that derivative equal to zero and solve
+\item
+  \textbf{Recommended}: pause and do an intuition check!
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Are there restrictions on the values that \(\theta\) can take (eg
+    must be positive, between 0 and 1)? If so, will your estimate
+    respect those bounds?
+  \item
+    What does the parameter you are trying to estimate represent? (eg is
+    it the mean of the distribution? the variance? the maximum?) Then,
+    does your estimator seem like a reasonable way to make a guess about
+    that feature of the distribution based on the data you've collected?
+  \item
+    \textbf{NOTE:} MLEs won't \emph{always} pass these checks, but they
+    often do. If your answer doesn't pass these checks it could be a
+    sign that something went wrong in your calculations!
+  \end{itemize}
+\end{enumerate}
+
+\hfill\break
+
+\subsubsection*{When the Usual Steps Don't
+Work\ldots{}}\label{when-the-usual-steps-dont-work}
+\addcontentsline{toc}{subsubsection}{When the Usual Steps Don't
+Work\ldots{}}
+
+\textbf{Scenario 1:} The support of the distribution depends on the
+parameter we are trying to estimate. In this case, your MLE will usually
+be an \emph{order statistic} (or a function thereof!).
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-warning-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-warning-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Probability Review: Order Statistics}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+Let \(X_1, X_2, ..., X_n\) be a random sample of size \(n\). Reorder the
+sample values from smallest to largest:
+\[X_{(1)} \leq X_{(2)} \leq \dots \leq X_{(n)}\] We call \(X_{(k)}\) the
+\(k\)th \textbf{\emph{order statistic}}!
+
+\hfill\break
+
+\textbf{Examples:}
+
+The 1st order statistic, \(X_{(1)}\), is the sample \textbf{minimum}
+\[X_{(1)} = X_{\min} = \min\{X_1, X_2, ..., X_n\}.\]
+
+The \(n\)th order statistic, \(X_{(1)}\), is the sample \textbf{maximum}
+\[X_{(n)} = X_{\max} = \max\{X_1, X_2, ..., X_n\}.\]
+
+The \textbf{median} is also an order statistic:
+
+\[
+M = 
+\begin{cases}
+X_{(n+1)/2} & \text{ if } n \text{ is odd } \\
+\frac{1}{2} \left(X_{\frac{n}{2}} + X_{\frac{n}{2} + 1} \right)  & \text{ if } n \text{ is even } \\
+\end{cases}
+\]
+
+\end{tcolorbox}
+
+Example: \(X \sim \text{Unif}(0, \theta)\)
+
+Solution: look at likelihood (is it monotone increasing or decreasing?
+if so, check the endpoints)
+
+Tips: pay attention to the support, draw a picture!
+
+\hfill\break
+
+\textbf{Scenario 2}: We have a lot of unknown parameters and we can't
+get a closed form solution to the system of equations we are trying to
+solve.
+
+Example: logistic regression
+
+Solution: numerical optimization techniques! (more on this in a future
+class)
+
+\hfill\break
+\hfill\break
+
+\subsection*{What's Next?}\label{whats-next-1}
+\addcontentsline{toc}{subsection}{What's Next?}
+
+\begin{itemize}
+\item
+  Our next few classes will focus on how we can use MLE in
+  \textbf{linear} and \textbf{logistic} regression!
+\item
+  After class today, please:
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    \textbf{Post your board work on Slack} so your whole group can
+    access those notes.
+  \item[$\square$]
+    \textbf{Re-organize and review your notes} to help deepen your
+    understanding, solidify your learning, and make homework go more
+    smoothly!
+  \item[$\square$]
+    \textbf{Continue PS1}, due Friday. (We'll talk about 6 and 7 next
+    class!)
+  \item[$\square$]
+    \textbf{Complete CP2} (Linear Algebra Review) before next class.
+  \end{itemize}
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\chapter{Linear Regression}\label{linear-regression}
+
+Connecting Least Squares and Maximum Likelihood Estimation
+
+\hfill\break
+
+\section*{Settling In}\label{settling-in-4}
+\addcontentsline{toc}{section}{Settling In}
+
+\markright{Settling In}
+
+\begin{itemize}
+\tightlist
+\item
+  Check out the \emph{actually} finalized OH schedules:
+  \href{https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck\%40group.calendar.google.com&ctz=America\%2FChicago}{Kelsey}
+  \textbar{}
+  \href{https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c\%40group.calendar.google.com&ctz=America\%2FChicago}{Nick}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    If my office hours don't work for you, please post questions on
+    Slack and/or set up a one-on-one appointment!
+  \end{itemize}
+\item
+  Check \href{https://stattheorymac.slack.com}{Slack} for recent
+  messages
+\item
+  Get started on the Checkpoint Discussion questions, below
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\section*{Checkpoint Discussion}\label{checkpoint-discussion-1}
+\addcontentsline{toc}{section}{Checkpoint Discussion}
+
+\markright{Checkpoint Discussion}
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Checkpoint 2}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+CP2 covers the following content:
+
+\begin{itemize}
+\tightlist
+\item
+  Linear Algebra Review!
+\item
+  (specially: matrix multiplication, transposes, inverses, and
+  determinants)
+\end{itemize}
+
+\end{tcolorbox}
+
+Consider the following vectors and matrices:
+
+\[
+\mathbf{y} = \begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{bmatrix}, \quad 
+\boldsymbol\epsilon = \begin{bmatrix} \epsilon_1 \\ \epsilon_2 \\ \vdots \\ \epsilon_n \end{bmatrix}, \quad 
+\boldsymbol\beta = \begin{bmatrix} \beta_0 \\ \beta_1 \\ \vdots \\ \beta_p \end{bmatrix}, \quad
+\mathbf{X} = \begin{bmatrix}
+1 & x_{11} & x_{21} & \dots & x_{p1} \\
+1 & x_{12} & x_{22} & \dots & x_{p2} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+1 & x_{1n} & x_{2n} & \dots & x_{pn}
+\end{bmatrix}
+\]
+
+\hfill\break
+
+Work on the following questions with your table:
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  What are the dimensions of the product
+  \(\mathbf{X} \boldsymbol\beta\)?
+\item
+  Find the top left entry of the product
+  \((\mathbf{X} \boldsymbol\beta)_{11}\)
+\item
+  ``FOIL'' / expand the following:
+  \((\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\)
+\item
+  What questions do you still have about CP2?
+\end{enumerate}
+
+\hfill\break
+
+Solutions
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \(\mathbf{X}\) is \(n \times (p+1)\) and \(\boldsymbol\beta\) is
+  \((p+1) \times 1\), so \(\mathbf{X}\boldsymbol\beta\) will be
+  \(n \times 1\)
+\item
+  The top left entry is highlighted in red below:
+\end{enumerate}
+
+\[
+\begin{align*}
+\mathbf{X}\boldsymbol\beta 
+  & = \begin{bmatrix}
+    1 & x_{11} & x_{21} & \dots & x_{p1} \\
+    1 & x_{12} & x_{22} & \dots & x_{p2} \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    1 & x_{1n} & x_{2n} & \dots & x_{pn}
+  \end{bmatrix} 
+  \begin{bmatrix} \beta_0 \\ \beta_1 \\ \beta_2  \\ \vdots \\ \beta_p \end{bmatrix} \\
+  & = \begin{bmatrix}
+    \color{red}{\beta_0 + \beta_1 x_{11} + \beta_2 x_{21} + \dots  \beta_p x_{p1}} \\
+    \beta_0 + \beta_1 x_{12} + \beta_2 x_{22} + \dots \beta_p x_{p2} \\
+    \vdots \\
+    \beta_0 + \beta_1 x_{1n} + \beta_2 x_{2n} + \dots \beta_p x_{pn}  
+  \end{bmatrix} \\
+\end{align*}
+\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  We can expand this out as follows:
+\end{enumerate}
+
+\[
+\begin{align*}
+(\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) 
+  & = ((\mathbf{y})^\top - (\mathbf{X}\boldsymbol\beta)^\top) (\mathbf{y} - \mathbf{X}\boldsymbol\beta) \\
+  & =  (\mathbf{y}^\top - \boldsymbol\beta^\top \mathbf{X}^\top) (\mathbf{y} - \mathbf{X}\boldsymbol\beta) \\
+  & = \mathbf{y}^\top \mathbf{y} - \mathbf{y}^\top \mathbf{X}\boldsymbol\beta - \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{y} + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta \\
+  & = \mathbf{y}^\top \mathbf{y} - 2\mathbf{y}^\top \mathbf{X}\boldsymbol\beta + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta, \\
+  & \quad \quad \text{ because } \mathbf{y} \text{ and } \mathbf{X}\boldsymbol\beta \text{ are } (n \times 1) \text{ vectors } 
+\end{align*}
+\]
+
+We'll multiply this out later!
+
+\hfill\break
+\hfill\break
+
+\section*{Useful Matrix Properties}\label{useful-matrix-properties}
+\addcontentsline{toc}{section}{Useful Matrix Properties}
+
+\markright{Useful Matrix Properties}
+
+Multiplication:
+
+\begin{itemize}
+\tightlist
+\item
+  \((\mathbf{A} + \mathbf{B})\mathbf{C} = \mathbf{A}\mathbf{C} + \mathbf{B}\mathbf{C}\)
+\item
+  \(\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}\) (order matters!)
+\end{itemize}
+
+Transposes:
+
+\begin{itemize}
+\tightlist
+\item
+  \((\mathbf{A} + \mathbf{B})^\top = \mathbf{A}^\top + \mathbf{B}^\top\)
+\item
+  \((\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top\)
+\item
+  \(\mathbf{a}^\top \mathbf{b} = \mathbf{b}^\top \mathbf{a}\)
+\end{itemize}
+
+Inverses:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf{A}\mathbf{A}^{-1} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}\)
+\item
+  \(\mathbf{I}^{-1} = \mathbf{I}\)
+\item
+  \(\mathbf{A} \mathbf{B} = \mathbf{C} \implies \mathbf{B} = \mathbf{A}^{-1} \mathbf{C}\)
+  \(\quad\) (if \(\mathbf{A}^{-1}\) exists)
+\item
+  \((\mathbf{A}\mathbf{B})^{-1} = \mathbf{B}^{-1} \mathbf{A}^{-1}\)
+\end{itemize}
+
+Determinants:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\det(\mathbf{A}) = ad - bc\) for a \(2 \times 2\) matrix
+  \(\mathbf{A} = \begin{bmatrix} a & b \\ c & d \end{bmatrix}\)
+\item
+  \(\det(\mathbf{I}_{n\times n}) = 1\)
+\item
+  \(\det\left(c\mathbf{I}_{n\times n}\right) = c^n\)
+\end{itemize}
+
+Check out the \emph{Matrix Cookbook} resource linked on Moodle for more!
+
+\hfill\break
+\hfill\break
+
+\section*{Linear Regression with
+Matrices}\label{linear-regression-with-matrices}
+\addcontentsline{toc}{section}{Linear Regression with Matrices}
+
+\markright{Linear Regression with Matrices}
+
+\subsection*{Least Squares Estimation}\label{least-squares-estimation-1}
+\addcontentsline{toc}{subsection}{Least Squares Estimation}
+
+\subsubsection*{Simple Linear Regression (Day 1
+Review)}\label{simple-linear-regression-day-1-review}
+\addcontentsline{toc}{subsubsection}{Simple Linear Regression (Day 1
+Review)}
+
+Suppose we have the simple linear regression model
+\[y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \ i = 1, ..., n\]
+
+To find the least squares estimates for the unknown intercept
+(\(\beta_0\)) and slope (\(\beta_1\)), we minimize the sum of squared
+errors (SSE):
+
+\[
+(\hat\beta_0, \hat\beta_1) = \arg\min_{\beta_0, \beta_1} \text{SSE} = \arg\min_{\beta_0, \beta_1} \sum_{i=1}^n \left(y_i - [\beta_0 + \beta_1 x_i] \right)^2
+\]
+
+Example:
+
+\begin{center}
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{notes/../images/leastsquares.png}
+\end{center}
+
+\hfill\break
+
+Finding these estimates involves the following steps:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Find the partial derivatives with respect to each unknown parameter
+  \(\frac{\partial}{\partial \beta_0} \text{SSE}, \frac{\partial}{\partial \beta_1} \text{SSE}\)
+\item
+  Set those partial derivatives equal to zero and solve for
+  \(\beta_0, \beta_1\).
+\end{enumerate}
+
+\hfill\break
+
+Result:
+
+\[
+\begin{align*}
+\hat\beta_0 &= \bar{y} - \hat\beta_1 \bar{x} \\
+& \\
+& \text{and} \\
+& \\
+\hat\beta_1 & = \frac{\sum_{i=1}^n y_i x_i - n\bar{y}\bar{x}}{\sum_{i=1}^n x_i^2 - n\bar{x}^2}\\
+& = \frac{\sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x})}{\sum_{i=1}^n (x_i - \bar{x})^2} \\
+\end{align*}
+\]
+
+Why are the last two lines equivalent?
+
+Let's focus on the numerator to start: \[
+\begin{align*}
+\sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x})
+& =  \sum_{i=1}^n (y_i x_i - \bar{y} x_i - \bar{x} y_i + \bar{x}\bar{y})  \\
+& = \sum_{i=1}^n (y_i x_i) - \sum_{i=1}^n(\bar{y} x_i) - \sum_{i=1}^n(\bar{x} y_i) + \sum_{i=1}^n(\bar{x}\bar{y})  \\
+& = \sum_{i=1}^n y_i x_i - \bar{y}\sum_{i=1}^n x_i - \bar{x}\sum_{i=1}^n  y_i + n\bar{x}\bar{y}  \\
+& = \sum_{i=1}^n y_i x_i - \bar{y} \left(n \frac{1}{n}\right) \sum_{i=1}^n x_i - \bar{x} \left(n \frac{1}{n}\right) \sum_{i=1}^n y_i + n\bar{x}\bar{y}  \\
+& = \sum_{i=1}^n y_i x_i - \bar{y} n \left(\frac{1}{n} \sum_{i=1}^n x_i \right) - \bar{x} n \left(\frac{1}{n} \sum_{i=1}^n y_i \right) + n\bar{x}\bar{y}  \\
+& = \sum_{i=1}^n y_i x_i - \bar{y} n \left( \bar{x} \right) - \bar{x} n \left( \bar{y}\right) + n\bar{x}\bar{y}  \\
+& = \sum_{i=1}^n y_i x_i - n \bar{x}\bar{y} - n \bar{x}\bar{y} + n\bar{x}\bar{y} \\
+& = \sum_{i=1}^n y_i x_i - n\bar{y}\bar{x}
+\end{align*}
+\] Follow similar steps for the denominator!
+
+\hfill\break
+\hfill\break
+
+\subsubsection*{Multiple Linear
+Regression}\label{multiple-linear-regression}
+\addcontentsline{toc}{subsubsection}{Multiple Linear Regression}
+
+Now, imagine we have \(p\) predictors:
+\[y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \dots + \beta_p x_{pi} + \epsilon_i, \quad i = 1, ..., n\]
+
+\hfill\break
+
+Our least squares estimation problem becomes:
+\[(\hat\beta_0, ..., \hat\beta_p) = \arg \min_{\beta_0, ... \beta_p} \sum_{i=1}^n \left( y_i - \left[\beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi} \right]\right)^2\]\\
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, colframe=quarto-callout-caution-color-frame, arc=.35mm, colback=white, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, toprule=.15mm]
+
+To solve this problem, how many partial derivatives will we need to
+calculate? What does the system of equations look like?
+
+Solution
+
+\(p+1\) partial derivatives, and we'll have to solve
+
+\[
+\begin{align*}
+\frac{\partial}{\partial \beta_0} SSE & \equiv 0 \\
+\frac{\partial}{\partial \beta_1} SSE & \equiv 0 \\ 
+\vdots \\
+\frac{\partial}{\partial \beta_p} SSE & \equiv 0 \\
+\end{align*}
+\]
+
+\end{tcolorbox}
+
+\hfill\break
+
+This gets complicated quickly! Enter: \textbf{matrices}.
+
+\hfill\break
+\hfill\break
+
+\subsubsection*{Multiple Linear Regression with
+Matrices}\label{multiple-linear-regression-with-matrices}
+\addcontentsline{toc}{subsubsection}{Multiple Linear Regression with
+Matrices}
+
+We can re-write our linear regression model using vectors and matrices:
+\[\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon,\] with
+\(\mathbf{y}, \mathbf{X}, \boldsymbol\beta, \boldsymbol\epsilon\) as
+defined above.
+
+\hfill\break
+
+With this notation, the least squares estimation problem becomes:
+\[\hat{\boldsymbol\beta} = \arg\min_{\boldsymbol\beta} \text{SSE} = \arg\min_{\boldsymbol\beta} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\]
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, colframe=quarto-callout-caution-color-frame, arc=.35mm, colback=white, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, toprule=.15mm]
+
+Why can we write the SSE in this way?
+
+Solution
+
+Recall that \(\mathbf{a}^\top \mathbf{a}\) is the \emph{dot product} of
+\(\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix}\)
+with itself:
+
+\[
+\begin{align*}
+\mathbf{a}^\top \mathbf{a} & = 
+    \begin{bmatrix} a_1 & a_2 & \dots & a_n \end{bmatrix} 
+    \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix} \\
+  & = a_1^2 + a_2^2 + \dots a_n^2 \\
+  & = \sum_{i=1}^n a_i^2 \\
+  & = \mathbf{a} \cdot \mathbf{a}
+\end{align*}
+\]
+
+Thus
+
+\[
+(\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) = \sum_{i=1}^n (\mathbf{y} - \mathbf{X}\boldsymbol\beta)_i ^2, 
+\]
+
+where \((\mathbf{y} - \mathbf{X}\boldsymbol\beta)_i\) is the \(i\)th
+entry of the vector \((\mathbf{y} - \mathbf{X}\boldsymbol\beta)\). From
+the checkpoint review questions, we showed the \(i\)th entry of
+\(\mathbf{X}\boldsymbol\beta\) is
+\(\beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi}\). Thus, the \(i\)th
+entry of \(\mathbf{y} - \mathbf{X}\boldsymbol\beta\) is
+\(y_i - [\beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi}]\).
+
+Putting this all together,
+
+\[
+(\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) = \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi}])^2 = \text{ SSE } 
+\]
+
+\end{tcolorbox}
+
+\hfill\break
+We solve this problem by finding the derivative of
+\((\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\)
+with respect to the \emph{vector} \(\boldsymbol\beta\), setting that
+derivative equal to a \emph{vector} of zeroes, and solving: \[
+\begin{align*}
+\frac{\partial}{\partial{\boldsymbol\beta}} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) \equiv \mathbf{0} \\
+\implies \hat{\boldsymbol\beta} = ?
+\end{align*}
+\]
+
+\hfill\break
+\hfill\break
+
+\subsection*{Vector Derivatives}\label{vector-derivatives}
+\addcontentsline{toc}{subsection}{Vector Derivatives}
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, colframe=quarto-callout-note-color-frame, arc=.35mm, colback=white, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, toprule=.15mm]
+
+\textbf{What does it mean to take the derivative with respect to a
+vector??}
+
+For a function \(f(\mathbf{x}) = f(x_1, ..., x_p)\), we define
+\[\frac{\partial}{\partial \mathbf{x}}f(\mathbf{x}) 
+= \begin{bmatrix} \frac{\partial}{\partial x_1}f(\mathbf{x}) \\ \frac{\partial}{\partial x_2}f(\mathbf{x}) \\ \vdots \\ \frac{\partial}{\partial x_p}f(\mathbf{x})\end{bmatrix}\]
+
+\end{tcolorbox}
+
+Useful Properties:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\frac{\partial}{\partial \mathbf{x}} \mathbf{a}^\top \mathbf{x} = \mathbf{a} = \frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{a}\)
+\item
+  \(\frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{A} \mathbf{x} = 2 \mathbf{A} \mathbf{x}\)
+\end{itemize}
+
+Proofs
+
+coming soon!
+
+\hfill\break
+\hfill\break
+
+\subsection*{Least Squares (continued)}\label{least-squares-continued}
+\addcontentsline{toc}{subsection}{Least Squares (continued)}
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, colframe=quarto-callout-caution-color-frame, arc=.35mm, colback=white, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, toprule=.15mm]
+
+Use these properties to show
+\(\hat{\boldsymbol\beta} = \left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}\)
+
+Solution
+
+Coming soon!
+
+Compute
+\(\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}\)
+when we have just one predictor. Show that we get the same answer as we
+did on the 1st day of class.
+
+Solution
+
+Coming soon!
+
+\end{tcolorbox}
+
+\hfill\break
+\hfill\break
+
+\subsection*{Maximum Liklihood
+Estimation}\label{maximum-liklihood-estimation}
+\addcontentsline{toc}{subsection}{Maximum Liklihood Estimation}
+
+We can also estimate linear regression coefficients using maximum
+likelihood estimation. (You're doing this on PS1!)
+
+\hfill\break
+
+\subsubsection*{Assumptions}\label{assumptions}
+\addcontentsline{toc}{subsubsection}{Assumptions}
+
+To do this, we have to make some additional assumptions about the
+\emph{distribution} of our errors, namely,
+\[\epsilon_i \stackrel{iid}{\sim} N(0, \sigma^2), \quad i = 1, ..., n\]
+for some \(\sigma > 0\). (\textbf{NOTE}: we didn't have to assume
+anything about the distribution of \(\epsilon\) using the least squares
+technique!)
+
+\hfill\break
+
+It follows that the distribution of the responses, \(y_i\), are also
+independently (but no longer identically!) normally distributed:
+\[y_i  = \beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi} + \epsilon_i \stackrel{ind}{\sim} N(\mu_i, \sigma^2), \quad i = 1, ..., n,\]
+where \(\mu_i = \beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi}\).
+
+\hfill\break
+\hfill\break
+
+\subsubsection*{Process}\label{process}
+\addcontentsline{toc}{subsubsection}{Process}
+
+We can then estimate the regression coefficients
+\(\beta_0, \beta_1, ..., \beta_p\) using MLE!
+
+\[
+\begin{align*}
+(\hat\beta_0, ..., \hat\beta_p) &= \arg\max_{(\beta_0, ..., \beta_p)} L(\beta_0, ..., \beta_p) \\
+& = \arg\max_{(\beta_0, ..., \beta_p)} \prod_{i=1}^n f_Y (y_i \mid \beta_0, ..., \beta_p), \text{ since the } y_is \text{ are independent} \\
+& = \arg\max_{(\beta_0, ..., \beta_p)} \prod_{i=1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{1}{2\sigma^2} (y_i - \beta_0 - \dots - \beta_p x_{pi})^2 \right)
+\end{align*}
+\]
+
+~
+
+Just as above, it's often easier to write this in matrix form when we
+have a lot of predictors:
+
+\[
+\begin{align*}
+\hat{\boldsymbol\beta} &= \arg\max_{\boldsymbol\beta} L(\boldsymbol\beta) \\
+& = \arg\max_{\boldsymbol\beta} f_{\mathbf{y}}(\mathbf{y} \mid \boldsymbol\beta) \\
+\end{align*}\]
+
+Here, \(f_\mathbf{y}(\mathbf{y} \mid \boldsymbol\beta)\) represents the
+\emph{joint} distribution of \(y_1, ..., y_n\).
+
+\hfill\break
+
+Given what we assumed about the error terms, namely,
+\(\epsilon_i \stackrel{iid}{\sim} N(0, \sigma^2),\) it follows that the
+joint distribution of \(y_1, ..., y_n\) follows a
+\textbf{\emph{multivariate} normal distribution},
+\[\mathbf{y} \mid \boldsymbol\beta \sim MVN\left(\mathbf{X}\boldsymbol\beta, \sigma^2 \mathbf{I}_{n\times n} \right).\]
+
+Thus the joint pdf \(f_\mathbf{y}(\mathbf{y} \mid \boldsymbol\beta)\)
+takes the form
+\[(2\pi)^{-\frac{n}{2}} | \sigma^2 \mathbf{I}_{n\times n}|^{-\frac{1}{2}} \exp\left( -\frac{1}{2} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top \left( \sigma^2 \mathbf{I}_{n\times n}\right)^{-1} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\right).\]
+
+(See the
+\href{https://mac-stat.github.io/MathStat355Notes/probability.html\#distributions-table}{Distributions
+Table} in the MATH/STAT 355 Notes for details.)
+
+\hfill\break
+\hfill\break
+
+\subsubsection*{Result}\label{result}
+\addcontentsline{toc}{subsubsection}{Result}
+
+You'll find the MLE, \(\hat{\boldsymbol\beta}\), on PS1! A few hints:
+
+\begin{itemize}
+\tightlist
+\item
+  Use the vector derivative results, above
+\item
+  The MLE and the least squares estimates for \(\boldsymbol\beta\) turn
+  out to be the same :)
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\section*{Wrapping Up}\label{wrapping-up-3}
+\addcontentsline{toc}{section}{Wrapping Up}
+
+\markright{Wrapping Up}
+
+\begin{itemize}
+\item
+  Coming up next class: \textbf{logistic regression}!
+\item
+  After class today, please:
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    \textbf{Post your board work on Slack} so your whole group can
+    access those notes.
+  \item[$\square$]
+    \textbf{Re-organize and review your notes} to help deepen your
+    understanding, solidify your learning, and make homework go more
+    smoothly!
+  \item[$\square$]
+    \textbf{Finish PS1}, \hl{due in class on Friday}.
+  \item[$\square$]
+    \textbf{Complete CP3} (Numerical Optimization) before next class.
+  \end{itemize}
+\end{itemize}
+
+\part{Properties of Estimators}
+
+\part{Inference}
+
+\part{Special Topics}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{part}{Appendices}
+\appendix
+
+\chapter*{R and RStudio Resources}\label{r-and-rstudio-resources}
+\addcontentsline{toc}{chapter}{R and RStudio Resources}
+
+\markboth{R and RStudio Resources}{R and RStudio Resources}
+
+Follow these instructions to set up the software that we'll be using
+throughout the semester.
+
+\begin{tcolorbox}[enhanced jigsaw, toprule=.15mm, arc=.35mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, left=2mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, bottomtitle=1mm, titlerule=0mm, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important}, opacityback=0, breakable, leftrule=.75mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black]
+
+Even if you've already downloaded both R and RStudio for a previous
+class, you need to \textbf{re-download} to make sure that you have the
+most current versions.
+
+\end{tcolorbox}
+
+\hfill\break
+\hfill\break
+
+\section*{File Organization}\label{file-organization}
+\addcontentsline{toc}{section}{File Organization}
+
+\markright{File Organization}
+
+\textbf{Required:} Create a folder for this course on your local
+harddrive (e.g.~\texttt{Desktop} or \texttt{Documents}), not necessarily
+on a Cloud Drive as you may encounter large datasets in this class.
+
+\textbf{Highly Recommended:} Change the default file download location
+for your internet browser.
+
+\begin{itemize}
+\tightlist
+\item
+  Generally by default, internet browsers automatically save all files
+  to the \texttt{Downloads} folder on your computer. This does not
+  encourage good file organization practices. You need to change this
+  option so that your browser asks you where to save each file before
+  downloading it.
+\item
+  This
+  \href{https://www.online-tech-tips.com/computer-tips/change-default-download-folder-location-on-any-web-browser/}{page}
+  has information on how to do this for the most common browsers.
+\end{itemize}
+
+\hfill\break
+\hfill\break
+
+\section*{Installation and Updates}\label{installation-and-updates}
+\addcontentsline{toc}{section}{Installation and Updates}
+
+\markright{Installation and Updates}
+
+\textbf{Required:} Install (or update) R and RStudio
+
+As of January 2026, the latest versions of R and RStudio are:
+
+\begin{itemize}
+\tightlist
+\item
+  R: 4.5.2
+\item
+  RStudio: 2026.01.0+392
+\end{itemize}
+
+If you do not have the latest versions of \emph{both} R and RStudio
+installed on your computer, see below. (Not sure if you do? See the
+THIRD step, below.)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{FIRST:} Download R \href{https://cran.r-project.org/}{here}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    You will see three links ``Download R for \ldots{}''
+  \item
+    Choose the link that corresponds to your computer operating system
+    (and pay attention to processor chip type for Mac - M1/M2 or Intel;
+    on your computer, click \texttt{Apple} \textgreater{}
+    \texttt{About\ this\ Mac} to find info about the chip).
+  \end{itemize}
+\item
+  \textbf{SECOND:} Download RStudio
+  \href{https://posit.co/download/rstudio-desktop/\#download}{here}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Click the button under step 2 to install the version of RStudio
+    recommended for your computer.
+  \end{itemize}
+\item
+  \textbf{THIRD:} Check your work
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Open an RStudio session.
+  \item
+    Run the following in the Console, and repeat the FIRST or SECOND
+    step if the version numbers that print out are not equal to (or more
+    recent than) those listed above.
+  \end{itemize}
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# check R version}
+\FunctionTok{R.Version}\NormalTok{()}
+
+\CommentTok{\# check RStudio version}
+\NormalTok{rstudioapi}\SpecialCharTok{::}\FunctionTok{versionInfo}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Highly Recommended:} Set essential RStudio options.
+
+Go to:
+
+\begin{itemize}
+\tightlist
+\item
+  Windows: Edit \textgreater{} Preferences \textgreater{} General
+\item
+  Mac: Tools \textgreater{} Global Options\ldots{} \textgreater{}
+  General
+\end{itemize}
+
+Navigate to the ``Workspace'' section.
+
+\begin{itemize}
+\tightlist
+\item
+  Restore \texttt{.RData} into workspace at startup: \textbf{Leave this
+  unchecked}
+\item
+  Save workspace to \texttt{.RData} on exit: \textbf{Select ``Never''}
+\item
+  Press ``Apply'' and then ``OK''
+\end{itemize}
+
+If you don't change these options, RStudio will save all of the objects
+you ever create in your Global Environment. In practice, this leads to
+all of the objects, datasets, etc that you have ever worked with at
+Macalester being loaded in when you start RStudio.
+
+\begin{itemize}
+\tightlist
+\item
+  This can make startup slow.
+\item
+  It clutters the Global Environment. (e.g., You're working on something
+  and referring to \texttt{diamonds} not knowing that a
+  \texttt{diamonds} that was used in class last year is already in the
+  Global Environment.)
+\end{itemize}
+
+\textbf{Highly Recommended:} Watch this
+\href{https://www.youtube.com/watch?v=LJiRSPoe8r0}{video} made by
+Dr.~Lisa Lendway that describes useful configuration options for
+RStudio.
+
+\textbf{Optional:} For a refresher on RStudio features, watch this
+\href{https://www.youtube.com/watch?v=HWnanydsBCs}{video}. It also shows
+you how to customize the layout and color scheme of RStudio.
+
+\section*{Using R}\label{using-r}
+\addcontentsline{toc}{section}{Using R}
+
+\markright{Using R}
+
+Here are a few other resources that may come in handy this semester:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://posit.co/resources/cheatsheets/}{Posit Cheatsheets}
+\item
+  \href{https://posit.cloud/learn/recipes}{Interactive R Tutorials}
+\item
+  Quarto
+  \href{https://quarto.org/docs/authoring/markdown-basics.html}{basics}
+  and
+  \href{https://quarto.org/docs/get-started/hello/rstudio.html}{tutorial}
+\end{itemize}
+
+\chapter*{LaTeX Resources}\label{latex-resources}
+\addcontentsline{toc}{chapter}{LaTeX Resources}
+
+\markboth{LaTeX Resources}{LaTeX Resources}
+
+\section*{Setup}\label{setup}
+\addcontentsline{toc}{section}{Setup}
+
+\markright{Setup}
+
+We will be using LaTeX this semester to typeset problem sets. Some of
+you may have used LaTeX before, others may be new to it. If you're just
+getting started, I recommend either: using LaTeX within
+\href{https://quarto.org/}{Quarto} documents in RStudio or creating an
+\href{https://www.overleaf.com/}{Overleaf} account to type and render
+documents online.
+
+If you want to use LaTeX on your laptop (not online), you'll need to
+download some combination of \href{https://yihui.org/tinytex/}{TinyTex}
+and \href{https://tug.org/mactex/}{MacTeX} (Apple) or
+\href{https://miktex.org/}{MiKTeX} (Windows).
+
+\emph{Not sure if you have LaTeX on your computer?} Create a new Quarto
+file in RStudio and select PDF as the output format. Click
+\texttt{Render}. If it works, you already have LaTeX installed!
+Otherwise, follow the instructions in the error message or click the
+links below to install.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://www.latex-project.org/get/}{Install LaTeX}
+\item
+  \href{https://yihui.org/tinytex/}{Install TinyTeX}
+\end{itemize}
+
+\section*{Resources}\label{resources}
+\addcontentsline{toc}{section}{Resources}
+
+\markright{Resources}
+
+Professor
+\href{https://www.macalester.edu/mscs/facultystaff/heysse/}{Kristin
+Heysse} has a great resource for getting started with Overleaf. See
+\href{https://drive.google.com/file/d/1rBhNk6zMzGnjHpiqGW8h1PxNVTfDXOPA/view}{here}.
+\textbf{If you're new to LaTeX/Overleaf, you should review this primer.}
+Most sections (except the one on Tikz) are relevant to our class.
+
+Some other useful resources include:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://www.latex-project.org/help/documentation/usrguide.pdf}{LaTeX
+  User Guide}
+\item
+  \href{https://en.wikibooks.org/wiki/LaTeX/Mathematics}{Math in LaTeX
+  Wikibook}
+\item
+  Google! 😀
+\end{itemize}
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\markboth{References}{References}
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-CasellaBerger}
+Casella, George, and Roger L. Berger. 2002. \emph{Statistical
+Inference}. 2nd ed. Duxbury Press/Thomson Learning.
+
+\bibitem[\citeproctext]{ref-DegrootSchervish}
+DeGroot, M. H., and M. J. Schervish. 2012. \emph{Probability and
+Statistics}. Addison-Wesley.
+
+\bibitem[\citeproctext]{ref-LarsenMarx}
+Larsen, Richard J., and Morris L. Marx. 2018. \emph{An Introduction to
+Mathematical Statistics and Its Applications}. 6th ed. Pearson.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}
