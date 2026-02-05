@@ -44,14 +44,14 @@
 - Date: "02/04"
   Topic: "Estimation"
   Before: "CP2"
-  During: "[Linear Regression](../notes/04-linear.qmd)"
+  During: "[Multivariate MLE with Matrices](../notes/04-linear.qmd) (Linear Regression)"
   After: "**Finish PS1** (due 02/06)"
   Resources: ""
   
 - Date: "02/06"
   Topic: "Estimation"
   Before: "CP3"
-  During: "MLE via Numerical Optimization"
+  During: "[MLE via Numerical Optimization](../notes/05-logistic.qmd) (Logistic Regression)"
   After: "Study for Quiz 1"  
   Resources: ""
     

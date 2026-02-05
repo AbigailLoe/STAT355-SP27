@@ -1,0 +1,7 @@
+---
+subtitle: Numerical Optimization Techniques for Maximum Likelihood Estimation
+---
+
+# Logistic Regression
+
+Coming soon!
