@@ -406,32 +406,45 @@ $$\hat{\boldsymbol{\beta}}_{MLE} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\
 
   % Answer 7
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Since $\boldsymbol\epsilon \sim MVN(\mathbf{0}, \sigma^2 \mathbf{I}_{n\times n})$, 
+  it follows that $\mathbf{Y} \sim MVN(\mathbf{X}\boldsymbol\beta, \sigma^2 \mathbf{I}_{n\times n})$.
   
-  We can write the likelihood of $\boldsymbol{\epsilon} = \textbf{Y} - \textbf{X} \boldsymbol{\beta}$ as,
+  Thus, we can write the likelihood of $\boldsymbol\beta$ as 
+  \begin{align*}
+  L(\boldsymbol\beta) & = f_\mathbf{Y}(\mathbf{y} \mid \boldsymbol\beta) \\
+    & = (2\pi)^{-\frac{n}{2}} | \sigma^2 \mathbf{I}_{n\times n}|^{-\frac{1}{2}} \exp\left( -\frac{1}{2} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top \left( \sigma^2 \mathbf{I}_{n\times n}\right)^{-1} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\right) \\
+    & = (2\pi)^{-\frac{n}{2}} \left(\left( \sigma^2 \right)^n\right)^{-\frac{1}{2}}  \exp\left( -\frac{1}{2} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top \left( \frac{1}{\sigma^2} \mathbf{I}_{n\times n}\right) (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\right) \\
+    & = (2\pi)^{-\frac{n}{2}} \left(\sigma^2\right)^{-\frac{n}{2}}\exp\left( -\frac{1}{2} \frac{1}{\sigma^2} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top  \mathbf{I}_{n\times n} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\right) \\
+    & = (2\pi\sigma^2)^{-\frac{n}{2}} \exp \left( - \frac{1}{2\sigma^2} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\right) \\
+    & = (2\pi\sigma^2)^{-\frac{n}{2}} \exp \left( - \frac{1}{2\sigma^2} (\mathbf{y}^\top \mathbf{y} - \mathbf{y}^\top \mathbf{X}\boldsymbol\beta - \left(\mathbf{X}\boldsymbol\beta \right)^\top \mathbf{y} + \left(\mathbf{X}\boldsymbol\beta \right)^\top \mathbf{X}\boldsymbol\beta) \right) \\
+    & = (2\pi\sigma^2)^{-\frac{n}{2}} \exp \left( - \frac{1}{2\sigma^2} (\mathbf{y}^\top \mathbf{y} - \mathbf{y}^\top \mathbf{X}\boldsymbol\beta - \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{y} + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta )\right) \\
+    & = (2\pi\sigma^2)^{-\frac{n}{2}} \exp \left( - \frac{1}{2\sigma^2} (\mathbf{y}^\top \mathbf{y} - 2 \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{y} + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta ) \right) \\
+    (\text{or, equivalently, } & =(2\pi\sigma^2)^{-\frac{n}{2}} \exp \left( - \frac{1}{2\sigma^2} (\mathbf{y}^\top \mathbf{y} - 2 \mathbf{y}^\top \mathbf{X}\boldsymbol\beta + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta ) \right) )
+  \end{align*}
+  
+  From here, we write the log-likelihood 
 	\begin{align*}
-				L(\boldsymbol{\beta}) & = (2\pi)^{-n/2} |\sigma^2 \textbf{I} |^{-1/2} \exp(-\frac{1}{2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\sigma^2 \textbf{I})^{-1}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
-				& = (2\pi \sigma^2)^{-n/2}  \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
-				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
-				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}  - \textbf{Y}^\top \textbf{X} \boldsymbol{\beta} - \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y}  )  ) \\
-				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}   - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y} )  )
+				\log(L(\boldsymbol{\beta})) & = - \frac{n}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2} (\textbf{y}^\top \textbf{y} - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta})
 	\end{align*}
 	
-	and the log-likelihood as
+	Then take the derivative with respect to $\boldsymbol{\beta}$
 	\begin{align*}
-				\log(L(\boldsymbol{\beta})) & = - \frac{n}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}   - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y} )
+				\frac{d\log L(\boldsymbol{\beta})}{d \boldsymbol{\beta}} & = -\frac{1}{2\sigma^2} \left(- 2 \mathbf{X}^\top \mathbf{y} + 2\mathbf{X}^\top\mathbf{X} \boldsymbol\beta  \right)
 	\end{align*}
 	
-	Then taking the derivative with respect to $\boldsymbol{\beta}$ and setting this equal to zero, we get
+	Setting this equal to zero and solving for $\boldsymbol\beta$, we get
 	\begin{align*}
-				\frac{d\log L(\boldsymbol{\beta})}{d \boldsymbol{\beta}} & = -\frac{1}{2\sigma^2} (2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} ) \\
-				0 & \equiv -\frac{1}{2\sigma^2} (2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} ) \\
-				0 & = 2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} \\
-				0 & = \textbf{X}^\top \textbf{X} \boldsymbol{\beta} - \textbf{X}^\top \textbf{Y} \\
-				\textbf{X}^\top \textbf{Y} & =  \textbf{X}^\top \textbf{X} \boldsymbol{\beta} \\
-				(\textbf{X}^\top \textbf{X})^{-1} \textbf{X}^\top \textbf{Y} & =  (\textbf{X}^\top \textbf{X})^{-1}  \textbf{X}^\top \textbf{X} \boldsymbol{\beta} \\
-				(\textbf{X}^\top \textbf{X})^{-1} \textbf{X}^\top \textbf{Y} & = \hat{\boldsymbol{\beta}}
+	  -\frac{1}{2\sigma^2} \left(- 2 \mathbf{X}^\top \mathbf{y} + 2\mathbf{X}^\top\mathbf{X} \boldsymbol\beta  \right) \stackrel{set}{=} \mathbf{0} \\
+	  \implies - 2 \mathbf{X}^\top \mathbf{y} + 2\mathbf{X}^\top\mathbf{X} \boldsymbol\beta  & = \mathbf{0} \\
+	  \implies 2\mathbf{X}^\top\mathbf{X} \boldsymbol\beta  & = 2 \mathbf{X}^\top \mathbf{y} \\
+	  \implies \mathbf{X}^\top\mathbf{X} \boldsymbol\beta  & = \mathbf{X}^\top \mathbf{y} \\
+	  \implies \hat{\boldsymbol\beta} & = \left(\mathbf{X}^\top\mathbf{X} \right)^{-1} \mathbf{X}^\top \mathbf{y}, \\
 	\end{align*}
-	as desired.
+	as desired. \\
+	
+	
+	\textbf{Intuition Check:} Notice that the MLE is, again, the same as the least 
+	squares estimate! 
   
   \end{tcolorbox}
 		
