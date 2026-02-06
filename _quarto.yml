@@ -32,6 +32,7 @@ book:
         - notes/03-mle.qmd
         - notes/04-linear.qmd
         - notes/05-logistic.qmd
+        - notes/06-mom.qmd
     - part: "Properties of Estimators"
     - part: "Inference"
     - part: "Special Topics"
