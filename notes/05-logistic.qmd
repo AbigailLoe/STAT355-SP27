@@ -6,7 +6,7 @@ subtitle: Numerical Optimization Techniques for Maximum Likelihood Estimation
 
 ## Settling In {-}
 
-- Turn in PS1 at the front of the class
+- Turn in PS1 at the side of the class
     - _Is your **name** on the front page?_ 
     - _Did you put a **staple** in the top left corner?_
 - Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed
