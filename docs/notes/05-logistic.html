@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -71,6 +126,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -251,8 +335,25 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#settling-in" id="toc-settling-in" class="nav-link active" data-scroll-target="#settling-in">Settling In</a></li>
+  <li><a href="#quiz-1" id="toc-quiz-1" class="nav-link" data-scroll-target="#quiz-1">Quiz 1</a></li>
+  <li><a href="#mle-review" id="toc-mle-review" class="nav-link" data-scroll-target="#mle-review">MLE Review</a></li>
+  <li><a href="#logistic-regression" id="toc-logistic-regression" class="nav-link" data-scroll-target="#logistic-regression">Logistic Regression</a></li>
+  <li><a href="#numerical-optimization-techniques" id="toc-numerical-optimization-techniques" class="nav-link" data-scroll-target="#numerical-optimization-techniques">Numerical Optimization Techniques</a>
+  <ul class="collapse">
+  <li><a href="#newton-raphson" id="toc-newton-raphson" class="nav-link" data-scroll-target="#newton-raphson">Newton-Raphson</a></li>
+  <li><a href="#fisher-scoring" id="toc-fisher-scoring" class="nav-link" data-scroll-target="#fisher-scoring">Fisher Scoring</a></li>
+  </ul></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  <li><a href="#going-deeper" id="toc-going-deeper" class="nav-link" data-scroll-target="#going-deeper">Going Deeper</a></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -277,9 +378,516 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon!</p>
+<section id="settling-in" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h2>
+<ul>
+<li>Turn in PS1 at the front of the class
+<ul>
+<li><em>Is your <strong>name</strong> on the front page?</em></li>
+<li><em>Did you put a <strong>staple</strong> in the top left corner?</em></li>
+</ul></li>
+<li>Catch up on any recent <a href="https://stattheorymac.slack.com">Slack</a> messages you might have missed</li>
+<li>Review your notes from <strong>CP3</strong> and prepare to discuss</li>
+</ul>
+<!--
+- [Sit at a table with people born in the same month as you]{.mark}
+    - Introduce yourselves / check in with each other!
+-->
+<p><br>
+<br>
+</p>
+</section>
+<section id="quiz-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="quiz-1">Quiz 1</h2>
+<div class="callout callout-style-default callout-important callout-titled" title="Reminder">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Reminder
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Our first quiz is coming up next Friday, February 13!</p>
+</div>
+</div>
+<p>Content:</p>
+<ul>
+<li>topics: MLE, Least Squares
+<ul>
+<li><em>today is the last day of content covered by Quiz 1!</em></li>
+</ul></li>
+<li>types of questions:
+<ul>
+<li>definitions/notation/conceptual understanding (short answer, true/false, multiple choice)</li>
+<li>derivations</li>
+<li>no code</li>
+</ul></li>
+</ul>
+<p>Logistics:</p>
+<ul>
+<li>during class time
+<ul>
+<li>can use the full 60 min, but hopefully won’t take that long!</li>
+</ul></li>
+<li>closed notes</li>
+</ul>
+<p><em>Questions?</em></p>
+<p><br>
+<br>
+</p>
+</section>
+<section id="mle-review" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="mle-review">MLE Review</h2>
+<p>Pull out a piece of paper. Without looking at your notes, answer the following:</p>
+<ol type="1">
+<li>Using mathematical notation, provide the definition of a <em>maximum likelihood estimate</em> for an unknown parameter <span class="math inline">\(\theta\)</span>.</li>
+</ol>
+<details>
+<summary>
+Solution
+</summary>
+<p>In words:</p>
+<p>Version 1:</p>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><span class="math inline">\(\theta_e\)</span> is an maximum likelihood estimate for <span class="math inline">\(\theta\)</span> if <span class="math display">\[L(\theta_e) \ge L(\theta) \quad \forall \theta\]</span></p>
+</div>
+</div>
+</div>
+<p>Version 2:</p>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><span class="math display">\[\hat\theta = \arg \max_\theta L(\theta)\]</span></p>
+</div>
+</div>
+</div>
+</details>
+<ol start="2" type="1">
+<li>What is the typical procedure for finding an MLE?</li>
+</ol>
+<details>
+<summary>
+Solution
+</summary>
+<ul>
+<li>Find the likelihood <span class="math inline">\(L(\theta)\)</span></li>
+<li>Find the log-likelihood <span class="math inline">\(\log(L(\theta))\)</span></li>
+<li>Take the derivative of the log-likelihood with respect to <span class="math inline">\(\theta\)</span></li>
+<li>Set that derivative equal to zero and solve</li>
+<li>(<strong>Recommended</strong>: pause and do an intuition check!)</li>
+</ul>
+</details>
+<ol start="3" type="1">
+<li>Give an example of a scenario where the typical procedure for finding an MLE won’t work.</li>
+</ol>
+<details>
+<summary>
+Solution
+</summary>
+<p>The support of the distribution depends on the parameter we are trying to estimate.</p>
+<p>Examples:</p>
+<ul>
+<li><span class="math inline">\(f_Y(y;\theta) = \frac{1}{\theta}, 0 \le y \le \theta\)</span> (Question 2 on PS1)</li>
+<li><span class="math inline">\(f_Y(y) = \frac{2y}{1-\theta^2}, 0 &lt; \theta \leq y \leq 1\)</span> (Question 4 on PS1)</li>
+</ul>
+<p><strong>NOTE:</strong> The MLE still exists in these scenarios! We just have to use a different process to find it. (NOTE about this NOTE: there <em>are</em> scenarios where the MLE doesn’t exist, this just isn’t one of them)</p>
+<em>What do we do instead?</em> Look directly at the likelihood function. Is it monotone increasing (decreasing) over the range of <span class="math inline">\(\theta\)</span>? If so, we can maximize <span class="math inline">\(L(\theta)\)</span> by making <span class="math inline">\(\theta\)</span> as large (small) as possible. Then, check the support of the distribution to see how large/small <span class="math inline">\(\theta\)</span> can be relative to the observed data.
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="logistic-regression" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="logistic-regression">Logistic Regression</h2>
+<p>Another example where the “typical” MLE procedure doesn’t work…</p>
+<!-- formulate log reg problem -->
+<p>Suppose we have a binary outcome variable <span class="math inline">\(y_i \in \{0, 1\}\)</span>, <span class="math inline">\(i = 1, \dots, n\)</span>, and we’re interested in building a model to predict <span class="math inline">\(y_i\)</span> given information about a predictor variable <span class="math inline">\(x_i\)</span>, <span class="math inline">\(i = 1, \dots, n\)</span>.</p>
+<p>We can use <strong>logistic regression</strong> to do this!</p>
+<p><br>
+</p>
+<section id="model-statementassumptions" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="model-statementassumptions">Model Statement/Assumptions</h4>
+<p>From STAT 155 and STAT 253, you’re probably used to writing a simple logistic regression model as follows: <span class="math display">\[\log\left[\text{odds}(y_i = 1 \mid x_i) \right] = \beta_0 + \beta_1 x_i\]</span></p>
+<p><br>
+</p>
+<p>We can re-write this in terms of <span class="math inline">\(p_i = \text{Pr}(y_i = 1 \mid x_i)\)</span>: <span class="math display">\[\log\left(\frac{p_i}{1 - p_i} \right) = \beta_0 + \beta_1 x_i\]</span></p>
+<p><br>
+</p>
+<p>If we assume that <span class="math inline">\(y_i \stackrel{ind}{\sim} \text{Bernoulli}(p_i)\)</span>, then <strong>we can use MLE</strong> to estimate <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>!</p>
+<blockquote class="blockquote">
+<p>PAUSE: does this seem like a reasonable assumption?</p>
+</blockquote>
+<p><br>
+</p>
+</section>
+<section id="maximum-likelihood-estimation" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="maximum-likelihood-estimation">Maximum Likelihood Estimation</h4>
+<!-- try usual process -->
+<p>Assume <span class="math inline">\(y_i \sim \text{Bernoulli}(p_i)\)</span>, where <span class="math inline">\(p_i = \frac{\exp(\beta_0 + \beta_1 x_i)}{1 + \exp(\beta_0 + \beta_1 x_i)}\)</span>.</p>
+<details>
+<summary>
+Details
+</summary>
+<span class="math display">\[
+\begin{align*}
+\log\left(\frac{p_i}{1 - p_i} \right) &amp; = \beta_0 + \beta_1 x_i \\
+\implies \frac{p_i}{1 - p_i} &amp; = \exp\left( \beta_0 + \beta_1 x_i\right) \\
+  p_i &amp;= (1-p_i) \exp\left( \beta_0 + \beta_1 x_i\right) \\
+  p_i &amp; = \exp\left( \beta_0 + \beta_1 x_i\right) - p_i \exp\left( \beta_0 + \beta_1 x_i\right) \\
+  p_i + p_i \exp\left( \beta_0 + \beta_1 x_i\right) &amp; = \exp\left( \beta_0 + \beta_1 x_i\right) \\
+  p_i \left(1 +  \exp\left( \beta_0 + \beta_1 x_i\right)\right) &amp; = \exp\left( \beta_0 + \beta_1 x_i\right) \\
+  p_i &amp; = \frac{\exp\left( \beta_0 + \beta_1 x_i\right)}{1 +  \exp\left( \beta_0 + \beta_1 x_i\right)}
+\end{align*}
+\]</span>
+</details>
+<p><br>
+</p>
+<p>The likelihood is: <span class="math display">\[L(\beta_0, \beta_1) = \prod_{i=1}^n \left[ \left(\frac{\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)} \right)^{y_i} \left(\frac{1}{1+\exp(\beta_0 + \beta_1 x_i)}\right)^{1-y_i}\right]\]</span></p>
+<details>
+<summary>
+Details
+</summary>
+<span class="math display">\[
+\begin{align*}
+L(\beta_0, \beta_1) &amp;= \prod_{i=1}^n \left[ p_i^{y_i} (1-p_i)^{1-y_i} \right]\\
+  &amp; =  \prod_{i=1}^n \left[ \left(\frac{\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)} \right)^{y_i} \left(1 - \frac{\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)}\right)^{1-y_i}\right] \\
+  &amp; = \prod_{i=1}^n \left[ \left(\frac{\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)} \right)^{y_i} \left(\frac{1+\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)} - \frac{\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)}\right)^{1-y_i}\right] \\
+  &amp; = \prod_{i=1}^n \left[ \left(\frac{\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)} \right)^{y_i} \left(\frac{1}{1+\exp(\beta_0 + \beta_1 x_i)}\right)^{1-y_i}\right] \\
+\end{align*}
+\]</span>
+</details>
+<p><br>
+</p>
+<p>The log likelihood is: <span class="math display">\[\log\left[ L(\beta_0, \beta_1) \right]  = \sum_{i=1}^n \left(y_i(\beta_0 + \beta_1 x_i) -  \log \left[ 1+e^{\beta_0 + \beta_1 x_i}\right] \right)\]</span></p>
+<details>
+<summary>
+Details
+</summary>
+<span class="math display">\[
+\begin{align*}
+\log\left[ L(\beta_0, \beta_1) \right]
+  &amp; = \log\left( \prod_{i=1}^n \left[ \left(\frac{\exp(\beta_0 + \beta_1 x_i)}{1+ \exp(\beta_0 + \beta_1 x_i)} \right)^{y_i} \left(\frac{1}{1+\exp(\beta_0 + \beta_1 x_i)}\right)^{1-y_i}\right] \right) \\
+  &amp; = \sum_{i=1}^n \log \left[ \left(\frac{\exp(\beta_0 + \beta_1 x_i)}{1 + \exp(\beta_0 + \beta_1 x_i)} \right)^{y_i} \left(\frac{1}{1+\exp(\beta_0 + \beta_1 x_i)}\right)^{1-y_i}\right] \\
+  &amp; = \sum_{i=1}^n \left( \log\left[\left(\frac{\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)} \right)^{y_i}\right] + \log\left[ \left(\frac{1}{1+\exp(\beta_0 + \beta_1 x_i)}\right)^{1-y_i}\right] \right) \\
+  &amp; = \sum_{i=1}^n \left(y_i \log \left(\frac{\exp(\beta_0 + \beta_1 x_i)}{1+\exp(\beta_0 + \beta_1 x_i)} \right) + (1-y_i) \log\left(\frac{1}{1+\exp(\beta_0 + \beta_1 x_i)}\right) \right) \\
+  &amp; = \sum_{i=1}^n \left(y_i \log\left[\exp(\beta_0 + \beta_1 x_i) \right] - y_i \log \left[ 1+\exp(\beta_0 + \beta_1 x_i)\right] -(1 - y_i) \log \left[ 1+\exp(\beta_0 + \beta_1 x_i)\right] \right) \\
+  &amp; = \sum_{i=1}^n \left(y_i \log\left[\exp(\beta_0 + \beta_1 x_i) \right] -  \log \left[ 1+\exp(\beta_0 + \beta_1 x_i)\right]  \right) \\
+  &amp; = \sum_{i=1}^n \left(y_i(\beta_0 + \beta_1 x_i) -  \log \left[ 1+\exp(\beta_0 + \beta_1 x_i)\right] \right) \\
+\end{align*}
+\]</span>
+</details>
+<p><br>
+</p>
+<p>The partial derivatives with respect to the unknown parameters are:</p>
+<p><span class="math display">\[
+\begin{align*}
+\frac{\partial}{\partial\beta_0} \log[L(\beta_0, \beta_1)] &amp; = \sum_{i=1}^n \left(y_i - \frac{\exp(\beta_0 + \beta_1 x_i)}{1 + \exp(\beta_0 + \beta_1 x_i)} \right) \\
+\frac{\partial}{\partial\beta_1} \log[L(\beta_0, \beta_1)] &amp; = \sum_{i=1}^n \left(x_i \left[y_i - \frac{\exp(\beta_0 + \beta_1 x_i)}{1 + \exp(\beta_0 + \beta_1 x_i)}\right] \right) \\
+\end{align*}
+\]</span></p>
+<details>
+<summary>
+Details
+</summary>
+<span class="math display">\[
+\begin{align*}
+\frac{\partial}{\partial\beta_0} \log[L(\beta_0, \beta_1)]
+  &amp; = \frac{\partial}{\partial\beta_0} \sum_{i=1}^n \left(y_i(\beta_0 + \beta_1 x_i) -  \log \left[ 1+e^{\beta_0 + \beta_1 x_i}\right] \right)\\
+  &amp; = \sum_{i=1}^n \left(y_i - \frac{1}{1+e^{\beta_0 + \beta_1 x_i}} \left( e^{\beta_0 + \beta_1 x_i}\right) (1) \right) \\
+  &amp; = \sum_{i=1}^n \left(y_i - \frac{\exp(\beta_0 + \beta_1 x_i)}{1 + \exp(\beta_0 + \beta_1 x_i)} \right) \\
+\end{align*}
+\]</span> and <span class="math display">\[
+\begin{align*}
+\frac{\partial}{\partial\beta_1} \log[L(\beta_0, \beta_1)]
+  &amp; = \frac{\partial}{\partial\beta_1} \sum_{i=1}^n \left(y_i(\beta_0 + \beta_1 x_i) -  \log \left[ 1+e^{\beta_0 + \beta_1 x_i}\right] \right)\\
+  &amp; = \sum_{i=1}^n \left(y_i x_i - \frac{1}{1+e^{\beta_0 + \beta_1 x_i}} \left( e^{\beta_0 + \beta_1 x_i}\right) (x_i) \right) \\
+  &amp; = \sum_{i=1}^n \left(x_i \left[y_i - \frac{\exp(\beta_0 + \beta_1 x_i)}{1 + \exp(\beta_0 + \beta_1 x_i)} \right]\right) \\
+\end{align*}
+\]</span>
+</details>
+<p><br>
+<!-- cant solve. enter: numerical optimization techniques --> If we set these partial derivatives equal to zero and try to solve that system of equations, we get stuck: there’s no closed form solution. Enter: <strong>numerical optimization techniques</strong>.</p>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="numerical-optimization-techniques" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="numerical-optimization-techniques">Numerical Optimization Techniques</h2>
+<p>One technique we can use to solve for <span class="math inline">\(\beta_0, \beta_1\)</span> is known as <strong>Fisher Scoring</strong>, named after the famous statistician, <a href="https://en.wikipedia.org/wiki/Ronald_Fisher">Ronald Fisher</a> (we’ll see his name a few more times this semester!).</p>
+<p>Fisher Scoring is just a variation on the Newton-Raphson method, a general root-finding algorithm that you may have seen in Calculus!</p>
+<p><br>
+</p>
+<section id="newton-raphson" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="newton-raphson">Newton-Raphson</h3>
+<!-- TODO: quick define (already watched video) -->
+<p>Suppose we want to find the root of <span class="math inline">\(f(x)\)</span>. In other words, we want to know the value of <span class="math inline">\(x\)</span> for which <span class="math inline">\(f(x) = 0\)</span>.</p>
+<p>To find the root, Newton-Raphson tells us to do the following:</p>
+<ol type="1">
+<li>Start with an initial guess <span class="math inline">\(x^{(0)}\)</span> (eg <span class="math inline">\(x^{(0)} = 0\)</span> in the image below)</li>
+<li>Update the guess according to <span class="math inline">\(x^{(1)} = x^{(0)} - f(x^{(0)}) / f'(x^{(0)})\)</span></li>
+<li>Continue updating <span class="math inline">\(x^{(t+1)} = x^{(t)} - f(x^{(t)}) / f'(x^{(t)})\)</span>, <span class="math inline">\(t = 1, 2, ...\)</span> until you converge on a solution</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="05-logistic_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><br>
+</p>
+</section>
+<section id="fisher-scoring" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="fisher-scoring">Fisher Scoring</h3>
+<!-- TODO: define -->
+<!-- TODO: cite ESL and Wakefield book -->
+<p>Maximum Likelihood Estimation is a root-finding problem! We want to find the value of <span class="math inline">\(\theta\)</span> for which <span class="math inline">\(\frac{\partial}{\partial \theta} \log(L(\theta)) = 0\)</span>.</p>
+<p>We often refer to <span class="math inline">\(\frac{\partial}{\partial \theta} \log(L(\theta))\)</span> as the <em>score</em>, <span class="math inline">\(S(\theta)\)</span>. Hence the name: <em>Fisher <strong>Scor</strong>ing</em>!</p>
+<p><br>
+</p>
+<p>If we want to use Newton-Raphson to find the MLE for an unknown parameter <span class="math inline">\(\theta\)</span>, the steps are thus:</p>
+<ol type="1">
+<li>Start with an initial guess <span class="math inline">\(\theta^{(0)}\)</span>.</li>
+<li>Update the guess: <span class="math inline">\(\theta^{(1)} = \theta^{(0)} - S(\theta^{(0)})/S'(\theta^{(0)})\)</span></li>
+<li>Continue updating <span class="math inline">\(\theta^{(t+1)} = \theta^{(t)} - S(\theta^{(t)})/S'(\theta^{(t)})\)</span>, <span class="math inline">\(t = 1, 2, ...\)</span> until you converge on a solution</li>
+</ol>
+<p><br>
+</p>
+<p>If we have multiple unknown parameters, <span class="math inline">\(\theta_1, \theta_2, \dots, \theta_p\)</span>, this becomes:</p>
+<ol type="1">
+<li><p>Start with initial guesses for each parameter: <span class="math inline">\(\boldsymbol\theta^{(0)}\)</span></p></li>
+<li><p>Update the guesses: <span class="math inline">\(\boldsymbol\theta^{(1)} = \boldsymbol\theta^{(0)} - S(\boldsymbol\theta^{(0)})/S'(\boldsymbol\theta^{(0)})\)</span></p></li>
+<li><p>Continue updating <span class="math inline">\(\boldsymbol\theta^{(t+1)} = \boldsymbol\theta^{(t)} - S(\boldsymbol\theta^{(t)})/S'(\boldsymbol\theta^{(t)})\)</span>, <span class="math inline">\(t = 1, 2, ...\)</span> until you converge on a solution</p></li>
+</ol>
+<p>where <span class="math inline">\(\boldsymbol\theta = \begin{bmatrix} \theta_1 \\ \theta_2 \\ \vdots \\ \theta_p \end{bmatrix}\)</span>,</p>
+<p><span class="math display">\[
+S(\boldsymbol\theta) = \frac{\partial}{\partial \boldsymbol\theta} \log\left[ L(\boldsymbol\theta) \right] = \begin{bmatrix} \frac{\partial}{\partial\theta_1}\log\left[ L(\theta_1, \dots, \theta_0) \right] \\ \frac{\partial}{\partial\theta_2}\log\left[ L(\theta_1, \dots, \theta_0) \right] \\ \vdots \\ \frac{\partial}{\partial\theta_p}\log\left[ L(\theta_1, \dots, \theta_0) \right] \end{bmatrix}
+\]</span></p>
+<p>and <span class="math display">\[
+S'(\boldsymbol\theta) = \frac{\partial}{\partial \boldsymbol\theta} S(\boldsymbol\theta) = \begin{bmatrix} \frac{\partial^2}{\partial\theta_1 \partial\theta_1}\log\left[ L(\theta_1, \dots, \theta_0) \right] &amp; \dots &amp; \frac{\partial^2}{\partial\theta_1 \partial\theta_p}\log\left[ L(\theta_1, \dots, \theta_0) \right] \\  \frac{\partial^2}{\partial\theta_2 \partial\theta_1}\log\left[ L(\theta_1, \dots, \theta_0) \right] &amp; \dots &amp; \frac{\partial^2}{\partial\theta_2 \partial\theta_p}\log\left[ L(\theta_1, \dots, \theta_0) \right] \\ \vdots &amp;  \ddots  &amp; \vdots \\  \frac{\partial^2}{\partial\theta_p \partial\theta_1}\log\left[ L(\theta_1, \dots, \theta_0) \right]  &amp; \dots &amp; \frac{\partial^2}{\partial\theta_p \partial\theta_p}\log\left[ L(\theta_1, \dots, \theta_0) \right] \end{bmatrix}
+\]</span></p>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<p>Open RStudio and create a new Quarto document so you have somewhere to record your work.</p>
+<p><br>
+</p>
+<p><strong>Scenario:</strong> Suppose <span class="math inline">\(X_1, X_2, \dots, X_n\)</span> are a random sample from the Exponential pdf with parameter <span class="math inline">\(\lambda &gt; 0\)</span>: <span class="math display">\[f_X(x; \lambda) = \lambda e^{-\lambda x}, \quad x \ge 0\]</span></p>
+<p>Let’s use the Newton-Raphson Method to find the maximum likelihood estimate for <span class="math inline">\(\lambda\)</span>, if a random sample of size 5 yielded the following measurements:</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.854 1.911 0.014 0.632 1.286</code></pre>
+</div>
+</div>
+<p><br>
+</p>
+<ol type="1">
+<li>First, derive the likelihood, log likelihood, score, and first derivative of the score. (Check your answers with your neighbors <strong>and Kelsey</strong> before you move on to the next step!)</li>
+</ol>
+<details>
+<summary>
+Solution
+</summary>
+<span class="math display">\[
+\begin{align*}
+L(\lambda) &amp; = \prod_{i=1}^n \lambda e^{-\lambda y_i} \\
+      &amp; = \lambda^n e^{- \lambda \sum y_i} \\
+\log(L(\lambda)) &amp; = n \log \lambda - \lambda \sum y_i \\
+S(\lambda) &amp; = \frac{\partial}{\partial \lambda} \log(L(\lambda)) \\
+      &amp; = \frac{n}{\lambda} - \sum y_i \\
+S'(\lambda) &amp; = \frac{\partial}{\partial \lambda} S(\lambda) \\
+      &amp; = -n \lambda^{-2}
+\end{align*}
+\]</span>
+</details>
+<p><br>
+</p>
+<ol start="2" type="1">
+<li>Next, define some functions in R that will evaluate the score and first derivative of the score for a given <span class="math inline">\(\lambda\)</span> and sample of observed values (<span class="math inline">\(\mathbf{x} = x_1, x_2, ..., x_n\)</span>). I did the first one for you. You finish the second!</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># score function</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda, y){</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">length</span>(y)<span class="sc">/</span>lambda <span class="sc">-</span> <span class="fu">sum</span>(y)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>}  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># first derivative of score function </span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Sprime <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda, y){</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># your code here</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<details>
+<summary>
+Solution
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># score function</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda, y){</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">length</span>(y)<span class="sc">/</span>lambda <span class="sc">-</span> <span class="fu">sum</span>(y)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}  </span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># first derivative of score function</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>Sprime <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda, y){</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">length</span>(y) <span class="sc">/</span> (lambda<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</details>
+<p>&nbsp;</p>
+<ol start="3" type="1">
+<li>Using a starting value of <span class="math inline">\(\lambda^{(0)} = 0.5\)</span>, step through the Newton-Raphson process until you converge on a stable estimate for <span class="math inline">\(\lambda\)</span>. (<em>Hint: it should take about 6 steps.</em>)</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># store data in vector</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>example_data <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.854</span>, <span class="fl">1.911</span>, <span class="fl">0.014</span>, <span class="fl">0.632</span>, <span class="fl">1.286</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># starting value</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>lambda_0 <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># first update</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>lambda_1 <span class="ot">&lt;-</span> ___</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># second update </span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>lambda_2 <span class="ot">&lt;-</span> ___</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># etc. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<details>
+<summary>
+Solution
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># store data in vector</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>example_data <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.854</span>, <span class="fl">1.911</span>, <span class="fl">0.014</span>, <span class="fl">0.632</span>, <span class="fl">1.286</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># starting value</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>lambda_0 <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># first update</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>lambda_1 <span class="ot">&lt;-</span> lambda_0 <span class="sc">-</span> <span class="fu">S</span>(lambda_0, example_data)<span class="sc">/</span><span class="fu">Sprime</span>(lambda_0, example_data)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(lambda_1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.76515</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># second update </span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>lambda_2 <span class="ot">&lt;-</span> lambda_1 <span class="sc">-</span> <span class="fu">S</span>(lambda_1, example_data)<span class="sc">/</span><span class="fu">Sprime</span>(lambda_1, example_data)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(lambda_2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.980324</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># third update</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>(lambda_3 <span class="ot">&lt;-</span> lambda_2 <span class="sc">-</span> <span class="fu">S</span>(lambda_2, example_data)<span class="sc">/</span><span class="fu">Sprime</span>(lambda_2, example_data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.057852</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fourth update</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>(lambda_4 <span class="ot">&lt;-</span> lambda_3 <span class="sc">-</span> <span class="fu">S</span>(lambda_3, example_data)<span class="sc">/</span><span class="fu">Sprime</span>(lambda_3, example_data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.064468</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fifth update</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>(lambda_5 <span class="ot">&lt;-</span> lambda_4 <span class="sc">-</span> <span class="fu">S</span>(lambda_4, example_data)<span class="sc">/</span><span class="fu">Sprime</span>(lambda_4, example_data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.064509</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># sixth update</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>(lambda_6 <span class="ot">&lt;-</span> lambda_5 <span class="sc">-</span> <span class="fu">S</span>(lambda_5, example_data)<span class="sc">/</span><span class="fu">Sprime</span>(lambda_5, example_data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.064509</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># seventh update</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>(lambda_7 <span class="ot">&lt;-</span> lambda_6 <span class="sc">-</span> <span class="fu">S</span>(lambda_6, example_data)<span class="sc">/</span><span class="fu">Sprime</span>(lambda_6, example_data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.064509</code></pre>
+</div>
+</div>
+<p><strong>Suggestion:</strong> can you write a for loop or something similar to iterate through these steps in a more efficient way?</p>
+</details>
+<p><br>
+</p>
+<ol start="4" type="1">
+<li>Compare your solution from Newton-Raphson to the MLE you derived “by hand” on PS1. Are they the same? (<em>Hint: they should be!</em>)</li>
+</ol>
+<details>
+<summary>
+Solution
+</summary>
+<p>On PS1, we found that <span class="math inline">\(\hat\lambda_{MLE} = \frac{n}{\sum_{i=1}^n x_i} = \left(\bar{x}\right)^{-1}\)</span>. Plugging in our observed data, we get</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">/</span><span class="fu">mean</span>(example_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.064509</code></pre>
+</div>
+</div>
+<p>This is the same as our Newton-Raphson estimate from Question 3: 1.0645093.</p>
+</details>
+<p><br>
+</p>
+<ol start="5" type="1">
+<li>Try Newton-Raphson again using different starting values. Do you ever get a different answer?</li>
+</ol>
+<details>
+<summary>
+Solutions
+</summary>
+<p>The Newton-Raphson method can be sensitive to starting values, so in practice it’s useful to try several different starting values to see what happens. When choosing a starting value, make sure to pay attention to any bounds on the parameter value. In this example, we know <span class="math inline">\(\lambda\)</span> should be greater than 0, so we should only use positive starting values. Note that changing the starting value can also change how many steps it takes for the Newton-Raphson Method to converge.</p>
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="going-deeper" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="going-deeper">Going Deeper</h2>
+<p>Finished with the exercises above? Try one of the following <strong>challenge</strong>/bonus exercises:</p>
+<section id="logistic-regression-1" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="logistic-regression-1">Logistic Regression</h4>
+<p>See how far you can get in setting up the Fisher Scoring approach for a simple logistic regression model. You can use the likelihood, log likelihood, and score functions given above as a starting point.</p>
+<p><br>
+</p>
+</section>
+<section id="em-algorithm" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="em-algorithm">EM Algorithm</h4>
+<p>Read about the Expectation-Maximization (EM) Algorithm, another computational technique that’s used to find MLEs.</p>
+<p>Here’s one resource to get you started: <span class="citation" data-cites="AdvStatComp">Peng (<a href="#ref-AdvStatComp" role="doc-biblioref">2022</a>)</span> <a href="https://bookdown.org/rdpeng/advstatcomp/index.html">[link]</a>.</p>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="wrapping-up" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="wrapping-up">Wrapping Up</h2>
+<!-- mention EM -->
+<p>After class today, please:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></li>
+<li><label><input type="checkbox"><strong>Complete CP4</strong> (Method of Moments) before next class.</label></li>
+<li><label><input type="checkbox">Start studying for <strong>Quiz 1</strong>!</label></li>
+</ul>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-AdvStatComp" class="csl-entry" role="listitem">
+Peng, Roger D. 2022. <em>Advanced Statistical Computing</em>.
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
