@@ -37,7 +37,7 @@
 - Date: "02/02"
   Topic: "Estimation"
   Before: ""
-  During: "[MLE (continued)](../notes/03-mle.qmd#day2)"
+  During: "[MLE](../notes/03-mle.qmd#day2) (continued)"
   After: "Continue PS1"
   Resources: ""
   
@@ -71,7 +71,7 @@
 - Date: "02/11"
   Topic: "Estimation"
   Before: ""
-  During: "Proofs"
+  During: "[MOM](../notes/06-mom.qmd#day-2) (continued)"
   After: "Study for Quiz 1<br><br>
           Continue PS2" 
   Resources: "" 
@@ -83,21 +83,93 @@
 - Date: "02/13"
   Topic: "Estimation"
   Before: "study!"
-  During: "[**Quiz 1**]{.mark} (MLE + OLS)"
+  During: "[**Quiz 1**]{.mark}  <br> 
+    - new: MLE, OLS"
   After: "Continue PS2" 
   Resources: "" 
+
+
+############################################
+########### Finite Properties ##############
+############################################
+
+- Date: "02/16"
+  Topic: "Properties"
+  Before: "CP5"
+  During: "Bias and Variance"
+  After: "Continue PS2"  
+  Resources: ""
+
+- Date: "02/18"
+  Topic: "Properties"
+  Before: ""
+  During: "Simulations"
+  After: "**Finish PS2** (due 02/20)" 
+  Resources: "" 
+  
+- Date: "02/20"
+  Topic: "Properties"
+  Before: ""
+  During: "Simulations (continued)"
+  After: "Study for Quiz 2" 
+  Resources: "" 
+  
+- Date: "02/23"
+  Topic: "Properties"
+  Before: "CP6"
+  During: "Efficiency"
+  After: "Study for Quiz 2 <br><br> Start PS3" 
+  Resources: "" 
+  
+- Date: "02/25"
+  Topic: "Properties"
+  Before: ""
+  During: "Efficiency (continued)"
+  After: "Study for Quiz 2 <br><br> Continue PS3" 
+  Resources: "" 
+  
+  
+- Date: "02/27"
+  Topic: "Properties"
+  Before: "study!"
+  During: "[**Quiz 2**]{.mark} <br> 
+    - new: MOM, Bias, Variance <br>
+    - retakes: MLE, OLS"
+  After: "Continue PS2" 
+  Resources: "" 
+
+- Date: "03/02"
+  Topic: "Properties"
+  Before: "CP7"
+  During: "Sufficiency"
+  After: "Continue PS3"  
+  Resources: ""
+
+- Date: "03/04"
+  Topic: "Properties"
+  Before: ""
+  During: "Sufficiency (continued)"
+  After: "**Finish PS3** (due 03/06)"  
+  Resources: ""
+
+- Date: "03/06"
+  Topic: ""
+  Before: ""
+  During: "**Capstone Days!** (no class)"
+  After: ""  
+  Resources: ""
   
 ############################################
 ################## Outline #################
 ############################################
 
-- Date: "02/16 to 03/06"
-  Topic: "Finite Sample Properties"
-  Before: ""
-  During: "[**Quiz 2**]{.mark}: 02/27 <br>
-          Capstone Days: 03/06"
-  After: "PS2 due 02/20"
-  Resources: ""
+# - Date: "02/16 to 03/06"
+#   Topic: "Finite Sample Properties"
+#   Before: ""
+#   During: "[**Quiz 2**]{.mark}: 02/27 <br>
+#           Capstone Days: 03/06"
+#   After: "PS2 due 02/20"
+#   Resources: ""
 
 - Date: "03/09 to 03/27"
   Topic: "Asymptotic Properties"
