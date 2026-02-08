@@ -4,7 +4,6 @@
 
 % packages
 \usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
-
 \usepackage[most]{tcolorbox}
 
 \onehalfspacing
@@ -15,136 +14,166 @@
 \newcommand{\indep}{\perp \!\!\! \perp}
 
 % set title, author, date
-\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 2 ANSWER KEY}}
-\author{Prof. Taylor Okonek}
-\date{Due: February 23, 2024}
+\title{MATH/STAT 355: Problem Set 2}
+\author{Prof. Kelsey Grinde}
+\date{Due: February 20, 2026}
 
 \begin{document}
 	
-	\maketitle
+\maketitle
 	
-	\section*{Maximum Likelihood Estimation
-		
-		\noindent Let $\textbf{Y}$ be a vector of dimension $n$, $\textbf{X}$ be a matrix of dimension $n \times p$, $\boldsymbol{\beta}$ be a vector of unknown parameters of dimension $p$, and $\boldsymbol{\epsilon}$ be a random vector of dimension $n$ such that
-		$$
-		\textbf{Y} = \textbf{X} \boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim MVN(\textbf{0}, \sigma^2 \textbf{I})
-		$$
-		where $\sigma^2 > 0$ is known. Show that the MLE for $\beta$ is given by 
-		$$
-		\hat{\boldsymbol{\beta}}_{MLE} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{Y}
-		$$
-		
-		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-			
-			We can write the likelihood of $\boldsymbol{\epsilon} = \textbf{Y} - \textbf{X} \boldsymbol{\beta}$ as,
-			\begin{align*}
-				L(\boldsymbol{\beta}) & = (2\pi)^{-n/2} |\sigma^2 \textbf{I} |^{-1/2} \exp(-\frac{1}{2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\sigma^2 \textbf{I})^{-1}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
-				& = (2\pi \sigma^2)^{-n/2}  \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
-				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2}(\textbf{Y} - \textbf{X} \boldsymbol{\beta})^\top (\textbf{Y} - \textbf{X} \boldsymbol{\beta})) \\
-				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}  - \textbf{Y}^\top \textbf{X} \boldsymbol{\beta} - \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y}  )  ) \\
-				& = (2\pi \sigma^2)^{-n/2} \exp(-\frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}   - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y} )  )
-			\end{align*}
-			and the log-likelihood as
-			\begin{align*}
-				\log(L(\boldsymbol{\beta})) & = - \frac{n}{2} \log(2 \pi \sigma^2) - \frac{1}{2\sigma^2} (\textbf{Y}^\top \textbf{Y} + \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{X} \boldsymbol{\beta}   - 2 \boldsymbol{\beta}^\top \textbf{X}^\top \textbf{Y} )
-			\end{align*}
-			Then taking the derivative with respect to $\boldsymbol{\beta}$ and setting this equal to zero, we get
-			\begin{align*}
-				\frac{d\log L(\boldsymbol{\beta})}{d \boldsymbol{\beta}} & = -\frac{1}{2\sigma^2} (2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} ) \\
-				0 & \equiv -\frac{1}{2\sigma^2} (2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} ) \\
-				0 & = 2\textbf{X}^\top \textbf{X} \boldsymbol{\beta} - 2\textbf{X}^\top \textbf{Y} \\
-				0 & = \textbf{X}^\top \textbf{X} \boldsymbol{\beta} - \textbf{X}^\top \textbf{Y} \\
-				\textbf{X}^\top \textbf{Y} & =  \textbf{X}^\top \textbf{X} \boldsymbol{\beta} \\
-				(\textbf{X}^\top \textbf{X})^{-1} \textbf{X}^\top \textbf{Y} & =  (\textbf{X}^\top \textbf{X})^{-1}  \textbf{X}^\top \textbf{X} \boldsymbol{\beta} \\
-				(\textbf{X}^\top \textbf{X})^{-1} \textbf{X}^\top \textbf{Y} & = \boldsymbol{\beta}
-			\end{align*}
-			as desired.
-			
-		\end{tcolorbox}
-		
-		\section*{Method of Moments}
-		
-		\begin{enumerate}
-			\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Exponential}(\beta)$, where $f_Y(y \mid \beta) = \beta e^{-\beta y}, \ \  y \ge 0, \beta > 0$. Find the MOM estimator for $\beta$. 
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				Recall that the mean of an Exponential distribution with parameter $\beta$ (with this parameterization) is $1/\beta$. Then setting the first theoretical moment equal to the first sample moment gives us
-				\begin{align*}
-					\frac{1}{\beta} & = \frac{1}{n} \sum_{i = 1}^n Y_i \\
-					\beta & = \frac{1}{\bar{Y}}
-				\end{align*}
-				and so the MOM estimator for $\beta$ is $1/\bar{Y}$.
-			\end{tcolorbox}
-			
-			\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} f_Y(y \mid \theta)$, where 
-			$$
-			f_Y(y\mid \theta) = (\theta^2+\theta)y^{\theta-1}(1-y), \quad 0\leq y\leq 1.
-			$$ 
-			Find the MOM estimator of $\theta$.
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				Since we are dealing with a pdf with only one parameter, we only need to find $E[Y]$, set it equal to the first sample moment, and solve for $\theta$. We have
-				\begin{align*}
+\noindent \textbf{NOTE}: If you can find a distribution on one of the 
+\textit{Distribution Cheatsheets} linked to our course website or Moodle page, 
+you can use the moments from that cheatsheet without proof (just cite your source!). 
+Otherwise, you'll need to derive the relevant moments.
+	
+	
+\begin{enumerate}
+
+% Part 1: MOM
+\section*{Method of Moments}
+
+% Question 1
+\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Exponential}(\lambda)$, 
+where $f_Y(y \mid \lambda) = \lambda e^{-\lambda y}, \ \  y \ge 0, \lambda > 0$. 
+Find the MOM estimator for $\lambda$. 
+
+  % Answer 1
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+	Recall that the mean of an Exponential distribution with parameter $\lambda$ 
+	(with this parameterization) is $1/\lambda$. 
+	
+	Then setting the first theoretical moment equal to the first sample moment 
+	and solving for $\lambda$ gives us
+	\begin{align*}
+	  \frac{1}{\lambda} & \stackrel{set}{=} \frac{1}{n} \sumn Y_i \\
+		\implies 1 & = \bar{Y} \lambda \\
+		\implies (\bar{Y})^{-1} & = \hat\lambda,
+	\end{align*}
+	
+	and so the MOM estimator for $\beta$ is $1/\bar{Y}$. \\
+	
+	\textbf{NOTE}: this is the same as the MLE we derived on PS1, but was much easier to find!
+	\end{tcolorbox}
+
+
+
+
+\pagebreak
+% Question 2
+\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} f_Y(y \mid \theta)$, where 
+$$f_Y(y\mid \theta) = (\theta^2+\theta)y^{\theta-1}(1-y), \quad 0\leq y\leq 1.$$ 
+Find the MOM estimator of $\theta$.
+
+  % Answer 2
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+	Since we are dealing with a pdf with only one parameter, we need to find $E[Y]$, 
+	set it equal to the first sample moment, and solve for $\theta$. 
+	
+	We have
+	\begin{align*}
 					E[Y] & = \int_{0}^1 y f_Y(y \mid \theta) dy \\
 					& = \int_{0}^1 y (\theta^2 + \theta) y^{\theta - 1} (1 - y) dy \\
 					& = (\theta^2 + \theta) \int_{0}^1 y^{\theta} (1 - y) dy
-				\end{align*}
-				And at this point, we recognize the kernel of a Beta distribution. Note that we can write
-				\begin{align*}
-					(\theta^2 + \theta) \int_{0}^1 y^{\theta} (1 - y) dy & = (\theta^2 + \theta) \int_{0}^1 y^{\theta + 1 - 1} (1 - y)^{2-1} dy \\
-					& = (\theta^2 + \theta) \int_{0}^1 \frac{\Gamma(\theta + 1)
+	\end{align*}
+	
+	At this point, we recognize the kernel of a Beta distribution. Note that we can write
+	\begin{align*}
+	(\theta^2 + \theta) \int_{0}^1 y^{\theta} (1 - y) dy 
+	    & = (\theta^2 + \theta) \int_{0}^1 y^{\theta + 1 - 1} (1 - y)^{2-1} dy \\
+			& = (\theta^2 + \theta) \int_{0}^1 \frac{\Gamma(\theta + 1)
 						\Gamma(2) \Gamma(\theta + 1 + 2)}{\Gamma(\theta + 1)
 						\Gamma(2) \Gamma(\theta + 1 + 2)}y^{\theta + 1 - 1} (1 - y)^{2-1} dy \\
-					& = \frac{(\theta^2 + \theta) \Gamma(\theta + 1)\Gamma(2)}{\Gamma(\theta + 1 + 2)} \int_0^1 \frac{\Gamma(\theta + 1 + 2)}{\Gamma(\theta + 1)\Gamma(2)} y^{\theta + 1 - 1} (1 - y)^{2-1} dy \\
-					& = \frac{(\theta^2 + \theta) \Gamma(\theta + 1)\Gamma(2)}{\Gamma(\theta + 1 + 2)} \\
-					& = \frac{(\theta^2 + \theta)  \Gamma(2)\theta!}{(\theta + 2)!} \\
-					& = \frac{(\theta^2 + \theta)  \Gamma(2)\theta!}{(\theta + 2)(\theta + 1)\theta!} \\
-					& = \frac{(\theta^2 + \theta)  \Gamma(2)}{(\theta + 2)(\theta + 1)} \\
-					& = \frac{\theta(\theta + 1)  \Gamma(2)}{(\theta + 2)(\theta + 1)} \\
-					& = \Gamma(2) \left(\frac{\theta}{\theta + 2} \right) \\
-					& = \frac{\theta}{\theta + 2} 
-				\end{align*}
-				(remember that $\Gamma(n) = (n - 1)!$) Setting this equal to the first sample moment we then obtain
-				\begin{align*}
-					E[Y] & = \bar{Y} \\
-					\frac{\theta}{\theta + 2}  & = \bar{Y} \\
-					\theta & = \theta \bar{Y} + 2 \bar{Y} \\
+			& = \frac{(\theta^2 + \theta) \Gamma(\theta + 1)\Gamma(2)}{\Gamma(\theta + 1 + 2)} \int_0^1 \frac{\Gamma(\theta + 1 + 2)}{\Gamma(\theta + 1)\Gamma(2)} y^{\theta + 1 - 1} (1 - y)^{2-1} dy \\
+			& = \frac{(\theta^2 + \theta) \Gamma(\theta + 1)\Gamma(2)}{\Gamma(\theta + 1 + 2)} \\
+			& = \frac{(\theta^2 + \theta) (\theta!) \Gamma(2)}{(\theta + 2)!} \\
+			& = \frac{(\theta^2 + \theta) (\theta!) \Gamma(2)}{(\theta + 2)(\theta + 1)(\theta!)} \\
+			& = \frac{(\theta^2 + \theta)  \Gamma(2)}{(\theta + 2)(\theta + 1)} \\
+			& = \frac{\theta(\theta + 1)  \Gamma(2)}{(\theta + 2)(\theta + 1)} \\
+			& = \Gamma(2) \left(\frac{\theta}{\theta + 2} \right) \\
+			& = \frac{\theta}{\theta + 2} 
+	\end{align*}
+	(remember that $\Gamma(n) = (n - 1)!$) \\
+	
+	If you didn't recognize the kernel of a Beta distribution, above, we could also
+	compute the integral directly: 
+	\begin{align*}
+  E(Y) &= \int_0^1 y(\theta^2 + \theta) y^{\theta - 1}(1-y) dy \\
+      &= (\theta^2 + \theta) \int_0^1 \left(y^\theta - y^{\theta + 1}\right) dy \\
+      & =  (\theta^2 + \theta) \left[\int_0^1 y^\theta dy - \int_0^1y^{\theta + 1}dy \right] \\
+      &= (\theta^2 + \theta) \left(\left[ \frac{y^{\theta+1}}{\theta + 1} \right] \Biggr|_0^1 - \left[\frac{y^{\theta+2}}{\theta+2} \right] \Biggr|_0^1 \right)\\
+      &= (\theta^2 + \theta) \cdot \left( \left[ \frac{1}{\theta+1} - 0 \right] - \left[ \frac{1}{\theta+2} - 0 \right] \right) \\
+      &= \theta \cdot (\theta +1 ) \cdot \frac{(\theta+2) - (\theta + 1)}{(\theta+1)(\theta+2)} \\
+      &= \theta \cdot (\theta +1 ) \cdot \frac{1}{(\theta+1)(\theta+2)} \\
+      &= \frac{\theta}{\theta + 2}
+  \end{align*}
+	
+	
+	In either case, we can now set the first theoretical moment equal to the first 
+	sample moment and solve:
+	\begin{align*}
+	\frac{\theta}{\theta + 2} & \stackrel{set}{=} \bar{Y} \\
+	\implies \theta & = (\theta+2) \bar{Y} \\
+	        \theta & = \theta \bar{Y} + 2 \bar{Y} \\
 					\theta - \theta \bar{Y} & = 2 \bar{Y} \\
 					\theta (1 - \bar{Y}) & = 2 \bar{Y} \\
 					\theta & = \frac{2 \bar{Y}}{1 - \bar{Y}}
-				\end{align*}
-				and so $\frac{2 \bar{Y}}{1 - \bar{Y}}$ is the MOM estimator for $\theta$. (you can also solve this problem integrating as per usual, without recognizing the kernel of a Beta distribution!)
-			\end{tcolorbox}
-			
-			\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Normal}(\mu, \sigma^2)$. Derive MOM estimates for $\mu$ and $\sigma^2$.
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				
-				Note that we have
-				
-				\begin{align*}
-					E[Y] & = \mu \\
-					E[X^2] & = Var[X] + E[X]^2 = \sigma^2 + \mu^2
-				\end{align*}
-				Then the system of equations that we need to solve for $\mu$ and $\sigma^2$ is given by
-				\begin{align*}
-					\mu & = \frac{1}{n} \sum_{i = 1}^n y_i \\
-					\sigma^2 + \mu^2 & = \frac{1}{n} \sum_{i = 1}^n y_i^2
-				\end{align*}
-				The first is given. For the second, we plug in our MOM estimator for $\mu$ from the first equation to get
-				\begin{align*}
-					\sigma^2 + \mu^2 & = \frac{1}{n} \sum_{i = 1}^n y_i^2 \\
-					\sigma^2 + \left( \frac{1}{n} \sum_{i = 1}^n y_i \right)^2 & = \frac{1}{n} \sum_{i = 1}^n y_i^2 \\
-					\sigma^2 & = \frac{1}{n} \sum_{i = 1}^n y_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n y_i \right)^2
-				\end{align*}
-				and so the MOM estimator for $\mu$ is $\frac{1}{n} \sum_{i = 1}^n y_i$, and the MOM estimator for $\sigma^2$ is $\frac{1}{n} \sum_{i = 1}^n y_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n y_i \right)^2$.
-			\end{tcolorbox}
-			
-			\item Suppose $X_1, \dots, X_n \stackrel{iid}{\sim} \text{Negative Binomial}(r, p)$, where $p_X(x \mid r, p) = \binom{x-1}{r-1} p^r (1-p)^{x-r}, \ \  x = r, r+1, \dots$. Find the MOM estimates for $r$ and $p$. 
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				
-				Recall that the expectation and variance of a negative binomial random variable are given by $E[X] = \frac{r(1 - p)}{p}$ and $Var[X] = \frac{r(1-p)}{p^2}$. Then the second theoretical moment is given by
+	\end{align*}
+	
+	So, $\frac{2 \bar{Y}}{1 - \bar{Y}}$ is the MOM estimator for $\theta$. 
+	\end{tcolorbox}
+
+
+
+\pagebreak
+% Question 3
+\item Suppose $X_1, \dots, X_n \stackrel{iid}{\sim} \text{Negative Binomial}(r, p)$, 
+where $p_X(x \mid r, p) = \binom{x-1}{r-1} p^r (1-p)^{x-r}, \ \  x = r, r+1, \dots$. 
+Find the MOM estimates for $r$ and $p$. 
+
+  % Answer 3
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+  
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+	\textbf{NOTE:} there are multiple ways to parameterize the negative binomial 
+	distribution! I'm using the version from Larsen and Marx (the trial on which the 
+	$r$th success occurs). 
+	This gives $E(X) = \frac{r}{p}$ and $\text{Var}(X) = \frac{r(1-p)}{p^2}$. \\
+	
+	In this case, we need to find the values of $r, p$ for which the following is true: 
+	\begin{align*}
+  \frac{r}{p} &= \frac{1}{n} \sumn x_i, \\
+  \frac{r(1-p)}{p^2} &= \frac{1}{n} \sumn (x_i-\bar{x})^2
+  \end{align*}
+  
+  We can solve the first equation for $r$: $$r = p \bar{x}$$
+
+  Then, plug this into the second equation: 
+  \begin{align*}
+  \frac{(p\bar{x})(1-p)}{p^2} &= \frac{1}{n} \sum_{i=1}^n (x_i-\bar{x})^2 \\
+  \frac{p\bar{x}-p^2\bar{x}}{p^2} &= \frac{1}{n} \sum_{i=1}^n (x_i-\bar{x})^2 \\
+  \frac{\bar{x}}{p} - \bar{x} &= \frac{1}{n} \sum_{i=1}^n (x_i-\bar{x})^2 \\
+  \frac{\bar{x}}{p} &= \bar{x} + \frac{1}{n} \sum_{i=1}^n (x_i-\bar{x})^2 \\
+  p_e &= \frac{\bar{x}}{\bar{x} + \frac{1}{n} \sum_{i=1}^n (x_i-\bar{x})^2}
+  \end{align*}
+  
+  Finally, plug our estimate $p_e$ back into our first equation to estimate $r$: 
+  $$r_e = p_e\bar{x} = \frac{\bar{x}^2}{\bar{x} + \frac{1}{n} \sum_{i=1}^n (x_i-\bar{x})^2}$$
+
+  Alternatively, you could find $E(X^2) = V(X) + E^2(X)$ and solve the system of 
+  equations $E(X) \equiv \frac{1}{n} \sumn X_i, E(X^2) \equiv \frac{1}{n} \sumn X_i^2$. 
+  You should get the same estimates in either case! \\
+  
+  \textit{Try finding the MLEs here... can you get a closed form solution?}\\
+	
+	
+	%% Taylor's Version
+	If you parameterize this distribuiton in terms of the number of successes until 
+	the $r$th success, $E[X] = \frac{r(1 - p)}{p}$ and $Var[X] = \frac{r(1-p)}{p^2}$. 
+	(But note that the pdf would look a little different than what's written above!)
+	Then the second theoretical moment is given by
 				\begin{align*}
 					E[X^2] & = Var[X] + E[X]^2 \\
 					& = \frac{r(1-p)}{p^2} + \left( \frac{r(1 - p)}{p} \right)^2 \\
@@ -171,17 +200,40 @@
 				\end{align*}
 				And so the MOM estimator for $p$ is given by $\hat{p}_{MOM} = \frac{\frac{1}{n} \sum_{i = 1}^n X_i}{\frac{1}{n} \sum_{i = 1}^n X_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n X_i\right)^2}$ and the MOM estimator for $r$ is given by $\frac{\hat{p}_{MOM} \bar{X}}{1-\hat{p}_{MOM}}$.
 			\end{tcolorbox}
-			
-			\item Suppose that $y_1 = 8.3$, $y_2 = 4.9$, $y_3 = 2.6$, and $y_4 = 6.5$ is a random sample of size 4 from the two parameter Uniform pdf,
-			$$
-			f_Y(y \mid \theta_1, \theta_2) = \frac{1}{2\theta_2} \quad \theta_1 - \theta_2 \leq y \leq \theta_1 + \theta_2
-			$$
-			Use the method of moments to estimate $\theta_1$ and $\theta_2$ using the observed data.
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				Since this is a pdf with two unknown parameters, we will need to solve the system of equations given by $E[Y] = \frac{1}{n}\sum_{i = 1}^n Y_i$, and $E[Y^2] = \frac{1}{n}\sum_{i = 1}^n Y_i^2$. We must first solve for the theoretical moments. We have
-				\begin{align*}
-					E[Y] & = \int_{\theta_1 + \theta_2}^{\theta_1 - \theta_2} y \left( \frac{1}{2\theta_2}\right) dy \\
+
+
+
+
+\pagebreak
+% Question 4
+\item Suppose that $y_1 = 8.3$, $y_2 = 4.9$, $y_3=2.6$, and $y_4 = 6.5$ is a 
+random sample of size 4 from the two parameter Uniform pdf, 
+$$f_Y(y \mid \theta_1, \theta_2) = \frac{1}{2\theta_2},\quad \theta_1-\theta_2 \leq y\leq \theta_1+\theta_2.$$ 
+Use the method of moments to estimate $\theta_1$ and $\theta_2$ using the observed data.
+
+  % Answer 4
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+	Since this is a pdf with two unknown parameters, we will need to solve the 
+	system of equations given by 
+	\begin{align*}
+	E[Y] &= \frac{1}{n}\sum_{i = 1}^n Y_i \\
+	E[Y^2] &= \frac{1}{n}\sum_{i = 1}^n Y_i^2
+	\end{align*}
+	
+	Using the Distribution Cheatsheets on Moodle, we know 
+	$$E(Y) = \frac{(\theta_1 + \theta_2) + (\theta_1 - \theta_2)}{2} = \frac{2\theta_1}{2} = \theta_1,$$
+	and
+	$$V(Y) = \frac{[(\theta_1 + \theta_2) - (\theta_1 - \theta_2)]^2}{12} = \frac{(2\theta_2)^2}{12} = \frac{\theta_2^2}{3}$$
+	
+  We can then find the second theoretical moment
+  $$E(Y^2) = V(Y) + E^2(Y) = \frac{\theta_2^2}{3} + \theta_1^2.$$
+	
+	Alternatively, we could find these moments by hand:
+	\begin{align*}
+	E[Y] & = \int_{\theta_1 + \theta_2}^{\theta_1 - \theta_2} y \left( \frac{1}{2\theta_2}\right) dy \\
 					& = \frac{1}{2\theta_2} \int_{\theta_1 - \theta_2}^{\theta_1 + \theta_2} y dy \\
 					& = \frac{1}{2\theta_2} \left( \frac{1}{2}y^2 \bigg|_{\theta_1 - \theta_2}^{\theta_1 +\theta_2} \right) \\
 					& = \frac{1}{2\theta_2} \left( \frac{1}{2}(\theta_1 + \theta_2)^2 - \frac{1}{2}(\theta_1 - \theta_2)^2 \right) \\
@@ -189,184 +241,163 @@
 					& = \frac{1}{2\theta_2} (\theta_1 \theta_2 + \theta_1 \theta_2) \\
 					& = \frac{1}{2\theta_2} (2\theta_1 \theta_2) \\
 					& = \theta_1
-				\end{align*}
-				and
-				\begin{align*}
-					E[Y^2] & = \int_{\theta_1 + \theta_2}^{\theta_1 - \theta_2} y^2 \left( \frac{1}{2\theta_2}\right) dy \\
+	\end{align*}
+	and
+	\begin{align*}
+	E[Y^2] & = \int_{\theta_1 + \theta_2}^{\theta_1 - \theta_2} y^2 \left( \frac{1}{2\theta_2}\right) dy \\
 					& = \frac{1}{2\theta_2} \int_{\theta_1 + \theta_2}^{\theta_1 - \theta_2} y^2 dy \\
 					& = \frac{1}{2\theta_2} \left( \frac{1}{3} y^3 \bigg|_{\theta_1 - \theta_2}^{\theta_1 + \theta_2}\right) \\
+					& = \frac{1}{2\theta_2} \left( \frac{(\theta_1+\theta_2)^3}{3} - \frac{(\theta_1-\theta_2)^3}{3}\right)\\
 					& = \frac{1}{2\theta_2} \left( \frac{\theta_1^3 + 3 \theta_1 \theta_2^2 + 3 \theta_1^2 \theta_2 + \theta_2^3}{3} - \frac{\theta_1^3 - 3 \theta_1 \theta_2^2 + 3 \theta_1^2 \theta_2 - \theta_2^3}{3} \right) \\
 					& = \frac{1}{2\theta_2} \left( \frac{2\theta_2^3 + 6 \theta_1^2 \theta_2}{3} \right) \\
 					& = \frac{\theta_2^2}{3} + \theta_1^2
-				\end{align*}
-				An alternative approach is to recognize that for a Uniform($\theta_1 - \theta_2$, $\theta_1 + \theta_2$), the theoretical mean is given by
-				$$
-				E[Y] = \frac{(\theta_1 + \theta_2) + (\theta_1 - \theta_2)}{2} = \theta_1
-				$$
-				and the variance is given by
-				$$
-				Var[Y] = \frac{[(\theta_1 + \theta_2) - (\theta_1 - \theta_2)]^2}{12}
-				$$
-				which allows us to solve for $E[Y^2]$ using the relationship $Var[Y] = E[Y^2] - E[Y]^2$.
+	\end{align*}
+	
+	
+	In either case, we can now set up our system of equations and solve for $\theta_1, \theta_2$: 
+	\begin{align*}
+	\theta_1 &\stackrel{set}{=} \frac{1}{n}\sum_{i = 1}^n Y_i \\
+	\frac{\theta_2^2}{3} + \theta_1^2 &\stackrel{set}{=} \frac{1}{n}\sum_{i = 1}^n Y_i^2
+	\end{align*}
+	
+	Let's start with the first equation. This is very easy to solve in terms of $\theta_1$: 
+	$$\hat\theta_1 = \bar{Y}.$$
+	
+  Plugging this in to the second equation and solving for $\theta_2$ we get: 
+  \begin{align*}
+    \frac{\theta^2_2}{3} + \left( \bar{Y} \right)^2 & = \frac{1}{n}\sum_{i =1}^n Y_i^2 \\
+	  \frac{\theta^2_2}{3} & = \frac{1}{n}\sum_{i =1}^n Y_i^2 - \left( \bar{Y} \right)^2 \\
+	  \implies \hat{\theta_2} & = \sqrt{3 \left( \frac{1}{n}\sum_{i =1}^n Y_i^2 - \left( \bar{Y} \right)^2 \right)}
+	\end{align*}
+  
+  Note that we must have $\theta_2 > 0$ in order that $f_Y(y) \ge 0$ for all $y$. 
+  So, this restricts $\hat{\theta_2} = \sqrt{3 \left( \frac{1}{n}\sum_{i =1}^n Y_i^2 - \left( \bar{Y} \right)^2 \right)}$ 
+  (and not $\hat{\theta_2} = \pm \sqrt{3 \left( \frac{1}{n}\sum_{i =1}^n Y_i^2 - \left( \bar{Y} \right)^2 \right)}$ ).
 				
-				Note that since the theoretical first moment is just $\theta_1$, this means that the MOM estimator for $\theta_1$ is the sample mean. Plugging this into our second MOM equation we obtain
-				\begin{align*}
-					\frac{\theta^2_2}{3} + \theta_1^2 & = \frac{1}{n}\sum_{i =1}^n Y_i^2 \\
-					\frac{\theta^2_2}{3} + \left( \frac{1}{n} \sum_{i = 1}^n Y_i \right)^2 & = \frac{1}{n}\sum_{i =1}^n Y_i^2 \\
-					\frac{\theta^2_2}{3} & = \frac{1}{n}\sum_{i =1}^n Y_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n Y_i \right)^2 \\
-					\theta_2 & = \sqrt{3 \left( \frac{1}{n}\sum_{i =1}^n Y_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n Y_i \right)^2 \right)}
-				\end{align*}
-				where the last equality gives the MOM estimator for $\theta_2$.
-				
-				Using our observed data, we then obtain
-				\begin{align*}
-					\hat{\theta}_{1,MOM} & = \overline{Y} \\
+	Finally, using our observed data we obtain: 		
+  \begin{align*}
+    \hat{\theta}_{1,MOM} & = \overline{Y} \\
 					& = \frac{8.3 + 4.9 + 2.6 + 6.5}{4} \\
-					& = 5.575
-				\end{align*}
-				and
-				\begin{align*}
-					\hat{\theta}_{2,MOM} & = \sqrt{3 \left( \frac{1}{n}\sum_{i =1}^n Y_i^2 - \left( \frac{1}{n} \sum_{i = 1}^n Y_i \right)^2 \right)} \\
+					& = 5.575, \\
+		\hat{\theta}_{2,MOM} & = \sqrt{3 \left( \frac{1}{n}\sum_{i =1}^n Y_i^2 - \left( \bar{Y} \right)^2 \right)} \\
 					& = \sqrt{3 \left( \frac{8.3^2 + 4.9^2 + 2.6^2 + 6.5^2}{4} - 5.575^2 \right)} \\
 					& = 3.63189
-				\end{align*}
-			\end{tcolorbox}
-			
-		\end{enumerate}
-		
-		\section*{Properties of Estimators}
-		
-		\begin{enumerate}
-			\item Let $X_1, X_2, \dots, X_n$ denote the outcome of a series of $n$ independent trials, where $X_i = 1$ with probability $p$ and $X_i = 0$ with probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$. 
-			\begin{enumerate}
-				\item Show that $\hat{p}_1 = X_1$ and $\hat{p}_2 = \frac{X}{n}$ are unbiased estimators for $p$.
-				
-				\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-					Since $X_1$ is a Bernoulli RV, we know that $E[\hat{p}_1] = E[X_1] = p$, and therefore $\hat{p}_1$ is unbiased. We also know that $X = X_1 + \dots + X_n$ is a Binomial($n$,$p$) RV, and therefore 
-					$$
-					E[\hat{p}_2] = E\left[\frac{X}{n}\right] = \frac{1}{n} E[X] = \frac{np}{n} = p
-					$$ as desired.
-				\end{tcolorbox}
-				
-				\item Intuitively, $\hat{p}_2$ is a better estimator than $\hat{p}_1$ because $\hat{p}_1$ fails to include any of the information about the parameter contained in trials 2 through $n$. Verify that speculation by comparing the variances of $\hat{p}_1$ and $\hat{p}_2$.
-				
-				\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-					Again, we will use what we know about Bernoulli and Binomial random variables to answer this problem. We have
-					\begin{align*}
-						Var[\hat{p}_1] & = Var[X_1] \\
-						& = p(1-p)
-					\end{align*}
-					and
-					\begin{align*}
-						Var[\hat{p}_2] & = Var\left[ \frac{X}{n} \right] \\
-						& = \frac{1}{n^2} Var[X] \\
-						& = \frac{np(1-p)}{n^2} \\
-						& = \frac{p(1-p)}{n}
-					\end{align*}
-					and so the estimator $\hat{p}_2$ is $n$ times more efficient than the estimator $\hat{p}_1$.
-				\end{tcolorbox}
-				
-			\end{enumerate}
-			\item Prove that $E[(\hat\theta - \theta)^2] = \text{Var}(\hat\theta) + \text{Bias}(\hat\theta)^2$ (aka, that the two ways to write MSE are equivalent).
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				We can write
-				\begin{align*}
-					E[(\hat{\theta} - \theta)^2] & = E[\hat{\theta}^2 - 2\theta \hat{\theta} + \theta^2] \\
-					& = E[\hat{\theta}^2] - 2\theta E[\hat{\theta}] + \theta^2 \\
-					& = E[\hat{\theta}^2] - E[\hat{\theta}]^2 + E[\hat{\theta}]^2 - 2\theta E[\hat{\theta}] + \theta^2 \\
-					& = \text{Var}(\hat{\theta}) + E[\hat{\theta}]^2 - 2\theta E[\hat{\theta}] + \theta^2 \\
-					& = \text{Var}(\hat{\theta}) + \left( E[\hat{\theta}] - \theta \right)^2 \\
-					& = \text{Var}(\hat{\theta}) + \text{Bias}(\hat{\theta})^2
-				\end{align*}
-				as desired. The key step in this proof is that we add and subtract $E[\hat{\theta}]^2$ in line three.
-			\end{tcolorbox}
-			
-			\item Suppose $W_1, \dots, W_n$ are independent random variables with $E(W_i) = \mu$ and $V(W_i) = \sigma^2$. Show that $\overline{W}^2 = \left(\frac{1}{n}\sum_{i=1}^n W_i\right)^2$ is an \textit{asymptotically} unbiased estimator for $\mu^2$. 
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				We must show that $\overline{W}^2$ is asymptotically unbiased for $\mu^2$, that is, that $\underset{n \to \infty}{\text{lim}} E[\overline{W}^2] = \mu^2$.
-				
-				We have
-				\begin{align*}
-					E[\overline{W}^2] & = Var[\overline{W}] + E[\overline{W}]^2 \\
-					& = \frac{1}{n^2} \sum_{i = 1}^n Var[W_i] + \left( \frac{1}{n} \sum_{i = 1}^n E[W_i] \right)^2 \\
-					& = \frac{\sigma^2}{n} + \mu^2 
-				\end{align*}
-				and 
-				\begin{align*}
-					\underset{n \to \infty}{\text{lim}} E[\overline{W}^2] & = \underset{n \to \infty}{\text{lim}} \left( \frac{\sigma^2}{n} + \mu^2  \right) \\
-					& = 0 + \mu^2 \\
-					& = \mu^2
-				\end{align*}
-				as desired.
-			\end{tcolorbox}
-			
-			\item Show that the two definitions of the information matrix are equivalent, i.e. that 
-			$$
-			E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
-			$$
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				Note that we can write
-				\begin{align*}
-					\frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) & = \frac{\partial}{\partial \theta} \left[ \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right] \\
-					& = \frac{\partial}{\partial \theta} \left[ \frac{\partial}{\partial \theta} \log f(x \mid \theta) \right] \\
-					& = \frac{\partial}{\partial \theta} \left[ \frac{\frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)}  \right] \\
-					& = \frac{f(x \mid \theta) \frac{\partial^2}{\partial \theta^2}f(x \mid \theta) - \frac{\partial}{\partial \theta} f(x \mid \theta)\frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)^2} \\
-					& = \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} - \left[ \frac{ \frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)}\right]^2 \\
-					& = \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} - \left[ \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right]^2
-				\end{align*}
-				where above we used chain rule and quotient rule a few times. Note that if we take the expectation of both sides we get
-				\begin{align*}
-					E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x)\right] & = E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right]-E \left[ \left(\frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] \\
-					E \left[ \left(\frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] & = E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x)\right]
-				\end{align*}
-				and so if we can show that $E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] = 0$, we're done! We can write
-				\begin{align*}
-					E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] & = \int \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} f(x \mid \theta) dx \\
-					& = \int \frac{\partial^2}{\partial \theta^2} f(x \mid \theta)  dx \\
-					& = \frac{\partial^2}{\partial \theta^2} \int f(x \mid \theta)  dx \\
-					& = \frac{\partial^2}{\partial \theta^2} 1 \\
-					& = 0
-				\end{align*}
-				and so finally we have shown that
-				$$
-				E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
-				$$
-				as desired.
-			\end{tcolorbox}
-			
-			\item Let $X_1, \dots, X_n \overset{iid}{\sim} Poisson(\lambda)$. Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ is an \textit{efficient} estimator for $\lambda$.
-			
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				To show that $\hat{\lambda}$ is an efficient estimator for $\lambda$, we need to show that $Var(\hat{\lambda}) = \frac{1}{I(\lambda)}$. First, note that 
-				\begin{align*}
-					Var(\hat{\lambda}) & = Var \left( \frac{1}{n} \sum_{i =1}^n X_i \right) \\
-					& = \frac{1}{n^2} \sum_{i = 1}^n Var(X_i) \\
-					& = \frac{1}{n^2}\sum_{i = 1}^n \lambda \\
-					& = \frac{n\lambda}{n^2} \\
-					& = \lambda / n
-				\end{align*}
-				Then,
-				\begin{align*}
-					L(\lambda \mid x) & = \prod_{i = 1}^n \frac{\lambda^{x_i} e^{-\lambda}}{x_i!} \\
-					& = \frac{\lambda^{\sum_{i = 1}^n x_i} e^{-n \lambda}}{\prod_{i =1}^n x_i!} \\
-					\log L(\lambda \mid x) & = \log(\lambda^{\sum_{i = 1}^n x_i}) - n \lambda - \log(\prod_{i =1}^n x_i!) \\
-					& = \sum_{i = 1}^n x_i \log(\lambda) - n \lambda - \sum_{i = 1}^n \log(x_i!) \\
-					\frac{\partial}{\partial \lambda} \log L(\lambda \mid x) & = \frac{\sum_{i = 1}^n x_i}{\lambda} - n \\
-					\frac{\partial^2}{\partial \lambda^2} \log L(\lambda \mid x) & = -\frac{\sum_{i = 1}^n x_i}{\lambda^2} \\
-					I(\lambda) = - E \left[ \frac{\partial^2}{\partial \lambda^2} \log L(\lambda \mid x) \right] & = -E\left[ -\frac{\sum_{i = 1}^n x_i}{\lambda^2} \right] \\
-					& = \frac{1}{\lambda^2} \sum_{i = 1}^n E[x_i] \\
-					& = \frac{n \lambda}{\lambda^2} \\
-					& = \frac{n}{\lambda}
-				\end{align*}
-				and so $1/I(\lambda) = \lambda / n = Var(\hat{\lambda})$ as desired.
-				
-			\end{tcolorbox}
-			
-		\end{enumerate}
-		
-		
-		
-	\end{document}
+	\end{align*}
+	\end{tcolorbox}
+
+
+
+
+% Part 2: Properties
+\section*{Properties of Estimators}
+	
+% Question 5
+\item Let $X_1, X_2, \dots, X_n$ denote the outcome of a series of $n$ 
+independent trials, where $X_i = 1$ with probability $p$ and $X_i = 0$ with 
+probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$. 
+
+\begin{enumerate}
+
+  % Question 5a
+  \item Show that $\hat{p}_1 = X_1$ and $\hat{p}_2 = \frac{X}{n}$ are unbiased estimators for $p$.
+	
+  % Answer 5a
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Answer coming soon!
+  \end{tcolorbox}
+
+
+
+
+
+	% Question 5b
+	\item Intuitively, $\hat{p}_2$ is a better estimator than $\hat{p}_1$ because $\hat{p}_1$ fails to include any of the information about the parameter contained in trials 2 through $n$. Verify that speculation by comparing the variances of $\hat{p}_1$ and $\hat{p}_2$.
+  
+  % Answer 5b
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Answer coming soon!
+  \end{tcolorbox}
+
+
+
+\end{enumerate}
+
+
+
+
+% Question 6
+\item Show that $E[(\hat\theta - \theta)^2] = \text{Var}(\hat\theta) + \text{Bias}(\hat\theta)^2$ 
+(aka, that the two ways to write MSE are equivalent).
+
+  % Answer 6
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Answer coming soon!
+  \end{tcolorbox}
+
+
+
+
+
+
+
+% Question 7
+\item An estimator $\hat\theta_n = h(W_1, ..., W_n)$ is said to be 
+\textit{asymptotically unbiased for} $\theta$ if $\lim_{n\rightarrow\infty} E(\hat\theta_n) = \theta$.
+Suppose $W_1, \dots, W_n$ are independent random variables with $E(W_i) = \mu$ and $V(W_i) = \sigma^2$. Show that $\overline{W}^2 = \left(\frac{1}{n}\sum_{i=1}^n W_i\right)^2$ is an \textit{asymptotically} unbiased estimator for $\mu^2$. 
+
+  % Answer 7
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Answer coming soon!
+  \end{tcolorbox}
+
+
+
+
+
+% Question 8
+\item Let $Y_{\min}$ be the smallest order statistic in a random sample of size $n$ 
+drawn from a Uniform pdf, $f_Y(y; \theta) = \frac{1}{\theta}, 0 \le y \le \theta$. 
+Find an unbiased estimator for $\theta$ based on $Y_{\min}$. 
+(\textit{HINT:} Start by finding the distribution of $Y_{\min}$. Then, find its 
+expected value. From there, figure out what you can do to $Y_{\min}$ --- add 
+something? multiply by something? --- to get an unbiased estimator.)
+
+  % Answer 8
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Answer coming soon!
+  \end{tcolorbox}
+
+
+
+
+
+% Resource Reflection
+\section*{Resource Reflection}
+\item List the resources you used to complete this assignment (e.g. course notes, 
+office hours, classmates, AI) and comment on which of these resources were the 
+most useful in helping you complete the assignment.
+
+  % Answer 9
+  \begin{tcolorbox}
+    There is no ``correct" answer here. I'm just looking for a complete list of 
+    the resources you used (physical, human, etc.) to complete this assignment. 
+    Make note of any resources you found to be particulalry helpful! \\
+    
+    If you used AI, please be sure to appropriately cite it. I recommend that this 
+    include the AI tool you used (eg ChatGPT), the date accessed, and the exact 
+    prompt(s) that you entered. Check out the examples in this LibGuide: 
+    \href{https://libguides.macalester.edu/ailiteracy/students#s-lg-box-31130752}{AI Literacy and Critical Thinking}.
+    \\
+    
+    If I notice a pattern of frequent use of AI or other resources external to this 
+    course, I will follow up with you to discuss alternate study strategies!
+    
+  \end{tcolorbox}
+
+
+
+
+
+\end{enumerate}
+	
+\end{document}
