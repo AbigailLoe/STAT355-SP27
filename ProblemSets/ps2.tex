@@ -3,7 +3,8 @@
 \usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
 
 % packages
-\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+\usepackage[most]{tcolorbox}
 
 \onehalfspacing
 
@@ -13,63 +14,176 @@
 \newcommand{\indep}{\perp \!\!\! \perp}
 
 % set title, author, date
-\title{\vspace{-2cm}\textbf{MATH/STAT 355: Problem Set 2}}
-\author{Prof. Taylor Okonek}
-\date{Due: February 23, 2024}
+\title{MATH/STAT 355: Problem Set 2}
+\author{Prof. Kelsey Grinde}
+\date{Due: February 20, 2026}
 
 \begin{document}
 	
-	\maketitle
+\maketitle
 	
-	\section*{Maximum Likelihood Estimation}
-	
-	On your last Problem Set, you found the MLEs for $\beta_0$ and $\beta_1$ in Simple Linear Regression (did you realize this is what we were doing?!). Now we'll do Multiple Linear Regression, and more generally, derive the Normal Equations (it's easier than doing all the $\hat{\beta}_i$'s separately, so long as we remember linear algebra). \\
-	
-	\noindent Let $\textbf{Y}$ be a vector of dimension $n$, $\textbf{X}$ be a matrix of dimension $n \times p$, $\boldsymbol{\beta}$ be a vector of unknown parameters of dimension $p$, and $\boldsymbol{\epsilon}$ be a random vector of dimension $n$ such that
-	$$
-	\textbf{Y} = \textbf{X} \boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim MVN(\textbf{0}, \sigma^2 \textbf{I})
-	$$
-	where $\sigma^2 > 0$ is known. Show that the MLE for $\beta$ is given by 
-	$$
-	\hat{\boldsymbol{\beta}}_{MLE} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{Y}
-	$$
-	
-	\section*{Method of Moments}
-	
-	\begin{enumerate}
-		\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Exponential}(\beta)$, where $f_Y(y \mid \beta) = \beta e^{-\beta y}, \ \  y \ge 0, \beta > 0$. Find the MOM estimator for $\beta$. 
-		\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} f_Y(y \mid \theta)$, where 
-		$$
-		f_Y(y\mid \theta) = (\theta^2+\theta)y^{\theta-1}(1-y), \quad 0\leq y\leq 1.
-		$$ 
-		Find the MOM estimator of $\theta$.
-		\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Normal}(\mu, \sigma^2)$. Derive MOM estimates for $\mu$ and $\sigma^2$.
-		\item Suppose $X_1, \dots, X_n \stackrel{iid}{\sim} \text{Negative Binomial}(r, p)$, where $p_X(x \mid r, p) = \binom{x-1}{r-1} p^r (1-p)^{x-r}, \ \  x = r, r+1, \dots$. Find the MOM estimates for $r$ and $p$. 
-		\item Suppose that $y_1 = 8.3$, $y_2 = 4.9$, $y_3=2.6$, and $y_4 = 6.5$ is a random sample of size 4 from the two parameter Uniform pdf, 
-		$$
-		f_Y(y \mid \theta_1, \theta_2) = \frac{1}{2\theta_2},\quad \theta_1-\theta_2 \leq y\leq \theta_1+\theta_2.
-		$$ 
-		Use the method of moments to estimate $\theta_1$ and $\theta_2$ using the observed data.
-	\end{enumerate}
-	
-	\section*{Properties of Estimators}
-	
-	\begin{enumerate}
-		\item Let $X_1, X_2, \dots, X_n$ denote the outcome of a series of $n$ independent trials, where $X_i = 1$ with probability $p$ and $X_i = 0$ with probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$. 
-		\begin{enumerate}
-			\item Show that $\hat{p}_1 = X_1$ and $\hat{p}_2 = \frac{X}{n}$ are unbiased estimators for $p$.
-			\item Intuitively, $\hat{p}_2$ is a better estimator than $\hat{p}_1$ because $\hat{p}_1$ fails to include any of the information about the parameter contained in trials 2 through $n$. Verify that speculation by comparing the variances of $\hat{p}_1$ and $\hat{p}_2$.
-		\end{enumerate}
-		\item Prove that $E[(\hat\theta - \theta)^2] = \text{Var}(\hat\theta) + \text{Bias}(\hat\theta)^2$ (aka, that the two ways to write MSE are equivalent).
-		\item Suppose $W_1, \dots, W_n$ are independent random variables with $E(W_i) = \mu$ and $V(W_i) = \sigma^2$. Show that $\overline{W}^2 = \left(\frac{1}{n}\sum_{i=1}^n W_i\right)^2$ is an \textit{asymptotically} unbiased estimator for $\mu^2$. 
-		\item Show that the two definitions of the information matrix are equivalent, i.e. that 
-		$$
-		E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
-		$$
-		\item Let $X_1, \dots, X_n \overset{iid}{\sim} Poisson(\lambda)$. Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ is an \textit{efficient} estimator for $\lambda$.
-		
-	\end{enumerate}
+\noindent \textbf{NOTE}: If you can find a distribution on one of the 
+\textit{Distribution Cheatsheets} linked to our course website or Moodle page, 
+you can use the moments from that cheatsheet without proof (just cite your source!). 
+Otherwise, you'll need to derive the relevant moments.
 	
 	
+\begin{enumerate}
+
+% Part 1: MOM
+\section*{Method of Moments}
+
+% Question 1
+\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Exponential}(\lambda)$, 
+where $f_Y(y \mid \lambda) = \lambda e^{-\lambda y}, \ \  y \ge 0, \lambda > 0$. 
+Find the MOM estimator for $\lambda$. 
+
+  % Answer 1
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+% Question 2
+\item Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} f_Y(y \mid \theta)$, where 
+$$f_Y(y\mid \theta) = (\theta^2+\theta)y^{\theta-1}(1-y), \quad 0\leq y\leq 1.$$ 
+Find the MOM estimator of $\theta$.
+
+  % Answer 2
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+% Question 3
+\item Suppose $X_1, \dots, X_n \stackrel{iid}{\sim} \text{Negative Binomial}(r, p)$, 
+where $p_X(x \mid r, p) = \binom{x-1}{r-1} p^r (1-p)^{x-r}, \ \  x = r, r+1, \dots$. 
+Find the MOM estimates for $r$ and $p$. 
+
+  % Answer 3
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+% Question 4
+\item Suppose that $y_1 = 8.3$, $y_2 = 4.9$, $y_3=2.6$, and $y_4 = 6.5$ is a 
+random sample of size 4 from the two parameter Uniform pdf, 
+$$f_Y(y \mid \theta_1, \theta_2) = \frac{1}{2\theta_2},\quad \theta_1-\theta_2 \leq y\leq \theta_1+\theta_2.$$ 
+Use the method of moments to estimate $\theta_1$ and $\theta_2$ using the observed data.
+
+  % Answer 4
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+% Part 2: Properties
+\section*{Properties of Estimators}
+	
+% Question 5
+\item Let $X_1, X_2, \dots, X_n$ denote the outcome of a series of $n$ 
+independent trials, where $X_i = 1$ with probability $p$ and $X_i = 0$ with 
+probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$. 
+
+\begin{enumerate}
+
+  % Question 5a
+  \item Show that $\hat{p}_1 = X_1$ and $\hat{p}_2 = \frac{X}{n}$ are unbiased estimators for $p$.
+	
+  % Answer 5a
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+
+	% Question 5b
+	\item Intuitively, $\hat{p}_2$ is a better estimator than $\hat{p}_1$ because $\hat{p}_1$ fails to include any of the information about the parameter contained in trials 2 through $n$. Verify that speculation by comparing the variances of $\hat{p}_1$ and $\hat{p}_2$.
+  
+  % Answer 5b
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+\end{enumerate}
+
+
+
+
+% Question 6
+\item Show that $E[(\hat\theta - \theta)^2] = \text{Var}(\hat\theta) + \text{Bias}(\hat\theta)^2$ 
+(aka, that the two ways to write MSE are equivalent).
+
+  % Answer 6
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+
+
+
+% Question 7
+\item An estimator $\hat\theta_n = h(W_1, ..., W_n)$ is said to be 
+\textit{asymptotically unbiased for} $\theta$ if $\lim_{n\rightarrow\infty} E(\hat\theta_n) = \theta$.
+Suppose $W_1, \dots, W_n$ are independent random variables with $E(W_i) = \mu$ and $V(W_i) = \sigma^2$. Show that $\overline{W}^2 = \left(\frac{1}{n}\sum_{i=1}^n W_i\right)^2$ is an \textit{asymptotically} unbiased estimator for $\mu^2$. 
+
+  % Answer 7
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+
+% Question 8
+\item Let $Y_{\min}$ be the smallest order statistic in a random sample of size $n$ 
+drawn from a Uniform pdf, $f_Y(y; \theta) = \frac{1}{\theta}, 0 \le y \le \theta$. 
+Find an unbiased estimator for $\theta$ based on $Y_{\min}$. 
+(\textit{HINT:} Start by finding the distribution of $Y_{\min}$. Then, find its 
+expected value. From there, figure out what you can do to $Y_{\min}$ --- add 
+something? multiply by something? --- to get an unbiased estimator.)
+
+  % Answer 8
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+
+% Resource Reflection
+\section*{Resource Reflection}
+\item List the resources you used to complete this assignment (e.g. course notes, 
+office hours, classmates, AI) and comment on which of these resources were the 
+most useful in helping you complete the assignment.
+
+  % Answer 9
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+
+\end{enumerate}
 	
 \end{document}

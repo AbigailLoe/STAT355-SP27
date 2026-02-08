@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{MATH/STAT 355: Problem Set 3}
+\author{Prof. Kelsey Grinde}
+\date{Due: February ??, 2026}
+
+\begin{document}
+	
+\maketitle
+	
+
+\section*{Properties of Estimators}
+	
+\begin{enumerate}
+
+\item Show that the two definitions of the information matrix are equivalent, i.e. that 
+		$$
+		E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
+		$$
+
+\item Let $X_1, \dots, X_n \overset{iid}{\sim} Poisson(\lambda)$. Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ is an \textit{efficient} estimator for $\lambda$.
+		
+\end{enumerate}
+	
+	
+
+% Resource Reflection
+\section*{Resource Reflection}
+\begin{enumerate}
+\item List the resources you used to complete this assignment (e.g. course notes, 
+office hours, classmates, AI) and comment on which of these resources were the 
+most useful in helping you complete the assignment.
+
+
+
+
+\end{enumerate}
+	
+\end{document}
