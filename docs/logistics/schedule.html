@@ -82,7 +82,7 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-Date','listing-Topic','listing-Before','listing-During','listing-After','listing-Resources',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-Date','listing-Topic','listing-Before','listing-During','listing-After',{ data: ['index'] },{ data: ['categories'] }],
       
       searchColumns: ["listing-Date","listing-Topic","listing-Before","listing-During","listing-After","listing-Resources"],
     };
@@ -391,9 +391,6 @@ Note
       <option value="listing-After" data-direction="asc">
         After
       </option>
-      <option value="listing-Resources" data-direction="asc">
-        Resources
-      </option>
     </select>
   </div>
     <div class="input-group input-group-sm quarto-listing-filter">
@@ -425,10 +422,6 @@ Note
 <a class="sort" data-sort="listing-After" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">After</a>
 </th>
 
-<th>
-<a class="sort" data-sort="listing-Resources" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Resources</a>
-</th>
-
 </tr>
 </thead>
 <tbody class="list">
@@ -449,9 +442,6 @@ Note
 <td>
 <span class="listing-After">Start PS0</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -470,9 +460,6 @@ Note
 </td>
 <td>
 <span class="listing-After">Continue PS0</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -493,9 +480,6 @@ Note
 <td>
 <span class="listing-After"><strong>Finish PS0</strong> (due 01/30)</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -514,9 +498,6 @@ Note
 </td>
 <td>
 <span class="listing-After">Start PS1</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -537,9 +518,6 @@ Note
 <td>
 <span class="listing-After">Continue PS1</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -558,9 +536,6 @@ Note
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS1</strong> (due 02/06)</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -581,9 +556,6 @@ Note
 <td>
 <span class="listing-After">Study for Quiz 1</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -602,9 +574,6 @@ Note
 </td>
 <td>
 <span class="listing-After">Study for Quiz 1<br><br> Start PS2</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -625,9 +594,6 @@ Note
 <td>
 <span class="listing-After">Study for Quiz 1<br><br> Continue PS2</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -646,9 +612,6 @@ Note
 </td>
 <td>
 <span class="listing-After">Continue PS2</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -669,9 +632,6 @@ Note
 <td>
 <span class="listing-After">Continue PS2</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -690,9 +650,6 @@ Note
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS2</strong> (due 02/20)</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -713,9 +670,6 @@ Note
 <td>
 <span class="listing-After">Study for Quiz 2</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -734,9 +688,6 @@ Note
 </td>
 <td>
 <span class="listing-After">Study for Quiz 2 <br><br> Start PS3</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -757,9 +708,6 @@ Note
 <td>
 <span class="listing-After">Study for Quiz 2 <br><br> Continue PS3</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -778,9 +726,6 @@ Note
 </td>
 <td>
 <span class="listing-After">Continue PS2</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -801,9 +746,6 @@ Note
 <td>
 <span class="listing-After">Continue PS3</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -822,9 +764,6 @@ Note
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS3</strong> (due 03/06)</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -845,9 +784,6 @@ Note
 <td>
 <span class="listing-After">&nbsp;</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -866,9 +802,6 @@ Note
 </td>
 <td>
 <span class="listing-After">PS3 due 03/06</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
@@ -889,9 +822,6 @@ Note
 <td>
 <span class="listing-After">PS4 due 03/27</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -911,9 +841,6 @@ Note
 <td>
 <span class="listing-After">PS5 due 04/24<br> PS6 due 04/29</span>
 </td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
-</td>
 
 </tr>
 
@@ -932,9 +859,6 @@ Note
 </td>
 <td>
 <span class="listing-After">&nbsp;</span>
-</td>
-<td>
-<span class="listing-Resources">&nbsp;</span>
 </td>
 
 </tr>
