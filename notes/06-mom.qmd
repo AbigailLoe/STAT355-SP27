@@ -1,7 +1,219 @@
----
-subtitle: Method of Moments
----
+# Method Of Moments
 
-# MOM
+:::{.callout-note}
+We'll spend two days on this topic!
+:::
+
+
+\
+
+## Day 1 {-}
+
+### Settling In {-}
+
+- [Sit somewhere new]{.mark}: 
+    - Find people born in the same month as you
+    - Introduce yourselves / check in with each other
+- Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed
+- Review your notes from **CP4** and prepare to discuss
+
+
+\
+
+### Checkpoint Discussion {-}
+
+:::{.callout-note title="Checkpoint 4"}
+CP4 covers the following content: 
+
+- MOM Intro Video ([slides](https://drive.google.com/file/d/1wJGTVyblWn0kn2CYXkvqItr1OKFtnP6d/view?usp=drive_link))
+- MOM Examples Video ([slides](https://drive.google.com/file/d/1y7nftQp1MoqMYjKbaKBauFJW5wPHLlOk/view?usp=drive_link))
+- Chapter 3 in the MATH/STAT 355 Notes ([link](https://mac-stat.github.io/MathStat355Notes/mom.html))
+:::
+
+
+At your table, discuss:
+
+1. What are the usual steps to finding a *Method of Moments* (MOM) estimate for an unknown parameter $\theta$? 
+
+2. How do those steps change if we have two unknown parameters? 
+
+3. Which of these is correct? MLE and MOM **always** / **sometimes** / **never** yield the same estimate. 
+
+4. Which approach (MLE vs MOM) makes more sense to you? Which seems easier to do?
+
+5. What's weird about the MOM estimate in the Unif$(0,\theta)$ case?
+
+
+<details>
+<summary>Solutions</summary>
+1. If we just have one unknown parameter, MOM involves the following steps: 
+    - Find the theoretical first moment $E(Y)$
+    - Set $E(Y)$ equal to the sample first moment $\frac{1}{n} \sum_{i=1}^n y_i$
+    - Solve for $\theta$
+    
+
+2. If you have two unknown parameters, you have two options: 
+    - Version 1: Solve the following system of equations involving the first and second moments 
+    $$
+    \begin{align*}
+    E(Y) &\equiv \frac{1}{n} \sum_{i=1}^n y_i \\
+    E(Y^2) &\equiv \frac{1}{n} \sum_{i=1}^n y_i^2
+    \end{align*}
+    $$
+    - Version 2: Solve a system of equations involving the first and second *central* moments
+    $$
+    \begin{align*}
+    E(Y) &\equiv \frac{1}{n} \sum_{i=1}^n y_i \\
+    E([Y-E(Y)]^2) &\equiv \frac{1}{n} \sum_{i=1}^n (y_i-\bar{y})^2
+    \end{align*}
+    $$
+    
+3. sometimes
+
+4. opinions will vary! (but IMO, method of moments is easier)
+
+5. Recall that $\hat\theta_{MOM} = 2\bar{Y}$. Suppose we observed the following data: 1.52, 7.81, 1.28, 6.90, 1.17. Then our method of moments estimate is 
+   ```{r}
+   2 * mean(c(1.52, 7.81, 1.28, 6.90, 1.17))
+   ```
+   But this estimate is too small! The parameter $\theta$ represents the maximum of our distribution. Given that we observed a value of 7.81, we know that $\theta$ must be *at least* that big. 
+
+</details>
+
+
+
+\
+\
+
+### Practice Problems {-}
+
+Find some whiteboard space and work through the following exercises with your group.
+
+1. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} f_Y(y \mid \theta)$, where 
+   $$f_Y(y\mid \theta) = (\theta^2+\theta)y^{\theta-1}(1-y), \quad 0\leq y\leq 1.$$ 
+   Find the MOM estimator of $\theta$. 
+   
+   *Hint: start by finding $E[Y]$*
+
+
+\
+
+2. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Normal}(\mu, \sigma^2)$. 
+   Derive MOM estimates for $\mu$ and $\sigma^2$ using "MOM Version #1" from the videos. 
+   
+   *Hint: use what you know about the mean and variance of a normal distribution, combined with the fact that $V(Y) = E(Y^2) - E(Y)^2$*
+   
+   
+\
+
+3. Repeat Problem #2, now using "MOM Version #2" from the videos. 
+   Show that you get the same estimates.
+   
+
+
+\
+
+4. Suppose $Y_1, \dots Y_n$ are a random sample from the pdf 
+   $$f_Y(y; \theta) = \frac{1}{\theta^2} e^{-y/\theta^2}, \quad y > 0, \theta \neq 0.$$
+   Show that the MOM procedure does not yield a *unique* estimate for $\theta$. 
+   
+   *Hint: use a distribution table to find $E(Y)$ (this is an exponential pdf with $\theta^{-2}$ in place of the usual $\lambda$)*
+
+
+
+\
+
+5. Suppose $Y_i \stackrel{iid}{\sim} \text{Unif}(-\theta, \theta)$. 
+   Show that the MOM procedure doesn't work here. 
+   
+   *Hint: use a distribution table to find $E(Y)$*
+
+
+\
+
+<details>
+<summary>Solutions</summary>
+1. This one's on your next problem set -- check your answer with another group instead :)
+
+2. $\hat\mu = \frac{1}{n} \sum_{i=1}^n Y_i$ and $\hat\sigma^2 = \frac{1}{n} \sum_{i=1}^n (Y_i)^2 - (\bar{Y})^2$
+
+3. $\hat\mu = \frac{1}{n} \sum_{i=1}^n Y_i$ and $\hat\sigma^2 = \frac{1}{n} \sum_{i=1}^n (Y_i - \bar{Y})^2$, where
+$$
+\begin{align*}
+\frac{1}{n} \sum_{i=1}^n (Y_i - \bar{Y})^2 
+  & = \frac{1}{n} \sum_{i=1}^n (Y_i^2 - 2Y_i\bar{Y} + \bar{Y}^2) \\
+  & = \frac{1}{n} \left(\sum_{i=1}^n Y_i^2 - 2\bar{Y}\sum_{i=1}^n Y_i + n \bar{Y}^2 \right) \\
+  & = \frac{1}{n} \left(\sum_{i=1}^n Y_i^2 - 2\bar{Y} n \bar{Y} + n \bar{Y}^2 \right) \\
+  & = \frac{1}{n} \left(\sum_{i=1}^n Y_i^2 - n \bar{Y}^2 \right) \\ 
+  & = \frac{1}{n} \sum_{i=1}^n Y_i^2 - \bar{Y}^2
+\end{align*}
+$$
+
+4. From a distribution table, we know $E(Y) = \theta^2$. (If we wanted to find this expected value "by hand", we'd need to use integration by parts. Try it at home and confirm you get the same answer!) 
+   Thus, the system of equations we need to solve is simply
+   $$\theta^2 \equiv \bar{Y}.$$
+   But this has two solutions: $\hat\theta = \pm \sqrt{\bar{Y}}$
+   
+5. If $Y \sim \text{Unif}(-\theta,\theta)$, then $E(Y) = \frac{-\theta + \theta}{2} = 0$. To find the method of moments estimator for $\theta$, we need to solve the system of equations $$0 \equiv \bar{Y},$$ but there's no $\theta$ to solve for!
+
+</details>
+
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+After class today, please: 
+
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Start PS2**, due Feb 20. 
+<!-- TODO: add which questions they should try -->
+
+- [ ] **Continue studying for Quiz 1**, in class on Friday.
+
+\
+\
+\
+
+## Day 2 {-}
 
 Coming soon!
+
+<!--
+goals: 
+- practice problem debrief
+- MOM proof (and highlight role of proofs in stat theory, some general techniques, notation, etc)
+- quiz reminder
+-->
+
+
+<!--
+### Practice Problem Debrief {-}
+
+- get same solution whether you use version 1 or 2; decide which feels easier for your problem
+    - TODAY: prove this in general
+- very useful "trick": $V(Y) = E(Y^2) - E(Y)^2$
+- on homework: if it's a "known" distribution, you can use the distribution cheatsheet to find the moments, if not you'll need to solve by hand (need to know how to do latter on quiz!)
+- important: *setting* the theoretical and sample moments equal, they are not equal in general (we're estimating $\theta$ by finding the value of $\theta$ for which they are equal --- not true for all $\theta$!)
+- sometimes, but not always the same as the MLE
+- often easier than MLE
+- could be a good starting value for newton raphson/fisher scoring
+- but... not always unique, not always solveable
+- if not the same, which should we use? (properties up next!)
+-->
+
+
+<!--
+### Proofs {-}
+-->
+
+<!-- 
+### Wrapping Up {-}
+-->
