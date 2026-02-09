@@ -333,7 +333,13 @@ window.Quarto = {
   <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
+  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-1" id="toc-settling-in-1" class="nav-link" data-scroll-target="#settling-in-1">Settling In</a></li>
+  <li><a href="#practice-problems-cont" id="toc-practice-problems-cont" class="nav-link" data-scroll-target="#practice-problems-cont">Practice Problems (cont)</a></li>
+  <li><a href="#proof" id="toc-proof" class="nav-link" data-scroll-target="#proof">Proof</a></li>
+  <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -534,35 +540,174 @@ Solutions
 </section>
 <section id="day-2" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
-<p>Coming soon!</p>
 <!--
 goals: 
 - practice problem debrief
 - MOM proof (and highlight role of proofs in stat theory, some general techniques, notation, etc)
 - quiz reminder
 -->
+<section id="settling-in-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-1">Settling In</h3>
+<ul>
+<li>Catch up on any recent <a href="https://stattheorymac.slack.com">Slack</a> messages you might have missed</li>
+<li>Review your notes from last class and prepare to discuss Practice Problems #2 and #3</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="practice-problems-cont" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practice-problems-cont">Practice Problems (cont)</h3>
+<p><br>
+</p>
+<p>Let’s do Problems #2 and #3 together to start class…</p>
+<p><br>
+</p>
+<section id="useful-techniques-for-finding-moments" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="useful-techniques-for-finding-moments">Useful Techniques for Finding Moments</h4>
+<ul>
+<li><p>Use a distribution table 😃</p></li>
+<li><p><span class="math inline">\(\int f_Y(y) dy = 1\)</span> if <span class="math inline">\(f_Y(y)\)</span> is a pdf (eg Practice Problem #1)</p></li>
+<li><p><span class="math inline">\(V(Y) = E(Y^2) - E(Y)^2\)</span> (eg Practice Problem #2)</p></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>On PS2: if it’s a “known” distribution, you can use the distribution cheatsheet to find the moments; if not, you’ll need to do so “by hand”</p>
+<p>On Quiz 2: will need to know how to do both!</p>
+</div>
+</div>
+<p><br>
+</p>
+</section>
+<section id="method-of-moments-pros-and-cons" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="method-of-moments-pros-and-cons">Method of Moments: Pros and Cons</h4>
+<ul>
+<li><p>Often pretty easy to compute (eg Practice Problem #3)</p></li>
+<li><p>Not always unique (eg Practice Problem #4)</p></li>
+<li><p>Doesn’t always work (eg Practice Problem #5)</p></li>
+</ul>
+<p><br>
+</p>
+</section>
+<section id="mom-vs-mle" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="mom-vs-mle">MOM vs MLE</h4>
+<ul>
+<li><p>MOM sometimes (eg Practice Problem #2), but not always (eg <span class="math inline">\(\text{Unif}(0,\theta)\)</span>), yields the same estimate as MLE</p></li>
+<li><p>Usually easier than MLE</p></li>
+<li><p>Could be a good starting value for Newton Raphson/Fisher Scoring</p></li>
+</ul>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>When MLE and MOM yield different estimates, how do we know which one to use?</p>
+<details>
+<summary>
+Answer
+</summary>
+Stay tuned for our next unit on <em>Properties of Estimators</em>!
+</details>
+</div>
+</div>
+</div>
+<p><br>
+</p>
+</section>
+<section id="multiple-unknown-parameters" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="multiple-unknown-parameters">Multiple Unknown Parameters</h4>
+<ul>
+<li><p>Two options:</p>
+<ul>
+<li>Version 1: set the theoretical <em>moments</em> <span class="math inline">\(E(Y)\)</span>, <span class="math inline">\(E(Y^2)\)</span>, <span class="math inline">\(E(Y^3)\)</span>, <span class="math inline">\(\dots\)</span> equal to their sample counterparts and solve</li>
+<li>Version 2: set the theoretical <em>central moments</em> <span class="math inline">\(\mu := E(Y)\)</span>, <span class="math inline">\(E[(Y-\mu)^2]\)</span>, <span class="math inline">\(E[(Y-\mu)^3]\)</span>, <span class="math inline">\(\dots\)</span> equal to their sample counterparts and solve</li>
+</ul></li>
+<li><p>Sometimes one of these is easier than the other (eg Practice Problem 3 vs Practice Problem 2)…</p></li>
+<li><p>… but <strong>you get the same solution either way</strong> (eg Practice Problems 2 and 3)</p></li>
+</ul>
+<p>&nbsp;</p>
+<p>Let’s prove this last statement is true in general!</p>
 <!--
-### Practice Problem Debrief {-}
-
-- get same solution whether you use version 1 or 2; decide which feels easier for your problem
-    - TODAY: prove this in general
-- very useful "trick": $V(Y) = E(Y^2) - E(Y)^2$
-- on homework: if it's a "known" distribution, you can use the distribution cheatsheet to find the moments, if not you'll need to solve by hand (need to know how to do latter on quiz!)
+not sure where this fits: 
 - important: *setting* the theoretical and sample moments equal, they are not equal in general (we're estimating $\theta$ by finding the value of $\theta$ for which they are equal --- not true for all $\theta$!)
-- sometimes, but not always the same as the MLE
-- often easier than MLE
-- could be a good starting value for newton raphson/fisher scoring
-- but... not always unique, not always solveable
-- if not the same, which should we use? (properties up next!)
 -->
-<!--
-### Proofs {-}
--->
-<!-- 
-### Wrapping Up {-}
--->
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="proof" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="proof">Proof</h3>
+<p><strong>Claim</strong>: The solutions to the system of equations <span class="math display">\[
+\begin{align}
+E(Y) &amp; = \frac{1}{n}\sum_{i=1}^n y_i \\
+E(Y^2) &amp; = \frac{1}{n} \sum_{i=1}^n y_i^2 \\
+\end{align}
+\]</span> are equivalent to the solutions of the system of equations <span class="math display">\[
+\begin{align}
+E(Y) &amp; = \frac{1}{n}\sum_{i=1}^n y_i \\
+V(Y) &amp; = \frac{1}{n} \sum_{i=1}^n (y_i-\bar{y})^2 \\
+\end{align}
+\]</span></p>
+<details>
+<summary>
+Proof
+</summary>
+See board notes from today!
+</details>
+<p><br>
+</p>
+<p>This is the first of many proofs we will write in this course! Here are a few general tips to keep in mind on future proofs:</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Proof Tips">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Proof Tips
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>Start by figuring out what, <em>exactly</em>, we need to do. Translate this to a mathematical statement, using mathematical notation.</p></li>
+<li><p>Clearly state your assumptions early in the proof (by assuming they are true). Then, make sure you use those assumptions somewhere later in your proof. (Otherwise, did you need those assumptions?)</p></li>
+<li><p>Some useful phrases and shorthand:</p>
+<ul>
+<li><em>WMS</em> = <em>we must show</em></li>
+<li><em>IRTS</em> = <em>it remains to show</em></li>
+<li><em>as desired</em> = <em>the end</em></li>
+<li><span class="math inline">\(\Box\)</span> = <em>the end</em></li>
+<li><span class="math inline">\(\forall\)</span> = <em>for all</em></li>
+<li><span class="math inline">\(\exists\)</span> = <em>there exists</em></li>
+</ul></li>
+</ol>
+<p>More to come!</p>
+</div>
+</div>
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-1">Wrapping Up</h3>
+<p>After class today:</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue PS2</strong>, due Feb 20. You should be able to complete questions 1–4 after class today.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Study for Quiz 1</strong>, in class on <mark><strong>Friday</strong></mark>. (Stop by Nick’s office hours for extra review!)</label></p></li>
+</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
