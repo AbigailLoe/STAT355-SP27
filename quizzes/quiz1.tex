@@ -12,85 +12,171 @@
 \def\prodn{{\prod_{i = 1}^n}}
 
 % set title, author, date
-\title{\vspace{-2cm}\textbf{MATH/STAT 355: Quiz 1} \\
-\large Probability \& Maximum Likelihood Estimation}
-\author{Prof. Taylor Okonek}
-\date{February 10, 2025}
+\title{MATH/STAT 355: Quiz 1}
+\author{Prof. Kelsey Grinde}
+\date{February 13, 2026}
 
 \begin{document}
 
 \maketitle
 
+\vspace{0.2in}
 \noindent \textbf{Name:} \rule{8cm}{0.4pt}
+\vspace{0.2in}
 
 \section*{Instructions}
 
-This quiz has 2 questions, each with multiple parts. \\
+This quiz has three questions, each with multiple parts: 
+\begin{itemize}
+\item Question 1: MLE Concepts
+\item Question 2: MLE Derivations
+\item Question 3: Least Squares Concepts
+\end{itemize}
 
-\noindent As you work through this quiz, please make sure to \textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your answers wherever applicable. Be complete, but also be concise! \\
+\noindent This is our first quiz, so all students should attempt \textit{all} questions. \\
 
-\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+\noindent As you work through the questions, please make sure to 
+\textbf{\textit{SHOW YOUR WORK}} and \textbf{\textit{EXPLAIN / JUSTIFY}} your 
+answers wherever applicable. The more steps you show, the better I can assess your 
+understanding (and help guide you if anything could be improved).\\
 
-\vspace{1cm}
+\noindent There are a few pieces of scratch paper at the end of this quiz. If you 
+want me to grade any work on those pages, please be sure it is clearly labeled 
+and indicated. 
 
-\noindent Signed: \rule{16.5cm}{0.4pt}
-
-\newpage
-
-\section*{Question 1}
-
-\noindent a) List one reason why it is important/useful for random variables to be \textit{independent and identically distributed}.
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
-
-\end{tcolorbox}
-
-\noindent b) In 1-2 sentences, describe the intuition/idea behind maximum likelihood estimation. \\
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
-
-\end{tcolorbox}
-
-\noindent c) For a random variable $X$, write $\Pr(a < X < b)$ in terms of the CDF, $F(x)$.
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
-
-\end{tcolorbox}
+%\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+%
+%\vspace{1cm}
+%
+%\noindent Signed: \rule{16.5cm}{0.4pt}
 
 \newpage
 
-\section*{Question 2}
+\section*{Question 1: MLE Concepts}
 
-\noindent Consider an iid random sample $X_1, \dots, X_n$ from the pdf
+\noindent (a) In 1-2 sentences, describe the intuition/idea behind maximum likelihood estimation. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+\noindent (b) Define a maximum likelihood estimate using mathematical notation.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.6in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+\noindent (c) We can always find a unique, closed form solution to a maximum likelihood estimation problem.
+\begin{tcolorbox}[sharp corners, colback = white] 
+\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)
+\end{tcolorbox}
+
+\vspace{0.3in}
+
+\noindent (d) The Newton-Raphson Method is a \textit{root-finding} algorithm that 
+  can be applied to the context of maximum likelihood estimation. Explain how/why. 
+  (What function are we trying to find the root of?)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+\newpage
+
+\section*{Question 2: MLE Derivations}
+
+\noindent If $Y$ is a random variable whose logarithm is normally distributed (i.e., 
+$\log(Y) \sim N(\mu, \sigma^2)$), then $Y$ is said to have a \textit{lognormal distribution}. 
+The pdf of a lognormal distribution with parameters $\mu$ and $\sigma^2$ is: 
 $$
-f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \alpha > 0, \beta > 1.
+f_Y(y; \mu, \sigma^2) = \frac{1}{y} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{[\log(y) - \mu]^2}{2\sigma^2}}, \quad y \ge 0
 $$
-\noindent Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}. \\
 
-\noindent a) Find the maximum likelihood estimator for $\beta$ (and show your work).
+% \noindent Consider an iid random sample $X_1, \dots, X_n$ from the pdf
+% $$
+% f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \alpha > 0, \beta > 1.
+% $$
+% \noindent Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}. \\
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 6in] 
+% \noindent a) Find the maximum likelihood estimator for $\beta$ (and show your work).
+\noindent (a) Suppose we obtain a random sample $Y_1, \dots, Y_n$ from this distribution, 
+and assume for now that $\sigma^2$ is \textbf{known}. Find the MLE for $\mu$. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
 
 \end{tcolorbox} 
 \newpage
 
-\noindent b) Show that $E[X] = \frac{\beta \alpha}{\beta - 1}$.
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
-
-\end{tcolorbox}
-
-\noindent c) How would you find $Var(\log(X))$? Set up the appropriate integral(s), but do not evaluate them.
+% \noindent b) Show that $E[X] = \frac{\beta \alpha}{\beta - 1}$.
+\noindent (b) Now, suppose that \textbf{both} $\mu$ and $\sigma^2$ \textbf{are unknown}. 
+How does the maximum liklelihood estimation process change? 
+(You don't need to actually implement this process, just describe the steps!)
 
 \begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
 
 \end{tcolorbox}
+\vspace{0.3in}
 
-\noindent d) Now suppose that \textit{both} $\alpha$ and $\beta$ are unknown. Describe how you would go about finding the MLE for $\alpha$, noting the support of the pdf (you do not need to actually do this, just explain the process). \\
+\noindent (c) Next, consider a random sample $X_1, \dots, X_n$ from the pdf 
+$$f_X(x; \alpha) = \frac{3\alpha^3}{x^4}, \quad 0 < \alpha \le x.$$
+Find the MLE for $\alpha$. 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+%\noindent c) How would you find $Var(\log(X))$? Set up the appropriate integral(s), but do not evaluate them.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
 
 \end{tcolorbox}
+
+% \noindent d) Now suppose that \textit{both} $\alpha$ and $\beta$ are unknown. Describe how you would go about finding the MLE for $\alpha$, noting the support of the pdf (you do not need to actually do this, just explain the process). \\
+% 
+% \begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+% 
+% \end{tcolorbox}
+
+\newpage
+
+\section*{Question 3: Least Squares Concepts}
+
+\noindent (a) Suppose we are interested in fitting the linear regression model 
+$$y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \epsilon_i, \quad i = 1, \dots, n.$$
+Define the least squares estimates for the model coefficients $\beta_0, \beta_1, \beta_2$ 
+using mathematical notation. 
+(You do not actually need to find the estimates! Just write down the definition.)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent (b) When we have multiple predictor variables (eg $x_1$ and $x_2$), it is 
+often helpful to rewrite our model, and the least squares estimation problem, 
+using vectors and matrices. Repeat the previous question, now using the vectors 
+$\mathbf{y} = \begin{bmatrix} y_1 \\ \vdots \\ y_n \end{bmatrix}$, 
+$\boldsymbol{\beta} = \begin{bmatrix} \beta_0 \\ \beta_1 \\ \beta_2 \end{bmatrix}$, 
+$\boldsymbol{\epsilon} = \begin{bmatrix} \epsilon_1 \\ \vdots \\ \epsilon_n \end{bmatrix}$,
+and matrix
+$\mathbf{X} = \begin{bmatrix} 1 & x_{11} & x_{21} \\ \vdots & \vdots & \vdots \\ 1 & x_{1n} & x_{2n} \end{bmatrix}$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent (c) If we assume that 
+$\epsilon_1, \dots, \epsilon_n \stackrel{iid}{\sim} N(0, \sigma^2)$, for some 
+variance $\sigma^2$, then we can also use MLE to estimate linear regression 
+model coefficients -- and we get the same estimates as we do with least squares! 
+
+\begin{tcolorbox}[sharp corners, colback = white]
+\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)
+\end{tcolorbox}
+
+
+
 
 \newpage
 
