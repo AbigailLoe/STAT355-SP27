@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{MATH/STAT 355: Quiz 2}
+\author{Prof. Kelsey Grinde}
+\date{February 27, 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{0.2in}
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+\vspace{0.2in}
+
+\section*{Instructions}
+
+This quiz has seven questions, each with multiple parts: 
+\begin{enumerate}
+\item MOM Concepts (\textbf{new})
+\item MOM Derivations (\textbf{new})
+\item Bias and Variance Concepts (\textbf{new})
+\item Bias and Variance Derivations (\textbf{new})
+\item MLE Concepts (\textbf{retakes})
+\item MLE Derivations (\textbf{retakes})
+\item Least Squares Concepts (\textbf{retakes})
+\end{enumerate}
+
+\noindent Questions 1--4 cover \textit{new} topics, so all students should attempt 
+these questions. 
+Questions 5--7 provide \textit{retake} opportunities for topics 
+first covered on Quiz 1; you only need to attempt these questions if you have not 
+already passed the corresponding topic.\\
+
+\noindent As you work through the questions, please make sure to 
+\textbf{\textit{SHOW YOUR WORK}} and \textbf{\textit{EXPLAIN / JUSTIFY}} your 
+answers wherever applicable. The more steps you show, the better I can assess your 
+understanding (and help guide you if anything could be improved).\\
+
+\noindent There are a few pieces of scratch paper at the end of this quiz. If you 
+want me to grade any work on those pages, please be sure it is clearly labeled 
+and indicated. 
+
+%\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+%
+%\vspace{1cm}
+%
+%\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: MOM Concepts}
+
+\section*{Question 2: MOM Derivations}
+
+\section*{Question 3: Bias and Variance Concepts}
+
+\section*{Question 4: Bias and Variance Derivations}
+
+
+\newpage 
+
+\section*{Question 5: MLE Concepts (RETAKES)}
+
+\noindent (a) Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution 
+with pdf $f_Y(y; \theta)$. Write down the likelihood function, $L(\theta)$. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
+
+
+\noindent (b) Define a maximum likelihood estimate for an unknown parameter $\theta$ 
+using mathematical notation.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.3in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
+
+
+\noindent (c) In what situations does the MLE turn out to be an order statistic?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.8in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
+
+
+
+\noindent (d) In what situations is Newton-Raphson useful (for MLE)?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.8in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
+
+
+
+
+\newpage
+
+\section*{Question 6: MLE Derivations (RETAKES)}
+
+\noindent Consider an iid random sample $X_1, \dots, X_n$ from the pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \quad \alpha > 0, \beta > 1.
+$$
+(NOTE: this is the \textit{Pareto} distribution!)
+\vspace{0.3in}
+
+\noindent (a) Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}.
+Find the MLE for $\beta$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox} 
+
+\newpage
+
+\noindent (b) Now, suppose that $\beta$ is \textbf{known} and $\alpha$ is 
+\textbf{unknown}. Find the MLE for $\alpha$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+\noindent (c) Now suppose that \textbf{both} $\alpha$ and $\beta$ \textbf{are unknown}. 
+Describe how you would go about finding the MLEs for $\alpha$ and $\beta$. 
+(You don't need to actually implement this. Just describe it.)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in]
+
+\end{tcolorbox}
+
+
+
+
+
+\newpage
+\section*{Question 7: Least Squares Concepts (RETAKES)}
+
+\noindent (a) In 1--2 sentences, describe the idea/intuition behind least squares estimation. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent (b) When we have multiple predictor variables ($x_1$, $x_2$, etc.), it is 
+often helpful to write our linear regression model, and the least squares estimation problem, 
+using vectors and matrices. Do so here. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+\textbf{Model:}
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+\textbf{Estimation Problem:}
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+
+\noindent (c) \textit{Why} is it helpful to write down our model and estimation 
+problem using vector/matrix notation? 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.3in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+
+\noindent (d) One disadvantage of least squares estimation in comparison to MLE 
+in the linear regression context is that it requires us to make assumptions about 
+the distribution of our data.
+
+\begin{tcolorbox}[sharp corners, colback = white]
+\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)
+\end{tcolorbox}
+
+
+
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+
+\end{document}
