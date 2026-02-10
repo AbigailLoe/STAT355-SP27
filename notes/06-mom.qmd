@@ -329,15 +329,20 @@ Here are a few general tips to keep in mind on future proofs:
    Then, make sure you use those assumptions somewhere later in your proof. 
    (Otherwise, did you need those assumptions?)
    
-3. Some useful phrases and shorthand: 
-    - *WMS* = *we must show*
-    - *IRTS* = *it remains to show*
-    - *as desired* = *the end*
-    - $\Box$ = *the end*
-    - $\forall$ = *for all*
-    - $\exists$ = *there exists*
+3. Some phrases and shorthand I'll use throughout the semester: 
     
-More to come!
+    | shorthand  | meaning            |
+    |------------|:-------------------|
+    | WMS        | we must show       |
+    | IRTS       | it remains to show |
+    | as desired | the end            |
+    | st         | such that          |
+    | wrt        | with respect to    |
+    | $\Box$     | the end            |
+    | $\forall$  | for all            |
+    | $\exists$  | there exsits       |
+    
+    More to come!
 :::
 
 \
