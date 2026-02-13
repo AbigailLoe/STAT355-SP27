@@ -1,0 +1,12 @@
+---
+subtitle: Using Monte Carlo simulations to assess estimator properties
+---
+
+# Simulations
+
+Coming soon!
+
+## Day 1 {-}
+
+
+## Day 2 {-}
