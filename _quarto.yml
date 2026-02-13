@@ -34,6 +34,8 @@ book:
         - notes/05-logistic.qmd
         - notes/06-mom.qmd
     - part: "Properties of Estimators"
+      chapters:
+        - notes/07-bias-variance.qmd
     - part: "Inference"
     - part: "Special Topics"
     #- intro.qmd
