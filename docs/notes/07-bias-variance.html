@@ -71,6 +71,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -270,8 +299,19 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#settling-in" id="toc-settling-in" class="nav-link active" data-scroll-target="#settling-in">Settling In</a></li>
+  <li><a href="#motivating-question" id="toc-motivating-question" class="nav-link" data-scroll-target="#motivating-question">Motivating Question</a></li>
+  <li><a href="#checkpoint-discussion" id="toc-checkpoint-discussion" class="nav-link" data-scroll-target="#checkpoint-discussion">Checkpoint Discussion</a></li>
+  <li><a href="#connection-to-stat-253" id="toc-connection-to-stat-253" class="nav-link" data-scroll-target="#connection-to-stat-253">Connection to STAT 253</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -295,9 +335,324 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon!</p>
+<p><br>
+</p>
+<section id="settling-in" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h2>
+<ul>
+<li><p>Catch up on any recent <a href="https://stattheorymac.slack.com">Slack</a> messages you might have missed</p></li>
+<li><p>Check out your Stat 355 Feedback google sheet <a href="https://docs.google.com/spreadsheets/d/1C5MIdicL__PZOClVeUSQQop5WS29JQmgK8vrrWqTYmU/edit?usp=sharing">[example]</a></p>
+<ul>
+<li>If you can’t find yours (check your email!), let me know ASAP</li>
+<li>Questions?</li>
+</ul></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="motivating-question" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="motivating-question">Motivating Question</h2>
+<p><strong>When we have multiple estimators, how do we choose between them?</strong></p>
+<ul>
+<li><p>Is one impossible to calculate (analytically)? (eg Negative Binomial MOM vs MLE)</p></li>
+<li><p>Is one easier to calculate? (eg Normal MOM vs MLE)</p></li>
+<li><p>Does one do a better job of satisfying conceptual constraints/bounds? (eg <span class="math inline">\(\hat\theta_{MLE} = Y_\max\)</span> vs <span class="math inline">\(\hat\theta_{MOM} = 2\bar{Y}\)</span> in the <span class="math inline">\(Unif(0, \theta)\)</span> setting)</p></li>
+<li><p>Does one require fewer/looser assumptions? (eg linear regression MLE vs least squares)</p></li>
+<li><p>Is one <em>better</em>?</p></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="checkpoint-discussion" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="checkpoint-discussion">Checkpoint Discussion</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Checkpoint 5">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Checkpoint 5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>CP5 covers the following content:</p>
+<ul>
+<li>Bias and Variance Intro Video (<a href="https://drive.google.com/file/d/1V0TjGPvPfVKZn4loYa1C_Ng_KsJwiXKU/view?usp=sharing">slides</a>)</li>
+<li>Bias Examples Video (<a href="https://drive.google.com/file/d/10BQcmiz1YG7g1KNXjjrjsK8rXsjZi3sZ/view?usp=sharing">slides</a>)</li>
+<li>Variance Examples Video (<a href="https://drive.google.com/file/d/1CR74SaAg19TSGXz2lmYyXJFQVzMN5atK/view?usp=sharing">slides</a>)</li>
+<li>Chapter 4 in the MATH/STAT 355 Notes (<a href="https://mac-stat.github.io/MathStat355Notes/properties.html">link</a>)</li>
+</ul>
+</div>
+</div>
+<p>At your table, discuss:</p>
+<ol type="1">
+<li><p>What’s the difference between a <em>parameter</em>, <em>estimator</em>, and <em>estimate</em>?</p></li>
+<li><p>What does it mean for an estimator to be <em>unbiased</em> (in words, and “in math”)?</p></li>
+<li><p>Suppose <span class="math inline">\(\hat\theta_1\)</span> is a <em>biased</em> estimator for <span class="math inline">\(\theta\)</span>. How might we update <span class="math inline">\(\hat\theta_1\)</span> to find a new estimator, <span class="math inline">\(\hat\theta_2\)</span>, that is <em>unbiased</em>?</p></li>
+<li><p>If we have multiple estimators that are all unbiased, how else can we distinguish/pick between them?</p></li>
+<li><p>How can we “simplify” / re-write the following? Are there any conditions that must be true in order to do this?</p>
+<ul>
+<li><span class="math inline">\(E(X + Y) =\)</span> ??</li>
+<li><span class="math inline">\(V(X + Y) =\)</span> ??</li>
+<li><span class="math inline">\(E(aX) =\)</span> ??</li>
+<li><span class="math inline">\(V(aX) =\)</span> ??</li>
+<li><span class="math inline">\(E(XY) =\)</span> ??</li>
+<li><span class="math inline">\(E(X^2) =\)</span> ??</li>
+</ul></li>
+</ol>
+<p><br>
+</p>
+<details>
+<summary>
+Solutions
+</summary>
+<!-- TODO: fix solutions -->
+<ol type="1">
+<li><p>parameter vs estimator vs estimate</p>
+<ul>
+<li>parameter = the true value of some quantity <em>in the population</em></li>
+<li>estimator = a function that describes how we will “estimate” (approximate, guess, etc.) the unknown parameter based on a <em>random sample</em> from that population (eg <span class="math inline">\(\hat\theta = f(Y_1, Y_2, \dots, Y_n)\)</span>)</li>
+<li>estimate = our guess of what that value of the unknown parameter is, based on observed sample data; the result of plugging in actual observed values <span class="math inline">\(y_1, y_2, \dots, y_n\)</span> to an <em>estimator</em> (eg <span class="math inline">\(\theta_e = f(Y_y = y_1, Y_2 = y_2, \dots, Y_n = y_n)\)</span>)</li>
+</ul></li>
+<li><p>definition of unbiased</p>
+<ul>
+<li>In words: Our estimator gets it right “on average”</li>
+<li>In math: <span class="math inline">\(\hat\theta\)</span> is an unbiased estimator for <span class="math inline">\(\theta\)</span> if <span class="math inline">\(E(\hat\theta) = \theta \quad \forall \theta\)</span></li>
+</ul></li>
+<li><p>we can sometimes (but not always!) update a biased estimator by adding/subtracting or multiplying/dividing by a constant to get an unbaised estimator</p>
+<ul>
+<li>suppose <span class="math inline">\(E(\hat\theta_1) = a\theta\)</span>, then <span class="math inline">\(\hat\theta_2 \equiv \frac{1}{a} \hat\theta_1\)</span> will be unbiased</li>
+<li>suppose <span class="math inline">\(E(\hat\theta_1) = \theta + a\)</span>, then <span class="math inline">\(\hat\theta_2 \equiv \hat\theta_1 - a\)</span> will be unbiased</li>
+</ul></li>
+<li><p>look at their variance! which ever has lower variance is <em>more efficient</em> and preferred</p></li>
+<li><p>properties of expected values and variances</p>
+<ul>
+<li><span class="math inline">\(E(X + Y) = E(X) + E(Y)\)</span> (always!)</li>
+<li><span class="math inline">\(V(X + Y) = V(X) + V(Y)\)</span> <strong>if</strong> <span class="math inline">\(X,Y\)</span> are independent; more generally, <span class="math inline">\(V(X + Y) = V(X) + V(Y) + 2\text{Cov}(X, Y)\)</span></li>
+<li><span class="math inline">\(E(aX) = aE(X)\)</span> (always!)</li>
+<li><span class="math inline">\(V(aX) = a^2 V(X)\)</span> (always!)</li>
+<li><span class="math inline">\(E(XY) = E(X) E(Y)\)</span> <strong>if</strong> <span class="math inline">\(X,Y\)</span> are independent; more generally, <span class="math inline">\(E(XY) = E(X)E(Y) + \text{Cov}(X,Y)\)</span></li>
+<li><span class="math inline">\(E(X^2) = V(X) + [E(X)]^2\)</span></li>
+</ul></li>
+</ol>
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="connection-to-stat-253" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="connection-to-stat-253">Connection to STAT 253</h2>
+<p>General Definitions:</p>
+<p><img src="../images/biasvariance.png" class="img-fluid" style="width:100.0%"></p>
+<p><br>
+</p>
+<p>STAT 253 vs STAT 355:</p>
+<p><img src="../images/biasvariance_253vs355.png" class="img-fluid" style="width:100.0%"></p>
+<p><br>
+</p>
+<p>In estimation, just as in prediction, there’s often a <strong>bias-variance tradeoff</strong>. But, we’ll usually prioritize bias.</p>
+<p><br>
+<br>
+</p>
+</section>
+<section id="practice-problems" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="practice-problems">Practice Problems</h2>
+<p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Exponential}(\frac{1}{\theta})\)</span>, where <span class="math display">\[f_Y(y; \theta) = \frac{1}{\theta} e^{-y/\theta} , \quad y \ge 0.\]</span></p>
+<p>We’ve shown previously that <span class="math inline">\(\hat\theta_{MLE} = \hat\theta_{MOM} = \frac{1}{n} \sum_{i=1}^n Y_i = \bar{Y}\)</span>.</p>
+<p>Let’s define <span class="math inline">\(\hat\theta_1 := \bar{Y}\)</span> and compare this estimator to two other possible estimators of <span class="math inline">\(\theta\)</span>: <span class="math inline">\(\hat\theta_2 = Y_1\)</span> and <span class="math inline">\(\hat\theta_3 = n Y_{(1)}\)</span>.</p>
+<p><br>
+</p>
+<ol type="1">
+<li><p>Show that all three estimators are unbiased estimators of <span class="math inline">\(\theta\)</span>.</p>
+<p><em>HINT:</em> You can use a Distribution Cheatsheet and the fact that <span class="math inline">\(Y_{(1)} \sim \text{Exponential}(\frac{n}{\theta})\)</span>.</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>Let’s start with <span class="math inline">\(\hat\theta_1\)</span>: <span class="math display">\[
+\begin{aligned}
+E(\hat\theta_1) &amp;= E(\overline{Y}) \\
+&amp; = E(\frac{1}{n}\sum_{i=1}^n Y_i) \\
+&amp; = \frac{1}{n}\sum_{i=1}^nE(Y_i), \text{ by linearity of } E() \\
+&amp; = \frac{1}{n}\sum_{i=1}^n \theta, \text{ since } Y_i \stackrel{iid}{\sim} \text{Exponential}\left(\frac{1}{\theta}\right) \\
+&amp; = \frac{1}{n} n\theta  \\
+&amp; =\theta, \text{ as desired}
+\end{aligned}
+\]</span></p>
+<p>Our other two estimators <span class="math inline">\(\hat\theta_2, \hat\theta_3\)</span> are also unbiased: <span class="math display">\[
+\begin{aligned}
+E(\hat\theta_2) &amp;= E(Y_1) \\
+&amp; = \theta, \text{ since } Y_1 \sim \text{Exponential}\left(\frac{1}{\theta}\right) \\
+E(\hat\theta_3) &amp; = E(n Y_{(1)}) \\
+&amp; = n E(Y_{(1)}) \\
+&amp; = n \left(\frac{\theta}{n}\right), \text{ since } Y_{(1)} \sim \text{Exponential}\left(\frac{n}{\theta}\right) \\
+&amp; = \theta, \text{ as desired}
+\end{aligned}
+\]</span></p>
+<p>We’ll prove that <span class="math inline">\(Y_{(1)} \sim \text{Exponential}(\frac{n}{\theta})\)</span> below.</p>
+</details></li>
+</ol>
+<p><br>
+</p>
+<ol start="2" type="1">
+<li><p>Find the variance of <span class="math inline">\(\hat\theta_1, \hat\theta_2, \hat\theta_3\)</span>. Which is most efficient?</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>Starting with <span class="math inline">\(\hat\theta_1\)</span>: <span class="math display">\[
+\begin{aligned}
+V(\hat\theta_1) &amp;= V(\overline{Y}) \\
+&amp; = V\left(\frac{1}{n}\sum_{i=1}^n Y_i\right) \\
+&amp; = \left(\frac{1}{n}\right)^2V\left(\sum_{i=1}^nY_i\right) \\
+&amp; = \frac{1}{n^2} \sum_{i=1}^n V(Y_i), \text{ since } Y_i \text{ are independent} \\
+&amp; = \frac{1}{n^2}\sum_{i=1}^n \theta^2, \text{ since } Y_i \stackrel{iid}{\sim} \text{Exponential}\left(\frac{1}{\theta}\right) \\
+&amp; = \frac{1}{n^2} n\theta^2  \\
+&amp; = \frac{\theta^2}{n}
+\end{aligned}
+\]</span> Then <span class="math inline">\(\hat\theta_2\)</span>: <span class="math display">\[
+\begin{aligned}
+V(\hat\theta_2) &amp;= V(Y_1) \\
+&amp; = \theta^2, \text{ since } Y_1 \sim \text{Exponential}\left(\frac{1}{\theta}\right)
+\end{aligned}
+\]</span> and <span class="math inline">\(\hat\theta_3\)</span>: <span class="math display">\[
+\begin{aligned}
+V(\hat\theta_3) &amp; = V(n Y_{(1)}) \\
+&amp; = n^2 V(Y_{(1)}) \\
+&amp; = n^2 \left(\frac{\theta}{n}\right)^2, \text{ since } Y_{(1)} \sim \text{Exponential}\left(\frac{n}{\theta}\right) \\
+&amp; = \theta^2
+\end{aligned}
+\]</span></p>
+<p>From this, we see that <span class="math inline">\(\hat\theta_1\)</span> is the most efficient (i.e., it has the smallest variance) of the three estimators considered (provided <span class="math inline">\(n &gt; 1\)</span>, which it almost certainly will be; otherwise if <span class="math inline">\(n = 1\)</span> the estimators are equally efficient).</p>
+</details></li>
+</ol>
+<p><br>
+</p>
+<ol start="3" type="1">
+<li><p>Find the <strong><em>mean squared error</em></strong> (MSE) of <span class="math inline">\(\hat\theta_1, \hat\theta_2, \hat\theta_3\)</span>, where <span class="math display">\[\text{MSE}(\hat\theta) = E\left[(\hat\theta-\theta)^2 \right].\]</span> Which estimator has the smallest MSE?</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>The MSE of the first estimator is: <span class="math display">\[
+\begin{aligned}
+MSE(\hat\theta_1) &amp;= MSE(\overline{Y}) \\
+&amp; = E\left[\left(\overline{Y} - \theta\right)^2 \right] \\
+&amp; = E\left[\overline{Y}^2 - 2\overline{Y}\theta + \theta^2 \right] \\
+&amp; = E[\overline{Y}^2] - 2\theta E[\overline{Y}] + \theta^2  \\
+&amp; = \left(V[\bar{Y}] + E^2[\bar{Y}] \right) - 2\theta \theta + \theta^2 \\
+&amp; = \left(\frac{\theta^2}{n} + \theta^2 \right) -  \theta^2 \\
+&amp; = \frac{\theta^2}{n}
+\end{aligned}
+\]</span> and the second: <span class="math display">\[
+\begin{aligned}
+MSE(\hat\theta_2) &amp; = MSE(Y_1) \\
+&amp; = E[(Y_1 - \theta)^2] \\
+&amp; = E[Y_1^2 - 2\theta Y_1 + \theta^2] \\
+&amp; = E[Y_1^2] - 2\theta E[Y_1] + \theta^2 \\
+&amp; = (V[Y_1] + E^2[Y_1]) - 2\theta\theta + \theta^2 \\
+&amp; = (\theta^2 + \theta^2) - \theta^2 \\
+&amp;  = \theta^2
+\end{aligned}
+\]</span> and the third: <span class="math display">\[
+\begin{aligned}
+MSE(\hat\theta_3) &amp; = MSE(nY_{(1)}) \\
+&amp; = E[(nY_{(1)} - \theta)^2] \\
+&amp; = E[(nY_{(1)})^2 - 2\theta nY_{(1)} + \theta^2] \\
+&amp; = E[(nY_{(1)})^2] - 2\theta E[nY_{(1)}] + \theta^2 \\
+&amp; = (V[nY_{(1)}] + E^2[nY_{(1)}]) - 2\theta\theta + \theta^2 \\
+&amp; = (\theta^2 + \theta^2) - \theta^2 \\
+&amp;  = \theta^2
+\end{aligned}
+\]</span> So, <span class="math inline">\(\hat\theta_1\)</span> also has the smallest MSE (unless <span class="math inline">\(n = 1\)</span>, in which case the three estimators have the same MSE).</p>
+</details></li>
+</ol>
+<p><br>
+</p>
+<ol start="4" type="1">
+<li><p>(<strong>MATH/STAT 354 Review</strong>) Go back and prove that <span class="math inline">\(Y_{(1)} \sim \text{Exponential}(\frac{n}{\theta})\)</span>. (This will be helpful for PS2!)</p>
+<p><em>HINT</em>: Start by finding the cdf, then the pdf. Review Chapter 1 in the <a href="https://mac-stat.github.io/MathStat355Notes/probability.html#definitions">MATH/STAT 355 Notes</a> if you need a refresher.</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>To prove that <span class="math inline">\(Y_{(1)} \sim \text{Exponential}(\frac{n}{\theta})\)</span>, we need to find the cdf of <span class="math inline">\(Y_{(1)}\)</span>. Define <span class="math inline">\(Z := Y_{(1)}\)</span> and let’s find the cdf <span class="math inline">\(F_Z(z)\)</span>… <span class="math display">\[
+\begin{aligned}
+F_Z(z) &amp;= P(Z \le z) \\
+&amp; = P(Y_{(1)} \le z) \\
+&amp; = 1 - P(Y_{(1)} &gt; z) \\
+&amp; = 1 - P(Y_1 &gt; z, \dots, Y_n &gt; z) \\
+&amp; = 1 - \prod_{i=1}^n P(Y_i &gt; z), \text{ since } Y_i \text{ are independent} \\
+&amp; = 1 - \prod_{i=1}^n [1 - P(Y_i \le z)] \\
+&amp; = 1 - \prod_{i=1}^n [1 - F_{Y_i}(z)]
+\end{aligned}
+\]</span> But <span class="math inline">\(F_Y(z)\)</span> is <span class="math display">\[
+\begin{aligned}
+F_Y(z) &amp;= P(Y \le z) \\
+&amp; = \int_0^z \frac{1}{\theta}e^{-y/\theta} dy \\
+&amp; = -e^{-y/\theta}\Big|_0^z \\
+&amp; = -e^{-z/\theta} + e^{0} \\
+&amp; = 1 - e^{-z/\theta},
+\end{aligned}
+\]</span> So <span class="math display">\[
+\begin{aligned}
+F_Z(z) &amp; = 1 - \prod_{i=1}^n [1 - F_{Y_i}(z)] \\
+&amp; = 1 - \prod_{i=1}^n [1 - \left(1-e^{-z/\theta} \right)] \\
+&amp; = 1 - \prod_{i=1}^n [e^{-z/\theta}] \\
+&amp; = 1 - e^{-nz/\theta}
+\end{aligned}
+\]</span> From here, we could find the pdf <span class="math inline">\(f_Z(z)\)</span> using the relationship between the cdf and the pdf: <span class="math display">\[
+\begin{aligned}
+f_Z(z) &amp;= \frac{d}{dz} F_Z(z) \\
+&amp; = \frac{d}{dz} \left[1 - e^{-nz/\theta} \right] \\
+&amp; = -e^{-nz/\theta} (-n/\theta) \\
+&amp; = \frac{n}{\theta}e^{-\frac{n}{\theta}z},
+\end{aligned}
+\]</span> which we recognize as the pdf of an Exponential distribution with mean <span class="math inline">\(\frac{\theta}{n}\)</span>, so this tells us that <span class="math inline">\(Y_{(1)} = Z \sim \text{Exponential}(\frac{n}{\theta})\)</span>. Alternatively we could have recognized that <span class="math inline">\(F_Z(z)\)</span> takes the form of the cdf of an Exponential<span class="math inline">\(\left(\frac{n}{\theta}\right)\)</span>.</p>
+</details></li>
+</ol>
+<p><br>
+</p>
+<ol start="5" type="1">
+<li><p>(<strong>BONUS</strong>) In Question 3, you should have found that <span class="math inline">\(\text{MSE}(\hat\theta) = \text{Var}(\hat\theta)\)</span> for all three estimators. This is not a coincidence! To see why this is happening, prove this general result about the relationship between MSE, variance, and bias: <span class="math display">\[\text{MSE}(\hat\theta) = \text{Var}(\hat\theta) + \left[\text{Bias}(\hat\theta)\right]^2.\]</span> Then, use this result to explain what you observed in Question 3.</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>The proof is on your problem set this week, so I’ll leave that part up to you 😁</p>
+<p>Once we have this result, it is easy to show that the MSE of an unbiased estimator is simply equal to its variance: <span class="math display">\[\text{MSE}(\hat\theta) = \text{Var}(\hat\theta) + \text{Bias}^2(\hat\theta) = \text{Var}(\hat\theta) + 0^2 = \text{Var}(\hat\theta)\]</span> Had we known this before, it would have saved us a lot of work in Question 3!</p>
+</details></li>
+</ol>
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="wrapping-up">Wrapping Up</h2>
+<!--
+We now have some tools to compare two estimators and decide which is better:
+
+- smaller bias = better
+- smaller variance (more "efficient") = better
+  
+Is there a way to prove that an estimator is "best" of all possible estimators, without having to compare it to every other estimator one-by-one? (**coming up next week!**)
+
+\
+-->
+<p>After class today, please work on the following:</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue PS2</strong>, due Feb 20 (Friday!). You should be able to complete <em>all</em> problems after today’s class.</label></p></li>
+</ul>
+<p><br>
+<br>
+</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
