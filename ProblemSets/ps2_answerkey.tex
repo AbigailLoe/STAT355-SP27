@@ -132,10 +132,6 @@ where $p_X(x \mid r, p) = \binom{x-1}{r-1} p^r (1-p)^{x-r}, \ \  x = r, r+1, \do
 Find the MOM estimates for $r$ and $p$. 
 
   % Answer 3
-  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  % Your answer here.
-  % \end{tcolorbox}
-  
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
 	\textbf{NOTE:} there are multiple ways to parameterize the negative binomial 
 	distribution! I'm using the version from Larsen and Marx (the trial on which the 
@@ -212,9 +208,6 @@ $$f_Y(y \mid \theta_1, \theta_2) = \frac{1}{2\theta_2},\quad \theta_1-\theta_2 \
 Use the method of moments to estimate $\theta_1$ and $\theta_2$ using the observed data.
 
   % Answer 4
-  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  % Your answer here.
-  % \end{tcolorbox}
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
 	Since this is a pdf with two unknown parameters, we will need to solve the 
 	system of equations given by 
@@ -288,6 +281,7 @@ Use the method of moments to estimate $\theta_1$ and $\theta_2$ using the observ
 
 
 
+\pagebreak
 % Part 2: Properties
 \section*{Properties of Estimators}
 	
@@ -303,7 +297,33 @@ probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$.
 	
   % Answer 5a
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  Answer coming soon!
+  To show that $\hat{p}_1$ and $\hat{p}_2$ are unbiased estimators for $p$, we 
+  need to show that $E(\hat{p}_1) = p$ and $E(\hat{p}_2) = p$. \\
+  
+  Let's start with $\hat{p}_1$: 
+  \begin{align*}
+    E[\hat{p}_1] & = E[X_1] \\
+    & = p, \text{ since } X_1 \sim \text{Bernoulli}(p) \\
+  \end{align*}
+  Thus, $\hat{p}_1$ is an unbiased estimator for $p$. \\
+  
+  In the case of $\hat{p}_2$, we have: 
+  \begin{align*}
+    E[\hat{p}_2] & = E\left[ \frac{X}{n}\right] \\
+      & = \frac{1}{n} E[X] \\
+      & = \frac{1}{n} E\left[\sumn X_i \right] \\
+      & = \frac{1}{n} \sumn E[X_i] \\
+      & = \frac{1}{n} \sumn p, \text{ since } X_i \sim \text{Bernoulli}(p)   \\
+      & = \frac{1}{n} n p \\
+      & = p,
+  \end{align*}
+  so $\hat{p}_2$ is also an unbiased estimator of $p$. \\
+  
+	Alternatively, we could use the fact that the sum of independent Bernoulli trials 
+	is Binomial, ie $X = X_1 + \dots + X_n \sim \text{Binomial}(n, p)$. Therefore,
+	$$
+	E[\hat{p}_2] = E\left[\frac{X}{n}\right] = \frac{1}{n} E[X] = \frac{1}{n} (np) = p
+	$$ as desired.
   \end{tcolorbox}
 
 
@@ -315,9 +335,38 @@ probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$.
   
   % Answer 5b
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  Answer coming soon!
+	Again, we will use what we know about Bernoulli and Binomial random variables to answer this problem. We have
+	\begin{align*}
+	  \text{Var}[\hat{p}_1] & = \text{Var}[X_1] \\
+      & = p(1-p), \text{ since } X_1 \sim \text{Bernoulli}(p)
+  \end{align*}
+	and
+  \begin{align*}
+    \text{Var}[\hat{p}_2] & = \text{Var}\left[ \frac{X}{n} \right] \\
+      & = \left(\frac{1}{n}\right)^2 \text{Var}[X] \\
+      & = \frac{1}{n^2} [np(1-p)], \text{ since } X \sim \text{Binomial}(n,p)\\
+      & = \frac{p(1-p)}{n}
+  \end{align*}
+  
+  Provided $n > 1$ (which it probably will be, or this is not an interesting comparison!),
+  $\hat{p}_1$ will have a smaller variance, ie is \textit{more efficient}, 
+  than $\hat{p}_2$.
+  (Specifically, $\hat{p}_2$ is $n$ times more efficient than $\hat{p}_1$.) \\
+  
+  Note: you could also find $\text{Var}(\hat{p}_2)$ using properties of variance. 
+  If so, make sure you note where the \textit{independence} of the $X_i$'s is being used, 
+  eg, 
+  \begin{align*}
+    \text{Var}[\hat{p}_2] & = \text{Var}\left[ \frac{X}{n} \right] \\
+      & = \left(\frac{1}{n}\right)^2 \text{Var}[X] \\  
+      & = \frac{1}{n^2} \text{Var}\left[ \sumn X_i \right] \\ 
+      & = \frac{1}{n^2} \sumn \text{Var}\left[ X_i \right], \textbf{ since the } X_i\text{'s} \textbf{ are independent }\\ 
+      & \qquad \text{(important to clarify our RVs are independent! otherwise this isn't true)} \\
+      & = \frac{1}{n^2} \sumn p(1-p), \text{ since } X_i \sim \text{Bernoulli}(p) \forall i \\
+      & = \frac{1}{n^2} n p(1-p) \\
+      & = \frac{p(1-p)}{n}
+  \end{align*}
   \end{tcolorbox}
-
 
 
 \end{enumerate}
@@ -331,7 +380,38 @@ probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$.
 
   % Answer 6
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  Answer coming soon!
+  One way to show this starts by expanding $(\hat\theta - \theta)^2$:
+  \begin{align*}
+    MSE(\hat\theta) & = E[(\hat\theta - \theta)^2]\\
+      & = E[\hat\theta^2 - 2\theta \hat\theta + \theta^2] \\
+      & = E[\hat\theta^2] - 2\theta E[\hat\theta] + \theta^2 \\
+      & = (V[\hat\theta] + E^2[\hat\theta]) -  2\theta E[\hat\theta] + \theta^2 \\
+      & = V[\hat\theta] + (E^2[\hat\theta] - 2\theta E[\hat\theta] + \theta^2) \\
+      & = V[\hat\theta] + (E[\hat\theta] - \theta)^2 \\
+      & = V[\hat\theta] + [\text{Bias}(\hat\theta)]^2, \text{ as desired}
+  \end{align*}
+  
+  An alternate route to prove this result starts with 
+  \begin{align*}
+    MSE(\hat\theta) & = E[(\hat\theta - \theta)^2]\\
+      & = E\left[(\hat\theta - E[\hat\theta] + E[\hat\theta] - \theta)^2\right], 
+        \text{note the use of the ``adding zero" proof technique }\\
+      & = E\left[(\hat\theta - E[\hat\theta])^2 + ( E[\hat\theta] - \theta)^2 + 2(\hat\theta - E[\hat\theta])(E[\hat\theta] - \theta)\right] \\
+      & = E\left[(\hat\theta - E[\hat\theta])^2\right] + E\left[(E[\hat\theta] - \theta)^2\right] + E\left[2(\hat\theta - E[\hat\theta])(E[\hat\theta] - \theta)\right] \\
+      & = E\left[(\hat\theta - E[\hat\theta])^2\right] + (E[\hat\theta] - \theta)^2 + 2E\left[(\hat\theta - E[\hat\theta])(E[\hat\theta] - \theta)\right] \\
+      & = V(\hat\theta) + \text{Bias}^2(\hat\theta)+ 2E\left[(\hat\theta - E[\hat\theta])(E[\hat\theta] - \theta)\right] \\
+      & = \dots
+  \end{align*}
+  
+  Or here's another way, also using the ``adding zero" trick on line 3:
+  \begin{align*}
+	  E[(\hat{\theta} - \theta)^2] & = E[\hat{\theta}^2 - 2\theta \hat{\theta} + \theta^2] \\
+      & = E[\hat{\theta}^2] - 2\theta E[\hat{\theta}] + \theta^2 \\
+      & = E[\hat{\theta}^2] - E[\hat{\theta}]^2 + E[\hat{\theta}]^2 - 2\theta E[\hat{\theta}] + \theta^2 \\
+      & = \text{Var}(\hat{\theta}) + E[\hat{\theta}]^2 - 2\theta E[\hat{\theta}] + \theta^2 \\
+      & = \text{Var}(\hat{\theta}) + \left( E[\hat{\theta}] - \theta \right)^2 \\
+      & = \text{Var}(\hat{\theta}) + \text{Bias}(\hat{\theta})^2
+	=\end{align*}
   \end{tcolorbox}
 
 
@@ -339,7 +419,7 @@ probability $1-p$, for $i = 1, 2, \dots, n$. Let $X = X_1 + X_2 + \dots + X_n$.
 
 
 
-
+\pagebreak
 % Question 7
 \item An estimator $\hat\theta_n = h(W_1, ..., W_n)$ is said to be 
 \textit{asymptotically unbiased for} $\theta$ if $\lim_{n\rightarrow\infty} E(\hat\theta_n) = \theta$.
@@ -347,13 +427,44 @@ Suppose $W_1, \dots, W_n$ are independent random variables with $E(W_i) = \mu$ a
 
   % Answer 7
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  Answer coming soon!
+  We must show that $\overline{W}^2$ is asymptotically unbiased for $\mu^2$, 
+  that is, that $\underset{n \to \infty}{\text{lim}} E[\overline{W}^2] = \mu^2$. \\
+				
+	To start, let's find the expected value of $\overline{W}^2$. 
+	We'll use the often-useful property $V(X) = E(X^2) - [E(X)]^2$ here. 
+  We have
+  \begin{align*}
+    E\left(\overline{W}^2\right) & = \text{Var}\left(\overline{W}\right) + \left[E\left(\overline{W}\right)\right]^2 \\
+        & = \text{Var}\left(\frac{1}{n} \sumn W_i \right) + \left[ E\left( \frac{1}{n} \sumn W_i \right) \right]^2\\
+        & = \left( \frac{1}{n}\right)^2 \text{Var}\left(\sumn W_i\right) + \left[ \frac{1}{n} \sumn E(W_i)\right]^2\\
+        & = \left( \frac{1}{n}\right)^2 \sumn\text{Var}\left( W_i\right) + \left[ \frac{1}{n} \sumn E(W_i)\right]^2, \text{ since } W_1, \dots, W_n \text{ are independent }\\
+        & \qquad \qquad \text{(clarifying that the RVs are independent is important here.} \\ 
+        & \qquad \qquad \text{otherwise, this is not true!)} \\
+        & = \frac{1}{n^2} \sum_{i = 1}^n \sigma^2 + \left( \frac{1}{n} \sum_{i = 1}^n \mu \right)^2 \\
+        & = \frac{1}{n^2} n \sigma^2  + \left( \frac{1}{n} n \mu \right)^2 \\
+        & = \frac{\sigma^2}{n} + \mu^2 .
+	\end{align*}
+	
+	Notice, here that $\overline{W}^2$ is \textit{not} an unbiased estimator for $\mu^2$: 
+	$E\left( \overline{W}^2 \right) \neq \mu^2$. 
+  But, let's consider what happens to $\frac{\sigma^2}{n} + \mu^2$ as $n \rightarrow \infty$. 
+	We have
+	\begin{align*}
+	  \lim_{n\to \infty} E\left(\overline{W}^2\right) 
+	      & = \lim_{n\to \infty} \left( \frac{\sigma^2}{n} + \mu^2\right) \\
+	      & = \lim_{n\to \infty} \left( \frac{\sigma^2}{n} \right) + \lim_{n\to \infty} \left( \mu^2\right) \\
+	      & = 0 + \mu^2 \\
+	      & = \mu^2.
+	\end{align*}
+  
+  Thus, although $\overline{W}^2$ is not an unbiased estimator for $\mu^2$, 
+  it is \textit{asymptotically} unbiased.
   \end{tcolorbox}
 
 
 
 
-
+\pagebreak
 % Question 8
 \item Let $Y_{\min}$ be the smallest order statistic in a random sample of size $n$ 
 drawn from a Uniform pdf, $f_Y(y; \theta) = \frac{1}{\theta}, 0 \le y \le \theta$. 
@@ -364,13 +475,62 @@ something? multiply by something? --- to get an unbiased estimator.)
 
   % Answer 8
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  Answer coming soon!
+  In order to understand the bias of $Y_{\min}$, and propose an unbiased estimator based on it, 
+  we first need to know the distribution of $Y_{\min}$.
+  For this, we need to review techniques from MATH/STAT 354 on transformations of random variables. \\
+  
+  One approach to finding $f_{Y_{\min}}(z)$ is to start by finding the CDF:
+  $$
+  \begin{aligned}
+  F_{Y_{\min}}(z) &= P(Y_{\min} \le z) \\
+      & = 1 - P(Y_{\min} > z) \\
+      & = 1-P(Y_1 > z, \dots, Y_n > z)\\
+      & = 1- \prod_{i=1}^n P(Y_i > z), \text{ since } Y_1, \dots, Y_n \text{ are independent} \\
+      & = 1- \prod_{i=1}^n[1- P(Y_i \le z)] \\
+      & = 1- \prod_{i=1}^n[1- F_{Y_i}(z)] \\
+      & = 1- \prod_{i=1}^n\left[1- \frac{z}{\theta}\right], \text{ since } Y_i \sim \text{Uniform}(0,\theta) \\
+      & \qquad \text{(using a distribution cheatsheet here to look up the CDF of a Uniform RV)} \\
+      & = 1- \left[1- \frac{z}{\theta}\right]^n ,
+  \end{aligned}
+  $$
+  
+  From here, we can get the pdf:
+  $$
+  \begin{aligned}
+  f_{Y_{\min}}(z) & = \frac{d}{dz}F_{Y_{\min}}(z) \\
+      & = \frac{d}{dz} \left(1- \left[1- \frac{z}{\theta}\right]^n \right) \\
+      & = -n \left[1- \frac{z}{\theta}\right]^{n-1}\left( \frac{-1}{\theta}\right) \\
+      & = \frac{n}{\theta}\left[\frac{\theta-z}{\theta} \right]^{n-1} \\
+      & = \frac{n}{\theta^n}(\theta-z)^{n-1}
+  \end{aligned}
+  $$
+  
+ We can now find the expected value of $Y_{\min}$, using $u$-substitution:
+  $$
+  \begin{aligned}
+  E(Y_\text{min}) &= \int_0^\theta z \cdot \frac{n}{\theta^n} (\theta - z)^{n-1} dz \\
+      &= \frac{n}{\theta^n} \int_0^\theta z (\theta - z)^{n-1} dz \\
+      \text{Let } u = \theta& - z \Rightarrow du = -dz, z = \theta - u \\
+      &= -\left( \frac{n}{\theta^n} \right) \int_\theta^0 (\theta - u) u ^{n-1} du \\
+      &= \left( \frac{n}{\theta^n} \right) \left[ \int_0^\theta \theta u^{n-1} du - \int_0^\theta u^n du \right] \\
+      &= \left( \frac{n}{\theta^n} \right) \left[ \left[ \theta \frac{u^n}{n} \right] \Biggr|_0^\theta - \left[ \frac{u^{n+1}}{n+1} \right] \Biggr|_0^\theta \right] \\
+      &= \left( \frac{n}{\theta^n} \right) \left[ \theta \cdot \frac{\theta^n}{n} - \frac{\theta^{n+1}}{n+1} \right] \\
+      &= \theta - \frac{n\theta}{n+1} \\
+      &= \frac{\theta(n+1) - n\theta}{n+1} \\
+      &= \frac{\theta}{n+1}.
+  \end{aligned}
+  $$
+  
+  From this, we see that $Y_{\min}$ itself will not be an unbiased estimator 
+  for $\theta$, but $\hat{\theta} = (n+1) Y_\text{min}$ will be:
+  $$E[\hat{\theta}] = E[(n+1) Y_\text{min}] = (n+1) E[Y_\text{min}] = 
+  (n+1) \left( \frac{\theta}{n+1} \right) = \theta.$$
   \end{tcolorbox}
 
 
 
 
-
+\pagebreak
 % Resource Reflection
 \section*{Resource Reflection}
 \item List the resources you used to complete this assignment (e.g. course notes, 
