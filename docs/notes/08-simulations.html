@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -71,6 +126,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -281,8 +365,18 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#day-1" id="toc-day-1" class="nav-link active" data-scroll-target="#day-1">Day 1</a></li>
-  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
+  <li><a href="#settling-in" id="toc-settling-in" class="nav-link active" data-scroll-target="#settling-in">Settling In</a></li>
+  <li><a href="#activity-using-simulations-to-compare-estimators" id="toc-activity-using-simulations-to-compare-estimators" class="nav-link" data-scroll-target="#activity-using-simulations-to-compare-estimators">Activity: Using Simulations to Compare Estimators</a>
+  <ul class="collapse">
+  <li><a href="#the-scenario" id="toc-the-scenario" class="nav-link" data-scroll-target="#the-scenario">The Scenario</a></li>
+  <li><a href="#part-1-estimation-review" id="toc-part-1-estimation-review" class="nav-link" data-scroll-target="#part-1-estimation-review">Part 1: Estimation (Review)</a></li>
+  <li><a href="#part-2-bias" id="toc-part-2-bias" class="nav-link" data-scroll-target="#part-2-bias">Part 2: Bias</a></li>
+  <li><a href="#part-3-simulations" id="toc-part-3-simulations" class="nav-link" data-scroll-target="#part-3-simulations">Part 3: Simulations</a></li>
+  <li><a href="#part-4-variance" id="toc-part-4-variance" class="nav-link" data-scroll-target="#part-4-variance">Part 4: Variance</a></li>
+  <li><a href="#part-5-back-to-the-world-cup" id="toc-part-5-back-to-the-world-cup" class="nav-link" data-scroll-target="#part-5-back-to-the-world-cup">Part 5: Back to the World Cup…</a></li>
+  <li><a href="#going-deeper" id="toc-going-deeper" class="nav-link" data-scroll-target="#going-deeper">Going Deeper</a></li>
+  </ul></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
   </ul>
 </nav>
     </div>
@@ -309,14 +403,578 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon!</p>
-<section id="day-1" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="day-1">Day 1</h2>
+<!-- TODO: add solutions -->
+<section id="settling-in" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h2>
+<ul>
+<li><mark>Sit somewhere new</mark>:
+<ul>
+<li>Find people whose first name starts with the same letter as you (i.e., arrange yourselves alphabetically!)</li>
+<li>Introduce yourselves / check in with each other</li>
+</ul></li>
+<li>Catch up on any recent <a href="https://stattheorymac.slack.com">Slack</a> messages you might have missed</li>
+<li>Reminder: PS2 due Friday
+<ul>
+<li>Let me know <strong><em>in advance</em></strong> if you need an extension.</li>
+</ul></li>
+</ul>
+<p><br>
+</p>
 </section>
-<section id="day-2" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
+<section id="activity-using-simulations-to-compare-estimators" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="activity-using-simulations-to-compare-estimators">Activity: Using Simulations to Compare Estimators</h2>
+<p>Let’s review estimation techniques (MLE, MOM) and estimator properties (bias, variance). We’ll also see how we can use <em>simulations</em> to assess estimator properties when we can’t (or don’t want to) do those calculations by hand.</p>
+<p>Open RStudio and create a new Quarto document so you have somewhere to record your work.</p>
+<p><br>
+</p>
+<section id="the-scenario" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="the-scenario">The Scenario</h3>
+<p>Kelsey wants to go the 2026 World Cup ⚽️.</p>
+<p>She recently entered a ticket lottery and is waiting to hear the results. In the meantime, she wants to estimate how many other people applied, and thus have a better sense of her chance of getting tickets.</p>
+<p>Here’s some info we’ll use to figure this out:</p>
+<ol type="1">
+<li><p>Each person that enters the ticket lottery is given an application number, in order of when they applied: the first person to apply gets application number 1, the second gets application number 2, etc.</p>
+<p>(In case you’re curious: Kelsey’s application number is 26194987.)</p></li>
+<li><p>Let <span class="math inline">\(\theta\)</span> represent the final applicant (and thus, also, the total number of applicants). This is what we want to estimate.</p></li>
+<li><p>Assuming each entry has an equal chance of selection, we can represent the chance that an application is selected with the (discrete) Uniform distribution from 1 to <span class="math inline">\(\theta\)</span>: <span class="math display">\[f_X(x; \theta) = \frac{1}{\theta}, \quad x = 1, ..., \theta.\]</span></p></li>
+</ol>
+<p><strong>Our question:</strong> Given some data points (application numbers), how can we estimate <span class="math inline">\(\theta\)</span>?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This is very similar to the <span class="math inline">\(\text{Unif}(0, \theta)\)</span> scenario we’ve been considering in recent classes and problem sets. We’re just looking at a discrete random variable here instead of continuous.</p>
+</div>
+</div>
+<p><br>
+</p>
+</section>
+<section id="part-1-estimation-review" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="part-1-estimation-review">Part 1: Estimation (Review)</h3>
+<p>Let’s consider three possible estimators of <span class="math inline">\(\theta\)</span>:</p>
+<ul>
+<li><p>The maximum likelihood estimator, <span class="math inline">\(\hat\theta_1 = X_{(n)}\)</span>, the <span class="math inline">\(n\)</span>th order statistic / sample maximum.</p></li>
+<li><p>The method of moments estimator, <span class="math inline">\(\hat\theta_2 = 2 \bar{X} - 1\)</span>.</p></li>
+</ul>
+<!--
+- The *uniformly minimum variance unbiased estimator (UMVUE)*, $\hat\theta_3 = \frac{n+1}{n}X_{(n)} - 1$
+-->
+<ul>
+<li>A third estimator, <span class="math inline">\(\hat\theta_3 = \frac{n+1}{n}X_{(n)} - 1\)</span>.
+<ul>
+<li>We’ll talk about where this comes from later. For now, just trust me that it’s a “reasonable” estimator of <span class="math inline">\(\theta\)</span>.</li>
+</ul></li>
+</ul>
+<!--
+- A "de-biased" version of the MLE, $\hat\theta_3 = g(\hat\theta_1)$ such that $E[\hat\theta_3] = \theta$.
+
+- The estimator that minimizes the MSE, ie, $\hat\theta_4 = \arg\min_T E\left[(T-\theta)^2 \right]$ <!-- skip? -->
+<p><br>
+</p>
+<p>Your first task is this…</p>
+<ol class="example" type="1">
+<li>Confirm that the MLE and MOM estimators for <span class="math inline">\(\theta\)</span> are <span class="math inline">\(X_{(n)}\)</span> and <span class="math inline">\(2 \bar{X} - 1\)</span>, as stated above.</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<p><br>
+</p>
+</section>
+<section id="part-2-bias" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="part-2-bias">Part 2: Bias</h3>
+<p>In comparing these three estimators, one of the first properties to consider is <strong>bias</strong>. Two of the estimators proposed above are unbiased estimators of <span class="math inline">\(\theta\)</span>, and one is biased.</p>
+<ol start="2" class="example" type="1">
+<li>Provide an <em>intuitive</em> argument as to why <span class="math inline">\(\hat\theta_1\)</span> is a <strong>biased</strong> estimator for <span class="math inline">\(\theta_1\)</span>.</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<ol start="3" class="example" type="1">
+<li>Show that the MOM estimator, <span class="math inline">\(\hat\theta_2\)</span>, is an <strong>unbiased</strong> estimator for <span class="math inline">\(\theta\)</span>.</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<ol start="4" class="example" type="1">
+<li>The third estimator, <span class="math inline">\(\hat\theta_3\)</span> is also an <strong>unbiased</strong> estimator for <span class="math inline">\(\theta\)</span>. If you wanted to prove this, what would you need to do? Sketch out the steps. (No need to actually perform those steps!)</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<p><br>
+</p>
+<p>It is possible, but annoying, to analytically derive the bias of <span class="math inline">\(\hat\theta_1\)</span> and <span class="math inline">\(\hat\theta_3\)</span> in this discrete uniform context. Instead, let’s use simulations to learn more about these estimators’ behavior.</p>
+<p><br>
+</p>
+</section>
+<section id="part-3-simulations" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="part-3-simulations">Part 3: Simulations</h3>
+<!-- background -->
+<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Background: Simulation Studies">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Background: Simulation Studies
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Simulation studies are a widely used technique in statistical research. The general idea is this…</p>
+<p>We “simulate”, or artificially generate, data in a way where we know the “truth”. Then, we apply a statistical method to these simulated data to see how it performs. Since we created the data, we can compare the result we get from our statistical method to the “truth” and get a sense of how accurate the method is.</p>
+<p>This is a particularly useful framework when we want to evaluate a new method, understand how a method’s performance varies across different scenarios, or compare multiple methods against each other. It can also be useful in contexts (like Kelsey’s research area of statistical genetics) in which finding/working with “real” data can be challenging due to data privacy concerns, logistical constraints, etc.</p>
+</div>
+</div>
+<p><br>
+<!-- generate data from a discrete uniform distribution --> Let’s apply this framework to our problem of assessing the <em>bias</em> of our three estimators <span class="math inline">\(\hat\theta_1, \hat\theta_2, \hat\theta_3\)</span>.</p>
+<p><br>
+</p>
+<p><strong>STEP 1: Simulate Data.</strong></p>
+<p>First, we need to simulate some data. Recall that we are assuming our data come from a discrete Uniform distribution from 1 to <span class="math inline">\(\theta\)</span>, where each value between 1 and <span class="math inline">\(\theta\)</span> has an equal chance of being selected. If we specify the “true” value of <span class="math inline">\(\theta\)</span>, we can then use the <code>sample</code> function in R to generate data from this distribution.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set seed for reproducibility</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>) </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># generate one data point from discrete unif (1,100)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="at">size =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 69</code></pre>
+</div>
+</div>
+<p><br>
+</p>
+<p>If we want to repeat this process <span class="math inline">\(n\)</span> times (replicating the idea of observing a random sample <span class="math inline">\(X_1, \dots, X_n\)</span> from this distribution), we update our code slightly:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set seed for reproducibility</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>) </span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># generate 10 data points from a discrete unif</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="at">size =</span> <span class="dv">10</span>, <span class="at">replace =</span> T) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  69   3  49  52   8 100  16  86  53  76</code></pre>
+</div>
+</div>
+<p><br>
+</p>
+<ol start="5" class="example" type="1">
+<li>Why did we need to add the <code>replace = T</code> argument to the <code>sample</code> function, above?</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<p><br>
+</p>
+<p>To perform a simulation study, we will ultimately want to generate <em>many</em> datasets of varying sizes, with different choices of <span class="math inline">\(\theta\)</span>, etc. To save ourselves some typing (or copy-pasting) later, let’s write our own R <code>function</code> that takes in values of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(n\)</span> and returns a vector of <span class="math inline">\(n\)</span> data points independently sampled from a discrete uniform distribution from 1 to <span class="math inline">\(\theta\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>generate_data <span class="ot">&lt;-</span> <span class="cf">function</span>(theta, n){</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>theta, <span class="at">size =</span> n, <span class="at">replace =</span> T)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><br>
+</p>
+<ol start="6" class="example" type="1">
+<li><p>Try running this function with a few different values of <code>theta</code>, <code>n</code>, and <code>seed</code>s to confirm it’s working the way you expect.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">20</span>, <span class="at">n =</span> <span class="dv">5</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># etc.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<p><br>
+<br>
+<!-- calculate each estimator --> <strong>STEP 2: Calculate Estimates.</strong></p>
+<p>Now that we can generate simulated data, the next step is to apply our methods (estimators) to these data and see how they perform.</p>
+<p><br>
+</p>
+<ol start="7" class="example" type="1">
+<li><p>Let’s write functions in R that take in a vector of data points (<code>x = c(x_1, x_2, ..., x_n)</code>) and return estimates for <span class="math inline">\(\hat\theta_1\)</span>, <span class="math inline">\(\hat\theta_2\)</span>, and <span class="math inline">\(\hat\theta_3\)</span>. I did the first one for you. Finish the other two.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>estimate1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(x)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>estimate2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># your code here  </span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>estimate3 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># your code here  </span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+<!--    
+    <details>
+    <summary>Solution</summary>
+
+    ::: {.cell}
+    
+    ```{.r .cell-code}
+    estimate1 <- function(x){
+      max(x)
+    }
+    
+    estimate2 <- function(x){
+      2*mean(x) - 1
+    }
+    
+    estimate3 <- function(x){
+      n <- length(x)
+      ((n+1)/n)*max(x) - 1
+    }
+    ```
+    :::
+
+    </details>
+-->
+<p><br>
+</p>
+<ol start="8" class="example" type="1">
+<li><p>Test your functions on a simulated datasets to confirm they’re working the way you expect. Fix your code if not.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># generate data</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>test_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># check estimates</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate1</span>(test_data)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate2</span>(test_data)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate3</span>(test_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<p><br>
+</p>
+<ol start="9" class="example" type="1">
+<li>On this “test” data, which estimate was closest to the true value of <span class="math inline">\(\theta\)</span>?</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<p><br>
+<br>
+<!-- repeat many times --> <strong>STEP 3: Repeat.</strong></p>
+<p>From this last question, we are starting to get a sense of the <em>bias</em> of our estimators. But, we don’t want to draw any strong conclusions based on just a <em>single</em> test dataset. If we had gotten a different random sample, would the same estimator look best? Let’s repeat this process many times and see what happens!</p>
+<p>To help with this, let’s write a function that combines our steps from earlier: (1) generate data <strong>and</strong> (2) calculate all three estimates on those data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>do_one_sim <span class="ot">&lt;-</span> <span class="cf">function</span>(theta, n){</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># get data</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  sim_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(<span class="at">theta =</span> theta, <span class="at">n =</span> n)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># get estimates</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  t1 <span class="ot">&lt;-</span> <span class="fu">estimate1</span>(sim_data)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  t2 <span class="ot">&lt;-</span> <span class="fu">estimate2</span>(sim_data)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  t3 <span class="ot">&lt;-</span> <span class="fu">estimate3</span>(sim_data)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># combine estimates into one vector </span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  sim_results <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">theta1 =</span> t1, <span class="at">theta2 =</span> t2, <span class="at">theta3 =</span> t3)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(sim_results)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><br>
+</p>
+<ol start="10" class="example" type="1">
+<li>Run the <code>do_one_sim</code> function a few times to confirm you understand what it’s doing.</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+<p><br>
+</p>
+<p>Now that we’ve set up this function to do a single run-through of our simulation, we can use the <code>replicate</code> function in R to repeat/<em>replicate</em> this many times.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># repeat simulation 1000 times</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># using theta = 100, n = 10</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>sim_results <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="at">n =</span> <span class="dv">1000</span>, <span class="fu">do_one_sim</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># look at first 5 reps</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>sim_results[,<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        [,1]  [,2]  [,3] [,4]  [,5]
+theta1 100.0  98.0  95.0 88.0  98.0
+theta2 101.4 111.6 113.2 85.4 112.6
+theta3 109.0 106.8 103.5 95.8 106.8</code></pre>
+</div>
+</div>
+<p><br>
+</p>
+<!-- TODO: prompt for students who took 212 -->
+<ol start="11" class="example" type="1">
+<li>(<strong>OPTIONAL</strong>) If you’ve taken COMP/STAT 212 or have other R programming experience, do you have any other ideas of how to run the <code>do_one_sim</code> function 1000 times (and store all the resulting estimates), using some approach other than the <code>replicate()</code> function?</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+    Here are a few ideas (not an exhaustive list!): 
+    
+    - for loop
+    - `map()` functions in the `purrr` package [(link)](https://purrr.tidyverse.org/)
+    </details>
+-->
+<p><br>
+</p>
+<!-- assess bias by comparing avg to truth -->
+<ol start="12" class="example" type="1">
+<li>Create a visualization that compares the distribution of estimates from each estimator across the 1000 simulation replicates.</li>
+</ol>
+<!--    
+    <details>
+    <summary>Solution</summary>
+
+    ::: {.cell}
+    
+    ```{.r .cell-code}
+    library(tidyverse)
+    sim_data <- sim_results %>%
+      t() %>%
+      as.data.frame() %>%
+      pivot_longer(cols = starts_with('theta'), names_to = 'estimator')
+    
+    sim_data %>%
+      ggplot(aes(x = value, fill = estimator)) + 
+      geom_density(alpha = 0.5) + 
+      geom_vline(xintercept = 100, linetype = 2, size = 1.2) + 
+      theme_bw()
+    ```
+    
+    ::: {.cell-output-display}
+    ![](08-simulations_files/figure-html/unnamed-chunk-10-1.png){width=672}
+    :::
+    :::
+
+    </details>
+-->
+<p><br>
+</p>
+<ol start="13" class="example" type="1">
+<li>Calculate the empirical bias of your estimators: subtract the true value of theta from the average (across the 1000 simulation replicates) of each set of estimates. Which estimator(s) have the smallest bias?</li>
+</ol>
+<!--
+    <details>
+    <summary>Solution</summary>
+
+    ::: {.cell}
+    
+    ```{.r .cell-code}
+    # empirical bias of estimator 1
+    mean(sim_results[1,]) - 100
+    ```
+    
+    ::: {.cell-output .cell-output-stdout}
+    
+    ```
+    [1] -8.767
+    ```
+    
+    
+    :::
+    
+    ```{.r .cell-code}
+    mean(sim_results[2,]) - 100
+    ```
+    
+    ::: {.cell-output .cell-output-stdout}
+    
+    ```
+    [1] -0.6828
+    ```
+    
+    
+    :::
+    
+    ```{.r .cell-code}
+    mean(sim_results[3,]) - 100
+    ```
+    
+    ::: {.cell-output .cell-output-stdout}
+    
+    ```
+    [1] -0.6437
+    ```
+    
+    
+    :::
+    :::
+
+    </details>
+-->
+<p><br>
+<br>
+</p>
+<!-- then, look at variance: which estimator has lowest variance? -->
+</section>
+<section id="part-4-variance" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="part-4-variance">Part 4: Variance</h3>
+<p>We’ve focused on the bias of our estimators thus far. In this case, we have two unbiased estimators: <span class="math inline">\(\hat\theta_2\)</span> and <span class="math inline">\(\hat\theta_3\)</span>. To decide between them, let’s look at their <strong>variance</strong>!</p>
+<p><br>
+</p>
+<ol start="14" class="example" type="1">
+<li>Based on your simulation study above, which estimator has the lowest variance?</li>
+</ol>
+<p><br>
+</p>
+<ol start="15" class="example" type="1">
+<li>Combining all of the information about these estimators, which do you think is “best”? Why?</li>
+</ol>
+<p><br>
+<br>
+</p>
+</section>
+<section id="part-5-back-to-the-world-cup" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="part-5-back-to-the-world-cup">Part 5: Back to the World Cup…</h3>
+<p>Use your favorite estimator to give Kelsey an estimate of the total number of World Cup ticket applications.</p>
+<p>Here’s the (very small, and not actually “random”) sample that she has:</p>
+<ul>
+<li><span class="math inline">\(X_1\)</span> = 26194987</li>
+<li><span class="math inline">\(X_2\)</span> = 26185749</li>
+<li><span class="math inline">\(X_3\)</span> = 26190381</li>
+<li>if you applied for tickets, add your own data :)</li>
+</ul>
+<!--
+<details>
+<summary>Solutions</summary>
 
 
+::: {.cell}
+
+```{.r .cell-code}
+worldcup_data <- c(26194987,26185749,26190381)
+estimate1(worldcup_data)
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 26194987
+```
+
+
+:::
+
+```{.r .cell-code}
+estimate2(worldcup_data)
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 52380744
+```
+
+
+:::
+
+```{.r .cell-code}
+estimate3(worldcup_data)
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 34926648
+```
+
+
+:::
+:::
+
+
+It turns out that all three of our estimates are too low, at least based on the data I gave you.
+According to a recent New York Times article, over 500 million people (!!!) applied for tickets: [(source)](https://www.nytimes.com/athletic/6971550/2026/01/14/world-cup-tickets-demand/).
+
+
+I guess that explains why my ticket application submission was unsuccessful 😭😭😭
+</details>
+-->
+<p><br>
+<br>
+</p>
+</section>
+<section id="going-deeper" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="going-deeper">Going Deeper</h3>
+<p>Finished with the exercises above?</p>
+<ul>
+<li><p>Repeat the simulation study with a few different values of <span class="math inline">\(\theta\)</span>. What do you notice?</p></li>
+<li><p>Repeat the simulation study with different sample sizes. What do you notice?</p>
+<p><strong>NOTE:</strong> This question relates to the idea of studying <em>asymptotic</em> properties of estimators. We’ll talk more about this soon!</p></li>
+<li><p>Derive the bias and variance of the three estimators analytically.</p></li>
+<li><p>Google the “German Tank Problem.” How is it similar to the scenario we considered today?</p></li>
+<li><p>Check out this example of a research paper that uses simulations to compare methods: <span class="citation" data-cites="grinde2019">Grinde et al. (<a href="#ref-grinde2019" role="doc-biblioref">2019</a>)</span> <a href="https://www.sciencedirect.com/science/article/pii/S0002929719300084">[link]</a></p></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="wrapping-up" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="wrapping-up">Wrapping Up</h2>
+<p>Reminders about some upcoming deadlines:</p>
+<ul>
+<li>PS2: Feb 20 (in class)</li>
+<li>CP6: Feb 23 (before class)</li>
+<li>Quiz 1 Revisions: TBD</li>
+<li>Quiz 2: Feb 27 (in class)</li>
+</ul>
+<p><br>
+<br>
+</p>
+<!--
+# Day 2 {-}
+
+Coming soon!
+
+
+### Settling In {-}
+
+- Sit with the same people as last class. 
+- Turn in PS2 on the side of the classroom. 
+-->
+<!-- continue activity -->
+<!-- debrief: introduce concept of efficiency/UMVUE -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-grinde2019" class="csl-entry" role="listitem">
+Grinde, Kelsey E, Lisa A Brown, Alexander P Reiner, Timothy A Thornton, and Sharon R Browning. 2019. <span>“Genome-Wide Significance Thresholds for Admixture Mapping Studies.”</span> <em>The American Journal of Human Genetics</em> 104 (3): 454–65.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
