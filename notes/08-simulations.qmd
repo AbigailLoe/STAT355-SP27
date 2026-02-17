@@ -4,9 +4,548 @@ subtitle: Using Monte Carlo simulations to assess estimator properties
 
 # Simulations
 
+<!-- TODO: add solutions -->
+
+## Settling In {-}
+
+- [Sit somewhere new]{.mark}: 
+    - Find people whose first name starts with the same letter as you 
+      (i.e., arrange yourselves alphabetically!)
+    - Introduce yourselves / check in with each other
+- Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed
+- Reminder: PS2 due Friday
+    - Let me know ***in advance*** if you need an extension.
+
+\
+
+## Activity: Using Simulations to Compare Estimators {-}
+
+Let's review estimation techniques (MLE, MOM) and estimator properties (bias, variance). 
+We'll also see how we can use *simulations* to assess estimator properties 
+when we can't (or don't want to) do those calculations by hand. 
+
+Open RStudio and create a new Quarto document so you have somewhere to record your work. 
+
+\
+
+### The Scenario {-}
+
+Kelsey wants to go the 2026 World Cup ⚽️.
+
+She recently entered a ticket lottery and is waiting to hear the results. 
+In the meantime, she wants to estimate how many other people applied, and thus have a better sense of her chance of getting tickets.
+
+
+Here's some info we'll use to figure this out: 
+
+1. Each person that enters the ticket lottery is given an application number, in order of when they applied: the first person to apply gets application number 1, the second gets application number 2, etc. 
+   
+   (In case you're curious: Kelsey's application number is 26194987.)
+   
+2. Let $\theta$ represent the final applicant (and thus, also, the total number of applicants). This is what we want to estimate.
+
+3. Assuming each entry has an equal chance of selection, we can represent the chance that an application is selected with the (discrete) Uniform distribution from 1 to $\theta$: $$f_X(x; \theta) = \frac{1}{\theta}, \quad x = 1, ..., \theta.$$
+
+**Our question:** Given some data points (application numbers), how can we estimate $\theta$?
+
+:::{.callout-note}
+This is very similar to the $\text{Unif}(0, \theta)$ scenario we've been considering in recent classes and problem sets. 
+We're just looking at a discrete random variable here instead of continuous.
+:::
+
+\
+
+### Part 1: Estimation (Review) {-}
+
+Let's consider three possible estimators of $\theta$: 
+
+- The maximum likelihood estimator, $\hat\theta_1 = X_{(n)}$, the $n$th order statistic / sample maximum. 
+
+- The method of moments estimator, $\hat\theta_2 = 2 \bar{X} - 1$. 
+
+<!--
+- The *uniformly minimum variance unbiased estimator (UMVUE)*, $\hat\theta_3 = \frac{n+1}{n}X_{(n)} - 1$
+-->
+
+- A third estimator, $\hat\theta_3 = \frac{n+1}{n}X_{(n)} - 1$. 
+    - We'll talk about where this comes from later. 
+      For now, just trust me that it's a "reasonable" estimator of $\theta$. 
+
+<!--
+- A "de-biased" version of the MLE, $\hat\theta_3 = g(\hat\theta_1)$ such that $E[\hat\theta_3] = \theta$.
+
+- The estimator that minimizes the MSE, ie, $\hat\theta_4 = \arg\min_T E\left[(T-\theta)^2 \right]$ <!-- skip? -->
+
+
+
+\
+
+Your first task is this...
+
+(@) Confirm that the MLE and MOM estimators for $\theta$ are $X_{(n)}$ and $2 \bar{X} - 1$, as stated above. 
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+
+
+\
+
+### Part 2: Bias {-}
+
+In comparing these three estimators, one of the first properties to consider is **bias**. 
+Two of the estimators proposed above are unbiased estimators of $\theta$, and one is biased. 
+
+
+(@) Provide an *intuitive* argument as to why $\hat\theta_1$ is a **biased** estimator for $\theta_1$. 
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+
+
+(@) Show that the MOM estimator, $\hat\theta_2$, is an **unbiased** estimator for $\theta$.
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+
+
+(@) The third estimator, $\hat\theta_3$ is also an **unbiased** estimator for $\theta$. 
+    If you wanted to prove this, what would you need to do? Sketch out the steps. (No need to actually perform those steps!)
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+
+
+
+\
+
+It is possible, but annoying, to analytically derive the bias of $\hat\theta_1$ and $\hat\theta_3$ in this discrete uniform context. 
+Instead, let's use simulations to learn more about these estimators' behavior.
+
+
+
+
+\
+
+### Part 3: Simulations {-}
+
+<!-- background -->
+:::{.callout-note appearance='minimal' title='Background: Simulation Studies'}
+Simulation studies are a widely used technique in statistical research. 
+The general idea is this... 
+
+We "simulate", or artificially generate, data in a way where we know the "truth". Then, we apply a statistical method to these simulated data to see how it performs. 
+Since we created the data, we can compare the result we get from our statistical method to the "truth" and get a sense of how accurate the method is. 
+
+This is a particularly useful framework when we want to evaluate a new method, understand how a method's performance varies across different scenarios, or compare multiple methods against each other. 
+It can also be useful in contexts (like Kelsey's research area of statistical genetics) in which finding/working with "real" data can be challenging due to data privacy concerns, logistical constraints, etc.
+:::
+
+\
+<!-- generate data from a discrete uniform distribution -->
+Let's apply this framework to our problem of assessing the *bias* of our three estimators $\hat\theta_1, \hat\theta_2, \hat\theta_3$. 
+
+
+\
+
+**STEP 1: Simulate Data.**
+
+First, we need to simulate some data. 
+Recall that we are assuming our data come from a discrete Uniform distribution from 1 to $\theta$, where each value between 1 and $\theta$ has an equal chance of being selected. 
+If we specify the "true" value of $\theta$, we can then use the `sample` function in R to generate data from this distribution. 
+
+```{r}
+# set seed for reproducibility
+set.seed(355) 
+
+# generate one data point from discrete unif (1,100)
+sample(1:100, size = 1)
+```
+
+
+\
+
+If we want to repeat this process $n$ times (replicating the idea of observing a random sample $X_1, \dots, X_n$ from this distribution), we update our code slightly: 
+
+```{r}
+# set seed for reproducibility
+set.seed(355) 
+
+# generate 10 data points from a discrete unif
+sample(1:100, size = 10, replace = T) 
+```
+
+
+\
+
+(@) Why did we need to add the `replace = T` argument to the `sample` function, above?
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+
+\
+
+To perform a simulation study, we will ultimately want to generate *many* 
+datasets of varying sizes, with different choices of $\theta$, etc. 
+To save ourselves some typing (or copy-pasting) later, let's write our own R 
+`function` that takes in values of $\theta$ and $n$ and returns a vector of $n$ data points independently sampled from a discrete uniform distribution from 1 to $\theta$.
+
+```{r}
+generate_data <- function(theta, n){
+  sample(1:theta, size = n, replace = T)
+}
+```
+
+
+\
+
+(@) Try running this function with a few different values of `theta`, `n`, and
+    `seed`s to confirm it's working the way you expect. 
+    ```{r}
+    #| eval: false
+    set.seed(355)
+    generate_data(theta = 100, n = 10)
+    
+    set.seed(1)
+    generate_data(theta = 100, n = 10)
+    
+    set.seed(355)
+    generate_data(theta = 20, n = 5)
+    
+    # etc.
+    ```
+   
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+--> 
+
+
+\
+\
+<!-- calculate each estimator -->
+**STEP 2: Calculate Estimates.**
+
+Now that we can generate simulated data, the next step is to apply our methods (estimators) to these data and see how they perform. 
+
+
+\
+
+(@) Let's write functions in R that take in a vector of data points (`x = c(x_1, x_2, ..., x_n)`) and 
+    return estimates for $\hat\theta_1$, $\hat\theta_2$, and $\hat\theta_3$. 
+    I did the first one for you. Finish the other two.
+    ```{r}
+    estimate1 <- function(x){
+      max(x)
+    }
+    
+    estimate2 <- function(x){
+      # your code here  
+    }
+    
+    estimate3 <- function(x){
+      # your code here  
+    }
+    ```
+   
+<!--    
+    <details>
+    <summary>Solution</summary>
+    ```{r}
+    estimate1 <- function(x){
+      max(x)
+    }
+    
+    estimate2 <- function(x){
+      2*mean(x) - 1
+    }
+    
+    estimate3 <- function(x){
+      n <- length(x)
+      ((n+1)/n)*max(x) - 1
+    }
+    ```
+    </details>
+-->
+
+\
+
+(@) Test your functions on a simulated datasets to confirm they're working the 
+    way you expect. Fix your code if not. 
+    ```{r}
+    #| eval: false
+    # generate data
+    set.seed(355)
+    test_data <- generate_data(theta = 100, n = 10)
+    
+    # check estimates
+    estimate1(test_data)
+    estimate2(test_data)
+    estimate3(test_data)
+    ```
+    
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+
+    
+
+\
+
+(@) On this "test" data, which estimate was closest to the true value of $\theta$?
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+
+
+\
+\
+<!-- repeat many times -->
+**STEP 3: Repeat.** 
+
+From this last question, we are starting to get a sense of the *bias* of our estimators. 
+But, we don't want to draw any strong conclusions based on just a *single* test dataset.
+If we had gotten a different random sample, would the same estimator look best? 
+Let's repeat this process many times and see what happens!
+
+To help with this, let's write a function that combines our steps from earlier: 
+(1) generate data **and** (2) calculate all three estimates on those data. 
+
+```{r}
+do_one_sim <- function(theta, n){
+  # get data
+  sim_data <- generate_data(theta = theta, n = n)
+  
+  # get estimates
+  t1 <- estimate1(sim_data)
+  t2 <- estimate2(sim_data)
+  t3 <- estimate3(sim_data)
+  
+  # combine estimates into one vector 
+  sim_results <- c(theta1 = t1, theta2 = t2, theta3 = t3)
+  return(sim_results)
+}
+```
+
+
+\
+
+(@) Run the `do_one_sim` function a few times to confirm you understand what it's doing.
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    </details>
+-->
+
+
+\
+
+Now that we've set up this function to do a single run-through of our simulation, 
+we can use the `replicate` function in R to repeat/*replicate* this many times.
+
+```{r}
+# repeat simulation 1000 times
+# using theta = 100, n = 10
+set.seed(355)
+sim_results <- replicate(n = 1000, do_one_sim(theta = 100, n = 10))
+
+# look at first 5 reps
+sim_results[,1:5]
+```
+
+\
+
+<!-- TODO: prompt for students who took 212 -->
+(@) (**OPTIONAL**) If you've taken COMP/STAT 212 or have other R programming experience, do you have any other ideas of how to run the `do_one_sim` function 1000 times (and store all the resulting estimates), using some approach other than the `replicate()` function? 
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    Here are a few ideas (not an exhaustive list!): 
+    
+    - for loop
+    - `map()` functions in the `purrr` package [(link)](https://purrr.tidyverse.org/)
+    </details>
+-->
+
+
+\
+
+<!-- assess bias by comparing avg to truth -->
+(@) Create a visualization that compares the distribution of estimates from each 
+    estimator across the 1000 simulation replicates. 
+
+<!--    
+    <details>
+    <summary>Solution</summary>
+    ```{r}
+    #| message: false
+    #| warning: false
+    library(tidyverse)
+    sim_data <- sim_results %>%
+      t() %>%
+      as.data.frame() %>%
+      pivot_longer(cols = starts_with('theta'), names_to = 'estimator')
+    
+    sim_data %>%
+      ggplot(aes(x = value, fill = estimator)) + 
+      geom_density(alpha = 0.5) + 
+      geom_vline(xintercept = 100, linetype = 2, size = 1.2) + 
+      theme_bw()
+    ```
+    </details>
+-->    
+    
+\
+
+(@) Calculate the empirical bias of your estimators: subtract the true value of 
+    theta from the average (across the 1000 simulation replicates) of each set 
+    of estimates. Which estimator(s) have the smallest bias?
+
+<!--
+    <details>
+    <summary>Solution</summary>
+    ```{r}
+    # empirical bias of estimator 1
+    mean(sim_results[1,]) - 100
+    mean(sim_results[2,]) - 100
+    mean(sim_results[3,]) - 100
+    ```
+    </details>
+-->
+
+\
+\
+
+<!-- then, look at variance: which estimator has lowest variance? -->
+### Part 4: Variance {-}
+
+We've focused on the bias of our estimators thus far. 
+In this case, we have two unbiased estimators: $\hat\theta_2$ and $\hat\theta_3$. 
+To decide between them, let's look at their **variance**!
+
+\
+
+(@) Based on your simulation study above, which estimator has the lowest variance? 
+
+\
+
+(@) Combining all of the information about these estimators, which do you think is "best"? Why? 
+
+
+
+
+\
+\
+
+### Part 5: Back to the World Cup... {-}
+
+Use your favorite estimator to give Kelsey an estimate of the total number of 
+World Cup ticket applications. 
+
+Here's the (very small, and not actually "random") sample that she has: 
+
+- $X_1$ = 26194987
+- $X_2$ = 26185749
+- $X_3$ = 26190381
+- if you applied for tickets, add your own data :) 
+
+
+<!--
+<details>
+<summary>Solutions</summary>
+
+```{r}
+worldcup_data <- c(26194987,26185749,26190381)
+estimate1(worldcup_data)
+estimate2(worldcup_data)
+estimate3(worldcup_data)
+```
+
+It turns out that all three of our estimates are too low, at least based on the data I gave you.
+According to a recent New York Times article, over 500 million people (!!!) applied for tickets: [(source)](https://www.nytimes.com/athletic/6971550/2026/01/14/world-cup-tickets-demand/).
+
+
+I guess that explains why my ticket application submission was unsuccessful 😭😭😭
+</details>
+-->
+
+
+
+
+\
+\
+
+### Going Deeper {-}
+
+Finished with the exercises above? 
+
+- Repeat the simulation study with a few different values of $\theta$. What do you notice? 
+
+- Repeat the simulation study with different sample sizes. What do you notice? 
+  
+  **NOTE:** This question relates to the idea of studying *asymptotic* properties of estimators. We'll talk more about this soon!
+
+- Derive the bias and variance of the three estimators analytically.
+
+- Google the "German Tank Problem." How is it similar to the scenario we considered today? 
+
+- Check out this example of a research paper that uses simulations to compare methods: @grinde2019 [[link]](https://www.sciencedirect.com/science/article/pii/S0002929719300084)
+
+
+
+
+
+\
+\
+
+## Wrapping Up {-}
+
+Reminders about some upcoming deadlines: 
+
+- PS2: Feb 20 (in class)
+- CP6: Feb 23 (before class)
+- Quiz 1 Revisions: TBD
+- Quiz 2: Feb 27 (in class)
+
+
+\
+\
+
+<!--
+# Day 2 {-}
+
 Coming soon!
 
-## Day 1 {-}
+
+### Settling In {-}
+
+- Sit with the same people as last class. 
+- Turn in PS2 on the side of the classroom. 
+-->
 
 
-## Day 2 {-}
+<!-- continue activity -->
+
+<!-- debrief: introduce concept of efficiency/UMVUE -->
