@@ -479,13 +479,22 @@ Note
 </p>
 <p>Your first task is this…</p>
 <ol class="example" type="1">
-<li>Confirm that the MLE and MOM estimators for <span class="math inline">\(\theta\)</span> are <span class="math inline">\(X_{(n)}\)</span> and <span class="math inline">\(2 \bar{X} - 1\)</span>, as stated above.</li>
+<li><p>Confirm that the MLE and MOM estimators for <span class="math inline">\(\theta\)</span> are <span class="math inline">\(X_{(n)}\)</span> and <span class="math inline">\(2 \bar{X} - 1\)</span>, as stated above.</p>
+<p><em>HINT</em>: <span class="math inline">\(\sum_{k=1}^n k = \frac{n(n+1)}{2}\)</span>.</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>To find the MLE, we need to look at the likelihood: <span class="math display">\[L(\theta) = \prod_{i=1}^n f_X(x_i; \theta) = \prod_{i=1}^n \frac{1}{\theta} = \theta^{-n}.\]</span> Just as in the continuous uniform case, notice that the support of our pdf depends on the unknown parameter, <span class="math inline">\(\theta\)</span>, that we are trying to estimate. (So, our MLE will be an order statistic.) Notice that <span class="math inline">\(L(\theta)\)</span> is monotone decreasing in <span class="math inline">\(\theta\)</span>: as <span class="math inline">\(\theta\)</span> gets bigger, <span class="math inline">\(\frac{1}{\theta}\)</span> gets smaller, and thus so too does <span class="math inline">\(\left(\frac{1}{\theta}\right)^n\)</span>. Thus, to maximize <span class="math inline">\(L(\theta)\)</span> we need to make <span class="math inline">\(\theta\)</span> as <em>small</em> as possible. But the smallest <span class="math inline">\(\theta\)</span> can be is <span class="math inline">\(X_{\max} = X_{(n)}\)</span> (since <span class="math inline">\(\theta \ge X_i \forall i\)</span>). So, our MLE is <span class="math inline">\(\hat\theta_{MLE} = X_{(n)}\)</span>.</p>
+<p>To find the method of moments estimator for <span class="math inline">\(\theta\)</span>, we need to know the first moment of our discrete uniform distribution. We can find this using the definition of the expected value of a discrete random variable: <span class="math display">\[\begin{align*}
+E(X) &amp; = \sum_{x = 1}^\theta x f_X(x; \theta) \\
+    &amp; = \sum_{x = 1}^\theta x \frac{1}{\theta} \\
+    &amp; =  \frac{1}{\theta} \sum_{x = 1}^\theta x \\
+    &amp; = \frac{1}{\theta} \frac{\theta (\theta+1)}{2} \\
+    &amp; = \frac{\theta+1}{2}
+\end{align*}\]</span></p>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
 <p><br>
 </p>
 </section>
@@ -493,32 +502,57 @@ Note
 <h3 class="unnumbered anchored" data-anchor-id="part-2-bias">Part 2: Bias</h3>
 <p>In comparing these three estimators, one of the first properties to consider is <strong>bias</strong>. Two of the estimators proposed above are unbiased estimators of <span class="math inline">\(\theta\)</span>, and one is biased.</p>
 <ol start="2" class="example" type="1">
-<li>Provide an <em>intuitive</em> argument as to why <span class="math inline">\(\hat\theta_1\)</span> is a <strong>biased</strong> estimator for <span class="math inline">\(\theta_1\)</span>.</li>
+<li><p>Provide an <em>intuitive</em> argument as to why <span class="math inline">\(\hat\theta_1\)</span> is a <strong>biased</strong> estimator for <span class="math inline">\(\theta_1\)</span>.</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>Note that <span class="math inline">\(\theta \ge X_i \ \forall i\)</span>, ie <span class="math inline">\(\theta\)</span> is an upper bound for our <span class="math inline">\(X_i\)</span>s. Thus, <span class="math inline">\(X_{(n)}\)</span>, the largest of our observations, will either be equal to <span class="math inline">\(\theta\)</span> or smaller than it — but never larger! In other words, the estimator <span class="math inline">\(\hat\theta_1 = X_{(n)}\)</span> will always <em>under</em>estimate <span class="math inline">\(\theta\)</span>: the expected value of <span class="math inline">\(X_{(n)}\)</span> will be some number smaller than <span class="math inline">\(\theta\)</span>.</p>
+</details></li>
+<li><p>Show that the MOM estimator, <span class="math inline">\(\hat\theta_2\)</span>, is an <strong>unbiased</strong> estimator for <span class="math inline">\(\theta\)</span>.</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>We must show <span class="math inline">\(E(\hat\theta_2) = \theta\)</span>. Well, <span class="math display">\[\begin{align*}
+E(\hat\theta_2) &amp; = E(2 \bar{X} - 1) \\
+  &amp; = 2 E(\bar{X}) - 1 \\
+  &amp; = 2 E\left(\frac{1}{n}\sum_{i=1}^n X_i \right) - 1 \\
+  &amp; = 2 \frac{1}{n}\sum_{i=1}^n E(X_i) - 1 \\
+  &amp; = \frac{2}{n} \sum_{i=1}^n  \left(\frac{\theta+1}{2}\right) - 1 \\
+  &amp; = \frac{2}{n} n \left(\frac{\theta+1}{2}\right) - 1 \\
+  &amp; = \theta + 1 - 1 \\
+  &amp; = \theta,
+\end{align*}\]</span> as desired.</p>
+</details></li>
+<li><p>The third estimator, <span class="math inline">\(\hat\theta_3\)</span> is also an <strong>unbiased</strong> estimator for <span class="math inline">\(\theta\)</span>. If you wanted to prove this, what would you need to do? Sketch out the steps. (No need to actually perform those steps!)</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>To show <span class="math inline">\(\hat\theta_3\)</span> is an unbiased estimator for <span class="math inline">\(\theta\)</span>, we need to show that <span class="math inline">\(E(\hat\theta_3) = \theta\)</span>. Thus, we need to know the expected value of <span class="math inline">\(\hat\theta_3 = \frac{n+1}{n}X_{(n)} - 1\)</span>. We know that <span class="math display">\[E\left( \frac{n+1}{n}X_{(n)} - 1\right) = \frac{n+1}{n} E(X_{(n)}) - 1.\]</span> But what is <span class="math inline">\(E(X_{(n)})\)</span>?</p>
+<p>Note that <span class="math inline">\(X_{(n)}\)</span> does <em>not</em> have the same distribution as the observations <span class="math inline">\(X_1, ..., X_n \sim \text{DiscreteUniform}(1, \theta)\)</span>. The sample maximum, <span class="math inline">\(X_{(n)}\)</span> is the <strong>largest</strong> of <span class="math inline">\(n\)</span> observations from this discrete uniform distribution. Although the chance that any one observation <span class="math inline">\(X_i = 1\)</span> is <span class="math inline">\(\frac{1}{\theta}\)</span>, it is <em>much</em> less likely that <span class="math inline">\(X_{(n)} = 1\)</span>. (For this to happen, we would have needed to get <span class="math inline">\(X_1 = 1, X_2 = 1, \dots, X_n = 1\)</span> — unlikely.) Our task is to find the distribution of the random variable <span class="math inline">\(Z \equiv X_{(n)}\)</span>. Once we know the pmf, we can find the expected value using its definition <span class="math inline">\(E(Z) = \sum_{z} z f_Z(z)\)</span>.</p>
+<p>We did something like this in the <a href="../notes/07-bias-variance.html">Bias and Variance</a> exercises, except with <span class="math inline">\(X_{(1)}\)</span> instead of <span class="math inline">\(X_{(n)}\)</span>. It helps to start by finding the CDF <span class="math inline">\(F_Z(z) = \Pr(Z \le z)\)</span>. If you know <span class="math inline">\(Z = X_{(n)} \le z\)</span>, what do you know about <span class="math inline">\(X_1, X_2, \dots, X_n\)</span>? Once you find the CDF, how can you find the PDF?</p>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
-<ol start="3" class="example" type="1">
-<li>Show that the MOM estimator, <span class="math inline">\(\hat\theta_2\)</span>, is an <strong>unbiased</strong> estimator for <span class="math inline">\(\theta\)</span>.</li>
-</ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
-<ol start="4" class="example" type="1">
-<li>The third estimator, <span class="math inline">\(\hat\theta_3\)</span> is also an <strong>unbiased</strong> estimator for <span class="math inline">\(\theta\)</span>. If you wanted to prove this, what would you need to do? Sketch out the steps. (No need to actually perform those steps!)</li>
-</ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
 <p><br>
 </p>
 <p>It is possible, but annoying, to analytically derive the bias of <span class="math inline">\(\hat\theta_1\)</span> and <span class="math inline">\(\hat\theta_3\)</span> in this discrete uniform context. Instead, let’s use simulations to learn more about these estimators’ behavior.</p>
+<p><br>
+</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We got through Part 2 on Day 1 (Feb 18) and will finish the rest on Day 2 (Feb 20). If you missed Day 1, please work through Parts 1 and 2 on your own and come to our next class prepared to work on Parts 3+.</p>
+</div>
+</div>
 <p><br>
 </p>
 </section>
@@ -865,6 +899,7 @@ theta3 109.0 106.8 103.5 95.8 106.8</code></pre>
 <li><span class="math inline">\(X_1\)</span> = 26194987</li>
 <li><span class="math inline">\(X_2\)</span> = 26185749</li>
 <li><span class="math inline">\(X_3\)</span> = 26190381</li>
+<li><span class="math inline">\(X_4\)</span> = 27364827</li>
 <li>if you applied for tickets, add your own data :)</li>
 </ul>
 <!--
@@ -875,14 +910,14 @@ theta3 109.0 106.8 103.5 95.8 106.8</code></pre>
 ::: {.cell}
 
 ```{.r .cell-code}
-worldcup_data <- c(26194987,26185749,26190381)
+worldcup_data <- c(26194987,26185749,26190381,27364827)
 estimate1(worldcup_data)
 ```
 
 ::: {.cell-output .cell-output-stdout}
 
 ```
-[1] 26194987
+[1] 27364827
 ```
 
 
@@ -895,7 +930,7 @@ estimate2(worldcup_data)
 ::: {.cell-output .cell-output-stdout}
 
 ```
-[1] 52380744
+[1] 52967971
 ```
 
 
@@ -908,7 +943,7 @@ estimate3(worldcup_data)
 ::: {.cell-output .cell-output-stdout}
 
 ```
-[1] 34926648
+[1] 34206033
 ```
 
 
