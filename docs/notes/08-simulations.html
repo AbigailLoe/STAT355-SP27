@@ -606,13 +606,14 @@ Note
 <p><br>
 </p>
 <ol start="5" class="example" type="1">
-<li>Why did we need to add the <code>replace = T</code> argument to the <code>sample</code> function, above?</li>
+<li><p>Why did we need to add the <code>replace = T</code> argument to the <code>sample</code> function, above?</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>We need to sample <em>with replacement</em> in order for the observations to be sampled <strong>independently</strong> from this distribution.</p>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
 <p><br>
 </p>
 <p>To perform a simulation study, we will ultimately want to generate <em>many</em> datasets of varying sizes, with different choices of <span class="math inline">\(\theta\)</span>, etc. To save ourselves some typing (or copy-pasting) later, let’s write our own R <code>function</code> that takes in values of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(n\)</span> and returns a vector of <span class="math inline">\(n\)</span> data points independently sampled from a discrete uniform distribution from 1 to <span class="math inline">\(\theta\)</span>.</p>
@@ -636,130 +637,193 @@ Note
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">20</span>, <span class="at">n =</span> <span class="dv">5</span>)</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># etc.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></li>
+</div>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># random sample of size 10 from a DiscreteUniform(1, 100)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  69   3  49  52   8 100  16  86  53  76</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># another random sample of size 10 from a DiscreteUniform(1, 100) </span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 68 39  1 34 87 43 14 82 59 51</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># random sample of size 5 from a DiscreteUniform(1, 20)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">20</span>, <span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  5 13 13  3 17</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># etc.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
 <p><br>
 <br>
-<!-- calculate each estimator --> <strong>STEP 2: Calculate Estimates.</strong></p>
+</p>
+<p><strong>STEP 2: Calculate Estimates.</strong></p>
 <p>Now that we can generate simulated data, the next step is to apply our methods (estimators) to these data and see how they perform.</p>
 <p><br>
 </p>
 <ol start="7" class="example" type="1">
 <li><p>Let’s write functions in R that take in a vector of data points (<code>x = c(x_1, x_2, ..., x_n)</code>) and return estimates for <span class="math inline">\(\hat\theta_1\)</span>, <span class="math inline">\(\hat\theta_2\)</span>, and <span class="math inline">\(\hat\theta_3\)</span>. I did the first one for you. Finish the other two.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>estimate1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(x)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>estimate2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># your code here  </span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>estimate3 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># your code here  </span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>estimate1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(x)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>estimate2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># your code here  </span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>estimate3 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># your code here  </span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>estimate1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(x)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>estimate2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="dv">2</span><span class="sc">*</span><span class="fu">mean</span>(x) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>estimate3 <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(x)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  ((n<span class="sc">+</span><span class="dv">1</span>)<span class="sc">/</span>n)<span class="sc">*</span><span class="fu">max</span>(x) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</details></li>
 </ol>
-<!--    
-    <details>
-    <summary>Solution</summary>
-
-    ::: {.cell}
-    
-    ```{.r .cell-code}
-    estimate1 <- function(x){
-      max(x)
-    }
-    
-    estimate2 <- function(x){
-      2*mean(x) - 1
-    }
-    
-    estimate3 <- function(x){
-      n <- length(x)
-      ((n+1)/n)*max(x) - 1
-    }
-    ```
-    :::
-
-    </details>
--->
 <p><br>
 </p>
 <ol start="8" class="example" type="1">
 <li><p>Test your functions on a simulated datasets to confirm they’re working the way you expect. Fix your code if not.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># generate data</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>test_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># check estimates</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate1</span>(test_data)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate2</span>(test_data)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate3</span>(test_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># generate data</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>test_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># check estimates</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate1</span>(test_data)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate2</span>(test_data)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate3</span>(test_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># generate data</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>test_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># look at data</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(test_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  69   3  49  52   8 100  16  86  53  76</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(test_data) <span class="co"># sample mean</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 51.2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># check estimates</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate1</span>(test_data) <span class="co"># sample max = 100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 100</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate2</span>(test_data) <span class="co"># 2 * 51.2 - 1 = 101.4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 101.4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate3</span>(test_data) <span class="co"># (11/10)* sample max - 1 = 109</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 109</code></pre>
+</div>
+</div>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
 <p><br>
 </p>
 <ol start="9" class="example" type="1">
-<li>On this “test” data, which estimate was closest to the true value of <span class="math inline">\(\theta\)</span>?</li>
+<li><p>On this “test” data, which estimate was closest to the true value of <span class="math inline">\(\theta\)</span>?</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p><span class="math inline">\(\hat\theta_1\)</span> was closest to the truth in this dataset. We got a bit lucky here and actually sampled the true maximum <span class="math inline">\(\theta = 100\)</span>.</p>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
 <p><br>
 <br>
 <!-- repeat many times --> <strong>STEP 3: Repeat.</strong></p>
 <p>From this last question, we are starting to get a sense of the <em>bias</em> of our estimators. But, we don’t want to draw any strong conclusions based on just a <em>single</em> test dataset. If we had gotten a different random sample, would the same estimator look best? Let’s repeat this process many times and see what happens!</p>
 <p>To help with this, let’s write a function that combines our steps from earlier: (1) generate data <strong>and</strong> (2) calculate all three estimates on those data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>do_one_sim <span class="ot">&lt;-</span> <span class="cf">function</span>(theta, n){</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># get data</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  sim_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(<span class="at">theta =</span> theta, <span class="at">n =</span> n)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># get estimates</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  t1 <span class="ot">&lt;-</span> <span class="fu">estimate1</span>(sim_data)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  t2 <span class="ot">&lt;-</span> <span class="fu">estimate2</span>(sim_data)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  t3 <span class="ot">&lt;-</span> <span class="fu">estimate3</span>(sim_data)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># combine estimates into one vector </span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  sim_results <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">theta1 =</span> t1, <span class="at">theta2 =</span> t2, <span class="at">theta3 =</span> t3)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(sim_results)</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>do_one_sim <span class="ot">&lt;-</span> <span class="cf">function</span>(theta, n){</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># get data</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  sim_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(<span class="at">theta =</span> theta, <span class="at">n =</span> n)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># get estimates</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  t1 <span class="ot">&lt;-</span> <span class="fu">estimate1</span>(sim_data)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  t2 <span class="ot">&lt;-</span> <span class="fu">estimate2</span>(sim_data)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  t3 <span class="ot">&lt;-</span> <span class="fu">estimate3</span>(sim_data)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># combine estimates into one vector </span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  sim_results <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">theta1 =</span> t1, <span class="at">theta2 =</span> t2, <span class="at">theta3 =</span> t3)</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(sim_results)</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br>
 </p>
 <ol start="10" class="example" type="1">
-<li>Run the <code>do_one_sim</code> function a few times to confirm you understand what it’s doing.</li>
+<li><p>Run the <code>do_one_sim</code> function a few times to confirm you understand what it’s doing.</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># this should match what we did above</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">do_one_sim</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>theta1 theta2 theta3 
+ 100.0  101.4  109.0 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># try with a different seed</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (notice that the first estimator is not as good this time!)</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">do_one_sim</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>theta1 theta2 theta3 
+  87.0   94.6   94.7 </code></pre>
+</div>
+</div>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    </details>
--->
 <p><br>
 </p>
 <p>Now that we’ve set up this function to do a single run-through of our simulation, we can use the <code>replicate</code> function in R to repeat/<em>replicate</em> this many times.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># repeat simulation 1000 times</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># using theta = 100, n = 10</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>sim_results <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="at">n =</span> <span class="dv">1000</span>, <span class="fu">do_one_sim</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>))</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># look at first 5 reps</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>sim_results[,<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># repeat simulation 1000 times</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># using theta = 100, n = 10</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">355</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>sim_results <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="at">n =</span> <span class="dv">1000</span>, <span class="fu">do_one_sim</span>(<span class="at">theta =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">10</span>))</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="co"># look at first 5 reps</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>sim_results[,<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        [,1]  [,2]  [,3] [,4]  [,5]
 theta1 100.0  98.0  95.0 88.0  98.0
@@ -769,110 +833,85 @@ theta3 109.0 106.8 103.5 95.8 106.8</code></pre>
 </div>
 <p><br>
 </p>
-<!-- TODO: prompt for students who took 212 -->
 <ol start="11" class="example" type="1">
-<li>(<strong>OPTIONAL</strong>) If you’ve taken COMP/STAT 212 or have other R programming experience, do you have any other ideas of how to run the <code>do_one_sim</code> function 1000 times (and store all the resulting estimates), using some approach other than the <code>replicate()</code> function?</li>
+<li><p>(<strong>OPTIONAL</strong>) If you’ve taken COMP/STAT 212 or have other R programming experience, do you have any other ideas of how to run the <code>do_one_sim</code> function 1000 times (and store all the resulting estimates), using some approach other than the <code>replicate()</code> function?</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>Here are a few ideas (not an exhaustive list!):</p>
+<ul>
+<li>for loop (probably not more efficient, though — R is notoriously slow at for loops)</li>
+<li><code>map()</code> functions in the <code>purrr</code> package <a href="https://purrr.tidyverse.org/">(link)</a></li>
+</ul>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-    Here are a few ideas (not an exhaustive list!): 
-    
-    - for loop
-    - `map()` functions in the `purrr` package [(link)](https://purrr.tidyverse.org/)
-    </details>
--->
 <p><br>
 </p>
 <!-- assess bias by comparing avg to truth -->
 <ol start="12" class="example" type="1">
-<li>Create a visualization that compares the distribution of estimates from each estimator across the 1000 simulation replicates.</li>
+<li><p>Create a visualization that compares the distribution of estimates from each estimator across the 1000 simulation replicates.</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>Here’s one way to visualize our results:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># do some data wrangling to make this easier to plot</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>sim_data <span class="ot">&lt;-</span> sim_results <span class="sc">%&gt;%</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">t</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">'theta'</span>), <span class="at">names_to =</span> <span class="st">'estimator'</span>)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="co"># density plots</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>sim_data <span class="sc">%&gt;%</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> value, <span class="at">fill =</span> estimator)) <span class="sc">+</span> </span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">100</span>, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span> </span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="08-simulations_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Notice that the estimates from <span class="math inline">\(\hat\theta_2\)</span> and <span class="math inline">\(\hat\theta_3\)</span> are centered in the right spot (around the true <span class="math inline">\(\theta = 100\)</span>), but the estimates from our MLE tend to be too small.</p>
+</details></li>
 </ol>
-<!--    
-    <details>
-    <summary>Solution</summary>
-
-    ::: {.cell}
-    
-    ```{.r .cell-code}
-    library(tidyverse)
-    sim_data <- sim_results %>%
-      t() %>%
-      as.data.frame() %>%
-      pivot_longer(cols = starts_with('theta'), names_to = 'estimator')
-    
-    sim_data %>%
-      ggplot(aes(x = value, fill = estimator)) + 
-      geom_density(alpha = 0.5) + 
-      geom_vline(xintercept = 100, linetype = 2, size = 1.2) + 
-      theme_bw()
-    ```
-    
-    ::: {.cell-output-display}
-    ![](08-simulations_files/figure-html/unnamed-chunk-10-1.png){width=672}
-    :::
-    :::
-
-    </details>
--->
 <p><br>
 </p>
 <ol start="13" class="example" type="1">
-<li>Calculate the empirical bias of your estimators: subtract the true value of theta from the average (across the 1000 simulation replicates) of each set of estimates. Which estimator(s) have the smallest bias?</li>
+<li><p>Calculate the empirical bias of your estimators: subtract the true value of theta from the average (across the 1000 simulation replicates) of each set of estimates. Which estimator(s) have the smallest bias?</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># empirical bias of estimator 1</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sim_results[<span class="dv">1</span>,]) <span class="sc">-</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -8.767</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># empirical bias of estimator 2</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sim_results[<span class="dv">2</span>,]) <span class="sc">-</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.6828</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># empirical bias of estimator 3 </span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sim_results[<span class="dv">3</span>,]) <span class="sc">-</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.6437</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(\hat\theta_3\)</span> and <span class="math inline">\(\hat\theta_2\)</span> both have empiricial bias close to zero</p>
+</details></li>
 </ol>
-<!--
-    <details>
-    <summary>Solution</summary>
-
-    ::: {.cell}
-    
-    ```{.r .cell-code}
-    # empirical bias of estimator 1
-    mean(sim_results[1,]) - 100
-    ```
-    
-    ::: {.cell-output .cell-output-stdout}
-    
-    ```
-    [1] -8.767
-    ```
-    
-    
-    :::
-    
-    ```{.r .cell-code}
-    mean(sim_results[2,]) - 100
-    ```
-    
-    ::: {.cell-output .cell-output-stdout}
-    
-    ```
-    [1] -0.6828
-    ```
-    
-    
-    :::
-    
-    ```{.r .cell-code}
-    mean(sim_results[3,]) - 100
-    ```
-    
-    ::: {.cell-output .cell-output-stdout}
-    
-    ```
-    [1] -0.6437
-    ```
-    
-    
-    :::
-    :::
-
-    </details>
--->
 <p><br>
 <br>
 </p>
-<!-- then, look at variance: which estimator has lowest variance? -->
 </section>
 <section id="part-4-variance" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="part-4-variance">Part 4: Variance</h3>
@@ -880,12 +919,44 @@ theta3 109.0 106.8 103.5 95.8 106.8</code></pre>
 <p><br>
 </p>
 <ol start="14" class="example" type="1">
-<li>Based on your simulation study above, which estimator has the lowest variance?</li>
+<li><p>Based on your simulation study above, which estimator has the lowest variance?</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p>We can see pretty clearly from the density plots above that <span class="math inline">\(\hat\theta_3\)</span> has lower variance than <span class="math inline">\(\hat\theta_2\)</span>. We can confirm this empirically:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># empirical variance of estimator 2</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(sim_results[<span class="dv">2</span>,])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 317.7417</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># empirical variance of estimator 3</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(sim_results[<span class="dv">3</span>,])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 91.56116</code></pre>
+</div>
+</div>
+</details></li>
 </ol>
 <p><br>
 </p>
 <ol start="15" class="example" type="1">
-<li>Combining all of the information about these estimators, which do you think is “best”? Why?</li>
+<li><p>Combining all of the information about these estimators, which do you think is “best”? Why?</p>
+<details>
+<summary>
+<p>Solution</p>
+</summary>
+<p><span class="math inline">\(\hat\theta_3\)</span> is the best of the three estimators we considered here! It is unbiased and has smaller variance than the other unbiased estimator, <span class="math inline">\(\hat\theta_3\)</span>.</p>
+<p>Notice that <span class="math inline">\(\hat\theta_1\)</span> actually has the smallest variance of the three, but it is biased – which we don’t love. I’d still stick with <span class="math inline">\(\hat\theta_3\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(sim_results[<span class="dv">1</span>,])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 75.67038</code></pre>
+</div>
+</div>
+<p>One question you might be asking yourself is this: <span class="math inline">\(\hat\theta_3\)</span> is the “best” estimator of the three we considered, but can we do any better? It turns out, in this scenario, we cannot. <span class="math inline">\(\hat\theta_3\)</span> is what’s known as a <em>uniformly minimum variance unbiased estimator</em> (UMVUE), which means that among all possible unbiased estimators of <span class="math inline">\(\theta\)</span> it has the smallest variance. We’ll talk about how to prove this and how to construct UMVUEs in the next few weeks of class!</p>
+</details></li>
 </ol>
 <p><br>
 <br>
@@ -902,62 +973,32 @@ theta3 109.0 106.8 103.5 95.8 106.8</code></pre>
 <li><span class="math inline">\(X_4\)</span> = 27364827</li>
 <li>if you applied for tickets, add your own data :)</li>
 </ul>
-<!--
 <details>
-<summary>Solutions</summary>
-
-
-::: {.cell}
-
-```{.r .cell-code}
-worldcup_data <- c(26194987,26185749,26190381,27364827)
-estimate1(worldcup_data)
-```
-
-::: {.cell-output .cell-output-stdout}
-
-```
-[1] 27364827
-```
-
-
-:::
-
-```{.r .cell-code}
-estimate2(worldcup_data)
-```
-
-::: {.cell-output .cell-output-stdout}
-
-```
-[1] 52967971
-```
-
-
-:::
-
-```{.r .cell-code}
-estimate3(worldcup_data)
-```
-
-::: {.cell-output .cell-output-stdout}
-
-```
-[1] 34206033
-```
-
-
-:::
-:::
-
-
-It turns out that all three of our estimates are too low, at least based on the data I gave you.
-According to a recent New York Times article, over 500 million people (!!!) applied for tickets: [(source)](https://www.nytimes.com/athletic/6971550/2026/01/14/world-cup-tickets-demand/).
-
-
-I guess that explains why my ticket application submission was unsuccessful 😭😭😭
+<summary>
+Solutions
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set up data</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>worldcup_data <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">26194987</span>,<span class="dv">26185749</span>,<span class="dv">26190381</span>,<span class="dv">27364827</span>)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="co"># estimate the total number of applications using our UMVUE</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate3</span>(worldcup_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 34206033</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># out of curiosity, let's see what the other estimators give us too</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate1</span>(worldcup_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 27364827</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">estimate2</span>(worldcup_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 52967971</code></pre>
+</div>
+</div>
+<p>It turns out that our estimates are too low, at least based on the data I gave you. According to a recent New York Times article, over 500 million people (!!!) applied for tickets: <a href="https://www.nytimes.com/athletic/6971550/2026/01/14/world-cup-tickets-demand/">(source)</a>.</p>
+I guess that explains why my ticket application was unsuccessful 😭😭😭
 </details>
--->
 <p><br>
 <br>
 </p>
@@ -984,7 +1025,7 @@ I guess that explains why my ticket application submission was unsuccessful 😭
 <ul>
 <li>PS2: Feb 20 (in class)</li>
 <li>CP6: Feb 23 (before class)</li>
-<li>Quiz 1 Revisions: TBD</li>
+<li>Quiz 1 Revisions: stop by office hours before the next quiz</li>
 <li>Quiz 2: Feb 27 (in class)</li>
 </ul>
 <p><br>
