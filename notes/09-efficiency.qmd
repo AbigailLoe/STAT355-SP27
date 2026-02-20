@@ -1,0 +1,65 @@
+---
+subtitle: "Using the Cramer-Rao Lower Bound"
+---
+
+# Efficiency
+
+Coming soon!
+
+<!--
+
+## Day 1 {-}
+
+### Settling In {-}
+
+- Sit anywhere you want.
+- Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed
+- Reminders: 
+  - Quiz 2 coming up on Friday! 
+      - New Content: Method of Moments, Bias, Variance, MSE
+      - Retakes: MLE-01, MLE-02, MLE-03, OLS-01
+  - Complete all Quiz 1 revisions (in office hours) *before* Quiz 2. 
+      - Mon 3:30--4:30, Thu 2--4, or by appointment  
+  - Check Slack #announcements for more details on revisions and retakes. 
+-->
+
+<!-- Quiz Revision Details
+
+There were four learning objectives assessed on this quiz:
+
+- MLE-01: conceptual understanding of MLE (1a, 1b, 1c)
+- MLE-02: find an MLE using the “usual” steps (2a, 2b)
+- MLE-03: find an MLE when the “usual” steps don’t work (1c, 1d, 2c)
+- OLS-01: conceptual understanding of least squares (3a, 3b, 3c) 
+
+
+If you earned a score of PASS on a learning objective, this means: 
+
+- you correctly answered all questions related to that objective on this quiz
+- you’ve satisfactorily met this objective! no need to revise or retake.
+
+
+
+If you earned a score of REVISE on a learning objective, this means: 
+
+- at least one of the questions related to that objective had a minor issue that needs fixing, but you correctly answered the others
+- next steps: come to office hours and show me that (1) you have identified the issue, and (2) you know how to fix it
+- if you are able to satisfactorily address both (1) and (2) in office hours, without assistance from me, I will update your score to “pass”
+- otherwise, you will need to re-attempt this objective on the next quiz
+
+
+If you earned a score of RETAKE on a learning objective, this means: 
+
+- you might have correctly answered some questions about this objective, but at least one of the questions related to that objective had a major issue, indicating that further review of this topic is needed. 
+- next steps: reattempt all questions related to that objective on the next quiz (they will be clearly labeled)
+- in the meantime, you should review your Quiz 1 feedback, study that topic further, and stop by office hours with any questions!
+
+-->
+
+
+
+<!--
+
+## Day 2 {-}
+
+-->

@@ -37,6 +37,7 @@ book:
       chapters:
         - notes/07-bias-variance.qmd
         - notes/08-simulations.qmd
+        - notes/09-efficiency.qmd
     - part: "Inference"
     - part: "Special Topics"
     #- intro.qmd
