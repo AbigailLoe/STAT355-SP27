@@ -195,8 +195,149 @@ After class today, please:
 
 ## Day 2 {-}
 
-Coming soon!
+### Settling In {-}
 
+- Sit anywhere you want
+- Catch up on [Slack](https://stattheorymac.slack.com)
+- Check out the CRLB Proof "Solutions" linked above. Questions about any of the steps, or what it means conceptually?
+
+
+\
+\
+
+### Properties Recap {-}
+
+Last week, we discussed tools to compare two estimators and decide which is better:
+
+- smaller *bias* = better
+- smaller *variance* = better
+
+\
+  
+**Follow-Up Question:** 
+Is there a way to prove that an estimator is "best" of all possible estimators, without having to compare it to every other estimator head-to-head?
+
+**Answer:** 
+Yes! Two helpful techniques for this: 
+
+1. Cramér-Rao Lower Bound: 
+
+   If you find an unbiased estimator $\hat\theta$ whose variance attains the 
+   CRLB, you know that no other estimator can have lower variance 
+   $\implies$  it is "best"
+
+2. Rao-Blackwell-Lehmann-Scheffe: 
+
+   Helps us find UMVUEs based on *sufficient statistics*. 
+   More on this next week!
+
+
+
+\
+\
+
+### Practice Problems {-}
+
+Let's practice using the CRLB to find *efficient* (and thus *best*/*UMVUE*), estimators. 
+
+\
+
+1. Let $X_1, X_2, \dots, X_n$ denote the outcome of a series of $n$ independent 
+   trials, where $X_i = 1$ with probability $p$ and $X_i = 0$ with probability
+   $1-p$, for $i = 1, 2, \dots, n$. 
+   
+   On PS2, we showed that $\hat{p}_1 = X_1$ 
+   and $\hat{p}_2 = \frac{X}{n}$ are both unbiased estimators of $p$, but that 
+   $\hat{p}_2$ has the lower variance of the two. Thus, $\hat{p}_2$ is a better 
+   estimator than $\hat{p}_1$. *But is it the best?* 
+   
+   Use the CRLB to show that it is.
+
+
+\
+
+2. Let $X_1, \dots, X_n$ be a random sample from a Poisson distribution with 
+   parameter $\lambda$, where $$f_X(x; \lambda) = \frac{\lambda^x e^{-\lambda}}{x!}.$$
+   Show that $\hat\lambda = \bar{X}$ is an efficient estimator for $\lambda$. 
+   <!-- this is on problem set, don't give solutions -->
+   
+
+
+
+\
+
+3. Suppose $Y_1, \dots, Y_n$ are a random sample from the distribution with pdf
+   $$f_Y(y; \theta) = \frac{2y}{\theta^2}, \quad 0 \le y \le \theta.$$ 
+   
+   a. (Review) Find the MOM estimator for $\theta$. 
+   
+   b. Show that the variance of $\hat\theta_{MOM}$ is less than the CRLB. 
+   
+   c. Explain why your result in (b) does *not* contradict the CRLB Theorem. 
+   
+   (Source: @LarsenMarx)
+
+
+\
+
+<details>
+<summary>Solutions</summary>
+</details>
+   
+   
+\
+\
+
+### Efficiency Recap {-}
+
+When proving that an estimator is *efficient*, remember: 
+
+1. **Check if your estimator is unbiased**, first. 
+   
+   If your estimator is *biased*, there's a different lower bound on the 
+   variance, namely, $\text{Var}(\hat\theta) = \frac{[m'(\theta)]^2}{I(\theta)}$,
+   where $m(\theta) = E(\hat\theta)$. 
+   
+   
+2. The CRLB **doesn't always apply**. Check the conditions! 
+
+   Examples: $Y_i \stackrel{iid}{\sim} \text{Unif}(0, \theta)$, Practice Problem #3 
+
+3. Even when the CRLB *does* apply, it **can't always be attained**. 
+  
+   Example: $Y_i \stackrel{iid}{\sim} N(\mu, \sigma^2)$ where both $\mu$ and
+   $\sigma^2$ are unknown and we are trying to estimate $\sigma^2$. The CRLB 
+   cannot be attained. (See @CasellaBerger Section 7.3.)
+
+\
+
+What do we do in Scenarios 2 and 3? Is it still possible to find a UMVUE? 
+
+> Sometimes! We'll talk about alternate techniques next week when we cover *sufficiency*.
+
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+
+After class today, please: 
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Continue PS3**, due Mar 6. You should be able to complete the first 
+      section (Efficiency) after today's class. 
+
+- [ ] **Study for Quiz 2**, in class on [Friday, Feb 27]{.mark}
+    - New Content: Method of Moments, Bias, Variance, MSE
+    - Retakes: MLE-01, MLE-02, MLE-03, OLS-01
+
+- [ ] **Complete Quiz 1 revisions** before Quiz 2. 
 
 
 \

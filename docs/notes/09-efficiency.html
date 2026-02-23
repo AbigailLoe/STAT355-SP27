@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -323,7 +343,14 @@ window.Quarto = {
   <li><a href="#cramér-rao-lower-bound" id="toc-cramér-rao-lower-bound" class="nav-link" data-scroll-target="#cramér-rao-lower-bound">Cramér-Rao Lower Bound</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
+  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-1" id="toc-settling-in-1" class="nav-link" data-scroll-target="#settling-in-1">Settling In</a></li>
+  <li><a href="#properties-recap" id="toc-properties-recap" class="nav-link" data-scroll-target="#properties-recap">Properties Recap</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
+  <li><a href="#efficiency-recap" id="toc-efficiency-recap" class="nav-link" data-scroll-target="#efficiency-recap">Efficiency Recap</a></li>
+  <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -511,13 +538,125 @@ Solutions
 </section>
 <section id="day-2" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
-<p>Coming soon!</p>
+<section id="settling-in-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-1">Settling In</h3>
+<ul>
+<li>Sit anywhere you want</li>
+<li>Catch up on <a href="https://stattheorymac.slack.com">Slack</a></li>
+<li>Check out the CRLB Proof “Solutions” linked above. Questions about any of the steps, or what it means conceptually?</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="properties-recap" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="properties-recap">Properties Recap</h3>
+<p>Last week, we discussed tools to compare two estimators and decide which is better:</p>
+<ul>
+<li>smaller <em>bias</em> = better</li>
+<li>smaller <em>variance</em> = better</li>
+</ul>
+<p><br>
+</p>
+<p><strong>Follow-Up Question:</strong> Is there a way to prove that an estimator is “best” of all possible estimators, without having to compare it to every other estimator head-to-head?</p>
+<p><strong>Answer:</strong> Yes! Two helpful techniques for this:</p>
+<ol type="1">
+<li><p>Cramér-Rao Lower Bound:</p>
+<p>If you find an unbiased estimator <span class="math inline">\(\hat\theta\)</span> whose variance attains the CRLB, you know that no other estimator can have lower variance <span class="math inline">\(\implies\)</span> it is “best”</p></li>
+<li><p>Rao-Blackwell-Lehmann-Scheffe:</p>
+<p>Helps us find UMVUEs based on <em>sufficient statistics</em>. More on this next week!</p></li>
+</ol>
+<p><br>
+<br>
+</p>
+</section>
+<section id="practice-problems" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practice-problems">Practice Problems</h3>
+<p>Let’s practice using the CRLB to find <em>efficient</em> (and thus <em>best</em>/<em>UMVUE</em>), estimators.</p>
+<p><br>
+</p>
+<ol type="1">
+<li><p>Let <span class="math inline">\(X_1, X_2, \dots, X_n\)</span> denote the outcome of a series of <span class="math inline">\(n\)</span> independent trials, where <span class="math inline">\(X_i = 1\)</span> with probability <span class="math inline">\(p\)</span> and <span class="math inline">\(X_i = 0\)</span> with probability <span class="math inline">\(1-p\)</span>, for <span class="math inline">\(i = 1, 2, \dots, n\)</span>.</p>
+<p>On PS2, we showed that <span class="math inline">\(\hat{p}_1 = X_1\)</span> and <span class="math inline">\(\hat{p}_2 = \frac{X}{n}\)</span> are both unbiased estimators of <span class="math inline">\(p\)</span>, but that <span class="math inline">\(\hat{p}_2\)</span> has the lower variance of the two. Thus, <span class="math inline">\(\hat{p}_2\)</span> is a better estimator than <span class="math inline">\(\hat{p}_1\)</span>. <em>But is it the best?</em></p>
+<p>Use the CRLB to show that it is.</p></li>
+</ol>
+<p><br>
+</p>
+<ol start="2" type="1">
+<li>Let <span class="math inline">\(X_1, \dots, X_n\)</span> be a random sample from a Poisson distribution with parameter <span class="math inline">\(\lambda\)</span>, where <span class="math display">\[f_X(x; \lambda) = \frac{\lambda^x e^{-\lambda}}{x!}.\]</span> Show that <span class="math inline">\(\hat\lambda = \bar{X}\)</span> is an efficient estimator for <span class="math inline">\(\lambda\)</span>. <!-- this is on problem set, don't give solutions --></li>
+</ol>
+<p><br>
+</p>
+<ol start="3" type="1">
+<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n\)</span> are a random sample from the distribution with pdf <span class="math display">\[f_Y(y; \theta) = \frac{2y}{\theta^2}, \quad 0 \le y \le \theta.\]</span></p>
+<ol type="a">
+<li><p>(Review) Find the MOM estimator for <span class="math inline">\(\theta\)</span>.</p></li>
+<li><p>Show that the variance of <span class="math inline">\(\hat\theta_{MOM}\)</span> is less than the CRLB.</p></li>
+<li><p>Explain why your result in (b) does <em>not</em> contradict the CRLB Theorem.</p></li>
+</ol>
+<p>(Source: <span class="citation" data-cites="LarsenMarx">Larsen and Marx (<a href="#ref-LarsenMarx" role="doc-biblioref">2018</a>)</span>)</p></li>
+</ol>
+<p><br>
+</p>
+<details>
+<summary>
+Solutions
+</summary>
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="efficiency-recap" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="efficiency-recap">Efficiency Recap</h3>
+<p>When proving that an estimator is <em>efficient</em>, remember:</p>
+<ol type="1">
+<li><p><strong>Check if your estimator is unbiased</strong>, first.</p>
+<p>If your estimator is <em>biased</em>, there’s a different lower bound on the variance, namely, <span class="math inline">\(\text{Var}(\hat\theta) = \frac{[m'(\theta)]^2}{I(\theta)}\)</span>, where <span class="math inline">\(m(\theta) = E(\hat\theta)\)</span>.</p></li>
+<li><p>The CRLB <strong>doesn’t always apply</strong>. Check the conditions!</p>
+<p>Examples: <span class="math inline">\(Y_i \stackrel{iid}{\sim} \text{Unif}(0, \theta)\)</span>, Practice Problem #3</p></li>
+<li><p>Even when the CRLB <em>does</em> apply, it <strong>can’t always be attained</strong>.</p>
+<p>Example: <span class="math inline">\(Y_i \stackrel{iid}{\sim} N(\mu, \sigma^2)\)</span> where both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> are unknown and we are trying to estimate <span class="math inline">\(\sigma^2\)</span>. The CRLB cannot be attained. (See <span class="citation" data-cites="CasellaBerger">Casella and Berger (<a href="#ref-CasellaBerger" role="doc-biblioref">2002</a>)</span> Section 7.3.)</p></li>
+</ol>
+<p><br>
+</p>
+<p>What do we do in Scenarios 2 and 3? Is it still possible to find a UMVUE?</p>
+<blockquote class="blockquote">
+<p>Sometimes! We’ll talk about alternate techniques next week when we cover <em>sufficiency</em>.</p>
+</blockquote>
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-1">Wrapping Up</h3>
+<p>After class today, please:</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue PS3</strong>, due Mar 6. You should be able to complete the first section (Efficiency) after today’s class.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Study for Quiz 2</strong>, in class on <mark>Friday, Feb 27</mark></label></p>
+<ul>
+<li>New Content: Method of Moments, Bias, Variance, MSE</li>
+<li>Retakes: MLE-01, MLE-02, MLE-03, OLS-01</li>
+</ul></li>
+<li><p><label><input type="checkbox"><strong>Complete Quiz 1 revisions</strong> before Quiz 2.</label></p></li>
+</ul>
 <p><br>
 <br>
 <br>
 </p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-CasellaBerger" class="csl-entry" role="listitem">
+Casella, George, and Roger L. Berger. 2002. <em>Statistical Inference</em>. 2nd ed. Duxbury Press/Thomson Learning.
+</div>
+<div id="ref-LarsenMarx" class="csl-entry" role="listitem">
+Larsen, Richard J., and Morris L. Marx. 2018. <em>An Introduction to Mathematical Statistics and Its Applications</em>. 6th ed. Pearson.
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->
