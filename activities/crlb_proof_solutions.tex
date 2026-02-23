@@ -14,7 +14,7 @@
 % set title, author, date
 \title{CRLB Proof}
 \author{MATH/STAT 355: Statistical Theory}
-\date{Spring 2026}
+\date{\textbf{Solutions}}
 
 \begin{document}
 
@@ -104,9 +104,15 @@ $$\text{Var}(X) \ge \frac{[\text{Cov}(X,Y)]^2}{\text{Var}(Y)}.$$
 \textbf{Step 1}: Show that $\dot{l} = \frac{f'(\mathbf{y})}{f(\mathbf{y})}$ where 
 $f'(\mathbf{y})=\frac{d}{d\theta}f(\mathbf{y})$.
 
-  \begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+  \begin{tcolorbox}[sharp corners, colback = white] 
+  \begin{align*}
+  \dot{l} & = \frac{d}{d\theta}\ln L(\theta) \\
+    & = \frac{d}{d\theta} \ln f(\mathbf{y}) \\
+    & = \frac{1}{f(\mathbf{y})} \left[\frac{d}{d\theta} f(\mathbf{y})\right] \\
+    & = \frac{1}{f(\mathbf{y})} \left[f'(\mathbf{y})\right] \\
+    & = \frac{f'(\mathbf{y})}{f(\mathbf{y})}
+  \end{align*}
   \end{tcolorbox} 
-  \vspace{0.2in}
 
 
 
@@ -114,9 +120,17 @@ $f'(\mathbf{y})=\frac{d}{d\theta}f(\mathbf{y})$.
 \noindent
 \textbf{Step 2}: Show that $E(\dot{l}) = 0$.
 
-  \begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+  \begin{tcolorbox}[sharp corners, colback = white] 
+  \begin{align*}
+  E(\dot{l}) & = \int \dot{l} f(\mathbf{y}) d \mathbf{y} \\
+    & = \int \frac{f'(\mathbf{y})}{f(\mathbf{y})}f(\mathbf{y}) d \mathbf{y}, \text{ by Step 1} \\
+    & = \int f'(\mathbf{y}) d \mathbf{y} \\
+    & = \int \frac{d}{d\theta} f(\mathbf{y}) d\mathbf{y} \\
+    & = \frac{d}{d\theta} \int f(\mathbf{y}) d\mathbf{y}, \text{ by assumption (2)} \\
+    & = \frac{d}{d\theta} \left[ 1 \right], \text{ since } f(\mathbf{y}) \text{ is a pdf } \\
+    & = 0
+  \end{align*}
   \end{tcolorbox}
-  \vspace{0.2in}
 
 
 
@@ -124,7 +138,13 @@ $f'(\mathbf{y})=\frac{d}{d\theta}f(\mathbf{y})$.
 \noindent
 \textbf{Step 3}: Show that $\text{Var}(\dot{l}) = I(\theta)$.
 
-  \begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+  \begin{tcolorbox}[sharp corners, colback = white] 
+  \begin{align*}
+  V(\dot{l}) & = E(\dot{l}^2) - E^2(\dot{l}) \\
+    & = E(\dot{l}^2) - 0^2, \text{ by Step 2} \\
+    & = E(\dot{l}^2) \\
+    & = I(\theta), \text{ by definition of } I(\theta)
+  \end{align*}
   \end{tcolorbox}
 
 
@@ -134,7 +154,20 @@ $f'(\mathbf{y})=\frac{d}{d\theta}f(\mathbf{y})$.
 \noindent
 \textbf{Step 4}: Show that $\text{Cov}(\dot{l}, \hat\theta) = 1$. 
 
-  \begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
+  \begin{tcolorbox}[sharp corners, colback = white] 
+  \begin{align*}
+  \text{Cov}(\dot{l}, \hat\theta) & = E(\dot{l} \hat\theta) - E(\dot{l}) E(\hat\theta) \\
+    & = E(\dot{l} \hat\theta) - 0 E(\hat\theta), \text{ by Step 2} \\
+    & = E(\dot{l} \hat\theta) \\
+    & = \int \dot{l} \hat\theta f(\mathbf{y}) d\mathbf{y} \\
+    & = \int \frac{f'(\mathbf{y})}{f(\mathbf{y})} \hat\theta f(\mathbf{y}) d \mathbf{y} \\
+    & = \int f'(\mathbf{y}) \hat\theta d\mathbf{y} \\
+    & = \int \frac{d}{d\theta} f(\mathbf{y}) \hat\theta d\mathbf{y} \\
+    & = \frac{d}{d\theta} \int \hat\theta f(\mathbf{y}) d\mathbf{y}, \text{ by assumption (2)} \\
+    & = \frac{d}{d\theta} E(\hat\theta) \\
+    & = \frac{d}{d\theta} \theta, \text{ since } \hat\theta \text{ is an unbiased estimator of } \theta \\
+    & = 1
+  \end{align*}
   \end{tcolorbox}
   \vspace{0.2in}
 
@@ -143,7 +176,15 @@ $f'(\mathbf{y})=\frac{d}{d\theta}f(\mathbf{y})$.
 \textbf{Step 5}: Use the Cauchy-Schwartz Inequality, combined with your work 
 above, to finish the proof.
 
-  \begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+  \begin{tcolorbox}[sharp corners, colback = white]
+  By the Cauchy-Schwartz Inequality, we know 
+  $$|\text{Cov}(\dot{l}, \hat\theta)| \le \sqrt{V(\dot{l})V(\hat\theta)}.$$ 
+  But we also know that $\text{Cov}(\dot{l}, \hat\theta) = 1$ and 
+  $V(\dot{l}) = I(\theta)$ from Steps 3 and 4, above. 
+  This implies that $$|1| \le \sqrt{I(\theta) V(\hat\theta)}.$$ 
+  Squaring both sides, we get $$1 \le I(\theta) V(\hat\theta),$$ 
+  which in turn implies that $$\frac{1}{I(\theta)} \le V(\hat\theta),$$ 
+  as desired.
   \end{tcolorbox}
   \vspace{0.2in}
 
@@ -158,7 +199,36 @@ above, to finish the proof.
 
 Show that $E\left(\dot{l}^2\right) = -E\left(\ddot{l}\right)$.
 
-  \begin{tcolorbox}[sharp corners, colback = white, height = 8.5in] 
+  \begin{tcolorbox}[sharp corners, colback = white] 
+  First, we will show that $\ddot{l} = \frac{f''(\mathbf{y})}{f(\mathbf{y})} - \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})} \right]^2$, where $f''(\mathbf{y}) = \frac{d^2}{d\theta^2}f(\mathbf{y})$:
+
+  $$
+  \begin{aligned}
+  \ddot{l} & = \frac{d}{d\theta} \dot{l} \\
+    & = \frac{d}{d\theta} \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})} \right] \\
+    & = \frac{d}{d\theta}f'(\mathbf{y})\left[f(\mathbf{y})\right]^{-1} \\
+    & = f'(\mathbf{y})(-1)[f(\mathbf{y})]^{-2} f'(\mathbf{y}) + f''(\mathbf{y})[f(\mathbf{y})]^{-1} \\
+    & = -\frac{[f'(\mathbf{y})]^2}{[f(\mathbf{y})]^2} + \frac{f''(\mathbf{y})}{f(\mathbf{y})} \\
+    & = -\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 + \frac{f''(\mathbf{y})}{f(\mathbf{y})}
+  \end{aligned}
+  $$
+  
+  Then, we'll show $-E(\ddot{l}) = E(\dot{l}^2)$:
+
+  $$
+  \begin{aligned}
+  -E(\ddot{l}) & = - \int \ddot{l} f(\mathbf{y}) d\mathbf{y} \\
+    & = - \int \left(-\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 + \frac{f''(\mathbf{y})}{f(\mathbf{y})} \right) f(\mathbf{y}) d\mathbf{y} \\
+    & = \int \left(\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 - \frac{f''(\mathbf{y})}{f(\mathbf{y})} \right) f(\mathbf{y}) d\mathbf{y} \\
+    & = \int \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 f(\mathbf{y}) d\mathbf{y} - \int \frac{f''(\mathbf{y})}{f(\mathbf{y})}  f(\mathbf{y}) d\mathbf{y} \\
+    & = \int \left[\dot{l}\right]^2 f(\mathbf{y}) d\mathbf{y} - \int f''(\mathbf{y}) d\mathbf{y} \\
+    & = E[\dot{l}^2] - \int \frac{d^2}{d\theta^2} f(\mathbf{y}) d\mathbf{y} \\
+    & =  E[\dot{l}^2] - \frac{d^2}{d\theta^2} \int  f(\mathbf{y}) d\mathbf{y} \\
+    & = E[\dot{l}^2] - \frac{d^2}{d\theta^2} [1] \\
+    & = E[\dot{l}^2] - 0 \\
+    & = E[\dot{l}^2]
+  \end{aligned}
+  $$
   \end{tcolorbox}
 
 
@@ -171,7 +241,44 @@ Show that $E\left(\dot{l}^2\right) = -E\left(\ddot{l}\right)$.
 Use your work above to modify the theorem to allow $\hat\theta$ to be biased 
 (i.e., $E[\hat\theta] = m(\theta) \neq \theta$).
 
-  \begin{tcolorbox}[sharp corners, colback = white, height = 8.5in] 
+  \begin{tcolorbox}[sharp corners, colback = white] 
+  Steps 1--3 remain the same since we did not use the fact that $\hat\theta$ 
+  was unbiased in any of those steps. \\
+  
+  For Step 4, we now have:
+  $$
+  \begin{aligned}
+  \text{Cov}(\dot{l}, \hat\theta) & = E(\dot{l} \hat\theta) - E(\dot{l}) E(\hat\theta) \\
+  & = E(\dot{l} \hat\theta) - 0 E(\hat\theta), \text{ by Step 2} \\
+  & = E(\dot{l} \hat\theta) \\
+  % & = \int \dot{l} \hat\theta f(\mathbf{y}) d\mathbf{y} \\
+  % & = \int \frac{f'(\mathbf{y})}{f(\mathbf{y})} \hat\theta f(\mathbf{y}) d \mathbf{y} \\
+  % & = \int f'(\mathbf{y}) \hat\theta d\mathbf{y} \\
+  % & = \int \frac{d}{d\theta} f(\mathbf{y}) \hat\theta d\mathbf{y} \\
+  % & = \frac{d}{d\theta} \int \hat\theta f(\mathbf{y}) d\mathbf{y}, \text{ by assumption (2)} \\
+  & = \frac{d}{d\theta} E(\hat\theta), \text{ by our work above } \\
+  & = \frac{d}{d\theta} m(\theta) \\
+  & = m'(\theta)
+  \end{aligned}
+  $$
+  
+  And for Step 5...
+  by the Cauchy-Schwartz Inequality, we know 
+  $$|\text{Cov}(\dot{l}, \hat\theta)| \le \sqrt{V(\dot{l})V(\hat\theta)}.$$ 
+  But we also know that $\text{Cov}(\dot{l}, \hat\theta) = m'(\theta)$ and 
+  $V(\dot{l}) = I(\theta)$ from Step 3 and (our new) Step 4, above. 
+  This implies that $$|m'(\theta)| \le \sqrt{I(\theta) V(\hat\theta)}.$$ 
+  Squaring both sides, we get $$[m'(\theta)]^2 \le I(\theta) V(\hat\theta),$$ 
+  which in turn implies that $$\frac{[m'(\theta)]^2}{I(\theta)} \le V(\hat\theta).$$ \\
+  
+  So, $\frac{[m'(\theta)]^2}{I(\theta)}$ is the lower bound on the variance 
+  for *any* estimator (regardless of whether it is biased or unbiased) of an 
+  unknown parameter $\theta$ based on a random sample from a pdf that meets the 
+  assumptions listed on page 1. \\
+  
+  Note that when $\hat\theta$ is unbiased, we have $m(\theta) = \theta$ and
+  $m'(\theta) = 1$, so the lower bound on the variance simplifies to
+  $[1]^2/I(\theta) = 1/I(\theta)$, as we had before.
   \end{tcolorbox}
 
 

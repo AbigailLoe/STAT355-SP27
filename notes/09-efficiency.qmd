@@ -165,14 +165,13 @@ I'll pass out paper copies of our proof activity now.
 
 Work with the people at your table and ask each other, and me, questions as you go!
 
+<!-- TODO: unhide after class -->
+<!--
 <details>
 <summary>Solutions</summary>
-Coming soon!
-<!--
 ![](../activities/crlb_proof_solutions.pdf){width=100% height=600px}
--->
 </details>
-
+-->
 
 
 
@@ -198,3 +197,8 @@ After class today, please:
 
 Coming soon!
 
+
+
+\
+\
+\
