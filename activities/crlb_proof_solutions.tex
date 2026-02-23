@@ -1,0 +1,179 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{CRLB Proof}
+\author{MATH/STAT 355: Statistical Theory}
+\date{Spring 2026}
+
+\begin{document}
+
+\maketitle
+
+\noindent 
+
+
+
+\section*{Theorem}
+
+Let $Y_1, \dots, Y_n$ be a random sample from a continuous pdf $f_Y(y;\theta)$ 
+with a single unknown parameter $\theta$, and 
+let $\hat\theta = g(Y_1, \dots, Y_n)$ be any unbiased estimator for $\theta$. 
+Suppose that $f_Y(y;\theta)$ has continuous first- and second-order derivatives. 
+Also, suppose that the set of $y$ values where $f_Y(y;\theta) \neq 0$ 
+(i.e., the support) does not depend on $\theta$. 
+Then, 
+$$Var(\hat\theta) \ge 1/I(\theta),$$
+where 
+$$I(\theta) = E\left[\left(\frac{d}{d\theta} \ln L(\theta) \right)^2 \right] = -E\left[\frac{d^2}{d\theta^2} \ln L(\theta) \right].$$ \\
+
+
+
+
+\section*{Assumptions}
+
+Above, we state our assumptions as (1) the 1st and 2nd derivatives of $f_Y(y;\theta)$ 
+exist and (2) the support does not depend on $\theta$. 
+If these conditions hold, then the following are also true:
+
+\begin{enumerate}
+\item $\frac{d}{d\theta} \ln f_Y(y;\theta)\text{ exists and }< \infty$
+\item We can interchange $\frac{d}{d\theta}$ and $\int$, i.e., 
+$$\frac{d}{d\theta}\left[\int g(y)f_Y(y;\theta)dy\right] = \int g(y) \frac{d}{d\theta}f_Y(y;\theta) dy$$
+\end{enumerate}
+
+
+
+
+
+\section*{Definitions and Useful Techniques}
+
+Let's define some notation that will make our life a little easier as we work through this proof:
+
+\begin{itemize}
+\setlength\itemsep{0em}
+\item $\mathbf{Y} = (Y_1, \dots, Y_n)$ is a vector representing the random sample $Y_1, \dots, Y_n$
+\item $\mathbf{y}$ is defined analogously
+\item $f(\mathbf{y}) = \prod_{i=1}^n f_Y(y_i;\theta)$ is the joint pdf 
+\item $L(\theta) = f(\mathbf{y})$ is the likelihood
+\item $l = \ln L(\theta)$ is the log likelihood
+\item $\dot{l} = \frac{d}{d\theta} \ln L(\theta)$ is the 1st derivative of the log likelihood
+\item $\ddot{l} = \frac{d^2}{d\theta^2} \ln L(\theta)$ is the 2nd derivative of the log likelihood
+\item $I(\theta) = E\left(\dot{l}^2\right) = -E\left(\ddot{l}\right)$ is the information \\
+\end{itemize}
+
+\vspace{0.5in}
+
+
+\noindent
+In our proof, we'll also use the following useful result known as the 
+\textit{Cauchy-Schwarz Inequality}: \\
+
+
+\noindent
+Let $X$ and $Y$ be random variables. Then,
+$$|\text{Cov}(X,Y)| \le \sqrt{\text{Var}(X)\text{Var}(Y)},$$
+or, equivalently, 
+$$\text{Var}(X) \ge \frac{[\text{Cov}(X,Y)]^2}{\text{Var}(Y)}.$$
+
+
+
+\vspace{1.5in}
+\noindent
+\textbf{Our CRLB proof begins on the next page!}
+
+
+
+\pagebreak
+\section*{Part 1: Proof} 
+
+
+
+
+
+\textbf{Step 1}: Show that $\dot{l} = \frac{f'(\mathbf{y})}{f(\mathbf{y})}$ where 
+$f'(\mathbf{y})=\frac{d}{d\theta}f(\mathbf{y})$.
+
+  \begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+  \end{tcolorbox} 
+  \vspace{0.2in}
+
+
+
+
+\noindent
+\textbf{Step 2}: Show that $E(\dot{l}) = 0$.
+
+  \begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+  \end{tcolorbox}
+  \vspace{0.2in}
+
+
+
+
+\noindent
+\textbf{Step 3}: Show that $\text{Var}(\dot{l}) = I(\theta)$.
+
+  \begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+  \end{tcolorbox}
+
+
+
+
+
+\noindent
+\textbf{Step 4}: Show that $\text{Cov}(\dot{l}, \hat\theta) = 1$. 
+
+  \begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
+  \end{tcolorbox}
+  \vspace{0.2in}
+
+
+\noindent
+\textbf{Step 5}: Use the Cauchy-Schwartz Inequality, combined with your work 
+above, to finish the proof.
+
+  \begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+  \end{tcolorbox}
+  \vspace{0.2in}
+
+
+
+
+
+
+
+\pagebreak
+\section*{Part 2: Equivalent Definitions of $I(\theta)$}
+
+Show that $E\left(\dot{l}^2\right) = -E\left(\ddot{l}\right)$.
+
+  \begin{tcolorbox}[sharp corners, colback = white, height = 8.5in] 
+  \end{tcolorbox}
+
+
+
+
+
+\pagebreak
+\section*{Part 3: What if $\hat\theta$ is Biased?}
+
+Use your work above to modify the theorem to allow $\hat\theta$ to be biased 
+(i.e., $E[\hat\theta] = m(\theta) \neq \theta$).
+
+  \begin{tcolorbox}[sharp corners, colback = white, height = 8.5in] 
+  \end{tcolorbox}
+
+
+
+\end{document}

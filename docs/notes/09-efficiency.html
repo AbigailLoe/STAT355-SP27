@@ -71,6 +71,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -282,8 +311,21 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#day-1" id="toc-day-1" class="nav-link active" data-scroll-target="#day-1">Day 1</a>
+  <ul class="collapse">
+  <li><a href="#settling-in" id="toc-settling-in" class="nav-link" data-scroll-target="#settling-in">Settling In</a></li>
+  <li><a href="#checkpoint-discussion" id="toc-checkpoint-discussion" class="nav-link" data-scroll-target="#checkpoint-discussion">Checkpoint Discussion</a></li>
+  <li><a href="#cramér-rao-lower-bound" id="toc-cramér-rao-lower-bound" class="nav-link" data-scroll-target="#cramér-rao-lower-bound">Cramér-Rao Lower Bound</a></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
+  </ul></li>
+  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -291,7 +333,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/07-bias-variance.html">Properties of Estimators</a></li><li class="breadcrumb-item"><a href="../notes/09-efficiency.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Efficiency</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Efficiency</span></h1>
-<p class="subtitle lead">Using the Cramer-Rao Lower Bound</p>
+<p class="subtitle lead">The Cramér-Rao Lower Bound</p>
 </div>
 
 
@@ -308,23 +350,28 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon!</p>
-<!--
-
-## Day 1 {-}
-
-### Settling In {-}
-
-- Sit anywhere you want.
-- Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed
-- Reminders: 
-  - Quiz 2 coming up on Friday! 
-      - New Content: Method of Moments, Bias, Variance, MSE
-      - Retakes: MLE-01, MLE-02, MLE-03, OLS-01
-  - Complete all Quiz 1 revisions (in office hours) *before* Quiz 2. 
-      - Mon 3:30--4:30, Thu 2--4, or by appointment  
-  - Check Slack #announcements for more details on revisions and retakes. 
--->
+<section id="day-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="day-1">Day 1</h2>
+<section id="settling-in" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h3>
+<ul>
+<li>Sit anywhere you want</li>
+<li>Catch up on <a href="https://stattheorymac.slack.com">Slack</a></li>
+<li>Reminders:
+<ul>
+<li>Quiz 2 coming up on Friday!
+<ul>
+<li>New Content: Method of Moments, Bias, Variance, MSE</li>
+<li>Retakes: MLE-01, MLE-02, MLE-03, OLS-01</li>
+</ul></li>
+<li>Complete all Quiz 1 revisions (in office hours) <em>before</em> Quiz 2.
+<ul>
+<li>Mon 3:30–4:30, Thu 2–4, or by appointment<br>
+</li>
+</ul></li>
+<li>See #announcements for details on revisions and retakes.</li>
+</ul></li>
+</ul>
 <!-- Quiz Revision Details
 
 There were four learning objectives assessed on this quiz:
@@ -357,13 +404,118 @@ If you earned a score of RETAKE on a learning objective, this means:
 - in the meantime, you should review your Quiz 1 feedback, study that topic further, and stop by office hours with any questions!
 
 -->
-<!--
-
-## Day 2 {-}
-
+<p><br>
+</p>
+</section>
+<section id="checkpoint-discussion" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="checkpoint-discussion">Checkpoint Discussion</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Checkpoint 6">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Checkpoint 6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>CP6 covers the following content:</p>
+<ul>
+<li>CLRB Intro Video (<a href="https://drive.google.com/file/d/1UbNKI_e0DWTFu0Wa5_rPobP4JPWChK95/view?usp=sharing">slides</a>)</li>
+<li>CRLB Example Video (<a href="https://drive.google.com/file/d/1jP8UTTrA5F_ZlVtPqOl8KnqNr_DV56nZ/view?usp=sharing">slides</a>)</li>
+<li>Chapter 4 in the MATH/STAT 355 Notes (<a href="https://mac-stat.github.io/MathStat355Notes/properties.html">link</a>)</li>
+</ul>
+</div>
+</div>
+<p>At your table, discuss:</p>
+<ol type="1">
+<li><p>What are the connections and distinctions between the following terms: <em>bias</em>, <em>variance</em>, <em>best</em>, <em>UMVUE</em>, and <em>efficient</em>?</p></li>
+<li><p>What does the Cramér-Rao Lower Bound represent, conceptually? How is it related to the terms above?</p></li>
+<li><p>How is the Cramér-Rao Lower Bound defined, mathematically?</p></li>
+<li><p>What conditions must hold for the Cramér-Rao Lower Bound Theorem to apply? Can you come up with a scenario where these conditions are not met?</p></li>
+</ol>
+<!-- use random number generator to pick groups -->
+<details>
+<summary>
+Solutions
+</summary>
+<ol type="1">
+<li><p><a href="https://drive.google.com/file/d/1Iy6-0-ELMyfpNaFvSetgTBepfm8RTFV8/view?usp=drive_link">Concept Map</a></p>
+<dl>
+<dt>UMVUE: Uniformly Minimum-Variance Unbiased Estimator</dt>
+<dd>
+<span class="math inline">\(\hat\theta^*\)</span> is the UMVUE for <span class="math inline">\(\theta\)</span> if <span class="math display">\[\text{Var}(\hat\theta^*) \le \text{Var}(\hat\theta) \quad \forall \hat\theta \in \Theta,\]</span> where <span class="math inline">\(\Theta\)</span> is the collection of all unbiased estimators of <span class="math inline">\(\theta\)</span>.
+</dd>
+<dt>Best</dt>
+<dd>
+<span class="math inline">\(\hat\theta^*\)</span> is the <em>best</em> estimator for <span class="math inline">\(\theta\)</span> if it is unbiased and it has the smallest variance among all unbiased estimators of <span class="math inline">\(\theta\)</span>. (Best = UMVUE)
+</dd>
+<dt>Efficient</dt>
+<dd>
+<span class="math inline">\(\hat\theta^*\)</span> is an <em>efficient</em> estimator for <span class="math inline">\(\theta\)</span> if it is unbiased and its variance attains the CRLB, ie <span class="math display">\[\text{Var}(\hat\theta^*) = 1/I(\theta)\]</span>
+</dd>
+</dl>
+<p>UMVUE/best/efficient estimators allow us to move beyond comparing the variance of two unbiased estimators head-to-head and go directly to find the “best possible” unbiased estimator. But how do we show an estimator is UMVUE/best/efficient? One approach: use the Cramér-Rao Inequality!</p></li>
+<li><p>The CRLB represents a lower bound on what the variance of an unbiased estimator can be. If the variance of an unbiased estimator is equal to the CRLB, this tells us that it has the smallest variance of all possible unbiased estimators and is thus <em>best</em>/<em>UMVUE</em> (and also, by definition, <em>efficient</em>).</p></li>
+<li><p>The CRLB is equal to <span class="math inline">\(\frac{1}{I(\theta)}\)</span>, where the <em>Fisher Information</em> <span class="math inline">\(I(\theta)\)</span> is defined as follows: <span class="math display">\[I(\theta) = E\left[\left(\frac{d}{d\theta} \ln L(\theta) \right)^2 \right] = -E\left[\frac{d^2}{d\theta^2} \ln L(\theta) \right].\]</span></p></li>
+<li><p>We must have a random sample from a continuous pdf, with continuous first- and second-order derivatives, where the support does not depend on the unknown parameter <span class="math inline">\(\theta\)</span>.</p>
+<p>The <span class="math inline">\(\text{Uniform}(0,\theta)\)</span> that we have explored many times this semester does <em>NOT</em> meet these conditions: the support depends on <span class="math inline">\(\theta\)</span>.</p></li>
+</ol>
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="cramér-rao-lower-bound" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="cramér-rao-lower-bound">Cramér-Rao Lower Bound</h3>
+<section id="theorem" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="theorem">Theorem</h4>
+<p>Let <span class="math inline">\(Y_1, \dots, Y_n\)</span> be a random sample from a continuous pdf <span class="math inline">\(f_Y(y;\theta)\)</span> with a single unknown parameter <span class="math inline">\(\theta\)</span>, and let <span class="math inline">\(\hat\theta = g(Y_1, \dots, Y_n)\)</span> be any unbiased estimator for <span class="math inline">\(\theta\)</span>.</p>
+<p>Suppose that <span class="math inline">\(f_Y(y;\theta)\)</span> has continuous first- and second-order derivatives. Also, suppose that the set of <span class="math inline">\(y\)</span> values where <span class="math inline">\(f_Y(y;\theta) \neq 0\)</span> (i.e., the support) does not depend on <span class="math inline">\(\theta\)</span>.</p>
+<p>Then, <span class="math display">\[Var(\hat\theta) \ge 1/I(\theta),\]</span></p>
+<p>where <span class="math display">\[I(\theta) = E\left[\left(\frac{d}{d\theta} \ln L(\theta) \right)^2 \right] = -E\left[\frac{d^2}{d\theta^2} \ln L(\theta) \right]\]</span></p>
+<p><br>
+</p>
+</section>
+<section id="proof" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="proof">Proof</h4>
+<p>I’ll pass out paper copies of our proof activity now.</p>
+<p>Work with the people at your table and ask each other, and me, questions as you go!</p>
+<details>
+<summary>
+Solutions
+</summary>
+Coming soon! <!--
+![](../activities/crlb_proof_solutions.pdf){width=100% height=600px}
 -->
+</details>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="wrapping-up" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up">Wrapping Up</h3>
+<p>Now that we’ve proven the CRLB Theorem, we can use it to find efficient estimators. More practice with this next class!</p>
+<p>After class today, please:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Re-organize and review your notes, finish any remaining steps of the proof, and stop by office hours with any questions.</label></li>
+<li><label><input type="checkbox">Come to office hours to complete Quiz 1 revisions. (Deadline: Feb 26)</label></li>
+<li><label><input type="checkbox">Continue studying for Quiz 2. (Feb 27)</label></li>
+<li><label><input type="checkbox">Start PS3. (Deadline: Mar 6)</label></li>
+</ul>
+<p><br>
+<br>
+<br>
+</p>
+</section>
+</section>
+<section id="day-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
+<p>Coming soon!</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
