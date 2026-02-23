@@ -1,27 +1,25 @@
 ---
-subtitle: "Using the Cramer-Rao Lower Bound"
+subtitle: "The Cramér-Rao Lower Bound"
 ---
 
 # Efficiency
 
-Coming soon!
 
-<!--
 
 ## Day 1 {-}
 
 ### Settling In {-}
 
-- Sit anywhere you want.
-- Catch up on any recent [Slack](https://stattheorymac.slack.com) messages you might have missed
+- Sit anywhere you want
+- Catch up on [Slack](https://stattheorymac.slack.com)
 - Reminders: 
   - Quiz 2 coming up on Friday! 
       - New Content: Method of Moments, Bias, Variance, MSE
       - Retakes: MLE-01, MLE-02, MLE-03, OLS-01
   - Complete all Quiz 1 revisions (in office hours) *before* Quiz 2. 
       - Mon 3:30--4:30, Thu 2--4, or by appointment  
-  - Check Slack #announcements for more details on revisions and retakes. 
--->
+  - See #announcements for details on revisions and retakes. 
+
 
 <!-- Quiz Revision Details
 
@@ -58,8 +56,145 @@ If you earned a score of RETAKE on a learning objective, this means:
 
 
 
+
+\
+
+### Checkpoint Discussion {-}
+
+:::{.callout-note title="Checkpoint 6"}
+CP6 covers the following content: 
+
+- CLRB Intro Video ([slides](https://drive.google.com/file/d/1UbNKI_e0DWTFu0Wa5_rPobP4JPWChK95/view?usp=sharing))
+- CRLB Example Video ([slides](https://drive.google.com/file/d/1jP8UTTrA5F_ZlVtPqOl8KnqNr_DV56nZ/view?usp=sharing))
+- Chapter 4 in the MATH/STAT 355 Notes ([link](https://mac-stat.github.io/MathStat355Notes/properties.html))
+:::
+
+
+
+At your table, discuss: 
+
+1. What are the connections and distinctions between the following terms: *bias*, *variance*, *best*, *UMVUE*, and *efficient*?
+
+2. What does the Cramér-Rao Lower Bound represent, conceptually? How is it related to the terms above?
+
+3. How is the Cramér-Rao Lower Bound defined, mathematically? 
+
+4. What conditions must hold for the Cramér-Rao Lower Bound Theorem to apply? Can you come up with a scenario where these conditions are not met? 
+
+<!-- use random number generator to pick groups -->
+```{r}
+#| echo: false
+#| eval: false
+set.seed(1)
+ngroups <- 6
+sample(1:ngroups, size = 4, replace = T)
+```
+
+
+
+
+<details>
+<summary>Solutions</summary>
+
+1. [Concept Map](https://drive.google.com/file/d/1Iy6-0-ELMyfpNaFvSetgTBepfm8RTFV8/view?usp=drive_link) 
+
+   UMVUE: Uniformly Minimum-Variance Unbiased Estimator
+   : $\hat\theta^*$ is the UMVUE for $\theta$ if 
+   $$\text{Var}(\hat\theta^*) \le \text{Var}(\hat\theta) \quad \forall \hat\theta \in \Theta,$$
+   where $\Theta$ is the collection of all unbiased estimators of $\theta$.
+   
+   Best
+   : $\hat\theta^*$ is the *best* estimator for $\theta$ if it is unbiased and 
+   it has the smallest variance among all unbiased estimators of $\theta$. 
+   (Best = UMVUE)
+   
+   Efficient
+   : $\hat\theta^*$ is an *efficient* estimator for $\theta$ if it is unbiased 
+   and its variance attains the CRLB, ie $$\text{Var}(\hat\theta^*) = 1/I(\theta)$$
+   
+   UMVUE/best/efficient estimators allow us to move beyond comparing the variance 
+   of two unbiased estimators head-to-head and go directly to find the "best possible" 
+   unbiased estimator. But how do we show an estimator is UMVUE/best/efficient? 
+   One approach: use the Cramér-Rao Inequality!
+   
+   
+2. The CRLB represents a lower bound on what the variance of an unbiased estimator 
+   can be. If the variance of an unbiased estimator is equal to the CRLB, this 
+   tells us that it has the smallest variance of all possible unbiased estimators 
+   and is thus *best*/*UMVUE* (and also, by definition, *efficient*).
+   
+3. The CRLB is equal to $\frac{1}{I(\theta)}$, where the *Fisher Information*
+   $I(\theta)$ is defined as follows: 
+   $$I(\theta) = E\left[\left(\frac{d}{d\theta} \ln L(\theta) \right)^2 \right] = -E\left[\frac{d^2}{d\theta^2} \ln L(\theta) \right].$$
+   
+
+4. We must have a random sample from a continuous pdf, with continuous first- and 
+   second-order derivatives, where the support does not depend on the unknown 
+   parameter $\theta$. 
+   
+   The $\text{Uniform}(0,\theta)$ that we have explored many times this semester 
+   does *NOT* meet these conditions: the support depends on $\theta$.
+   
+   
+   
+
+</details>
+
+
+\
+\
+
+### Cramér-Rao Lower Bound {-}
+
+#### Theorem {-}
+
+Let $Y_1, \dots, Y_n$ be a random sample from a continuous pdf $f_Y(y;\theta)$ with a single unknown parameter $\theta$, and let $\hat\theta = g(Y_1, \dots, Y_n)$ be any unbiased estimator for $\theta$. 
+ 
+Suppose that $f_Y(y;\theta)$ has continuous first- and second-order derivatives. Also, suppose that the set of $y$ values where $f_Y(y;\theta) \neq 0$ (i.e., the support) does not depend on $\theta$.
+ 
+Then, $$Var(\hat\theta) \ge 1/I(\theta),$$
+
+where $$I(\theta) = E\left[\left(\frac{d}{d\theta} \ln L(\theta) \right)^2 \right] = -E\left[\frac{d^2}{d\theta^2} \ln L(\theta) \right]$$
+
+
+\
+
+#### Proof {-}
+
+I'll pass out paper copies of our proof activity now. 
+
+Work with the people at your table and ask each other, and me, questions as you go!
+
+<details>
+<summary>Solutions</summary>
+Coming soon!
 <!--
+![](../activities/crlb_proof_solutions.pdf){width=100% height=600px}
+-->
+</details>
+
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+Now that we've proven the CRLB Theorem, we can use it to find efficient estimators. More practice with this next class!
+
+After class today, please: 
+
+- [ ] Re-organize and review your notes, finish any remaining steps of the proof, and stop by office hours with any questions.
+- [ ] Come to office hours to complete Quiz 1 revisions. (Deadline: Feb 26)
+- [ ] Continue studying for Quiz 2. (Feb 27)
+- [ ] Start PS3. (Deadline: Mar 6)
+
+\
+\
+\
 
 ## Day 2 {-}
 
--->
+Coming soon!
+
