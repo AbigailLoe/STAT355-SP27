@@ -200,35 +200,51 @@ above, to finish the proof.
 Show that $E\left(\dot{l}^2\right) = -E\left(\ddot{l}\right)$.
 
   \begin{tcolorbox}[sharp corners, colback = white] 
-  First, we will show that $\ddot{l} = \frac{f''(\mathbf{y})}{f(\mathbf{y})} - \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})} \right]^2$, where $f''(\mathbf{y}) = \frac{d^2}{d\theta^2}f(\mathbf{y})$:
-
-  $$
-  \begin{aligned}
-  \ddot{l} & = \frac{d}{d\theta} \dot{l} \\
-    & = \frac{d}{d\theta} \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})} \right] \\
-    & = \frac{d}{d\theta}f'(\mathbf{y})\left[f(\mathbf{y})\right]^{-1} \\
-    & = f'(\mathbf{y})(-1)[f(\mathbf{y})]^{-2} f'(\mathbf{y}) + f''(\mathbf{y})[f(\mathbf{y})]^{-1} \\
-    & = -\frac{[f'(\mathbf{y})]^2}{[f(\mathbf{y})]^2} + \frac{f''(\mathbf{y})}{f(\mathbf{y})} \\
-    & = -\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 + \frac{f''(\mathbf{y})}{f(\mathbf{y})}
-  \end{aligned}
-  $$
+  You'll prove this on your next problem set. 
+  Here are a few hints: 
   
-  Then, we'll show $-E(\ddot{l}) = E(\dot{l}^2)$:
-
-  $$
-  \begin{aligned}
-  -E(\ddot{l}) & = - \int \ddot{l} f(\mathbf{y}) d\mathbf{y} \\
-    & = - \int \left(-\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 + \frac{f''(\mathbf{y})}{f(\mathbf{y})} \right) f(\mathbf{y}) d\mathbf{y} \\
-    & = \int \left(\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 - \frac{f''(\mathbf{y})}{f(\mathbf{y})} \right) f(\mathbf{y}) d\mathbf{y} \\
-    & = \int \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 f(\mathbf{y}) d\mathbf{y} - \int \frac{f''(\mathbf{y})}{f(\mathbf{y})}  f(\mathbf{y}) d\mathbf{y} \\
-    & = \int \left[\dot{l}\right]^2 f(\mathbf{y}) d\mathbf{y} - \int f''(\mathbf{y}) d\mathbf{y} \\
-    & = E[\dot{l}^2] - \int \frac{d^2}{d\theta^2} f(\mathbf{y}) d\mathbf{y} \\
-    & =  E[\dot{l}^2] - \frac{d^2}{d\theta^2} \int  f(\mathbf{y}) d\mathbf{y} \\
-    & = E[\dot{l}^2] - \frac{d^2}{d\theta^2} [1] \\
-    & = E[\dot{l}^2] - 0 \\
-    & = E[\dot{l}^2]
-  \end{aligned}
-  $$
+  \begin{itemize}
+  \item Start by showing that
+  $\ddot{l} = \frac{f''(\mathbf{y})}{f(\mathbf{y})} - \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})} \right]^2$, 
+  where $f''(\mathbf{y}) = \frac{d^2}{d\theta^2}f(\mathbf{y})$.
+  \item Then, show $-E(\ddot{l}) = E(\dot{l}^2)$.
+  \end{itemize}
+  
+  You'll use similar techniques to Part 1.\\
+  
+  In your Problem Set, show your steps and make sure each step is clearly 
+  explained/justified, including noting any time you are using one of our 
+  assumptions (that $\hat\theta$ is unbiased, that we can interchange 
+  derivatives and integrals, etc.).
+  % First, we will show that $\ddot{l} = \frac{f''(\mathbf{y})}{f(\mathbf{y})} - \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})} \right]^2$, where $f''(\mathbf{y}) = \frac{d^2}{d\theta^2}f(\mathbf{y})$:
+  % 
+  % $$
+  % \begin{aligned}
+  % \ddot{l} & = \frac{d}{d\theta} \dot{l} \\
+  %   & = \frac{d}{d\theta} \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})} \right] \\
+  %   & = \frac{d}{d\theta}f'(\mathbf{y})\left[f(\mathbf{y})\right]^{-1} \\
+  %   & = f'(\mathbf{y})(-1)[f(\mathbf{y})]^{-2} f'(\mathbf{y}) + f''(\mathbf{y})[f(\mathbf{y})]^{-1} \\
+  %   & = -\frac{[f'(\mathbf{y})]^2}{[f(\mathbf{y})]^2} + \frac{f''(\mathbf{y})}{f(\mathbf{y})} \\
+  %   & = -\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 + \frac{f''(\mathbf{y})}{f(\mathbf{y})}
+  % \end{aligned}
+  % $$
+  % 
+  % Then, we'll show $-E(\ddot{l}) = E(\dot{l}^2)$:
+  % 
+  % $$
+  % \begin{aligned}
+  % -E(\ddot{l}) & = - \int \ddot{l} f(\mathbf{y}) d\mathbf{y} \\
+  %   & = - \int \left(-\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 + \frac{f''(\mathbf{y})}{f(\mathbf{y})} \right) f(\mathbf{y}) d\mathbf{y} \\
+  %   & = \int \left(\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 - \frac{f''(\mathbf{y})}{f(\mathbf{y})} \right) f(\mathbf{y}) d\mathbf{y} \\
+  %   & = \int \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 f(\mathbf{y}) d\mathbf{y} - \int \frac{f''(\mathbf{y})}{f(\mathbf{y})}  f(\mathbf{y}) d\mathbf{y} \\
+  %   & = \int \left[\dot{l}\right]^2 f(\mathbf{y}) d\mathbf{y} - \int f''(\mathbf{y}) d\mathbf{y} \\
+  %   & = E[\dot{l}^2] - \int \frac{d^2}{d\theta^2} f(\mathbf{y}) d\mathbf{y} \\
+  %   & =  E[\dot{l}^2] - \frac{d^2}{d\theta^2} \int  f(\mathbf{y}) d\mathbf{y} \\
+  %   & = E[\dot{l}^2] - \frac{d^2}{d\theta^2} [1] \\
+  %   & = E[\dot{l}^2] - 0 \\
+  %   & = E[\dot{l}^2]
+  % \end{aligned}
+  % $$
   \end{tcolorbox}
 
 
