@@ -583,18 +583,32 @@ Solutions
 <p><br>
 </p>
 <ol start="2" type="1">
-<li>Let <span class="math inline">\(X_1, \dots, X_n\)</span> be a random sample from a Poisson distribution with parameter <span class="math inline">\(\lambda\)</span>, where <span class="math display">\[f_X(x; \lambda) = \frac{\lambda^x e^{-\lambda}}{x!}.\]</span> Show that <span class="math inline">\(\hat\lambda = \bar{X}\)</span> is an efficient estimator for <span class="math inline">\(\lambda\)</span>. <!-- this is on problem set, don't give solutions --></li>
+<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n\)</span> are a random sample from the distribution with pdf <span class="math display">\[f_Y(y; \theta) = \frac{2y}{\theta^2}, \quad 0 \le y \le \theta.\]</span></p>
+<ol type="a">
+<li><p>(Review) Find the MOM estimator for <span class="math inline">\(\theta\)</span>.</p></li>
+<li><p>Find the variance of <span class="math inline">\(\hat\theta_{MOM}\)</span> and compare it to the CRLB.<br>
+What do you find?</p>
+<details>
+<summary>
+<p>Note</p>
+</summary>
+<p>Your answer here will depend on which “version” of the information you use.</p>
+<ul>
+<li>Version 1: <span class="math inline">\(I(\theta) = E[\left(\frac{\partial}{\partial\theta} \log \left[\prod_{i=1}^n f_Y(y_i;\theta)\right]\right)^2]\)</span></li>
+<li>Version 2: <span class="math inline">\(I(\theta) = -E[\frac{\partial^2}{\partial\theta^2} \log \left[\prod_{i=1}^n f_Y(y_i;\theta)\right]]\)</span></li>
+<li>Version 3: <span class="math inline">\(I(\theta) = nE\left[\left(\frac{\partial}{\partial\theta} \log f_Y(y;\theta)\right)^2\right]\)</span>, where <span class="math inline">\(f_Y(y;\theta)\)</span> is the pdf for a <em>single</em> observation (not the <em>joint</em> pdf/likelihood)</li>
+<li>Version 4: <span class="math inline">\(I(\theta) = -n E[\frac{\partial^2}{\partial\theta^2} \log  f_Y(y;\theta)]\)</span></li>
+</ul>
+<p>Version 1 is the general definition, but Version 2 is often much easier to work with. On PS3, you’ll show that Versions 1 and 2 are equivalent <em>if</em> the CRLB regularity conditions hold. Versions 3 and 4 are equivalent to 1 and 2, respectively, if your observations are <em>iid</em> (and the CRLB regularity conditions hold).</p>
+<p>If you use Version 3, as do <span class="citation" data-cites="LarsenMarx">Larsen and Marx (<a href="#ref-LarsenMarx" role="doc-biblioref">2018</a>)</span> in a similar problem, you’ll find that the variance of the MOM estimator is smaller than the Cramér-Rao “Lower Bound.”</p>
+</details></li>
+<li><p>Explain why your result in (b) does <em>not</em> contradict the CRLB Theorem.</p></li>
+</ol></li>
 </ol>
 <p><br>
 </p>
 <ol start="3" type="1">
-<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n\)</span> are a random sample from the distribution with pdf <span class="math display">\[f_Y(y; \theta) = \frac{2y}{\theta^2}, \quad 0 \le y \le \theta.\]</span></p>
-<ol type="a">
-<li><p>(Review) Find the MOM estimator for <span class="math inline">\(\theta\)</span>.</p></li>
-<li><p>Show that the variance of <span class="math inline">\(\hat\theta_{MOM}\)</span> is less than the CRLB.</p></li>
-<li><p>Explain why your result in (b) does <em>not</em> contradict the CRLB Theorem.</p></li>
-</ol>
-<p>(Source: <span class="citation" data-cites="LarsenMarx">Larsen and Marx (<a href="#ref-LarsenMarx" role="doc-biblioref">2018</a>)</span>)</p></li>
+<li>Let <span class="math inline">\(X_1, \dots, X_n\)</span> be a random sample from a Poisson distribution with parameter <span class="math inline">\(\lambda\)</span>, where <span class="math display">\[f_X(x; \lambda) = \frac{\lambda^x e^{-\lambda}}{x!}.\]</span> Show that <span class="math inline">\(\hat\lambda = \bar{X}\)</span> is an efficient estimator for <span class="math inline">\(\lambda\)</span>. <!-- this is on problem set, don't give solutions --></li>
 </ol>
 <p><br>
 </p>
@@ -602,6 +616,7 @@ Solutions
 <summary>
 Solutions
 </summary>
+See <a href="https://drive.google.com/file/d/1daHqHICgBwuAM6vzpnRBY7ZKpoGxQGfU/view?usp=sharing">here</a>.
 </details>
 <p><br>
 <br>
@@ -635,12 +650,12 @@ Solutions
 <li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
 <li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
 <li><p><label><input type="checkbox"><strong>Continue PS3</strong>, due Mar 6. You should be able to complete the first section (Efficiency) after today’s class.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Complete Quiz 1 revisions</strong> before Quiz 2.</label></p></li>
 <li><p><label><input type="checkbox"><strong>Study for Quiz 2</strong>, in class on <mark>Friday, Feb 27</mark></label></p>
 <ul>
 <li>New Content: Method of Moments, Bias, Variance, MSE</li>
 <li>Retakes: MLE-01, MLE-02, MLE-03, OLS-01</li>
 </ul></li>
-<li><p><label><input type="checkbox"><strong>Complete Quiz 1 revisions</strong> before Quiz 2.</label></p></li>
 </ul>
 <p><br>
 <br>

@@ -253,35 +253,62 @@ Let's practice using the CRLB to find *efficient* (and thus *best*/*UMVUE*), est
    
    Use the CRLB to show that it is.
 
-
-\
-
-2. Let $X_1, \dots, X_n$ be a random sample from a Poisson distribution with 
-   parameter $\lambda$, where $$f_X(x; \lambda) = \frac{\lambda^x e^{-\lambda}}{x!}.$$
-   Show that $\hat\lambda = \bar{X}$ is an efficient estimator for $\lambda$. 
-   <!-- this is on problem set, don't give solutions -->
-   
-
+  
 
 
 \
 
-3. Suppose $Y_1, \dots, Y_n$ are a random sample from the distribution with pdf
+2. Suppose $Y_1, \dots, Y_n$ are a random sample from the 
+   distribution with pdf
    $$f_Y(y; \theta) = \frac{2y}{\theta^2}, \quad 0 \le y \le \theta.$$ 
    
    a. (Review) Find the MOM estimator for $\theta$. 
    
-   b. Show that the variance of $\hat\theta_{MOM}$ is less than the CRLB. 
+   b. Find the variance of $\hat\theta_{MOM}$ and compare it to the CRLB.  
+      What do you find?
+   
+      <details>
+      <summary>Note</summary>
+      Your answer here will depend on which "version" of the information 
+      you use. 
+      
+      - Version 1: $I(\theta) = E[\left(\frac{\partial}{\partial\theta} \log \left[\prod_{i=1}^n f_Y(y_i;\theta)\right]\right)^2]$ 
+      - Version 2: $I(\theta) = -E[\frac{\partial^2}{\partial\theta^2} \log \left[\prod_{i=1}^n f_Y(y_i;\theta)\right]]$ 
+      - Version 3: $I(\theta) = nE\left[\left(\frac{\partial}{\partial\theta} \log f_Y(y;\theta)\right)^2\right]$, where $f_Y(y;\theta)$ is the pdf for a *single* 
+      observation (not the *joint* pdf/likelihood)
+      - Version 4: $I(\theta) = -n E[\frac{\partial^2}{\partial\theta^2} \log  f_Y(y;\theta)]$
+      
+      Version 1 is the general definition, but Version 2 is often much easier to 
+      work with. On PS3, you'll show that Versions 1 and 2 are equivalent *if* 
+      the CRLB regularity conditions hold. 
+      Versions 3 and 4 are equivalent to 1 and 2, respectively, if your observations 
+      are *iid* (and the CRLB regularity conditions hold).
+      
+      If you use Version 3, as do @LarsenMarx in a similar problem, you'll find 
+      that the variance of the MOM estimator is smaller than the Cramér-Rao 
+      "Lower Bound."
+      </details>
    
    c. Explain why your result in (b) does *not* contradict the CRLB Theorem. 
    
-   (Source: @LarsenMarx)
+   
+   
+   
+
+
+\
+
+3. Let $X_1, \dots, X_n$ be a random sample from a Poisson distribution with 
+   parameter $\lambda$, where $$f_X(x; \lambda) = \frac{\lambda^x e^{-\lambda}}{x!}.$$
+   Show that $\hat\lambda = \bar{X}$ is an efficient estimator for $\lambda$. 
+   <!-- this is on problem set, don't give solutions -->
 
 
 \
 
 <details>
 <summary>Solutions</summary>
+See [here](https://drive.google.com/file/d/1daHqHICgBwuAM6vzpnRBY7ZKpoGxQGfU/view?usp=sharing).
 </details>
    
    
@@ -332,12 +359,13 @@ After class today, please:
 
 - [ ] **Continue PS3**, due Mar 6. You should be able to complete the first 
       section (Efficiency) after today's class. 
+      
+- [ ] **Complete Quiz 1 revisions** before Quiz 2. 
 
 - [ ] **Study for Quiz 2**, in class on [Friday, Feb 27]{.mark}
     - New Content: Method of Moments, Bias, Variance, MSE
     - Retakes: MLE-01, MLE-02, MLE-03, OLS-01
 
-- [ ] **Complete Quiz 1 revisions** before Quiz 2. 
 
 
 \
