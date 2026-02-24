@@ -14,33 +14,225 @@
 \newcommand{\indep}{\perp \!\!\! \perp}
 
 % set title, author, date
-\title{MATH/STAT 355: Problem Set 3}
+\title{MATH/STAT 355: Problem Set 3 \\ Finding UMVUEs}
 \author{Prof. Kelsey Grinde}
-\date{Due: February ??, 2026}
+\date{Due: March 6, 2026}
 
 \begin{document}
 	
 \maketitle
 	
-
-\section*{Properties of Estimators}
-	
 \begin{enumerate}
 
-\item Show that the two definitions of the information matrix are equivalent, i.e. that 
-		$$
-		E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
-		$$
 
-\item Let $X_1, \dots, X_n \overset{iid}{\sim} Poisson(\lambda)$. Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ is an \textit{efficient} estimator for $\lambda$.
-		
-\end{enumerate}
-	
-	
+
+\section*{Efficiency and the CRLB}
+
+% Question 1
+\item Show that the two definitions of the information are equivalent, i.e. that 
+$$
+E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] 
+= - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right],
+$$
+when the conditions of the CRLB Theorem (also known as the CRLB 
+\textit{regularity conditions}) are met, i.e. that the pdf $f_Y(y;\theta)$ has 
+continuous first- and second-order derivatives and the support does not depend on $\theta$. 
+Recall that these regularity conditions imply the following: 
+(1) $\frac{d}{d\theta} \ln f_Y(y;\theta)$ exists and is finite, and 
+(2) we can interchange $\frac{d}{d\theta}$ and $\int$. 
+In your proof, please be clear about when/where you are using these assumptions. 
+
+  % Answer 1
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+% Question 2
+\item Let $X_1, \dots, X_n \overset{iid}{\sim} \text{Poisson}(\lambda)$. Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ is an \textit{efficient} estimator for $\lambda$.
+
+  % Answer 2
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}		
+
+
+
+
+\section*{Sufficiency and RBLS}
+
+% Question 3
+\item Let $Y_1, \dots, Y_n \overset{iid}{\sim} \text{Exponential}(\lambda)$. 
+
+  \begin{enumerate}
+  
+  % Part a
+  \item Find a sufficient statistic for $\lambda$. 
+
+    % Answer a
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}		  
+    
+    
+    
+    
+  % Part b  
+  \item Use your result from (a) and the Rao-Blackwell-Lehmann-Scheffe Theorem 
+  to find the UMVUE for $\lambda$. (You can assume, without proof, that the 
+  sufficient statistic you found above is also \textit{complete}.)
+  
+  \end{enumerate}
+    
+
+
+
+
+
+%% skip this one since capstone days is this week --> give them a shorter assignment
+% 
+% % Question 4
+% \item Let $Y_1, \dots, Y_n$ be a random sample from the pdf 
+% $f_Y(y;\theta) = \frac{2y}{\theta^2}, \ 0 \le y \le \theta$.
+% 
+%   \begin{enumerate}
+%   
+%   % Question 4a
+%   \item (Review) Find the MLE for $\theta$. 
+%       
+%     % Answer 4a
+%     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+%     % Your answer here.
+%     % \end{tcolorbox}		
+%     
+%     
+%     
+%   
+%   % Question 4b  
+%   \item Show that the MLE is a sufficient statistic for $\theta$. 
+%         
+%     % Answer 4b
+%     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+%     % Your answer here.
+%     % \end{tcolorbox}	
+%     
+%     
+%     
+%   
+%   % Question 4c  
+%   \item Use your result from (b) and the Rao-Blackwell-Lehmann-Scheffe Theorem 
+%   to find the UMVUE for $\theta$. (You can assume, without proof, that 
+%   the MLE is \textit{complete} in addition to be sufficient.)
+%           
+%     % Answer 4c
+%     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+%     % Your answer here.
+%     % \end{tcolorbox}	
+%   
+%   \end{enumerate}
+% 	
+% 
+% 
+
+
+% Question 4
+\item Suppose we have a random sample $X_1, \dots, X_n$ from a Normal 
+distribution with mean $\mu$ and variance $\sigma^2$, both of which are unknown, 
+and we are interested in estimating the \textit{standard deviation} $\sigma$. 
+In this problem, we'll show that 
+$$
+\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S
+$$
+is the UMVUE for $\sigma$, where $S^2 = \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2$. 
+(Recall that $\Gamma(x) = (x-1)!$)
+We'll break this into a few steps...
+
+  \begin{enumerate}
+    
+  % Part a
+  \item Step 1: Show that $\sum_{i = 1}^n (X_i - \bar{X})^2 = \sum_{i = 1}^n (X_i - \mu)^2 - n (\bar{X} - \mu)^2$.
+      
+    % Answer a
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    
+    
+  
+    
+  % Part b
+  \item Step 2: Show that $(\overline{X},S^2)$ is a jointly sufficient statistic for $(\mu, \sigma^2)$.
+        
+    % Answer b
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    
+    
+  
+    
+  % Part c
+  \item Step 3: Show that $\frac{(n-1)S^2}{\sigma^2} = \sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma}\right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2$ 
+        
+    % Answer c
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    
+    
+  
+    
+  % Part d
+  \item Step 4: Show that $\sum_{i = 1}^n\left( \frac{X_i - \mu}{\sigma}\right)^2 \sim \chi^2_n$, 
+  and $\left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \sim \chi^2_1$. 
+  You can use, without proof, the facts that (1) if $X \sim N(0,1)$, then $X^2 \sim \chi^2_1$, 
+  and (2) if $Y \indep W$, $Y \sim \chi^2_n$ and $W \sim \chi^2_m$, then $Y + W \sim \chi^2_{n + m}$.
+        
+    % Answer d
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    
+    
+  
+    
+  % Part e
+  \item Step 5: Using everything we've done in the previous steps, show that 
+  $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.
+        
+    % Answer e
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    
+    
+  
+    
+  % Part f
+  \item Step 6: Finally, let $Y = \frac{(n-1)S^2}{\sigma^2}$, and note that 
+  $\sqrt{\frac{\sigma^2Y}{n-1}} = S$. Use RBLS to show that 
+  $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ 
+  is the UMVUE for $\sigma$. 
+  You may take without proof that $(\overline{X},S^2)$ is a \textit{complete} 
+  statistic for $(\mu, \sigma^2)$ in addition to being jointly sufficient, as 
+  we proved in Step 2.
+        
+    % Answer f
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    
+  \end{enumerate}
+
+
+
+
 
 % Resource Reflection
 \section*{Resource Reflection}
-\begin{enumerate}
+
 \item List the resources you used to complete this assignment (e.g. course notes, 
 office hours, classmates, AI) and comment on which of these resources were the 
 most useful in helping you complete the assignment.
