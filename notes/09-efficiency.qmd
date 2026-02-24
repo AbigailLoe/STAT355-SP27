@@ -328,7 +328,7 @@ When proving that an estimator is *efficient*, remember:
    
 2. The CRLB **doesn't always apply**. Check the conditions! 
 
-   Examples: $Y_i \stackrel{iid}{\sim} \text{Unif}(0, \theta)$, Practice Problem #3 
+   Examples: $Y_i \stackrel{iid}{\sim} \text{Unif}(0, \theta)$, Practice Problem #2 
 
 3. Even when the CRLB *does* apply, it **can't always be attained**. 
   
