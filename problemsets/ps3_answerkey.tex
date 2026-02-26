@@ -43,10 +43,46 @@ Recall that these regularity conditions imply the following:
 In your proof, please be clear about when/where you are using these assumptions. 
 
   % Answer 1
-  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  % Your answer here.
-  % \end{tcolorbox}
   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Let's use our notation from the in-class CRLB Proof Activity to help us here: 
+  $\dot{l} = \frac{\partial}{\partial \theta} \log L(\theta)$ 
+  and $\ddot{l} = \frac{\partial^2}{\partial \theta^2} \log L(\theta)$. \\
+  
+  First, let's show that  $\ddot{l} = \frac{f''(\mathbf{y})}{f(\mathbf{y})} - \left[ \frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2$,
+  where $f''(\mathbf{y}) = \frac{\partial^2}{\partial \theta^2} f(\mathbf{y})$: 
+  
+    \begin{align*}
+    \ddot{l} & = \frac{d}{d\theta} \dot{l} \\
+        & = \frac{d}{d\theta} \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})} \right], \text{ from Step 1 of our CLRB Proof Activity} \\
+        & = \frac{d}{d\theta}f'(\mathbf{y})\left[f(\mathbf{y})\right]^{-1}, \text{ re-writing as a product to avoid the quotient rule} \\
+        & = f'(\mathbf{y})(-1)[f(\mathbf{y})]^{-2} f'(\mathbf{y}) + f''(\mathbf{y})[f(\mathbf{y})]^{-1}, \text{ using the product rule } \\
+        & = -\frac{[f'(\mathbf{y})]^2}{[f(\mathbf{y})]^2} + \frac{f''(\mathbf{y})}{f(\mathbf{y})} \\
+        & = -\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 + \frac{f''(\mathbf{y})}{f(\mathbf{y})}
+    \end{align*}
+  
+  Next, we'll show that $-E(\ddot{l}) = E(\dot{l}^2)$:
+  
+    \begin{align*}
+    -E(\ddot{l}) & = - \int \ddot{l} f(\mathbf{y}) d\mathbf{y} \\
+        & = - \int \left(-\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 + \frac{f''(\mathbf{y})}{f(\mathbf{y})} \right) f(\mathbf{y}) d\mathbf{y}, \text{ from above }\\
+        & = \int \left(\left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 - \frac{f''(\mathbf{y})}{f(\mathbf{y})} \right) f(\mathbf{y}) d\mathbf{y} \\
+        & = \int \left[\frac{f'(\mathbf{y})}{f(\mathbf{y})}\right]^2 f(\mathbf{y}) d\mathbf{y} - \int \frac{f''(\mathbf{y})}{f(\mathbf{y})}  f(\mathbf{y}) d\mathbf{y} \\
+        & = \int \left[\dot{l}\right]^2 f(\mathbf{y}) d\mathbf{y} - \int f''(\mathbf{y}) d\mathbf{y} \\
+        & = E[\dot{l}^2] - \int \frac{d^2}{d\theta^2} f(\mathbf{y}) d\mathbf{y} \\
+        & =  E[\dot{l}^2] - \frac{d^2}{d\theta^2} \int  f(\mathbf{y}) d\mathbf{y}, \text{ by assumption (2) } \\
+        & = E[\dot{l}^2] - \frac{d^2}{d\theta^2} [1], \text{ since } f(\mathbf{y}) \text{ is a pdf} \\
+        & = E[\dot{l}^2] - 0 \\
+        & = E[\dot{l}^2],
+    \end{align*}
+    
+  as desired.
+  
+  \end{tcolorbox}
+  
+  % taylor's version
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Here's another way to approach this: \\
+  
 				Note that we can write
 				\begin{align*}
 					\frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) & = \frac{\partial}{\partial \theta} \left[ \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right] \\
@@ -78,80 +114,141 @@ In your proof, please be clear about when/where you are using these assumptions.
 
 
 
-
+\newpage
 % Question 2
-\item Let $X_1, \dots, X_n \overset{iid}{\sim} \text{Poisson}(\lambda)$. Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ is an \textit{efficient} estimator for $\lambda$.
+\item Let $X_1, \dots, X_n \overset{iid}{\sim} \text{Poisson}(\lambda)$. 
+Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ 
+is an \textit{efficient} estimator for $\lambda$.
 
   % Answer 2
-  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  % Your answer here.
-  % \end{tcolorbox}		
-			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-				To show that $\hat{\lambda}$ is an efficient estimator for $\lambda$, we need to show that $Var(\hat{\lambda}) = \frac{1}{I(\lambda)}$. First, note that 
-				\begin{align*}
-					Var(\hat{\lambda}) & = Var \left( \frac{1}{n} \sum_{i =1}^n X_i \right) \\
-					& = \frac{1}{n^2} \sum_{i = 1}^n Var(X_i) \\
-					& = \frac{1}{n^2}\sum_{i = 1}^n \lambda \\
-					& = \frac{n\lambda}{n^2} \\
-					& = \lambda / n
-				\end{align*}
-				Then,
-				\begin{align*}
-					L(\lambda \mid x) & = \prod_{i = 1}^n \frac{\lambda^{x_i} e^{-\lambda}}{x_i!} \\
-					& = \frac{\lambda^{\sum_{i = 1}^n x_i} e^{-n \lambda}}{\prod_{i =1}^n x_i!} \\
-					\log L(\lambda \mid x) & = \log(\lambda^{\sum_{i = 1}^n x_i}) - n \lambda - \log(\prod_{i =1}^n x_i!) \\
-					& = \sum_{i = 1}^n x_i \log(\lambda) - n \lambda - \sum_{i = 1}^n \log(x_i!) \\
-					\frac{\partial}{\partial \lambda} \log L(\lambda \mid x) & = \frac{\sum_{i = 1}^n x_i}{\lambda} - n \\
-					\frac{\partial^2}{\partial \lambda^2} \log L(\lambda \mid x) & = -\frac{\sum_{i = 1}^n x_i}{\lambda^2} \\
-					I(\lambda) = - E \left[ \frac{\partial^2}{\partial \lambda^2} \log L(\lambda \mid x) \right] & = -E\left[ -\frac{\sum_{i = 1}^n x_i}{\lambda^2} \right] \\
-					& = \frac{1}{\lambda^2} \sum_{i = 1}^n E[x_i] \\
-					& = \frac{n \lambda}{\lambda^2} \\
-					& = \frac{n}{\lambda}
-				\end{align*}
-				and so $1/I(\lambda) = \lambda / n = Var(\hat{\lambda})$ as desired.
-				
-			\end{tcolorbox}
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  To show that $\hat{\lambda}$ is an efficient estimator for $\lambda$, we need to 
+  (1) confirm that it is unbiased, and then 
+  (2) show that $Var(\hat{\lambda}) = \frac{1}{I(\lambda)}$. \\
+  
+  Let's start with (1): 
+  
+    \begin{align*}
+    E[\hat{\lambda}] & = E\left[ \frac{1}{n} \sum_{i =1}^n X_i \right] \\
+        & = \frac{1}{n} \sum_{i =1}^n E[X_i], \text{ by linearity of the expected value} \\
+        & = \frac{1}{n} \sum_{i =1}^n \lambda, \text{ since } X_i \sim \text{Poisson}(\lambda) \\
+        & = \frac{1}{n} n (\lambda) \\
+        & = \lambda
+    \end{align*}
+    
+  Thus, we've confirmed that $\hat\lambda$ is an unbiased estimator of $\lambda$. \\
+    
+  Next, let's find the variance of $\hat\lambda$: 
+  
+      \begin{align*}
+      \text{Var}[\hat{\lambda}] & = \text{Var}\left[ \frac{1}{n} \sum_{i =1}^n X_i \right] \\
+        & = \left( \frac{1}{n} \right)^2 \text{Var} \left[ \sum_{i =1}^n X_i \right] \\
+        & =  \left( \frac{1}{n} \right)^2  \sum_{i =1}^n \text{Var} \left[ X_i \right], 
+          \text{ since } X_1 \perp X_2 \perp \dots X_n \\
+        & = \frac{1}{n^2} \sum_{i =1}^n \lambda, \text{ since } X_i \sim \text{Poisson}(\lambda) \\
+        & = \frac{1}{n^2} n (\lambda) \\
+        & = \frac{\lambda}{n}
+      \end{align*}
+      
+  It remains to show that this variance is equal to the CRLB. 
+  Recall that the CRLB here is $1/I(\lambda)$, where $I(\lambda) = E\left[ \dot{l}^2 \right]$ 
+  or, equivalently (as we showed in the previous question!), $-E\left[ \ddot{l} \right]$. 
+  The second version is often much easier to work with. 
+  We'll break this into a few steps... \\
+  
+  
+      Find the likelihood: 
+      \begin{align*}
+      L(\lambda)  & = \prod_{i = 1}^n \frac{\lambda^{x_i} e^{-\lambda}}{x_i!} \\
+					& = \frac{\lambda^{\sum_{i = 1}^n x_i} e^{-n \lambda}}{\prod_{i =1}^n x_i!} 
+      \end{align*}
+      
+      Then the log-likelihood: 
+      \begin{align*}
+      l(\lambda) & = \log L(\lambda)  \\
+          & = \log \left( \frac{\lambda^{\sum_{i = 1}^n x_i} e^{-n \lambda}}{\prod_{i =1}^n x_i!} \right) \\
+          & =  \left( \sum_{i = 1}^n x_i \right) \log \lambda - n\lambda - \log \left( \prod_{i =1}^n x_i!\right) \\
+          & = \left( \sum_{i = 1}^n x_i \right) \log \lambda - n\lambda - \sum_{i =1}^n \log(x_i!) 
+      \end{align*}
+      
+      Then the first derivative of the log-likelihood (aka the score):
+      \begin{align*}
+      \dot{l} & = \frac{\partial}{\partial \lambda} l(\lambda) \\
+          & = \frac{\partial}{\partial \lambda} \left[ \left( \sum_{i = 1}^n x_i \right) \log \lambda - n\lambda - \sum_{i =1}^n \log(x_i!)\right] \\
+          & = \frac{\sum_{i = 1}^n x_i}{\lambda} - n
+      \end{align*}
+      
+      And the second derivative: 
+      \begin{align*}
+      \ddot{l} & = \frac{\partial}{\partial \lambda} \dot{l} \\
+          & = \frac{\partial}{\partial \lambda} \left[ \frac{\sum_{i = 1}^n x_i}{\lambda} - n \right] \\
+          & = \frac{\partial}{\partial \lambda} \left[ (\sum_{i = 1}^n x_i)\lambda^{-1} - n \right] \\
+          & = - (\sum_{i = 1}^n x_i) \lambda^{-2}
+      \end{align*}
+      
+      Finally, we can find the information: 
+      \begin{align*}
+      I(\lambda) & = -E[\ddot{l}] \\
+          & = -E\left[ - (\sum_{i = 1}^n X_i) \lambda^{-2} \right] \\
+          & = \lambda^{-2} \sum_{i = 1}^n E[ X_i] \\
+          & = \lambda^{-2} \sum_{i = 1}^n \lambda, \text{ since } X_i \sim \text{Poisson}(\lambda) \\
+          & = \lambda^{-2} n(\lambda) \\
+          & = \frac{n}{\lambda}
+      \end{align*}
+      
+  Thus, the CRLB is equal to $1/I(\lambda) = \frac{\lambda}{n}$. 
+  This in fact equal to the variance of our estimator, $\text{Var}(\hat\lambda)$, 
+  that we derived above. 
+  Therefore, $\hat\lambda$ is an efficient estimator of $\lambda$.
+    
+  
+  \end{tcolorbox}
 
 
+\vspace{1in}
 
 \section*{Sufficiency and RBLS}
 
 % Question 3
-\item Let $Y_1, \dots, Y_n \overset{iid}{\sim} \text{Exponential}(\lambda)$. 
+\item Let $Y_1, \dots, Y_n \overset{iid}{\sim} \text{Exponential}(\lambda)$, 
+where $f_Y(y; \lambda) = \lambda e^{-\lambda y}$. 
+Find a sufficient statistic for $\lambda$. 
 
-  \begin{enumerate}
-  
-  % Part a
-  \item Find a sufficient statistic for $\lambda$. 
-
-    % Answer a
-    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    % Your answer here.
-    % \end{tcolorbox}		
+    % Answer 3
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    We can write
+    Note that we can write
     \begin{align*}
-        f(x_1, \dots, x_n \mid \lambda) & = \prod_{i = 1}^n \lambda e^{-\lambda x_i} \\
-        & = \lambda^n e^{-\lambda \sum_{i = 1}^n x_i}
+        f(y_1, \dots, y_n \mid \lambda) & = \prod_{i = 1}^n \lambda e^{-\lambda y_i} \\
+        & = \lambda^n e^{-\lambda \sum_{i = 1}^n y_i}.
     \end{align*}
-    and so by the factorization criterion, $f(x_1, \dots, x_n \mid \lambda)$ depends on $\lambda$ only through $\sum_{i = 1}^n x_i$. Therefore, $\sum_{i = 1}^n x_i$ is sufficient for $\lambda$. 
+    So, by the factorization criterion, $f(y_1, \dots, y_n \mid \lambda)$ 
+    depends on $\lambda$ only through $\sum_{i = 1}^n y_i$. \\
+    
+    Therefore, $\sum_{i = 1}^n Y_i$ is sufficient for $\lambda$. 
     \end{tcolorbox}
     
     
     
     
-  % Part b  
-  \item Use your result from (a) and the Rao-Blackwell-Lehmann-Scheffe Theorem 
-  to find the UMVUE for $\lambda$. (You can assume, without proof, that the 
-  sufficient statistic you found above is also \textit{complete}.)
+  % % Part b  
+  % \item Use your result from (a) and the Rao-Blackwell-Lehmann-Scheffe Theorem 
+  % to find the UMVUE for $\lambda$. (You can assume, without proof, that the 
+  % sufficient statistic you found above is also \textit{complete}.)
+  % 
+  %   % Answer b
+  %   \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  %   We showed above that $\sum_{i = 1}^n Y_i$ is a sufficient statistic for $\lambda$. 
+  %   If it is also \textit{complete}, which the problem statement tells us is true, 
+  %   then by RBLS we know $\sum_{i = 1}^n Y_i$ is the UMVUE for its expectation. 
+  %   But, the expectation of $\sum_{i = 1}^n Y_i$ is: 
+  %     \begin{align*}
+  %     E\left[\sum_{i = 1}^n Y_i \right] & = \sum_{i = 1}^n E[Y_i] \\
+  %         & = \sum_{i = 1}^n \frac{1}{\lambda}, \text{ since } Y_i \sim \text{Exponential}(\lambda) \\
+  %         & = \frac{n}{\lambda}
+  %     \end{align*}
+  %   \end{tcolorbox}
 
-    % Answer b
-    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    % Your answer here.
-    % \end{tcolorbox}		
-    
-    
-  \end{enumerate}
+
     
 
 
@@ -204,6 +301,7 @@ In your proof, please be clear about when/where you are using these assumptions.
 % 
 
 
+\newpage
 % Question 4
 \item Suppose we have a random sample $X_1, \dots, X_n$ from a Normal 
 distribution with mean $\mu$ and variance $\sigma^2$, both of which are unknown, 
@@ -222,9 +320,6 @@ We'll break this into a few steps...
   \item Step 1: Show that $\sum_{i = 1}^n (X_i - \bar{X})^2 = \sum_{i = 1}^n (X_i - \mu)^2 - n (\bar{X} - \mu)^2$.
       
     % Answer a
-    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    % Your answer here.
-    % \end{tcolorbox}	
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
     We can write
     \begin{align*}
@@ -232,6 +327,8 @@ We'll break this into a few steps...
         & = \sum_{i = 1}^n ((X_i - \mu) - (\bar{X} - \mu))^2 \\
         & = \sum_{i = 1}^n \left[ (X_i - \mu)^2 - 2 (X_i - \mu)(\bar{X} - \mu) + (\bar{X} - \mu)^2\right] \\
         & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu) \sum_{i = 1}^n (X_i - \mu) + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu) (\sum_{i = 1}^n X_i - n\mu) + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu)  (n\bar{X} - n\mu) + n (\bar{X} - \mu)^2 \\
         & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu)  n(\bar{X} - \mu) + n (\bar{X} - \mu)^2 \\
         & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2n(\bar{X} - \mu)^2 + n (\bar{X} - \mu)^2 \\
         & = \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2
@@ -241,25 +338,24 @@ We'll break this into a few steps...
     
     
   
-    
+  \newpage  
   % Part b
   \item Step 2: Show that $(\overline{X},S^2)$ is a jointly sufficient statistic for $(\mu, \sigma^2)$.
         
     % Answer b
-    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    % Your answer here.
-    % \end{tcolorbox}	
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
     Note that we can write
     \begin{align*}
         f(x_1, \dots, x_n \mid \mu, \sigma^2) & = \prod_{i = 1}^n \frac{1}{\sqrt{2 \pi \sigma^2}} \exp(- \frac{1}{2\sigma^2} (x_i - \mu)^2) \\
         & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu)^2) \\
-        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \left[ \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 \right]) \\
-        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 ) \\
-        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  (n-1)S^2 + n (\overline{x} - \mu)^2 )
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \left[ \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 \right]), \\
+        & \qquad \qquad \text{ using our result from (a)} \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  \sum_{i = 1}^n (x_i - \overline{x})^2 - \frac{n}{2\sigma^2}  (\overline{x} - \mu)^2 ) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  (n-1)s^2 - \frac{n}{2\sigma^2} (\overline{x} - \mu)^2 )
     \end{align*}
     and so $f(x_1, \dots, x_n \mid \theta)$ depends on $\mu$ and $\sigma^2$ only through $\overline{x}$ and $S^2$, and therefore $(\overline{X}, S^2)$ are jointly sufficient for $(\mu, \sigma^2)$ by the factorization criterion.
     \end{tcolorbox}
+    \vspace{0.3in}
     
   
     
@@ -267,15 +363,13 @@ We'll break this into a few steps...
   \item Step 3: Show that $\frac{(n-1)S^2}{\sigma^2} = \sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma}\right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2$ 
         
     % Answer c
-    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    % Your answer here.
-    % \end{tcolorbox}	
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    Using what we showed in part (a), we can write
+    We can write
     \begin{align*}
         \frac{(n-1)S^2}{\sigma^2} & = \left( \frac{(n-1)}{\sigma^2} \right) \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2 \\
         & = \frac{1}{\sigma^2} \sum_{i = 1}^n (X_i - \bar{X})^2 \\
-        & = \frac{1}{\sigma^2} \left( \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2 \right) \\
+        & = \frac{1}{\sigma^2} \left( \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2 \right), \\
+        & \qquad \qquad \text{using what we showed in part (a)} \\
         & = \sum_{i = 1}^n  \frac{(X_i - \mu)^2}{\sigma^2} - \frac{n}{\sigma^2} (\bar{X} - \mu)^2 \\
         & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \frac{(\bar{X} - \mu)^2}{\sigma^2/n} \\
         & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2
@@ -283,9 +377,8 @@ We'll break this into a few steps...
     as desired.
     \end{tcolorbox}
     
-    
   
-    
+  \newpage 
   % Part d
   \item Step 4: Show that $\sum_{i = 1}^n\left( \frac{X_i - \mu}{\sigma}\right)^2 \sim \chi^2_n$, 
   and $\left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \sim \chi^2_1$. 
@@ -293,22 +386,31 @@ We'll break this into a few steps...
   and (2) if $Y \indep W$, $Y \sim \chi^2_n$ and $W \sim \chi^2_m$, then $Y + W \sim \chi^2_{n + m}$.
         
     % Answer d
-    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    % Your answer here.
-    % \end{tcolorbox}	
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    Note that since $X_i \sim N(\mu, \sigma^2)$, $\frac{X_i - \mu}{\sigma} \sim N(0,1)$ (we could show this using a transformation of variables if we wanted to!). Then 
+    First, note that since $X_i \sim N(\mu, \sigma^2)$, it follows that 
+    $$\frac{X_i - \mu}{\sigma} \sim N(0,1).$$
+    (We could show this using a transformation of variables if we wanted to! 
+    Or just remember this as a property of the normal distribution). \\
+    
+    Then, it follows that 
     \begin{align*}
-        \frac{X_i - \mu}{\sigma} & \sim N(0,1) \\
-        \left( \frac{X_i - \mu}{\sigma} \right)^2 & \sim \chi^2_1
+        %\frac{X_i - \mu}{\sigma} & \sim N(0,1) \\
+        \left( \frac{X_i - \mu}{\sigma} \right)^2 & \sim  \chi^2_1,
     \end{align*}
-    and since the $X_i$ are independent, we have $\sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma} \right)^2  \sim \chi^2_n$. Similarly, note that
-    \begin{align*}
-        \bar{X} & \sim N(\mu, \sigma^2/n) \\
-        \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} & \sim N(0, 1) \\
-        \left( \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \right)^2 & \sim \chi^2_1
-    \end{align*}
-    as desired.
+    using Fact (1) from the problem statement. \\
+    
+    Since $X_1, \dots, X_n$ are independent, it then follows that
+    $$\sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma} \right)^2  
+    \sim \chi^2_{\sum_{i=1}^n 1}  
+    \overset{d}{=} \chi^2_n,$$ 
+    using Fact (2) from the problem statement. \\
+    
+    Similarly, note that $\bar{X} \sim N(\mu, \sigma^2/n)$ (properties of 
+    normal distributions), and thus it follows that
+    $$\frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0, 1),$$
+    which in turn implies 
+    $$\left( \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \right)^2 \sim \chi^2_1,$$
+    using Fact (1).
     \end{tcolorbox}
     
     
@@ -319,16 +421,15 @@ We'll break this into a few steps...
   $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.
         
     % Answer e
-    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    % Your answer here.
-    % \end{tcolorbox}	
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
     Putting everything together, we have
     \begin{align*}
-        \frac{(n-1)S^2}{\sigma^2} & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \\
-        & \sim \chi^2_{n} - \chi^2_{1} \\
-        & \overset{d}{=} \chi^2_{n-1}
+    \frac{(n-1)S^2}{\sigma^2} 
+        & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \text{ (from Step 3) } \\
+        & \sim \chi^2_{n} - \chi^2_{1} \text{ (from Step 4) } \\
+        & \overset{d}{=} \chi^2_{n-1} 
     \end{align*}
+    % NOTE TO SELF: is that last line true? do we need independnce for that?
     \end{tcolorbox}
     
     
@@ -344,13 +445,20 @@ We'll break this into a few steps...
   we proved in Step 2.
         
     % Answer f
-    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    % Your answer here.
-    % \end{tcolorbox}	
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    Since $(\overline{X},S^2)$ is a complete and sufficient statistic for $(\mu, \sigma^2)$, that means that any function of these statistics are the UMVUE of their expectation, by RBLS. Note first that $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ \textit{is indeed} a function of $(\overline{X},S^2)$. Then showing that $E\left[\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] = \sigma$ will suffice. 
+    Since $(\overline{X},S^2)$ is a complete and sufficient statistic for 
+    $(\mu, \sigma^2)$, that means that any function of these statistics are the 
+    UMVUE of their expectation, by RBLS. \\
+    
+    Note first that 
+    $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ 
+    \textit{is indeed} a function of $(\overline{X},S^2)$. \\
+    
+    Then, it remains to show that 
+    $E\left[\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] = \sigma$. \\
 
-    Note that $Y \sim \chi^2_{n-1}$. We can use the law of the unconscious statistician to write
+    Recall from above (Step 5) that $Y \sim \chi^2_{n-1}$. 
+    We can use the ``law of the unconscious statistician" to write
     \begin{align*}
         E \left[ \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} E \left[ \sqrt{\frac{\sigma^2 Y}{n-1}} \right] \\
         & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} E[\sqrt{Y}] \\
@@ -373,7 +481,7 @@ We'll break this into a few steps...
 
 
 
-
+\newpage
 % Resource Reflection
 \section*{Resource Reflection}
 
