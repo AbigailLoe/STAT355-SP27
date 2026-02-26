@@ -26,20 +26,21 @@
 
 \section*{Instructions}
 
-This quiz has seven questions, each with multiple parts: 
+This quiz has eight questions, each with multiple parts:
 \begin{enumerate}
-\item MOM Concepts (\textbf{new})
-\item MOM Derivations (\textbf{new})
-\item Bias and Variance Concepts (\textbf{new})
-\item Bias and Variance Derivations (\textbf{new})
-\item MLE Concepts (\textbf{retakes})
-\item MLE Derivations (\textbf{retakes})
-\item Least Squares Concepts (\textbf{retakes})
+\item \textbf{NEW}: MOM Concepts 
+\item \textbf{NEW}: MOM Derivations
+\item \textbf{NEW}: Bias and Variance Concepts 
+\item \textbf{NEW}: Bias and Variance Derivations
+\item \textbf{RETAKE}: MLE-01 (conceptual understanding of MLE)
+\item \textbf{RETAKE}: MLE-02 (deriving an MLE using the ``usual" process)
+\item \textbf{RETAKE}: MLE-03 (deriving an MLE when the ``usual" process doesn't work)
+\item \textbf{RETAKE}: OLS-01 (conceptual understanding of Least Squares estimation)
 \end{enumerate}
 
-\noindent Questions 1--4 cover \textit{new} topics, so all students should attempt 
+\noindent Questions 1--4 cover \textbf{new} topics, so all students should attempt 
 these questions. 
-Questions 5--7 provide \textit{retake} opportunities for topics 
+Questions 5--8 provide \textbf{retake} opportunities for topics 
 first covered on Quiz 1; you only need to attempt these questions if you have not 
 already passed the corresponding topic.\\
 
@@ -62,16 +63,127 @@ and indicated.
 
 \section*{Question 1: MOM Concepts}
 
+\noindent (a) Suppose we have a random sample from a probability distribution with \textit{three} unknown parameters, $\theta_1, \theta_2, \theta_3$. Set up the system of equations that we would need to solve to find the Method of Moments estimators for these three parameters.  (NOTE: There are two correct answers to this question. You only need to provide one of them.)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent (b) What's the difference between $E(Y)$ and $\bar{Y}$ (if any)?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\newpage
 \section*{Question 2: MOM Derivations}
+
+%other ideas: Pareto, $(\theta+1)x^\theta$
+
+Consider a random sample $X_1, \dots, X_n$ from the pdf 
+$$f_X(x; \alpha) = \frac{3\alpha^3}{x^4}, \quad 0 < \alpha \le x.$$
+
+
+\noindent (a) Find the MOM estimator for $\alpha$. For this question you can use, without proof, the fact that $E(X) = \frac{3}{2}\alpha$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent (b) Now, go back and prove that $E(X) =  \frac{3}{2}\alpha$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox}
+
+\newpage
 
 \section*{Question 3: Bias and Variance Concepts}
 
+%difference between estimator and estimate <-- next time
+%difference between parameter and estimator
+%\noindent (a) What's the difference between an \textit{estimator} and a \textit{parameter} (if any)? 
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 1.8in] 
+%
+%\end{tcolorbox}
+%\vspace{0.2in}
+
+
+\noindent (a) Suppose $\hat\theta$ is an estimator of the unknown parameter $\theta$. Define the \textbf{bias} of $\hat\theta$ in mathematical notation.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent (b) Describe, in words, what looking at the \textbf{variance} of an estimator $\hat\theta$ tells us.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent (c) Provide a formula describing the relationship between the \textbf{mean squared error} (MSE), variance, and bias of an estimator $\hat\theta$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox}
+%\vspace{0.3in}
+
+
+\newpage
 \section*{Question 4: Bias and Variance Derivations}
+
+% other ideas: lognormal, Uniform(0, theta) MOM
+% question 2 MOM <-- this one
+
+Consider, again, the scenario from Question 2: $X_1, \dots, X_n$ are a random sample from the pdf 
+$$f_X(x; \alpha) = \frac{3\alpha^3}{x^4}, \quad 0 < \alpha \le x.$$
+
+\noindent (a) Show that the MOM estimator you derived in Question 2 is an \textit{unbiased} estimator for $\alpha$. (If you got stuck on Question 2, come talk to me and I'll give you a hint to get you started here.)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 5in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
+
+
+\noindent (b) On Quiz 1, we showed that the MLE for $\alpha$ is $\hat\alpha_{MLE}= X_{(1)}$. Which of the following will be true about this estimator? Circle the correct answer. %Circle the correct answer and briefly \textbf{explain/justify} your choice. %underestimate, unbiased, overestimate
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.3in]
+\vspace{0.15in}
+\begin{itemize} \itemsep -1pt
+\item[i.] $\hat\alpha_{MLE}$ will \textit{under}estimate $\alpha$ (i.e, $E[\hat\alpha] < \alpha$)
+\item[ii.] $\hat\alpha_{MLE}$ will be an unbiased estimator of $\alpha$
+\item[iii.] $\hat\alpha_{MLE}$ will \textit{over}estimate $\alpha$ (i.e, $E[\hat\alpha] > \alpha$)
+\end{itemize} 
+\end{tcolorbox} 
+\vspace{0.3in}
+
+
+\noindent (c) Now, find the \textbf{variance} of the MOM estimator.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 9in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
 
 
 \newpage 
 
-\section*{Question 5: MLE Concepts (RETAKES)}
+\section*{Question 5: MLE-01 Retakes}
 
 \noindent (a) Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution 
 with pdf $f_Y(y; \theta)$. Write down the likelihood function, $L(\theta)$. 
@@ -83,7 +195,7 @@ with pdf $f_Y(y; \theta)$. Write down the likelihood function, $L(\theta)$.
 
 
 \noindent (b) Define a maximum likelihood estimate for an unknown parameter $\theta$ 
-using mathematical notation.
+using mathematical notation. (NOTE: There are at least two ways to do this correctly. You only need to provide one.)
 
 \begin{tcolorbox}[sharp corners, colback = white, height = 1.3in] 
 
@@ -91,69 +203,93 @@ using mathematical notation.
 \vspace{0.3in}
 
 
-\noindent (c) In what situations does the MLE turn out to be an order statistic?
+% TODO: finish this question (MLE always exists? something about the log?
+\noindent (c) In deriving an MLE, we often maximize the log likelihood instead of the likelihood. Why do we do this? And why is this allowed? 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.8in] 
-
-\end{tcolorbox} 
-\vspace{0.3in}
-
-
-
-\noindent (d) In what situations is Newton-Raphson useful (for MLE)?
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.8in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
 
 \end{tcolorbox} 
 \vspace{0.3in}
-
 
 
 
 \newpage
 
-\section*{Question 6: MLE Derivations (RETAKES)}
+\section*{Question 6: MLE-02 Retakes}
 
-\noindent Consider an iid random sample $X_1, \dots, X_n$ from the pdf
+\noindent (a) Consider an iid random sample $X_1, \dots, X_n$ from the Pareto distribution with pdf
 $$
 f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \quad \alpha > 0, \beta > 1.
-$$
-(NOTE: this is the \textit{Pareto} distribution!)
-\vspace{0.3in}
+$$ 
 
-\noindent (a) Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}.
+Assume that $\alpha$ is \textbf{known}, but $\beta$ is \textbf{unknown}.
 Find the MLE for $\beta$.
 
 \begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
 
 \end{tcolorbox} 
 
+
+
+%\noindent (b) Suppose we have a random sample from a distribution with \textit{three} unknown parameters: 
+%$\theta_1, \theta_2, \theta_3$. Describe how you would go about finding the MLEs for these parameters. 
+%What system of equations would you need to solve? 
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 4in]
+%
+%\end{tcolorbox}
+
+
 \newpage
 
-\noindent (b) Now, suppose that $\beta$ is \textbf{known} and $\alpha$ is 
-\textbf{unknown}. Find the MLE for $\alpha$.
+% TODO: create separate page for MLE-03
+\section*{Question 7: MLE-03 Retakes}
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+\noindent (a) Consider an iid random sample $X_1, \dots, X_n$ from the Pareto distribution with pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \quad \alpha > 0, \beta > 1.
+$$ 
+
+Suppose that $\beta$ is \textbf{known} and $\alpha$ is \textbf{unknown}. Find the MLE for $\alpha$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
 
 \end{tcolorbox}
 \vspace{0.3in}
 
-\noindent (c) Now suppose that \textbf{both} $\alpha$ and $\beta$ \textbf{are unknown}. 
-Describe how you would go about finding the MLEs for $\alpha$ and $\beta$. 
-(You don't need to actually implement this. Just describe it.)
+\textbf{MLE-03 continued on next page!}
+\newpage
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 3in]
+\noindent (b) In what situations, more generally, does the MLE turn out to be an order statistic?
 
-\end{tcolorbox}
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
 
 
+\noindent (c) In what situations is Newton-Raphson useful (for MLE)?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
+
+\noindent (d) When we use Newton-Raphson to find an MLE, the \textit{score function} is involved. What is the score function / how 
+does it relate to the likelihood? 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
 
 
 
 \newpage
-\section*{Question 7: Least Squares Concepts (RETAKES)}
+\section*{Question 8: OLS-01 Retakes}
 
 \noindent (a) In 1--2 sentences, describe the idea/intuition behind least squares estimation. 
+(Explain in words what least squares estimation is trying to do!)
 
 \begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
 
@@ -166,13 +302,13 @@ Describe how you would go about finding the MLEs for $\alpha$ and $\beta$.
 often helpful to write our linear regression model, and the least squares estimation problem, 
 using vectors and matrices. Do so here. 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.2in] 
 \textbf{Model:}
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
-\textbf{Estimation Problem:}
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.2in] 
+\textbf{Estimation Problem:} (ie define the least squares estimator using mathematical notation)
 
 \end{tcolorbox}
 \vspace{0.3in}
@@ -180,18 +316,18 @@ using vectors and matrices. Do so here.
 
 
 
-\noindent (c) \textit{Why} is it helpful to write down our model and estimation 
-problem using vector/matrix notation? 
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.3in] 
-
-\end{tcolorbox}
-\vspace{0.3in}
-
-
+%\noindent (c) \textit{Why} is it helpful to write down our model and estimation 
+%problem using vector/matrix notation? 
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 1.3in] 
+%
+%\end{tcolorbox}
+%\vspace{0.3in}
 
 
-\noindent (d) One disadvantage of least squares estimation in comparison to MLE 
+
+
+\noindent (c) One disadvantage of least squares estimation in comparison to MLE 
 in the linear regression context is that it requires us to make assumptions about 
 the distribution of our data.
 
