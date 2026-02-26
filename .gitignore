@@ -9,5 +9,7 @@ activities/*.log
 activities/*.synctex.gz
 quizzes/*.log
 quizzes/*.synctex.gz
-problemsets/ps2_answerkey.aux
-problemsets/ps2_answerkey.out
+quizzes/*.aux
+quizzes/*.out
+problemsets/*.aux
+problemsets/*.out
