@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+\usepackage[most]{tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{MATH/STAT 355: Problem Set 3 \\ Finding UMVUEs}
+\author{Solutions} % update to your name!
+\date{Due: March 6, 2026}
+
+\begin{document}
+	
+\maketitle
+	
+\begin{enumerate}
+
+
+
+\section*{Efficiency and CRLB}
+
+% Question 1
+\item Show that the two definitions of the information are equivalent, i.e. that 
+$$
+E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] 
+= - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right],
+$$
+when the conditions of the CRLB Theorem (also known as the CRLB 
+\textit{regularity conditions}) are met, i.e. that the pdf $f_Y(y;\theta)$ has 
+continuous first- and second-order derivatives and the support does not depend on $\theta$. 
+Recall that these regularity conditions imply the following: 
+(1) $\frac{d}{d\theta} \ln f_Y(y;\theta)$ exists and is finite, and 
+(2) we can interchange $\frac{d}{d\theta}$ and $\int$. 
+In your proof, please be clear about when/where you are using these assumptions. 
+
+  % Answer 1
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+				Note that we can write
+				\begin{align*}
+					\frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) & = \frac{\partial}{\partial \theta} \left[ \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right] \\
+					& = \frac{\partial}{\partial \theta} \left[ \frac{\partial}{\partial \theta} \log f(x \mid \theta) \right] \\
+					& = \frac{\partial}{\partial \theta} \left[ \frac{\frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)}  \right] \\
+					& = \frac{f(x \mid \theta) \frac{\partial^2}{\partial \theta^2}f(x \mid \theta) - \frac{\partial}{\partial \theta} f(x \mid \theta)\frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)^2} \\
+					& = \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} - \left[ \frac{ \frac{\partial}{\partial \theta} f(x \mid \theta)}{f(x \mid \theta)}\right]^2 \\
+					& = \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} - \left[ \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right]^2
+				\end{align*}
+				where above we used chain rule and quotient rule a few times. Note that if we take the expectation of both sides we get
+				\begin{align*}
+					E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x)\right] & = E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right]-E \left[ \left(\frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] \\
+					E \left[ \left(\frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] & = E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x)\right]
+				\end{align*}
+				and so if we can show that $E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] = 0$, we're done! We can write
+				\begin{align*}
+					E\left[ \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} \right] & = \int \frac{\frac{\partial^2}{\partial \theta^2} f(x \mid \theta)}{f(x \mid \theta)} f(x \mid \theta) dx \\
+					& = \int \frac{\partial^2}{\partial \theta^2} f(x \mid \theta)  dx \\
+					& = \frac{\partial^2}{\partial \theta^2} \int f(x \mid \theta)  dx \\
+					& = \frac{\partial^2}{\partial \theta^2} 1 \\
+					& = 0
+				\end{align*}
+				and so finally we have shown that
+				$$
+				E \left[ \left( \frac{\partial}{\partial \theta} \log L(\theta \mid x) \right)^2\right] = - E \left[ \frac{\partial^2}{\partial \theta^2} \log L(\theta \mid x) \right]
+				$$
+				as desired.
+		\end{tcolorbox}
+
+
+
+
+% Question 2
+\item Let $X_1, \dots, X_n \overset{iid}{\sim} \text{Poisson}(\lambda)$. Show that $\hat{\lambda} = \frac{1}{n} \sum_{i =1}^n X_i$ is an \textit{efficient} estimator for $\lambda$.
+
+  % Answer 2
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}		
+			\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+				To show that $\hat{\lambda}$ is an efficient estimator for $\lambda$, we need to show that $Var(\hat{\lambda}) = \frac{1}{I(\lambda)}$. First, note that 
+				\begin{align*}
+					Var(\hat{\lambda}) & = Var \left( \frac{1}{n} \sum_{i =1}^n X_i \right) \\
+					& = \frac{1}{n^2} \sum_{i = 1}^n Var(X_i) \\
+					& = \frac{1}{n^2}\sum_{i = 1}^n \lambda \\
+					& = \frac{n\lambda}{n^2} \\
+					& = \lambda / n
+				\end{align*}
+				Then,
+				\begin{align*}
+					L(\lambda \mid x) & = \prod_{i = 1}^n \frac{\lambda^{x_i} e^{-\lambda}}{x_i!} \\
+					& = \frac{\lambda^{\sum_{i = 1}^n x_i} e^{-n \lambda}}{\prod_{i =1}^n x_i!} \\
+					\log L(\lambda \mid x) & = \log(\lambda^{\sum_{i = 1}^n x_i}) - n \lambda - \log(\prod_{i =1}^n x_i!) \\
+					& = \sum_{i = 1}^n x_i \log(\lambda) - n \lambda - \sum_{i = 1}^n \log(x_i!) \\
+					\frac{\partial}{\partial \lambda} \log L(\lambda \mid x) & = \frac{\sum_{i = 1}^n x_i}{\lambda} - n \\
+					\frac{\partial^2}{\partial \lambda^2} \log L(\lambda \mid x) & = -\frac{\sum_{i = 1}^n x_i}{\lambda^2} \\
+					I(\lambda) = - E \left[ \frac{\partial^2}{\partial \lambda^2} \log L(\lambda \mid x) \right] & = -E\left[ -\frac{\sum_{i = 1}^n x_i}{\lambda^2} \right] \\
+					& = \frac{1}{\lambda^2} \sum_{i = 1}^n E[x_i] \\
+					& = \frac{n \lambda}{\lambda^2} \\
+					& = \frac{n}{\lambda}
+				\end{align*}
+				and so $1/I(\lambda) = \lambda / n = Var(\hat{\lambda})$ as desired.
+				
+			\end{tcolorbox}
+
+
+
+\section*{Sufficiency and RBLS}
+
+% Question 3
+\item Let $Y_1, \dots, Y_n \overset{iid}{\sim} \text{Exponential}(\lambda)$. 
+
+  \begin{enumerate}
+  
+  % Part a
+  \item Find a sufficient statistic for $\lambda$. 
+
+    % Answer a
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}		
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write
+    \begin{align*}
+        f(x_1, \dots, x_n \mid \lambda) & = \prod_{i = 1}^n \lambda e^{-\lambda x_i} \\
+        & = \lambda^n e^{-\lambda \sum_{i = 1}^n x_i}
+    \end{align*}
+    and so by the factorization criterion, $f(x_1, \dots, x_n \mid \lambda)$ depends on $\lambda$ only through $\sum_{i = 1}^n x_i$. Therefore, $\sum_{i = 1}^n x_i$ is sufficient for $\lambda$. 
+    \end{tcolorbox}
+    
+    
+    
+    
+  % Part b  
+  \item Use your result from (a) and the Rao-Blackwell-Lehmann-Scheffe Theorem 
+  to find the UMVUE for $\lambda$. (You can assume, without proof, that the 
+  sufficient statistic you found above is also \textit{complete}.)
+
+    % Answer b
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}		
+    
+    
+  \end{enumerate}
+    
+
+
+
+
+
+%% skip this one since capstone days is this week --> give them a shorter assignment
+% 
+% % Question 4
+% \item Let $Y_1, \dots, Y_n$ be a random sample from the pdf 
+% $f_Y(y;\theta) = \frac{2y}{\theta^2}, \ 0 \le y \le \theta$.
+% 
+%   \begin{enumerate}
+%   
+%   % Question 4a
+%   \item (Review) Find the MLE for $\theta$. 
+%       
+%     % Answer 4a
+%     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+%     % Your answer here.
+%     % \end{tcolorbox}		
+%     
+%     
+%     
+%   
+%   % Question 4b  
+%   \item Show that the MLE is a sufficient statistic for $\theta$. 
+%         
+%     % Answer 4b
+%     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+%     % Your answer here.
+%     % \end{tcolorbox}	
+%     
+%     
+%     
+%   
+%   % Question 4c  
+%   \item Use your result from (b) and the Rao-Blackwell-Lehmann-Scheffe Theorem 
+%   to find the UMVUE for $\theta$. (You can assume, without proof, that 
+%   the MLE is \textit{complete} in addition to be sufficient.)
+%           
+%     % Answer 4c
+%     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+%     % Your answer here.
+%     % \end{tcolorbox}	
+%   
+%   \end{enumerate}
+% 	
+% 
+% 
+
+
+% Question 4
+\item Suppose we have a random sample $X_1, \dots, X_n$ from a Normal 
+distribution with mean $\mu$ and variance $\sigma^2$, both of which are unknown, 
+and we are interested in estimating the \textit{standard deviation} $\sigma$. 
+In this problem, we'll show that 
+$$
+\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S
+$$
+is the UMVUE for $\sigma$, where $S^2 = \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2$. 
+(Recall that $\Gamma(x) = (x-1)!$)
+We'll break this into a few steps...
+
+  \begin{enumerate}
+    
+  % Part a
+  \item Step 1: Show that $\sum_{i = 1}^n (X_i - \bar{X})^2 = \sum_{i = 1}^n (X_i - \mu)^2 - n (\bar{X} - \mu)^2$.
+      
+    % Answer a
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    We can write
+    \begin{align*}
+        \sum_{i = 1}^n (X_i - \bar{X})^2 & = \sum_{i = 1}^n (X_i - \mu + \mu - \bar{X})^2 \\
+        & = \sum_{i = 1}^n ((X_i - \mu) - (\bar{X} - \mu))^2 \\
+        & = \sum_{i = 1}^n \left[ (X_i - \mu)^2 - 2 (X_i - \mu)(\bar{X} - \mu) + (\bar{X} - \mu)^2\right] \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu) \sum_{i = 1}^n (X_i - \mu) + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2(\bar{X} - \mu)  n(\bar{X} - \mu) + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - 2n(\bar{X} - \mu)^2 + n (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2
+    \end{align*}
+    as desired.
+    \end{tcolorbox}
+    
+    
+  
+    
+  % Part b
+  \item Step 2: Show that $(\overline{X},S^2)$ is a jointly sufficient statistic for $(\mu, \sigma^2)$.
+        
+    % Answer b
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Note that we can write
+    \begin{align*}
+        f(x_1, \dots, x_n \mid \mu, \sigma^2) & = \prod_{i = 1}^n \frac{1}{\sqrt{2 \pi \sigma^2}} \exp(- \frac{1}{2\sigma^2} (x_i - \mu)^2) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \sum_{i = 1}^n (x_i - \mu)^2) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2} \left[ \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 \right]) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  \sum_{i = 1}^n (x_i - \overline{x})^2 + n (\overline{x} - \mu)^2 ) \\
+        & = \left( 2 \pi \sigma^2 \right)^{-n/2} \exp(- \frac{1}{2\sigma^2}  (n-1)S^2 + n (\overline{x} - \mu)^2 )
+    \end{align*}
+    and so $f(x_1, \dots, x_n \mid \theta)$ depends on $\mu$ and $\sigma^2$ only through $\overline{x}$ and $S^2$, and therefore $(\overline{X}, S^2)$ are jointly sufficient for $(\mu, \sigma^2)$ by the factorization criterion.
+    \end{tcolorbox}
+    
+  
+    
+  % Part c
+  \item Step 3: Show that $\frac{(n-1)S^2}{\sigma^2} = \sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma}\right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2$ 
+        
+    % Answer c
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Using what we showed in part (a), we can write
+    \begin{align*}
+        \frac{(n-1)S^2}{\sigma^2} & = \left( \frac{(n-1)}{\sigma^2} \right) \frac{1}{n-1} \sum_{i = 1}^n (X_i - \bar{X})^2 \\
+        & = \frac{1}{\sigma^2} \sum_{i = 1}^n (X_i - \bar{X})^2 \\
+        & = \frac{1}{\sigma^2} \left( \sum_{i = 1}^n  (X_i - \mu)^2 - n (\bar{X} - \mu)^2 \right) \\
+        & = \sum_{i = 1}^n  \frac{(X_i - \mu)^2}{\sigma^2} - \frac{n}{\sigma^2} (\bar{X} - \mu)^2 \\
+        & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \frac{(\bar{X} - \mu)^2}{\sigma^2/n} \\
+        & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2
+    \end{align*}
+    as desired.
+    \end{tcolorbox}
+    
+    
+  
+    
+  % Part d
+  \item Step 4: Show that $\sum_{i = 1}^n\left( \frac{X_i - \mu}{\sigma}\right)^2 \sim \chi^2_n$, 
+  and $\left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \sim \chi^2_1$. 
+  You can use, without proof, the facts that (1) if $X \sim N(0,1)$, then $X^2 \sim \chi^2_1$, 
+  and (2) if $Y \indep W$, $Y \sim \chi^2_n$ and $W \sim \chi^2_m$, then $Y + W \sim \chi^2_{n + m}$.
+        
+    % Answer d
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Note that since $X_i \sim N(\mu, \sigma^2)$, $\frac{X_i - \mu}{\sigma} \sim N(0,1)$ (we could show this using a transformation of variables if we wanted to!). Then 
+    \begin{align*}
+        \frac{X_i - \mu}{\sigma} & \sim N(0,1) \\
+        \left( \frac{X_i - \mu}{\sigma} \right)^2 & \sim \chi^2_1
+    \end{align*}
+    and since the $X_i$ are independent, we have $\sum_{i = 1}^n \left( \frac{X_i - \mu}{\sigma} \right)^2  \sim \chi^2_n$. Similarly, note that
+    \begin{align*}
+        \bar{X} & \sim N(\mu, \sigma^2/n) \\
+        \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} & \sim N(0, 1) \\
+        \left( \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \right)^2 & \sim \chi^2_1
+    \end{align*}
+    as desired.
+    \end{tcolorbox}
+    
+    
+  
+    
+  % Part e
+  \item Step 5: Using everything we've done in the previous steps, show that 
+  $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.
+        
+    % Answer e
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Putting everything together, we have
+    \begin{align*}
+        \frac{(n-1)S^2}{\sigma^2} & = \sum_{i = 1}^n  \left(\frac{X_i - \mu}{\sigma} \right)^2 - \left( \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}\right)^2 \\
+        & \sim \chi^2_{n} - \chi^2_{1} \\
+        & \overset{d}{=} \chi^2_{n-1}
+    \end{align*}
+    \end{tcolorbox}
+    
+    
+  
+    
+  % Part f
+  \item Step 6: Finally, let $Y = \frac{(n-1)S^2}{\sigma^2}$, and note that 
+  $\sqrt{\frac{\sigma^2Y}{n-1}} = S$. Use RBLS to show that 
+  $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ 
+  is the UMVUE for $\sigma$. 
+  You may take without proof that $(\overline{X},S^2)$ is a \textit{complete} 
+  statistic for $(\mu, \sigma^2)$ in addition to being jointly sufficient, as 
+  we proved in Step 2.
+        
+    % Answer f
+    % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    % Your answer here.
+    % \end{tcolorbox}	
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Since $(\overline{X},S^2)$ is a complete and sufficient statistic for $(\mu, \sigma^2)$, that means that any function of these statistics are the UMVUE of their expectation, by RBLS. Note first that $\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S$ \textit{is indeed} a function of $(\overline{X},S^2)$. Then showing that $E\left[\left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] = \sigma$ will suffice. 
+
+    Note that $Y \sim \chi^2_{n-1}$. We can use the law of the unconscious statistician to write
+    \begin{align*}
+        E \left[ \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} S \right] & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})} E \left[ \sqrt{\frac{\sigma^2 Y}{n-1}} \right] \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} E[\sqrt{Y}] \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty \sqrt{y} f_{Y}(y)dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty \sqrt{y} \frac{y^{\frac{n-1}{2} - 1}e^{-y/2}}{\Gamma(\frac{n-1}{2}) 2^{\frac{n-1}{2}}}  dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{\Gamma(\frac{n-1}{2}) 2^{\frac{n-1}{2}}}  dy \\
+        & = \left(\sqrt{\frac{n-1}{2}} \right)\frac{1}{\Gamma(\frac{n}{2})}\sqrt{\frac{\sigma^2}{n-1}} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{\frac{n-1}{2}}}  dy \\
+        & = \frac{\sigma}{\sqrt{2}\Gamma(n/2)} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{\frac{n-1}{2}}}  dy \\
+        & = \frac{\sigma}{\sqrt{2}\Gamma(n/2)} \int_0^\infty  \frac{\sqrt{2}y^{n/2}e^{-y/2}}{2^{n/2}}  dy \\
+        & = \frac{\sigma}{\Gamma(n/2)} \int_0^\infty  \frac{y^{n/2-1}e^{-y/2}}{2^{n/2}}  dy \\
+        & = \frac{\sigma}{\Gamma(n/2)} \int_0^\infty \left( \frac{\Gamma(n/2)}{\Gamma(n/2)}\right) \frac{y^{n/2-1}e^{-y/2}}{2^{n/2}} dy \\
+        & = \sigma \int_0^\infty \frac{y^{n/2-1}e^{-y/2}}{\Gamma(n/2) 2^{n/2}} dy \\
+        & = \sigma
+    \end{align*}
+    
+    \end{tcolorbox}
+    
+  \end{enumerate}
+
+
+
+
+
+% Resource Reflection
+\section*{Resource Reflection}
+
+\item List the resources you used to complete this assignment (e.g. course notes, 
+office hours, classmates, AI) and comment on which of these resources were the 
+most useful in helping you complete the assignment. 
+\textbf{NOTE:} If you used AI to help with this assignment, please be sure to 
+cite it appropriately (include prompts, dates accessed, etc.); check the Course 
+Syllabus for more detailed suggestions.
+
+  % Answer 
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here. 
+  % \end{tcolorbox}
+  \begin{tcolorbox}
+    There is no ``correct" answer here. I'm just looking for a complete list of 
+    the resources you used (physical, human, etc.) to complete this assignment. 
+    Make note of any resources you found to be particulalry helpful! \\
+    
+    If you used AI, please be sure to appropriately cite it. I recommend that this 
+    include the AI tool you used (eg ChatGPT), the date accessed, and the exact 
+    prompt(s) that you entered. Check out the examples in this LibGuide: 
+    \href{https://libguides.macalester.edu/ailiteracy/students#s-lg-box-31130752}{AI Literacy and Critical Thinking}.
+    \\
+    
+    If I notice a pattern of frequent use of AI or other resources external to this 
+    course, I will follow up with you to discuss alternate study strategies!
+    
+  \end{tcolorbox}
+
+
+
+\end{enumerate}
+	
+\end{document}
