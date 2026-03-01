@@ -2,12 +2,235 @@
 
 ## Day 1 {-}
 
+### Settling In {-}
+
+- Sit anywhere you want
+- Catch up on [Slack](https://stattheorymac.slack.com)
+  - Note the revised OH schedule this week!
+- Review the [Capstone  Reflection Instructions](https://docs.google.com/document/d/1x0yVjK-jPPsXJ1FgvXumFMYjMQKY7BR9dieBmI11mF8/edit?usp=sharing) (due 03/09)
 
 
 
+\
+\
+
+### Concept Review {-}
+
+Pull out a piece of paper and answer the following questions (without looking at your notes, if possible!):
+
+1. Define the following terms (in words and mathematical notation):
+    - unbiased
+    - efficient
+    - best/UMVUE
+    
+2. Describe the connections between these terms.
+
+3. What are the typical steps to showing an estimator is *efficient*? 
+
+4. Are there any scenarios where the "typical steps" don't work?
+
+
+<details>
+<summary>Solutions</summary>
+
+1. definitions:
+    - unbiased: $E(\hat\theta) - \theta) = 0$ or $E(\hat\theta) = \theta$
+    - efficient: unbiased and variance attains CRLB, ie $E(\hat\theta) = \theta$ and $\text{Var}(\hat\theta) = \frac{1}{I(\theta)}$, where $I(\theta) = E\left( \left[ \frac{\partial}{\partial \theta} \log L(\theta) \right]^2 \right)$ 
+    - best/UMVUE: unbiased and smallest variance among all possible unbiased estimators, ie $\hat\theta^*$ is a UMVUE for $\theta$ if $\text{Var}(\hat\theta^*) \le \text{Var}(\hat\theta) \ \forall \hat\theta \in \Theta$, where $\Theta = \{\hat\theta \mid E[\hat\theta] = \theta  \}$ 
+
+2. connections:
+    - must be unbiased to be best/UMVUE or efficient (part of definition!), thus: 
+        - best/UMVUE $\implies$ unbiased
+        - efficient $\implies$ unbiased
+    - efficient $\implies$ best/UMVUE, but the reverse is not true
+
+3. steps to finding efficient (and thus best/UMVUE) estimators: 
+    - show $\hat\theta$ is unbiased
+    - find the variance of $\hat\theta$
+    - find the CRLB, $1/I(\theta)$, 
+        - note: often easier to use the "second version" of $I(\theta) = -E\left( \frac{\partial^2}{\partial \theta^2} \log L(\theta) \right)$ 
+    - confirm that $\text{Var}(\hat\theta)$ is equivalent to the CRLB
+
+4. scenarios where these steps don't work
+      - sometimes CRLB "regularity conditions" aren't met, and thus the "CRLB" is not really a lower bound (eg $\text{Unif}(0,\theta)$, Efficiency Practice Problem #2)
+      - sometimes CRLB can't be attained (eg estimating $\sigma^2$ from $N(\mu, \sigma^2)$ when both $\mu$ and $\sigma^2$ are unknown)
+</details>
+
+
+\
+\
+
+### Sufficiency {-} 
+
+
+Another common technique for finding UMVUEs, especially when CRLB conditions don't hold, involves *sufficient statistics*.
+
+:::{.callout-note appearance='minimal'}
+Remember $\hat\theta_3 = \frac{n+1}{n} X_{(n)} - 1$ from our [Simulation Activity](08-simulations.qmd)? 
+
+The CRLB conditions don't hold here: $f_X(x; \theta) = \frac{1}{\theta}, x = 1, ..., \theta$. The support depends on our unknown parameter, $\theta$.
+
+But, we can still prove that $\hat\theta_3$ is a UMVUE using results about sufficient statistics!
+:::
+
+
+(Sufficiency is a useful property for other reasons, too.)
+
+\
+
+#### DEFINITION {-}
+
+<!-- write on board -->
+Sufficient
+: $T(\mathbf{X})$ is a *sufficient statistic* for an unknown parameter $\theta$ if the conditional distribution of $\mathbf{X}$ given $T(\mathbf{X})$ does not depend on $\theta$. 
+
+
+<!--
+Sufficient ("Looser Definition")
+: $T(\mathbf{X})$ is a *sufficient statistic* for $\theta$ if the distribution of $\mathbf{X}$ depends on $\theta$ only through $T(\mathbf{X})$.
+-->
 
 
 
+:::{.callout-note title="Intuition"}
+We can think about sufficiency in terms of the information we need in order to estimate an unknown parameter $\theta$. 
+
+If I want to estimate $\theta$, do I need the full dataset, $x_1, \dots, x_n$? 
+Or is knowing, for example, the sample mean, $\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i$ enough (aka *sufficient*)?
+:::
+
+
+<!-- save for later 
+\
+
+Minimal Sufficient
+: define
+
+Complete
+: define
+
+-->
+
+\
+
+#### EXAMPLE {-}
+
+<!-- do this one together, using definition -->
+Suppose $X_1, \dots, X_n$ are a random sample from the Poisson distribution with parameter $\lambda$. Show that $T(\mathbf{X}) = \sum_{i=1}^n X_i$ is *sufficient* for $\lambda$. 
+
+HINT: Recall that $X_i \stackrel{ind}{\sim} \text{Poisson}(\lambda_i)$ $\implies$ $\sum_{i=1}^n X_i \sim \text{Poisson}(\sum_{i=1}^n \lambda_i)$
+
+<details>
+<summary>Solution</summary>
+Coming soon!
+</details>
+
+
+<!--
+\
+\
+
+<details>
+<summary>How do we come up with $T$?</summary>
+Use the Factorization Criterion! 
+(Also ends up being an easier way to show something is sufficient.)
+</details>
+-->
+
+
+\
+\
+
+### Factorization Criterion {-} 
+
+(*How do we come up with $T$?*)
+
+
+Consider a pdf for a random variable $X$ that depends on an unknown parameter $\theta$, given by $f(x \mid \theta)$. 
+
+The statistic $T(X)$ is sufficient for $\theta$ *iff* $f(x \mid \theta)$ factors as
+$$f(x \mid \theta) = g(T(x) \mid \theta) h(x),$$
+where $g(T(x) \mid \theta)$ depends on $x$ only through $T(x)$ and $h(x)$ does not depend on $\theta$. 
+
+
+\
+
+#### EXAMPLE (continued) {-}
+Try the example above, this time using the Factorization Criterion.
+
+<details>
+<summary>Solution</summary>
+Coming soon!
+</details>
+
+ 
+\
+\
+
+### Rao-Blackwell-Lehmann-Scheffe (RBLS) {-}
+
+(*Using sufficiency to find UMVUEs.*)
+
+Let $T(\mathbf{X})$ be a complete and sufficient statistic for unknown parameter $\theta$, and let $\tau(\theta)$ be some function of $\theta$. 
+
+> We'll talk about what "complete" means later.
+
+If there exists at least one unbiased estimator $\tilde\tau(\mathbf{X})$ for $\tau(\theta)$, then there exists a *unique* UMVUE for $\tau(\theta)$ given by 
+$$
+\hat\tau(T(\mathbf{X})) = E[\tilde\tau(\mathbf{X}) \mid T(\mathbf{X}) ]
+$$
+
+
+
+\
+
+***Why do we care?***
+
+RBLS tells us that if $T(\mathbf{X})$ is complete and sufficient for $\theta$, then any function $\phi(T(\mathbf{X}))$ is the UMVUE of its expectation $E[\phi(T(\mathbf{X}))]$. 
+So this gives us a very convenient way to find UMVUEs! 
+
+1. Find a complete and sufficient statistic for an unknown parameter. 
+2. Functions of that statistic are then the UMVUE for their expectation!
+
+
+
+\
+\
+
+### Practice Problems {-}
+
+Your turn! Find some whiteboard space and work through the following questions:
+
+1. Suppose $X_1, \dots, X_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)$.  
+
+    a. (Review) Can we use the CRLB to find a UMVUE in this scenario? Why/why not?  
+    
+    b. Show that $X_{(n)}$ is sufficient for $\theta$.  
+    
+    c. Assuming that $X_{(n)}$ is also complete, use RBLS to propose a UMVUE for $\theta$.  
+
+
+2. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Gamma}(\alpha, \beta)$. Find a jointly sufficient statistic for $(\alpha, \beta)$. 
+
+
+<details>
+<summary>Solutions</summary>
+Coming soon!
+</details>
+
+
+\
+\
+
+### Wrapping Up {-}
+
+After class today, please: 
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Continue PS3**, due Friday. (Note the revised submission instructions!)
 
 
 \
@@ -15,3 +238,14 @@
 \
 
 ## Day 2 {-}
+
+Coming soon!
+
+<!-- related definitions and thms: minimal sufficient, complete, lehmann-scheffe -->
+<!-- prove one or both of these theorems: lehman-scheffe or RBLS (together on board? as scaffolded activity?) -->
+
+<!-- cauchy example -->
+
+
+\
+\
