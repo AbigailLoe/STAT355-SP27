@@ -82,7 +82,7 @@ But, we can still prove that $\hat\theta_3$ is a UMVUE using results about suffi
 
 <!-- write on board -->
 Sufficient
-: $T(\mathbf{X})$ is a *sufficient statistic* for an unknown parameter $\theta$ if the conditional distribution of $\mathbf{X}$ given $T(\mathbf{X})$ does not depend on $\theta$. 
+: Let $X_1, \dots, X_n$ be a random sample from a distribution with unknown parameter $\theta$. The statistic $T(\mathbf{X})$ is a *sufficient statistic* for $\theta$ if the conditional distribution of $\mathbf{X}$ given $T(\mathbf{X})$ does not depend on $\theta$. 
 
 
 <!--
@@ -122,7 +122,7 @@ HINT: Recall that $X_i \stackrel{ind}{\sim} \text{Poisson}(\lambda_i)$ $\implies
 
 <details>
 <summary>Solution</summary>
-Coming soon!
+See the [board notes](https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqRwR/view?usp=sharing) for today.
 </details>
 
 
@@ -160,7 +160,7 @@ Try the example above, this time using the Factorization Criterion.
 
 <details>
 <summary>Solution</summary>
-Coming soon!
+See the [board notes](https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqRwR/view?usp=sharing) for today.
 </details>
 
  
@@ -201,7 +201,10 @@ So this gives us a very convenient way to find UMVUEs!
 
 Your turn! Find some whiteboard space and work through the following questions:
 
-1. Suppose $X_1, \dots, X_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)$.  
+
+1. Suppose $X_i \stackrel{iid}{\sim} \text{Poisson}(\lambda), \ i = 1, \dots, n$. Use RBLS and our work above to propose a UMVUE for $\lambda$.
+
+2. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)$.  
 
     a. (Review) Can we use the CRLB to find a UMVUE in this scenario? Why/why not?  
     
@@ -210,12 +213,13 @@ Your turn! Find some whiteboard space and work through the following questions:
     c. Assuming that $X_{(n)}$ is also complete, use RBLS to propose a UMVUE for $\theta$.  
 
 
-2. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Gamma}(\alpha, \beta)$. Find a jointly sufficient statistic for $(\alpha, \beta)$. 
+3. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Gamma}(\alpha, \beta)$. Find a jointly sufficient statistic for $(\alpha, \beta)$. 
+
 
 
 <details>
 <summary>Solutions</summary>
-Coming soon!
+See the [board notes](https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqRwR/view?usp=sharing) for today.
 </details>
 
 
@@ -241,10 +245,12 @@ After class today, please:
 
 Coming soon!
 
-<!-- related definitions and thms: minimal sufficient, complete, lehmann-scheffe -->
+<!-- related definitions and thms: jointly sufficient, minimal sufficient, complete, lehmann-scheffe -->
 <!-- prove one or both of these theorems: lehman-scheffe or RBLS (together on board? as scaffolded activity?) -->
 
 <!-- cauchy example -->
+
+<!-- connect to data privacy? -->
 
 
 \
