@@ -329,10 +329,14 @@ window.Quarto = {
   <li><a href="#sufficiency" id="toc-sufficiency" class="nav-link" data-scroll-target="#sufficiency">Sufficiency</a></li>
   <li><a href="#factorization-criterion" id="toc-factorization-criterion" class="nav-link" data-scroll-target="#factorization-criterion">Factorization Criterion</a></li>
   <li><a href="#rao-blackwell-lehmann-scheffe-rbls" id="toc-rao-blackwell-lehmann-scheffe-rbls" class="nav-link" data-scroll-target="#rao-blackwell-lehmann-scheffe-rbls">Rao-Blackwell-Lehmann-Scheffe (RBLS)</a></li>
+  </ul></li>
+  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a>
+  <ul class="collapse">
+  <li><a href="#reminders" id="toc-reminders" class="nav-link" data-scroll-target="#reminders">Reminders</a></li>
   <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
+  <li><a href="#more-definitions" id="toc-more-definitions" class="nav-link" data-scroll-target="#more-definitions">More Definitions</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
   </ul>
 </nav>
     </div>
@@ -496,7 +500,7 @@ Complete
 <summary>
 Solution
 </summary>
-See the <a href="https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqRwR/view?usp=sharing">board notes</a> for today.
+See the <a href="https://drive.google.com/file/d/1dgMfIbQAlaX31QaglfaeH7dSNOVbLa05/view?usp=drive_link">board notes</a> for today.
 </details>
 <!--
 \
@@ -527,7 +531,7 @@ Use the Factorization Criterion!
 <summary>
 Solution
 </summary>
-See the <a href="https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqRwR/view?usp=sharing">board notes</a> for today.
+See the <a href="https://drive.google.com/file/d/1dgMfIbQAlaX31QaglfaeH7dSNOVbLa05/view?usp=drive_link">board notes</a> for today.
 </details>
 <p><br>
 <br>
@@ -546,12 +550,56 @@ See the <a href="https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqR
 \]</span></p>
 <p><br>
 </p>
-<p><strong><em>Why do we care?</em></strong></p>
+<section id="why-do-we-care" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-do-we-care">Why do we care?</h4>
 <p>RBLS tells us that if <span class="math inline">\(T(\mathbf{X})\)</span> is complete and sufficient for <span class="math inline">\(\theta\)</span>, then any function <span class="math inline">\(\phi(T(\mathbf{X}))\)</span> is the UMVUE of its expectation <span class="math inline">\(E[\phi(T(\mathbf{X}))]\)</span>. So this gives us a very convenient way to find UMVUEs!</p>
 <ol type="1">
 <li>Find a complete and sufficient statistic for an unknown parameter.</li>
 <li>Functions of that statistic are then the UMVUE for their expectation!</li>
 </ol>
+<p><br>
+</p>
+</section>
+<section id="example-continued-1" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="example-continued-1">EXAMPLE (continued)</h4>
+<p>Suppose <span class="math inline">\(X_i \stackrel{iid}{\sim} \text{Poisson}(\lambda), \ i = 1, \dots, n\)</span>. Use RBLS and our work above to propose a UMVUE for <span class="math inline">\(\lambda\)</span>.</p>
+<p>We’ll assume, without proof, that <span class="math inline">\(T(\mathbf{X}) = \sum_{i=1}^n X_i\)</span> is also <em>complete</em>.</p>
+<details>
+<summary>
+Solution
+</summary>
+See the <a href="https://drive.google.com/file/d/1dgMfIbQAlaX31QaglfaeH7dSNOVbLa05/view?usp=drive_link">board notes</a> for today.
+</details>
+<p><br>
+<br>
+<br>
+</p>
+</section>
+</section>
+</section>
+<section id="day-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
+<section id="reminders" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="reminders">Reminders</h3>
+<p>Upcoming deadlines:</p>
+<ul>
+<li>No class on Friday. Attend Capstone Days instead!
+<ul>
+<li>Bring your completed <a href="https://docs.google.com/document/d/1x0yVjK-jPPsXJ1FgvXumFMYjMQKY7BR9dieBmI11mF8/edit?usp=sharing">Capstone Reflection</a> to class next Monday. (This is CP7.)</li>
+</ul></li>
+<li>PS3 due Friday @ 11:59 pm. Submit via Moodle.</li>
+<li>CP8 (Consistency) due before class on Monday.</li>
+</ul>
+<p><br>
+</p>
+<p>From last class:</p>
+<ul>
+<li><p>Sufficiency Definition: <span class="math inline">\(T(\mathbf{X})\)</span> is a <em>sufficient statistic</em> for <span class="math inline">\(\theta\)</span> if the conditional distribution of <span class="math inline">\(\mathbf{X}\)</span> given <span class="math inline">\(T(\mathbf{X})\)</span> does not depend on <span class="math inline">\(\theta\)</span>.</p></li>
+<li><p>Factorization Criterion: <span class="math inline">\(T(X)\)</span> is sufficient for <span class="math inline">\(\theta\)</span> iff <span class="math inline">\(f(x \mid \theta) = g(T(x) \mid \theta) h(x)\)</span>.</p></li>
+<li><p>Rao-Blackwell-Lehmann-Scheffe: If <span class="math inline">\(T(X)\)</span> is sufficient and complete for <span class="math inline">\(\theta\)</span>, then <span class="math inline">\(\phi(T(X))\)</span> is the UMVUE for its expectation (for any function <span class="math inline">\(\phi\)</span>).</p></li>
+</ul>
+<p><br>
+</p>
 <p><br>
 <br>
 </p>
@@ -560,21 +608,107 @@ See the <a href="https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqR
 <h3 class="unnumbered anchored" data-anchor-id="practice-problems">Practice Problems</h3>
 <p>Your turn! Find some whiteboard space and work through the following questions:</p>
 <ol type="1">
-<li><p>Suppose <span class="math inline">\(X_i \stackrel{iid}{\sim} \text{Poisson}(\lambda), \ i = 1, \dots, n\)</span>. Use RBLS and our work above to propose a UMVUE for <span class="math inline">\(\lambda\)</span>.</p></li>
+<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Gamma}(\alpha, \beta)\)</span>. Find a jointly sufficient statistic for <span class="math inline">\((\alpha, \beta)\)</span>.</p>
+<p>RECALL: <span class="math inline">\(f_Y(y \mid \alpha, \beta) = \frac{\beta^\alpha}{\Gamma(\alpha)} y^{\alpha - 1} e^{-\beta y},  \ y \ge 0, \ \alpha &gt; 0, \beta &gt; 0\)</span></p></li>
 <li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)\)</span>.</p>
 <ol type="a">
 <li><p>(Review) Can we use the CRLB to find a UMVUE in this scenario? Why/why not?</p></li>
-<li><p>Show that <span class="math inline">\(X_{(n)}\)</span> is sufficient for <span class="math inline">\(\theta\)</span>.</p></li>
+<li><p>Show that <span class="math inline">\(X_{(n)}\)</span> is sufficient for <span class="math inline">\(\theta\)</span>.</p>
+<p>HINT: Write out your pdf using indicator variables.</p>
+<!--
+$(f_Y(y \mid \theta) = \frac{1}{\theta} \mathbb{1}(0 \le y \le \theta)$ instead of $f_Y(y \mid \theta) = \frac{1}{\theta}, \ 0 \le y \le \theta).$
+--></li>
 <li><p>Assuming that <span class="math inline">\(X_{(n)}\)</span> is also complete, use RBLS to propose a UMVUE for <span class="math inline">\(\theta\)</span>.</p></li>
 </ol></li>
-<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Gamma}(\alpha, \beta)\)</span>. Find a jointly sufficient statistic for <span class="math inline">\((\alpha, \beta)\)</span>.</p></li>
 </ol>
+<!-- cauchy example -->
+<!-- TODO: update board notes -->
 <details>
 <summary>
 Solutions
 </summary>
-See the <a href="https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqRwR/view?usp=sharing">board notes</a> for today.
+See the <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAqcW/view?usp=drive_link">board notes</a> for today.
 </details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="more-definitions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="more-definitions">More Definitions</h3>
+<p><br>
+</p>
+<dl>
+<dt>Sufficient (“Looser Definition”)</dt>
+<dd>
+<span class="math inline">\(T(\mathbf{X})\)</span> is a <em>sufficient statistic</em> for <span class="math inline">\(\theta\)</span> if the distribution of <span class="math inline">\(\mathbf{X}\)</span> depends on <span class="math inline">\(\theta\)</span> only through <span class="math inline">\(T(\mathbf{X})\)</span>.
+</dd>
+</dl>
+<p><br>
+</p>
+<dl>
+<dt>Sufficient (“Bayesian Definition”)</dt>
+<dd>
+<span class="math inline">\(T(\mathbf{X})\)</span> is a <em>sufficient statistic</em> for <span class="math inline">\(\theta\)</span> <em>iff</em> the posterior <span class="math inline">\(f(\theta \mid \mathbf{X}) \propto f(\mathbf{X} \mid \theta) \pi(\theta)\)</span> depends on the data (<span class="math inline">\(\mathbf{X}\)</span>) only through <span class="math inline">\(T\)</span> for every possible prior distribution <span class="math inline">\(\pi\)</span>.
+</dd>
+</dl>
+<p><br>
+</p>
+<p><strong>Useful Result:</strong> If <span class="math inline">\(T(\mathbf{X})\)</span> is a sufficient statistic for <span class="math inline">\(\theta\)</span> and <span class="math inline">\(V(\mathbf{X}) = g(T(\mathbf{X})\)</span> where <span class="math inline">\(g()\)</span> is a one-to-one function, then <span class="math inline">\(V(\mathbf{X})\)</span> is also sufficient.</p>
+<details>
+<summary>
+Examples
+</summary>
+<ul>
+<li><p>Suppose <span class="math inline">\(X_1, \dots, X_n \stackrel{iid}{\sim} \text{Poisson}(\lambda)\)</span>. Above, we showed <span class="math inline">\(\sum_{i=1}^n X_i\)</span> is sufficient for <span class="math inline">\(\lambda\)</span>. Thus <span class="math inline">\(\bar{X} = \frac{1}{n} \sum_{i=1}^n X_i\)</span> is also sufficient for <span class="math inline">\(\lambda\)</span>. (See <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAqcW/view?usp=drive_link">board notes</a>.)</p></li>
+<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} N(\mu, \sigma^2)\)</span>. On PS3 you will show that the sample mean and variance, <span class="math display">\[\left(\bar{X}, S^2 \right) = \left(\frac{1}{n} \sum X_i, \frac{1}{n-1} \sum (X_i - \bar{X})^2\right),\]</span> are jointly sufficient for <span class="math inline">\(\mu, \sigma^2\)</span>.</p>
+<p>Using the factorization criterion, it’s perhaps easier to show that <span class="math inline">\((\sum_{i=1}^n X_i, \sum_{i=1}^n X_i^2)\)</span> are sufficient for <span class="math inline">\(\mu, \sigma^2\)</span>. Our PS3 result then follows since <span class="math inline">\((\sum_{i=1}^n X_i, \sum_{i=1}^n X_i^2) \stackrel{1-1}{\longleftrightarrow} (\bar{X}, S^2)\)</span>.</p></li>
+</ul>
+</details>
+<p><br>
+</p>
+<dl>
+<dt>Minimal Sufficient</dt>
+<dd>
+<span class="math inline">\(T^*(\mathbf{X})\)</span> is a <em>minimal sufficient statistic</em> for <span class="math inline">\(\theta\)</span> if
+</dd>
+</dl>
+<ol type="1">
+<li><span class="math inline">\(T^*(\mathbf{X})\)</span> is sufficient, <em>and</em></li>
+<li><span class="math inline">\(\exists \ g\)</span> such that <span class="math inline">\(T^*(\mathbf{X}) = g(T(\mathbf{X}))\)</span> for every other sufficient statistic <span class="math inline">\(T(\mathbf{X})\)</span> (i.e., <span class="math inline">\(T^*\)</span> is a reduction of <span class="math inline">\(T\)</span> for every other sufficient statistic <span class="math inline">\(T\)</span>)</li>
+</ol>
+<details>
+<summary>
+Example
+</summary>
+<p>In our Poisson example, the order statistics <span class="math inline">\((X_{(1)}, \dots, X_{(n)})\)</span> are also sufficient for <span class="math inline">\(\lambda\)</span>. (See <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAqcW/view?usp=drive_link">board notes</a>.) But we can do better. Our sufficient statistic from earlier, <span class="math inline">\(\sum X_i\)</span>, is a “reduction” of <span class="math inline">\((X_{(1)}, \dots, X_{(n)})\)</span> and turns out to be <em>minimal sufficient</em> in this case.</p>
+<p>How do we prove something is minimal sufficient? Use the <strong>Lehmann-Scheffe Theorem</strong>:</p>
+<blockquote class="blockquote">
+<p>Suppose that a random variable <span class="math inline">\(X\)</span> has pdf given by <span class="math inline">\(f(x \mid \theta)\)</span>, and that, for every pair of points <span class="math inline">\((x,y)\)</span>, the ratio <span class="math inline">\(\frac{f(y \mid \theta)}{f(x \mid \theta)}\)</span> does not depend on <span class="math inline">\(\theta\)</span> <em>iff</em> <span class="math inline">\(T^*(x) = T^*(y)\)</span>. Then <span class="math inline">\(T^*\)</span> is minimal sufficient for <span class="math inline">\(\theta\)</span>.</p>
+</blockquote>
+<p>See Section 4.4 of the <a href="https://mac-stat.github.io/MathStat355Notes">MATH/STAT 355 Notes</a> for a proof and Section 4.5 (Problem 9) for an example using Lehmann-Scheffe to find a minimal sufficient statistic.</p>
+</details>
+<p><br>
+</p>
+<dl>
+<dt>Complete</dt>
+<dd>
+<span class="math inline">\(T(\mathbf{X})\)</span> is <em>complete</em> if <span class="math inline">\(E[g(T(\mathbf{X}))] = 0\)</span> implies that <span class="math inline">\(g(T(\mathbf{X})) = 0\)</span> (almost everywhere).
+</dd>
+</dl>
+<details>
+<summary>
+Details
+</summary>
+We won’t get into the details about completeness in this class. Take Stat Theory in grad school if interested :)
+</details>
+<!-- ADD: jointly sufficient -->
+<!--
+\
+\
+
+### Proofs {-}
+-->
+<!-- prove one or more of these theorems: UMVUE supermarket, factorization criterion (see Casella Berger), lehman-scheffe or RBLS (together on board? as scaffolded activity?) -->
 <p><br>
 <br>
 </p>
@@ -585,26 +719,14 @@ See the <a href="https://drive.google.com/file/d/1rJkzAef0qcbszeKnbND5KBTAlNfsqR
 <ul class="task-list">
 <li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
 <li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
-<li><p><label><input type="checkbox"><strong>Continue PS3</strong>, due Friday. (Note the revised submission instructions!)</label></p></li>
+<li><p><label><input type="checkbox"><strong>Finish PS3</strong>, due Friday. (Note the revised submission instructions!)</label></p></li>
 </ul>
 <p><br>
 <br>
-<br>
-</p>
-</section>
-</section>
-<section id="day-2" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
-<p>Coming soon!</p>
-<!-- related definitions and thms: jointly sufficient, minimal sufficient, complete, lehmann-scheffe -->
-<!-- prove one or both of these theorems: lehman-scheffe or RBLS (together on board? as scaffolded activity?) -->
-<!-- cauchy example -->
-<!-- connect to data privacy? -->
-<p><br>
-<br>
 </p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
