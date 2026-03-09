@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -334,8 +354,15 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reminders" id="toc-reminders" class="nav-link" data-scroll-target="#reminders">Reminders</a></li>
   <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
-  <li><a href="#more-definitions" id="toc-more-definitions" class="nav-link" data-scroll-target="#more-definitions">More Definitions</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
+  </ul></li>
+  <li><a href="#day-3" id="toc-day-3" class="nav-link" data-scroll-target="#day-3">Day 3</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-1" id="toc-settling-in-1" class="nav-link" data-scroll-target="#settling-in-1">Settling In</a></li>
+  <li><a href="#review" id="toc-review" class="nav-link" data-scroll-target="#review">Review</a></li>
+  <li><a href="#practice-problems-revisited" id="toc-practice-problems-revisited" class="nav-link" data-scroll-target="#practice-problems-revisited">Practice Problems (revisited)</a></li>
+  <li><a href="#more-definitions" id="toc-more-definitions" class="nav-link" data-scroll-target="#more-definitions">More Definitions</a></li>
+  <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -591,7 +618,7 @@ See the <a href="https://drive.google.com/file/d/1dgMfIbQAlaX31QaglfaeH7dSNOVbLa
 <ul>
 <li>Revised office hours schedule this week. Check the calendar on Moodle if you are planning to stop by.</li>
 </ul></li>
-<li>CP8 (Consistency) due before class on Monday.</li>
+<li>CP8 (Consistency) due before class on <del>Monday</del> Wednesday.</li>
 </ul>
 <p><br>
 </p>
@@ -635,76 +662,6 @@ See the <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAq
 <p><br>
 <br>
 </p>
-</section>
-<section id="more-definitions" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="more-definitions">More Definitions</h3>
-<p><br>
-</p>
-<dl>
-<dt>Sufficient (“Looser Definition”)</dt>
-<dd>
-<span class="math inline">\(T(\mathbf{X})\)</span> is a <em>sufficient statistic</em> for <span class="math inline">\(\theta\)</span> if the distribution of <span class="math inline">\(\mathbf{X}\)</span> depends on <span class="math inline">\(\theta\)</span> only through <span class="math inline">\(T(\mathbf{X})\)</span>.
-</dd>
-</dl>
-<p><br>
-</p>
-<dl>
-<dt>Sufficient (“Bayesian Definition”)</dt>
-<dd>
-<span class="math inline">\(T(\mathbf{X})\)</span> is a <em>sufficient statistic</em> for <span class="math inline">\(\theta\)</span> <em>iff</em> the posterior <span class="math inline">\(f(\theta \mid \mathbf{X}) \propto f(\mathbf{X} \mid \theta) \pi(\theta)\)</span> depends on the data (<span class="math inline">\(\mathbf{X}\)</span>) only through <span class="math inline">\(T\)</span> for every possible prior distribution <span class="math inline">\(\pi\)</span>.
-</dd>
-</dl>
-<p><br>
-</p>
-<p><strong>Useful Result:</strong> If <span class="math inline">\(T(\mathbf{X})\)</span> is a sufficient statistic for <span class="math inline">\(\theta\)</span> and <span class="math inline">\(V(\mathbf{X}) = g(T(\mathbf{X})\)</span> where <span class="math inline">\(g()\)</span> is a one-to-one function, then <span class="math inline">\(V(\mathbf{X})\)</span> is also sufficient.</p>
-<details>
-<summary>
-Examples
-</summary>
-<ul>
-<li><p>Suppose <span class="math inline">\(X_1, \dots, X_n \stackrel{iid}{\sim} \text{Poisson}(\lambda)\)</span>. Above, we showed <span class="math inline">\(\sum_{i=1}^n X_i\)</span> is sufficient for <span class="math inline">\(\lambda\)</span>. Thus <span class="math inline">\(\bar{X} = \frac{1}{n} \sum_{i=1}^n X_i\)</span> is also sufficient for <span class="math inline">\(\lambda\)</span>. (See <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAqcW/view?usp=drive_link">board notes</a>.)</p></li>
-<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} N(\mu, \sigma^2)\)</span>. On PS3 you will show that the sample mean and variance, <span class="math display">\[\left(\bar{X}, S^2 \right) = \left(\frac{1}{n} \sum X_i, \frac{1}{n-1} \sum (X_i - \bar{X})^2\right),\]</span> are jointly sufficient for <span class="math inline">\(\mu, \sigma^2\)</span>.</p>
-<p>Using the factorization criterion, it’s perhaps easier to show that <span class="math inline">\((\sum_{i=1}^n X_i, \sum_{i=1}^n X_i^2)\)</span> are sufficient for <span class="math inline">\(\mu, \sigma^2\)</span>. Our PS3 result then follows since <span class="math inline">\((\sum_{i=1}^n X_i, \sum_{i=1}^n X_i^2) \stackrel{1-1}{\longleftrightarrow} (\bar{X}, S^2)\)</span>.</p></li>
-</ul>
-</details>
-<p><br>
-</p>
-<dl>
-<dt>Minimal Sufficient</dt>
-<dd>
-<span class="math inline">\(T^*(\mathbf{X})\)</span> is a <em>minimal sufficient statistic</em> for <span class="math inline">\(\theta\)</span> if
-</dd>
-</dl>
-<ol type="1">
-<li><span class="math inline">\(T^*(\mathbf{X})\)</span> is sufficient, <em>and</em></li>
-<li><span class="math inline">\(\exists \ g\)</span> such that <span class="math inline">\(T^*(\mathbf{X}) = g(T(\mathbf{X}))\)</span> for every other sufficient statistic <span class="math inline">\(T(\mathbf{X})\)</span> (i.e., <span class="math inline">\(T^*\)</span> is a reduction of <span class="math inline">\(T\)</span> for every other sufficient statistic <span class="math inline">\(T\)</span>)</li>
-</ol>
-<details>
-<summary>
-Example
-</summary>
-<p>In our Poisson example, the order statistics <span class="math inline">\((X_{(1)}, \dots, X_{(n)})\)</span> are also sufficient for <span class="math inline">\(\lambda\)</span>. (See <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAqcW/view?usp=drive_link">board notes</a>.) But we can do better. Our sufficient statistic from earlier, <span class="math inline">\(\sum X_i\)</span>, is a “reduction” of <span class="math inline">\((X_{(1)}, \dots, X_{(n)})\)</span> and turns out to be <em>minimal sufficient</em> in this case.</p>
-<p>How do we prove something is minimal sufficient? Use the <strong>Lehmann-Scheffe Theorem</strong>:</p>
-<blockquote class="blockquote">
-<p>Suppose that a random variable <span class="math inline">\(X\)</span> has pdf given by <span class="math inline">\(f(x \mid \theta)\)</span>, and that, for every pair of points <span class="math inline">\((x,y)\)</span>, the ratio <span class="math inline">\(\frac{f(y \mid \theta)}{f(x \mid \theta)}\)</span> does not depend on <span class="math inline">\(\theta\)</span> <em>iff</em> <span class="math inline">\(T^*(x) = T^*(y)\)</span>. Then <span class="math inline">\(T^*\)</span> is minimal sufficient for <span class="math inline">\(\theta\)</span>.</p>
-</blockquote>
-<p>See Section 4.4 of the <a href="https://mac-stat.github.io/MathStat355Notes">MATH/STAT 355 Notes</a> for a proof and Section 4.5 (Problem 9) for an example using Lehmann-Scheffe to find a minimal sufficient statistic.</p>
-</details>
-<p><br>
-</p>
-<dl>
-<dt>Complete</dt>
-<dd>
-<span class="math inline">\(T(\mathbf{X})\)</span> is <em>complete</em> if <span class="math inline">\(E[g(T(\mathbf{X}))] = 0\)</span> implies that <span class="math inline">\(g(T(\mathbf{X})) = 0\)</span> (almost everywhere).
-</dd>
-</dl>
-<details>
-<summary>
-Details
-</summary>
-We won’t get into the details about completeness in this class. Take Stat Theory in grad school if interested :)
-</details>
-<!-- ADD: jointly sufficient -->
 <!--
 \
 \
@@ -726,9 +683,165 @@ We won’t get into the details about completeness in this class. Take Stat Theo
 </ul>
 <p><br>
 <br>
+<br>
 </p>
+</section>
+</section>
+<section id="day-3" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="day-3">Day 3</h2>
+<section id="settling-in-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-1">Settling In</h3>
+<ul>
+<li><p>Sit at a table representing the distance you are traveling for Spring Break! ☀️</p>
+<ul>
+<li>Staying on campus? Sit in the middle of the room.</li>
+<li>Going further away? Arrange yourself accordingly.<br>
+(your left/my right = west, towards the screens = north)</li>
+<li>Check in with the people around you.</li>
+</ul></li>
+<li><p>Turn in your Capstone Reflection</p></li>
+<li><p>Catch up on any recent <a href="https://stattheorymac.slack.com">Slack</a> messages you’ve missed.</p>
+<ul>
+<li>Updated <a href="../logistics/schedule.html">course schedule</a> in light of extra day on sufficiency</li>
+<li>Sign up for a <a href="https://calendar.app.google/cJKVaaf7Y2qvBebn9">quiz revision appointment</a> (if my office hours don’t work, or you want a one-on-one meeting)</li>
+</ul></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="review" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="review">Review</h3>
+<p>Pull out a piece of paper and something to write with. Without looking at your notes, answer the following:</p>
+<ol type="1">
+<li><p>Using mathematical notation, define a <em>sufficient statistic</em>.</p></li>
+<li><p>In words, what does it mean for a statistic to be <em>sufficient</em>? Use terms that someone who’s taken only STAT 155 could understand!</p></li>
+<li><p>What are the typical steps to show something is <em>sufficient</em>?</p></li>
+<li><p>How can we use sufficient statistics to find UMVUEs?</p></li>
+</ol>
+<p><br>
+<br>
+</p>
+</section>
+<section id="practice-problems-revisited" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practice-problems-revisited">Practice Problems (revisited)</h3>
+<section id="poisson" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="poisson">Poisson</h4>
+<p>Suppose <span class="math inline">\(X_1, \dots, X_n \stackrel{iid}{\sim} \text{Poisson}(\lambda)\)</span>. Find a sufficient statistic for <span class="math inline">\(\lambda\)</span>.</p>
+<!-- use this to discuss 1-1 result and motivate definition of minimal sufficient -->
+<p><em>What do we learn?</em></p>
+<ul>
+<li><p>We can use the factorization criterion instead of the conditional probability distribution definition to find a sufficient statistic.</p></li>
+<li><p>We can usually find more than one sufficient statistic for an unknown parameter. In fact, if <span class="math inline">\(T(\mathbf{X})\)</span> is a sufficient statistic for <span class="math inline">\(\theta\)</span> and <span class="math inline">\(V(\mathbf{X}) = g(T(\mathbf{X})\)</span> where <span class="math inline">\(g()\)</span> is a one-to-one function, then <span class="math inline">\(V(\mathbf{X})\)</span> is also sufficient.</p>
+<details>
+<summary>
+<p>Examples</p>
+</summary>
+<ul>
+<li><p>Suppose <span class="math inline">\(X_1, \dots, X_n \stackrel{iid}{\sim} \text{Poisson}(\lambda)\)</span>. Above, we showed <span class="math inline">\(\sum_{i=1}^n X_i\)</span> is sufficient for <span class="math inline">\(\lambda\)</span>. Thus <span class="math inline">\(\bar{X} = \frac{1}{n} \sum_{i=1}^n X_i\)</span> is also sufficient for <span class="math inline">\(\lambda\)</span>. (See <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAqcW/view?usp=drive_link">board notes</a>.)</p></li>
+<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} N(\mu, \sigma^2)\)</span>. On PS3 you will show that the sample mean and variance, <span class="math display">\[\left(\bar{X}, S^2 \right) = \left(\frac{1}{n} \sum X_i, \frac{1}{n-1} \sum (X_i - \bar{X})^2\right),\]</span> are jointly sufficient for <span class="math inline">\(\mu, \sigma^2\)</span>.</p>
+<p>Using the factorization criterion, it’s perhaps easier to show that <span class="math inline">\((\sum_{i=1}^n X_i, \sum_{i=1}^n X_i^2)\)</span> are sufficient for <span class="math inline">\(\mu, \sigma^2\)</span>. Our PS3 result then follows since <span class="math inline">\((\sum_{i=1}^n X_i, \sum_{i=1}^n X_i^2) \stackrel{1-1}{\longleftrightarrow} (\bar{X}, S^2)\)</span>.</p></li>
+</ul>
+</details></li>
+<li><p>Some sufficient statistics reduce the amount of information we need to keep track of more than others.</p>
+<dl>
+<dt>Minimal Sufficient</dt>
+<dd>
+<span class="math inline">\(T^*(\mathbf{X})\)</span> is a <em>minimal sufficient statistic</em> for <span class="math inline">\(\theta\)</span> if
+</dd>
+</dl>
+<ol type="1">
+<li><span class="math inline">\(T^*(\mathbf{X})\)</span> is sufficient, <em>and</em></li>
+<li><span class="math inline">\(\exists \ g\)</span> such that <span class="math inline">\(T^*(\mathbf{X}) = g(T(\mathbf{X}))\)</span> for every other sufficient statistic <span class="math inline">\(T(\mathbf{X})\)</span> (i.e., <span class="math inline">\(T^*\)</span> is a reduction of <span class="math inline">\(T\)</span> for every other sufficient statistic <span class="math inline">\(T\)</span>)</li>
+</ol>
+<details>
+<summary>
+<p>Example</p>
+</summary>
+<p>In our Poisson example, the order statistics <span class="math inline">\((X_{(1)}, \dots, X_{(n)})\)</span> are also sufficient for <span class="math inline">\(\lambda\)</span>. (See <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAqcW/view?usp=drive_link">board notes</a>.) But we can do better. Our sufficient statistic from earlier, <span class="math inline">\(\sum X_i\)</span>, is a “reduction” of <span class="math inline">\((X_{(1)}, \dots, X_{(n)})\)</span> and turns out to be <em>minimal sufficient</em> in this case.</p>
+<p>How do we prove something is minimal sufficient? Use the <strong>Lehmann-Scheffe Theorem</strong>:</p>
+<blockquote class="blockquote">
+<p>Suppose that a random variable <span class="math inline">\(X\)</span> has pdf given by <span class="math inline">\(f(x \mid \theta)\)</span>, and that, for every pair of points <span class="math inline">\((x,y)\)</span>, the ratio <span class="math inline">\(\frac{f(y \mid \theta)}{f(x \mid \theta)}\)</span> does not depend on <span class="math inline">\(\theta\)</span> <em>iff</em> <span class="math inline">\(T^*(x) = T^*(y)\)</span>. Then <span class="math inline">\(T^*\)</span> is minimal sufficient for <span class="math inline">\(\theta\)</span>.</p>
+</blockquote>
+<p>See Section 4.4 of the <a href="https://mac-stat.github.io/MathStat355Notes">MATH/STAT 355 Notes</a> for a proof and Section 4.5 (Problem 9) for an example using Lehmann-Scheffe to find a minimal sufficient statistic.</p>
+</details></li>
+</ul>
+<p><br>
+</p>
+</section>
+<section id="uniform" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="uniform">Uniform</h4>
+<p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)\)</span>. Find a sufficient statistic for <span class="math inline">\(\theta\)</span>. Then, use that result to propose a UMVUE for <span class="math inline">\(\theta\)</span>.</p>
+<p><em>What do we learn?</em></p>
+<ul>
+<li><p>When the support depends on our unknown parameter…</p>
+<ul>
+<li>use indicator variables when writing down the joint pdf</li>
+<li>consider order statistics</li>
+</ul></li>
+<li><p>If your sufficient statistic <span class="math inline">\(T(\mathbf{X})\)</span> isn’t itself unbiased for the unknown parameter, find a function <span class="math inline">\(\phi\)</span> such that <span class="math inline">\(\phi(T(\mathbf{X}))\)</span> is. That’s your UMVUE!</p></li>
+<li><p>Notice that the sufficient statistic <span class="math inline">\(X_{(n)}\)</span> is the same as the MLE in this scenario, and that there is also a close relationship between the Poisson sufficient statistic (<span class="math inline">\(\sum_{i=1}^n X_i\)</span>) and MLE (<span class="math inline">\(\bar{X}\)</span>). This is not a coincidence! In fact, all MLEs are functions of sufficient statistics.</p></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="more-definitions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="more-definitions">More Definitions</h3>
+<dl>
+<dt>Sufficient (“Looser Definition”)</dt>
+<dd>
+<span class="math inline">\(T(\mathbf{X})\)</span> is a <em>sufficient statistic</em> for <span class="math inline">\(\theta\)</span> if the distribution of <span class="math inline">\(\mathbf{X}\)</span> depends on <span class="math inline">\(\theta\)</span> only through <span class="math inline">\(T(\mathbf{X})\)</span>.
+</dd>
+</dl>
+<p><br>
+</p>
+<dl>
+<dt>Sufficient (“Bayesian Definition”)</dt>
+<dd>
+<span class="math inline">\(T(\mathbf{X})\)</span> is a <em>sufficient statistic</em> for <span class="math inline">\(\theta\)</span> <em>iff</em> the posterior <span class="math inline">\(f(\theta \mid \mathbf{X}) \propto f(\mathbf{X} \mid \theta) \pi(\theta)\)</span> depends on the data (<span class="math inline">\(\mathbf{X}\)</span>) only through <span class="math inline">\(T\)</span> for every possible prior distribution <span class="math inline">\(\pi\)</span>.
+</dd>
+</dl>
+<p><br>
+</p>
+<dl>
+<dt>Complete</dt>
+<dd>
+<span class="math inline">\(T(\mathbf{X})\)</span> is <em>complete</em> if <span class="math inline">\(E[g(T(\mathbf{X}))] = 0\)</span> implies that <span class="math inline">\(g(T(\mathbf{X})) = 0\)</span> (almost everywhere).
+</dd>
+</dl>
+<details>
+<summary>
+Details
+</summary>
+We won’t get into the details about completeness in this class. Take Stat Theory in grad school if interested :)
+</details>
+<!-- ADD: jointly sufficient -->
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-1">Wrapping Up</h3>
+<ul>
+<li><p>Interested in the proof behind the Rao-Blackwell-Lehmann-Scheffe result? Check out Section 4.4 in the <a href="https://mac-stat.github.io/MathStat355Notes/properties.html#theorems">Stat Theory Notes</a></p></li>
+<li><p>Interested in the proof behind the Factorization Criterion result? Check out Theorem 6.2.6 in <span class="citation" data-cites="CasellaBerger">Casella and Berger (<a href="#ref-CasellaBerger" role="doc-biblioref">2002</a>)</span>.</p></li>
+<li><p>For Quiz 3, make sure you can:</p>
+<ul>
+<li>define a sufficient statistic, both in mathematical notation and in common terms</li>
+<li>describe, in words, the connection between sufficient statistics and UMVUEs</li>
+<li>use the factorization criterion to find a sufficient statistic</li>
+<li>use RBLS to find a UMVUE</li>
+</ul></li>
+</ul>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-CasellaBerger" class="csl-entry" role="listitem">
+Casella, George, and Roger L. Berger. 2002. <em>Statistical Inference</em>. 2nd ed. Duxbury Press/Thomson Learning.
+</div>
+</div>
 </section>
 </section>
 
