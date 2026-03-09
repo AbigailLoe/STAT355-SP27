@@ -719,6 +719,12 @@ See the <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAq
 <li><p>What are the typical steps to show something is <em>sufficient</em>?</p></li>
 <li><p>How can we use sufficient statistics to find UMVUEs?</p></li>
 </ol>
+<details>
+<summary>
+Solutions
+</summary>
+See today’s <a href="https://drive.google.com/file/d/113VgsebvZCF_tI4von3gY07zYgFFFZLM/view?usp=sharing">board notes</a>.
+</details>
 <p><br>
 <br>
 </p>
@@ -728,8 +734,14 @@ See the <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAq
 <section id="poisson" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="poisson">Poisson</h4>
 <p>Suppose <span class="math inline">\(X_1, \dots, X_n \stackrel{iid}{\sim} \text{Poisson}(\lambda)\)</span>. Find a sufficient statistic for <span class="math inline">\(\lambda\)</span>.</p>
-<!-- use this to discuss 1-1 result and motivate definition of minimal sufficient -->
-<p><em>What do we learn?</em></p>
+<details>
+<summary>
+Solution
+</summary>
+See today’s <a href="https://drive.google.com/file/d/113VgsebvZCF_tI4von3gY07zYgFFFZLM/view?usp=sharing">board notes</a>.
+</details>
+<p><br>
+<!-- use this to discuss 1-1 result and motivate definition of minimal sufficient --> <em>What do we learn from this example?</em></p>
 <ul>
 <li><p>We can use the factorization criterion instead of the conditional probability distribution definition to find a sufficient statistic.</p></li>
 <li><p>We can usually find more than one sufficient statistic for an unknown parameter. In fact, if <span class="math inline">\(T(\mathbf{X})\)</span> is a sufficient statistic for <span class="math inline">\(\theta\)</span> and <span class="math inline">\(V(\mathbf{X}) = g(T(\mathbf{X})\)</span> where <span class="math inline">\(g()\)</span> is a one-to-one function, then <span class="math inline">\(V(\mathbf{X})\)</span> is also sufficient.</p>
@@ -767,20 +779,29 @@ See the <a href="https://drive.google.com/file/d/1DGgneq5MpjV52x34sixeZDA7QrogAq
 </details></li>
 </ul>
 <p><br>
+<br>
 </p>
 </section>
 <section id="uniform" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="uniform">Uniform</h4>
 <p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)\)</span>. Find a sufficient statistic for <span class="math inline">\(\theta\)</span>. Then, use that result to propose a UMVUE for <span class="math inline">\(\theta\)</span>.</p>
-<p><em>What do we learn?</em></p>
+<details>
+<summary>
+Solution
+</summary>
+See today’s <a href="https://drive.google.com/file/d/113VgsebvZCF_tI4von3gY07zYgFFFZLM/view?usp=sharing">board notes</a>.
+</details>
+<p><br>
+</p>
+<p><em>What do we learn from this example?</em></p>
 <ul>
 <li><p>When the support depends on our unknown parameter…</p>
 <ul>
 <li>use indicator variables when writing down the joint pdf</li>
 <li>consider order statistics</li>
 </ul></li>
+<li><p>Notice that the sufficient statistic <span class="math inline">\(X_{(n)}\)</span> is the same as the MLE in this scenario, and that there is also a close relationship between the Poisson sufficient statistic (<span class="math inline">\(\sum_{i=1}^n X_i\)</span>) and MLE (<span class="math inline">\(\hat\lambda = \bar{X}\)</span>). This is not a coincidence! In fact, <strong>all MLEs are functions of sufficient statistics.</strong></p></li>
 <li><p>If your sufficient statistic <span class="math inline">\(T(\mathbf{X})\)</span> isn’t itself unbiased for the unknown parameter, find a function <span class="math inline">\(\phi\)</span> such that <span class="math inline">\(\phi(T(\mathbf{X}))\)</span> is. That’s your UMVUE!</p></li>
-<li><p>Notice that the sufficient statistic <span class="math inline">\(X_{(n)}\)</span> is the same as the MLE in this scenario, and that there is also a close relationship between the Poisson sufficient statistic (<span class="math inline">\(\sum_{i=1}^n X_i\)</span>) and MLE (<span class="math inline">\(\bar{X}\)</span>). This is not a coincidence! In fact, all MLEs are functions of sufficient statistics.</p></li>
 </ul>
 <p><br>
 <br>

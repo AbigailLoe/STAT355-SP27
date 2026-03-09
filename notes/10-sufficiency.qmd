@@ -360,6 +360,11 @@ Without looking at your notes, answer the following:
 4. How can we use sufficient statistics to find UMVUEs?
 
 
+<details>
+<summary>Solutions</summary>
+See today's [board notes](https://drive.google.com/file/d/113VgsebvZCF_tI4von3gY07zYgFFFZLM/view?usp=sharing).
+</details>
+
 \
 \
 
@@ -371,10 +376,14 @@ Without looking at your notes, answer the following:
 Suppose $X_1, \dots, X_n \stackrel{iid}{\sim} \text{Poisson}(\lambda)$. 
 Find a  sufficient statistic for $\lambda$. 
 
-  
+<details>
+<summary>Solution</summary>
+See today's [board notes](https://drive.google.com/file/d/113VgsebvZCF_tI4von3gY07zYgFFFZLM/view?usp=sharing).
+</details>
 
+\
 <!-- use this to discuss 1-1 result and motivate definition of minimal sufficient -->
-*What do we learn?*
+*What do we learn from this example?*
 
 - We can use the factorization criterion instead of the conditional probability distribution definition to find a sufficient statistic. 
 
@@ -414,6 +423,7 @@ Find a  sufficient statistic for $\lambda$.
 
 
 \
+\
 
 #### Uniform {-}
 
@@ -421,16 +431,24 @@ Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)$.
 Find a sufficient statistic for $\theta$. 
 Then, use that result to propose a UMVUE for $\theta$. 
 
+<details>
+<summary>Solution</summary>
+See today's [board notes](https://drive.google.com/file/d/113VgsebvZCF_tI4von3gY07zYgFFFZLM/view?usp=sharing).
+</details>
 
-*What do we learn?*
+
+\
+
+*What do we learn from this example?*
 
 - When the support depends on our unknown parameter...
     - use indicator variables when writing down the joint pdf
     - consider order statistics
 
-- If your sufficient statistic $T(\mathbf{X})$ isn't itself  unbiased for the unknown parameter, find a function $\phi$ such that $\phi(T(\mathbf{X}))$ is. That's your UMVUE!
+- Notice that the sufficient statistic $X_{(n)}$ is the same as the MLE in this scenario, and that there is also a close relationship between the Poisson sufficient statistic ($\sum_{i=1}^n X_i$) and MLE ($\hat\lambda = \bar{X}$). This is not a coincidence! In fact, **all MLEs are functions of sufficient statistics.** 
 
-- Notice that the sufficient statistic $X_{(n)}$ is the same as the MLE in this scenario, and that there is also a close relationship between the Poisson sufficient statistic ($\sum_{i=1}^n X_i$) and MLE ($\bar{X}$). This is not a coincidence! In fact, all MLEs are functions of sufficient statistics. 
+
+- If your sufficient statistic $T(\mathbf{X})$ isn't itself  unbiased for the unknown parameter, find a function $\phi$ such that $\phi(T(\mathbf{X}))$ is. That's your UMVUE!
 
 
 
