@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{MATH/STAT 355: Quiz 3}
+\author{Prof. Kelsey Grinde}
+\date{March 13, 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{0.2in}
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+\vspace{0.2in}
+
+\section*{Instructions}
+
+This quiz has two parts: 
+\begin{itemize}
+\item Part 1 (Retakes): 
+	\begin{itemize}
+	\item MOM-01: Question 1
+	\item MOM-02: Questions 2 \textbf{and} 3
+	\item B\&V-01: Question 5
+	\item B\&V-02: Questions 3 \textbf{and} 4
+	\end{itemize}
+\item Part 2 (New Content): 
+	\begin{itemize}
+	\item Efficiency: Question 6
+	\item Sufficiency: Question 7 \\
+	\end{itemize}
+\end{itemize} 
+
+\noindent As you work through the questions, please make sure to 
+\textbf{\textit{SHOW YOUR WORK}} and \textbf{\textit{EXPLAIN / JUSTIFY}} your 
+answers wherever applicable. The more steps you show, the better I can assess your 
+understanding (and help guide you if anything could be improved).\\
+
+\noindent There are a few pieces of scratch paper at the end of this quiz. If you 
+want me to grade any work on those pages, please be sure it is clearly labeled 
+and indicated. 
+
+%\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+%
+%\vspace{1cm}
+%
+%\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: MOM-01 Retakes}
+
+\noindent 
+\textbf{(a)}
+There are two ``versions" of Method of Moments, one involving the \textit{moments} and another involving the \textit{central moments}. Suppose we have \textbf{two} unknown parameters. Write down the two versions of MOM for this context (i.e., write down the two systems of equations we would need to solve.)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(b)} 
+What's the difference between $E(Y)$ and $\bar{Y}$ (if any)?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+
+
+
+\newpage
+
+\section*{Question 2: MOM-02 Retakes}
+
+Consider an iid random sample $X_1, \dots, X_n$ from the Pareto distribution with pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \quad \alpha > 0, \beta > 2.
+$$ 
+
+\noindent 
+Assume that $\beta$ is \textbf{known}, but $\alpha$ is \textbf{unknown}.
+Find the MOM estimator for $\alpha$. 
+For this question you can use, without proof, the fact that $E(X) = \frac{\beta}{\beta-1}\alpha$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 5in] 
+
+\end{tcolorbox}
+
+\vspace{1in}
+\noindent 
+\textit{There is one more question related to MOM-02 Retakes on the next page! 
+Answer that question, too.}
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 3: MOM-02 and B\&V-02 Retakes}
+
+\textit{Complete this question for MOM-02 \textbf{\textit{or}} B\&V-02 retakes!} \\
+
+\noindent 
+Consider an iid random sample $X_1, \dots, X_n$ from the Pareto distribution with pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \quad \alpha > 0, \beta > 2.
+$$ 
+
+\noindent 
+\textbf{(a)}
+Show that $E(X) = \frac{\beta}{\beta-1}\alpha$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.1in] 
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+\noindent 
+\textbf{(b)} 
+Next, show that $\text{Var}(X) = \frac{\beta \alpha^2}{(\beta - 2)(\beta - 1)}$. 
+You can use, without proof, the fact that $E(X^2) = \frac{\beta}{\beta - 2}\alpha^2$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.6in] 
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 4: B\&V-02 Retakes}
+
+\textit{There are two questions related to B\&V-02 Retakes. Don't forget to answer Question 3, too!} \\
+
+\noindent
+Consider an iid random sample $X_1, \dots, X_n$ from the Pareto distribution with pdf
+$$
+f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha < x < \infty, \quad \alpha > 0, \beta > 2.
+$$ 
+
+\noindent
+In Question 3, you proved that $E(X) = \frac{\beta}{\beta-1}\alpha$ and $\text{Var}(X) = \frac{\beta \alpha^2}{(\beta - 2)(\beta - 1)}$. Use those results here. \\
+
+\noindent 
+\textbf{(a)} Assume $\beta$ is known and we decide to estimate $\alpha$ using $\hat\alpha = \frac{\beta-1}{\beta}\bar{X}$. Is $\hat\alpha$ an unbiased estimator of $\alpha$?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.8in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+
+\noindent \textbf{(b)} Find $\text{Var}(\hat\alpha)$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+
+
+\newpage 
+
+\section*{Question 5: B\&V-01 Retakes}
+
+\noindent 
+\textbf{(a)} 
+Suppose $\hat\theta$ is an estimator of the unknown parameter $\theta$. Define what it means for $\hat\theta$ to be an \textbf{unbiased} estimator of $\theta$ using mathematical notation.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(b)} 
+If $\hat\theta$ is unbiased, then $MSE(\hat\theta) = \text{Var}(\hat\theta)$.
+\begin{tcolorbox}[sharp corners, colback = white] 
+\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(c)} 
+Suppose $X_1, \dots, X_n$ are a random sample from the Pareto distribution, ie, 
+$$f_X(x \mid \alpha, \beta) = \beta \alpha^\beta x^{-(\beta+1)}, \quad  \alpha < x < \infty,$$ 
+where $\alpha > 0$ is unknown and $\beta > 2$ is known. On Quiz 2, we showed that the MLE for $\alpha$ is $\hat\alpha_{MLE} = X_{(1)}$. Provide an \textit{intuitive} argument as to why $\hat\alpha_{MLE}$ is a \textbf{biased} estimator for $\alpha$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.8in] 
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 6: Efficiency}
+
+\noindent 
+\textbf{(a)} 
+Explain, in words, what the Cramer-Rao Lower Bound gives us. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent 
+\textbf{(b)}
+Which of the following is true? Circle \textbf{all} correct answers. 
+
+\begin{tcolorbox}[sharp corners, colback = white]
+\begin{itemize} \itemsep -2pt
+\item $\hat\theta$ is a UMVUE $\implies$ $\hat\theta$ is efficient
+\item $\hat\theta$ is efficient $\implies$ $\hat\theta$ is a UMVUE
+\item $\hat\theta$ is a UMVUE $\implies$ $\hat\theta$ is unbiased
+\end{itemize}
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent 
+\textbf{(c)}
+Suppose $X_1, \dots, X_n$ are a random sample from the Pareto distribution, ie, 
+$$f_X(x \mid \alpha, \beta) = \beta \alpha^\beta x^{-(\beta+1)}, \quad  \alpha < x < \infty, \quad \alpha > 0, \beta > 2.$$ 
+We can use the Cramer-Rao Lower Bound to find an efficient estimator for $\alpha$. 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.4in] 
+\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)\\
+
+If \textbf{FALSE}, explain why: 
+
+\end{tcolorbox}
+
+
+
+
+\noindent 
+\textbf{(d)}
+Consider a random sample $Y_1, \dots, Y_n$ from the lognormal distribution with parameters $\mu$ (unknown) and $\sigma^2$ (known): 
+$$
+f_Y(y; \mu, \sigma^2) = \frac{1}{y} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{[\log(y) - \mu]^2}{2\sigma^2}}, \quad y \ge 0
+$$
+On Quiz 1, we showed that $\hat\mu = \frac{1}{n} \sum_{i=1}^n \log (y_i)$ is the MLE for $\mu$. 
+Prove this is an \textbf{efficient} estimator. \\
+
+\noindent
+\textit{HINT: Since $Y$ is lognormal, we know $\log(Y) \sim N(\mu, \sigma^2)$. Thus, $E[\log(Y)] = \mu$ and $\text{Var}[\log(Y)] = \sigma^2$.}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+
+
+
+\newpage
+
+\section*{Question 7: Sufficiency}
+
+\noindent
+\textbf{(a)} 
+Define what it means for an estimator / statistic to be \textit{sufficient}, using mathematical notation. 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.7in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(b)} Continuing the question on the previous page ($Y_1, \dots, Y_n \sim \text{LogNormal}(\mu, \sigma^2)$, $\sigma^2$ known), use the Factorization Criterion to show that $\sum_{i=1}^n \log(Y_i)$ is a sufficient statistic for $\mu$. \textit{HINT: expand the square!}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 5in] 
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+\noindent
+\textbf{(c)}
+Use your result from (a), as well as the Rao-Blackwell-Lehmann-Scheffe Theorem, to show that $\hat\mu = \frac{1}{n} \sum_{i=1}^n \log(y_i)$ is a UMVUE for $\mu$. Remember: $Y \sim \text{LogNormal}(\mu, \sigma^2) \implies \log(Y) \sim N(\mu, \sigma^2)$.
+\begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
+
+\end{tcolorbox}
+
+\newpage 
+
+\newpage
+
+\newpage
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+
+
+
+\end{document}
