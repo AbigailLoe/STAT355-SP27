@@ -73,7 +73,7 @@ There are two ``versions" of Method of Moments, one involving the \textit{moment
 
 \noindent 
 \textbf{(b)} 
-What's the difference between $E(Y)$ and $\bar{Y}$ (if any)?
+What's the difference between $E(Y)$ and $\overline{Y}$ (if any)?
 
 \begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
 
@@ -138,7 +138,7 @@ Show that $E(X) = \frac{\beta}{\beta-1}\alpha$.
 
 \noindent 
 \textbf{(b)} 
-Next, show that $\text{Var}(X) = \frac{\beta \alpha^2}{(\beta - 2)(\beta - 1)}$. 
+Next, show that $\text{Var}(X) = \frac{\beta \alpha^2}{(\beta - 2)(\beta - 1)^2}$. 
 You can use, without proof, the fact that $E(X^2) = \frac{\beta}{\beta - 2}\alpha^2$.
 
 \begin{tcolorbox}[sharp corners, colback = white, height = 2.6in] 
@@ -167,7 +167,7 @@ f_X(x \mid \alpha, \beta) = \beta \alpha^{\beta} x^{-(\beta + 1)}, \quad \alpha 
 $$ 
 
 \noindent
-In Question 3, you proved that $E(X) = \frac{\beta}{\beta-1}\alpha$ and $\text{Var}(X) = \frac{\beta \alpha^2}{(\beta - 2)(\beta - 1)}$. Use those results here. \\
+In Question 3, you proved that $E(X) = \frac{\beta}{\beta-1}\alpha$ and $\text{Var}(X) = \frac{\beta \alpha^2}{(\beta - 2)(\beta - 1)^2}$. Use those results here. \\
 
 \noindent 
 \textbf{(a)} Assume $\beta$ is known and we decide to estimate $\alpha$ using $\hat\alpha = \frac{\beta-1}{\beta}\bar{X}$. Is $\hat\alpha$ an unbiased estimator of $\alpha$?
@@ -242,9 +242,9 @@ where $\alpha > 0$ is unknown and $\beta > 2$ is known. On Quiz 2, we showed tha
 
 \noindent 
 \textbf{(a)} 
-Explain, in words, what the Cramer-Rao Lower Bound gives us. 
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+Define, using mathematical notation, what it means for an estimator $\hat\theta$ to be a UMVUE.
+%Explain, in words, what the CRLB gives us. 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
 
 \end{tcolorbox}
 \vspace{0.3in}
@@ -270,25 +270,26 @@ Which of the following is true? Circle \textbf{all} correct answers.
 \textbf{(c)}
 Suppose $X_1, \dots, X_n$ are a random sample from the Pareto distribution, ie, 
 $$f_X(x \mid \alpha, \beta) = \beta \alpha^\beta x^{-(\beta+1)}, \quad  \alpha < x < \infty, \quad \alpha > 0, \beta > 2.$$ 
-We can use the Cramer-Rao Lower Bound to find an efficient estimator for $\alpha$. 
-\begin{tcolorbox}[sharp corners, colback = white, height = 2.4in] 
-\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)\\
-
-If \textbf{FALSE}, explain why: 
+We \textit{cannot} find an efficient estimator for $\alpha$ in this setting. Explain why.
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+%\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)\\
+%
+%Explain your answer: 
 
 \end{tcolorbox}
 
 
 
+\newpage
 
 \noindent 
 \textbf{(d)}
 Consider a random sample $Y_1, \dots, Y_n$ from the lognormal distribution with parameters $\mu$ (unknown) and $\sigma^2$ (known): 
 $$
-f_Y(y; \mu, \sigma^2) = \frac{1}{y} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{[\log(y) - \mu]^2}{2\sigma^2}}, \quad y \ge 0
+f_Y(y; \mu, \sigma^2) = \frac{1}{y} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{[\log(y) - \mu]^2}{2\sigma^2}}, \quad y \ge 0.
 $$
-On Quiz 1, we showed that $\hat\mu = \frac{1}{n} \sum_{i=1}^n \log (y_i)$ is the MLE for $\mu$. 
-Prove this is an \textbf{efficient} estimator. \\
+On Quiz 1, we showed that $\hat\mu = \frac{1}{n} \sum_{i=1}^n \log (Y_i)$ is the MLE for $\mu$. 
+Prove that $\hat\mu$ is an \textbf{efficient} estimator. \\
 
 \noindent
 \textit{HINT: Since $Y$ is lognormal, we know $\log(Y) \sim N(\mu, \sigma^2)$. Thus, $E[\log(Y)] = \mu$ and $\text{Var}[\log(Y)] = \sigma^2$.}
@@ -309,28 +310,54 @@ Prove this is an \textbf{efficient} estimator. \\
 
 \noindent
 \textbf{(a)} 
-Define what it means for an estimator / statistic to be \textit{sufficient}, using mathematical notation. 
-\begin{tcolorbox}[sharp corners, colback = white, height = 2.7in] 
+Define what it means for a statistic $T(\mathbf{X})$ to be \textit{sufficient}, using mathematical notation. 
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
 
 \end{tcolorbox}
 \vspace{0.3in}
 
 
 \noindent 
-\textbf{(b)} Continuing the question on the previous page ($Y_1, \dots, Y_n \sim \text{LogNormal}(\mu, \sigma^2)$, $\sigma^2$ known), use the Factorization Criterion to show that $\sum_{i=1}^n \log(Y_i)$ is a sufficient statistic for $\mu$. \textit{HINT: expand the square!}
+\textbf{(b)} 
+What does the Rao-Blackwell-Lehmann-Scheffe Theorem tell us? Circle the \textbf{one} correct answer.
+\begin{tcolorbox}[sharp corners, colback = white]
+\begin{itemize}
+\item It gives us a lower bound on what the variance of an unbiased estimator can be, and thus helps us find UMVUEs: if we can find an unbiased estimator whose variance attains that lower bound, we know we have a UMVUE.
+\item It helps us find UMVUEs by giving us a way to prove that a statistic is sufficient.
+%\item It helps us find UMVUEs by giving us a way to prove that a statistic is complete.
+\item It helps us find UMVUEs by telling us that sufficient statistics, or any functions thereof, will be UMVUEs for their expectation.
+\item It helps us find UMVUEs by telling us that all sufficient statistics, or any functions thereof, are UMVUE for the unknown parameter for which they are sufficient.
+\end{itemize}
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 5in] 
+\end{tcolorbox}
+
+
+\newpage
+
+\noindent
+\textbf{(c)}
+Consider, once again, a random sample $Y_1, \dots, Y_n$ from the lognormal distribution with parameters $\mu$ (unknown) and $\sigma^2$ (known): 
+$$
+f_Y(y; \mu, \sigma^2) = \frac{1}{y} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{[\log(y) - \mu]^2}{2\sigma^2}}, \quad y \ge 0.
+$$
+
+\noindent
+Use the Factorization Criterion to show that $\sum_{i=1}^n \log(y_i)$ is a sufficient statistic for $\mu$. \\
+
+\noindent
+\textit{HINT: expand the square!}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 6in] 
 
 \end{tcolorbox}
 \vspace{0.2in}
 
 
-\noindent
-\textbf{(c)}
-Use your result from (a), as well as the Rao-Blackwell-Lehmann-Scheffe Theorem, to show that $\hat\mu = \frac{1}{n} \sum_{i=1}^n \log(y_i)$ is a UMVUE for $\mu$. Remember: $Y \sim \text{LogNormal}(\mu, \sigma^2) \implies \log(Y) \sim N(\mu, \sigma^2)$.
-\begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
+%\noindent
+%\textbf{(d)}
+%Use your result from (a), as well as the Rao-Blackwell-Lehmann-Scheffe Theorem, to show that $\hat\mu = \frac{1}{n} \sum_{i=1}^n \log(Y_i)$ is a UMVUE for $\mu$. Remember: $Y \sim \text{LogNormal}(\mu, \sigma^2) \implies \log(Y) \sim N(\mu, \sigma^2)$.
+%\begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
 
-\end{tcolorbox}
 
 \newpage 
 
