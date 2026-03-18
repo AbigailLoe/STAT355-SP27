@@ -337,7 +337,13 @@ window.Quarto = {
   <li><a href="#chebyshevs-inequality-and-corollaries" id="toc-chebyshevs-inequality-and-corollaries" class="nav-link" data-scroll-target="#chebyshevs-inequality-and-corollaries">Chebyshev’s Inequality and Corollaries</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
+  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-1" id="toc-settling-in-1" class="nav-link" data-scroll-target="#settling-in-1">Settling In</a></li>
+  <li><a href="#checkpoint-discussion" id="toc-checkpoint-discussion" class="nav-link" data-scroll-target="#checkpoint-discussion">Checkpoint Discussion</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
+  <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -531,11 +537,108 @@ on your next problem set :)
 </section>
 <section id="day-2" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
-<p>Coming soon!</p>
+<p>Welcome back from Spring Break! ☀️</p>
+<section id="settling-in-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-1">Settling In</h3>
+<ul>
+<li>Catch up on recent <a href="https://stattheorymac.slack.com">Slack</a> messages</li>
+<li>Review your notes on <em>consistency</em></li>
+</ul>
+<p><br>
+</p>
 <!-- TODO: do a CP review / "pop quiz" -->
+</section>
+<section id="checkpoint-discussion" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="checkpoint-discussion">Checkpoint Discussion</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Checkpoint 8">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Checkpoint 8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>CP8 covers the following content:</p>
+<ul>
+<li>Consistency Intro Video (<a href="https://drive.google.com/file/d/1UlRltXFF6MiCylo1lEwQqKM5bzokausL/view?usp=drive_link">slides</a>)</li>
+<li>Consistency Examples Video (<a href="https://drive.google.com/file/d/1sDdG3Lr3GCquOUU20hHpIrZdKolTzPIm/view?usp=drive_link">slides</a>)</li>
+<li>Chapter 5 in the MATH/STAT 355 Notes (<a href="https://mac-stat.github.io/MathStat355Notes/consistency.html">link</a>)</li>
+</ul>
+</div>
+</div>
+<p>At your table, discuss:</p>
+<ol type="1">
+<li><p>What’s the difference between a <em>finite sample</em> versus <em>asymptotic</em> property of an estimator? Provide an example of each.</p></li>
+<li><p>Intuitively, what does it mean for an estimator to be <em>consistent</em>?</p></li>
+<li><p>Write down the definition of consistency using mathematical notation.</p></li>
+<li><p>Describe the connections between the following properties (eg which implies the other?):</p>
+<ul>
+<li>unbiased</li>
+<li>asymptotically unbiased</li>
+<li>consistent</li>
+</ul></li>
+<li><p>How can we use Chebyshev’s Inequality to show that an estimator is consistent?</p></li>
+</ol>
+<details>
+<summary>
+Solutions
+</summary>
+Coming soon!
+</details>
+<p><br>
+</p>
 <!-- practice problems -->
+</section>
+<section id="practice-problems" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practice-problems">Practice Problems</h3>
+<ol type="1">
+<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n\)</span> are a random sample from a distribution with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>. Which of the following estimators are consistent for <span class="math inline">\(\mu\)</span>?</p>
+<ul>
+<li><span class="math inline">\(\hat\mu_1 = \overline{Y}\)</span></li>
+<li><span class="math inline">\(\hat\mu_2 = \overline{Y} + \frac{1}{n}\)</span></li>
+<li><span class="math inline">\(\hat\mu_3 = Y_1\)</span></li>
+<li><span class="math inline">\(\hat\mu_4 = Y_1 + \frac{1}{n}\)</span></li>
+</ul></li>
+<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)\)</span>. In the <em>Consistency Examples</em> Video, we showed that the MLE, <span class="math inline">\(\hat\theta_{MLE} = Y_{(n)}\)</span>, is a consistent estimator of <span class="math inline">\(\theta\)</span> using the definition of consistency and techniques from calculus. Now, use a corollary of Chebyshev’s Inequality to show that <span class="math inline">\(\hat\theta_{MLE}\)</span> is consistent.</p>
+<p>HINT: Recall that <span class="math inline">\(f_{Y_{(n)}}(y) = n \theta^{-n} y^{n-1}, 0 \le y \le \theta\)</span>.</p></li>
+</ol>
+<details>
+<summary>
+Solutions
+</summary>
+Coming soon!
+</details>
+<p><br>
+</p>
+</section>
+<section id="wrapping-up-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-1">Wrapping Up</h3>
+<section id="consistency-debrief" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="consistency-debrief">Consistency Debrief</h4>
+<ul>
+<li><p>Consistency is a nice property for an estimator to have! It tells us that, as our sample size gets larger, we have a very high probability of “getting it right” (or at least close to it)</p></li>
+<li><p>Chebyshev’s Inequality makes it a lot easier to prove consistency.</p></li>
+<li><p>The Practice Problems show us that a consistent estimator is not necessarily (asymptotically) unbiased, and an (asymptotically) unbiased estimator is not necessarily consistent!</p></li>
+<li><p>There are other asymptotic properties that we like to see in estimators. More on this in the class periods to come!</p></li>
+</ul>
+<p><br>
+</p>
+</section>
+<section id="after-class-today-1" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="after-class-today-1">After Class Today…</h4>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Start PS4</strong>, due March 30</label></p></li>
+<li><p><label><input type="checkbox"><strong>Start Quiz 3 Revisions</strong> (see Slack for instructions!)</label></p></li>
+<li><p><label><input type="checkbox"><strong>Review your Midterm Grade feedback</strong>, and set up a meeting with me if you have any questions or concerns.</label></p></li>
+</ul>
 
 
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->

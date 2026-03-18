@@ -191,7 +191,115 @@ I'll post it when we get back from break.
 
 ## Day 2 {-}
 
-Coming soon!
+Welcome back from Spring Break! ☀️
+
+### Settling In {-}
+
+- Catch up on recent [Slack](https://stattheorymac.slack.com) messages
+- Review your notes on *consistency*
+
+
+
+\
 
 <!-- TODO: do a CP review / "pop quiz" -->
+### Checkpoint Discussion {-}
+
+:::{.callout-note title="Checkpoint 8"}
+CP8 covers the following content: 
+
+- Consistency Intro Video ([slides](https://drive.google.com/file/d/1UlRltXFF6MiCylo1lEwQqKM5bzokausL/view?usp=drive_link))
+- Consistency Examples Video ([slides](https://drive.google.com/file/d/1sDdG3Lr3GCquOUU20hHpIrZdKolTzPIm/view?usp=drive_link))
+- Chapter 5 in the MATH/STAT 355 Notes ([link](https://mac-stat.github.io/MathStat355Notes/consistency.html))
+:::
+
+At your table, discuss:
+
+1. What's the difference between a *finite sample* versus *asymptotic*
+   property of an estimator? Provide an example of each. 
+   
+2. Intuitively, what does it mean for an estimator to be *consistent*?
+
+3. Write down the definition of consistency using mathematical notation.
+   
+4. Describe the connections between the following properties 
+   (eg which implies the other?):
+   
+   - unbiased
+   - asymptotically unbiased
+   - consistent
+   
+5. How can we use Chebyshev's Inequality to show that an estimator is consistent? 
+
+
+<details>
+<summary>Solutions</summary>
+Coming soon!
+</details>
+
+
+
+\
+
 <!-- practice problems -->
+### Practice Problems {-}
+
+1. Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with 
+   mean $\mu$ and variance $\sigma^2$. Which of the following estimators are 
+   consistent for $\mu$? 
+   
+   - $\hat\mu_1 = \overline{Y}$
+   - $\hat\mu_2 = \overline{Y} + \frac{1}{n}$
+   - $\hat\mu_3 = Y_1$
+   - $\hat\mu_4 = Y_1 + \frac{1}{n}$
+
+2. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)$. In the 
+   *Consistency Examples* Video, we showed that the MLE, 
+   $\hat\theta_{MLE} = Y_{(n)}$, is a consistent estimator of $\theta$ using the 
+   definition of consistency and techniques from calculus. Now, use a corollary 
+   of Chebyshev's Inequality to show that $\hat\theta_{MLE}$ is consistent. 
+   
+   HINT: Recall that $f_{Y_{(n)}}(y) = n \theta^{-n} y^{n-1}, 0 \le y \le \theta$.
+   
+   
+
+<details>
+<summary>Solutions</summary>
+Coming soon!
+</details>
+
+\
+
+### Wrapping Up {-}
+
+#### Consistency Debrief {-}
+
+- Consistency is a nice property for an estimator to have! It tells us that, 
+  as our sample size gets larger, we have a very high probability of "getting 
+  it right" (or at least close to it)
+  
+- Chebyshev's Inequality makes it a lot easier to prove consistency. 
+
+- The Practice Problems show us that a consistent estimator is not necessarily 
+  (asymptotically) unbiased, and an (asymptotically) unbiased estimator is not 
+  necessarily consistent! 
+
+- There are other asymptotic properties that we like to see in estimators. More 
+  on this in the class periods to come!
+  
+  
+\
+
+#### After Class Today... {-}
+
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Start PS4**, due March 30
+
+- [ ] **Start Quiz 3 Revisions** (see Slack for instructions!)
+
+- [ ] **Review your Midterm Grade feedback**, and set up a meeting with me 
+      if you have any questions or concerns.
