@@ -200,9 +200,9 @@ Welcome back from Spring Break! ☀️
 
 
 
+
 \
 
-<!-- TODO: do a CP review / "pop quiz" -->
 ### Checkpoint Discussion {-}
 
 :::{.callout-note title="Checkpoint 8"}
@@ -234,14 +234,50 @@ At your table, discuss:
 
 <details>
 <summary>Solutions</summary>
-Coming soon!
+
+1. Finite sample properties (eg bias, variance, MSE, efficiency, sufficiency) 
+   look at how an estimator behaves for a fixed, finite sample size $n < \infty$. 
+   Asymptotic properties (eg asymptotic bias, consistency) consider what 
+   happens to the estimator as the sample size gets very large $n \rightarrow \infty$.
+
+2. When our sample size gets large enough, our estimates will be almost always 
+   (with probability approaching 1) close to the truth. 
+   
+3. $\hat\theta_n$ is a consistent estimator of $\theta$ if 
+   $$\lim_{n\rightarrow\infty} \Pr(\lvert \hat\theta_n - \theta \rvert < \epsilon) = 1 \quad \forall \epsilon > 0,$$ 
+   or, equivalently, 
+   $$\lim_{n\rightarrow\infty} \Pr(\lvert \hat\theta_n - \theta \rvert \ge \epsilon) = 0 \quad \forall \epsilon > 0.$$ 
+
+
+4. connections:
+    - unbiased $\implies$ asymptotically unbiased 
+      (but the reverse is not true)
+    - unbiased **plus** var $\rightarrow 0$ $\implies$ consistent 
+      (but unbiased, alone, does not imply consistent)
+    - asymptotically unbiased **plus** var $\rightarrow 0$ $\implies$ consistent 
+      (but asymptotically unbiased, alone, does not imply consistent)
+    - consistent $\nRightarrow$ unbiased 
+      (you can construct an estimator that is consistent but not unbiased, 
+      eg Practice Problems #1)
+    - consistent $\nRightarrow$ asymptotically unbiased 
+      (you can construct an estimator that is consistent but not asymp unbiased, 
+      eg $\hat\theta_n = 0$ with probability $\frac{n-1}{n}$ and $n$ with prob. 
+      $\frac{1}{n}$ where we are trying to estimate $\theta = 0$)
+      
+  
+5. Show the variance of the estimator approaches zero as $n \rightarrow \infty$ 
+   **and** the estimator is either unbiased (Corollary 1) or asymptotically 
+   unbiased (Corollary 2).
+
+
 </details>
+
+
 
 
 
 \
 
-<!-- practice problems -->
 ### Practice Problems {-}
 
 1. Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with 
@@ -252,6 +288,10 @@ Coming soon!
    - $\hat\mu_2 = \overline{Y} + \frac{1}{n}$
    - $\hat\mu_3 = Y_1$
    - $\hat\mu_4 = Y_1 + \frac{1}{n}$
+   
+   NOTE: If an estimator does not satisfy the conditions necessary to use one of 
+   the Chebyshev's Inequality Corollaries, think about *how* you would show it 
+   is not consistent, but no need to actually formally prove it is not. 
 
 2. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)$. In the 
    *Consistency Examples* Video, we showed that the MLE, 
@@ -265,7 +305,7 @@ Coming soon!
 
 <details>
 <summary>Solutions</summary>
-Coming soon!
+See today's [board notes](https://drive.google.com/file/d/1xhGt8pn_2RLHFwKy7zXxFaYG24ff55i6/view?usp=sharing).
 </details>
 
 \

@@ -546,7 +546,6 @@ on your next problem set :)
 </ul>
 <p><br>
 </p>
-<!-- TODO: do a CP review / "pop quiz" -->
 </section>
 <section id="checkpoint-discussion" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="checkpoint-discussion">Checkpoint Discussion</h3>
@@ -585,11 +584,23 @@ on your next problem set :)
 <summary>
 Solutions
 </summary>
-Coming soon!
+<ol type="1">
+<li><p>Finite sample properties (eg bias, variance, MSE, efficiency, sufficiency) look at how an estimator behaves for a fixed, finite sample size <span class="math inline">\(n &lt; \infty\)</span>. Asymptotic properties (eg asymptotic bias, consistency) consider what happens to the estimator as the sample size gets very large <span class="math inline">\(n \rightarrow \infty\)</span>.</p></li>
+<li><p>When our sample size gets large enough, our estimates will be almost always (with probability approaching 1) close to the truth.</p></li>
+<li><p><span class="math inline">\(\hat\theta_n\)</span> is a consistent estimator of <span class="math inline">\(\theta\)</span> if <span class="math display">\[\lim_{n\rightarrow\infty} \Pr(\lvert \hat\theta_n - \theta \rvert &lt; \epsilon) = 1 \quad \forall \epsilon &gt; 0,\]</span> or, equivalently, <span class="math display">\[\lim_{n\rightarrow\infty} \Pr(\lvert \hat\theta_n - \theta \rvert \ge \epsilon) = 0 \quad \forall \epsilon &gt; 0.\]</span></p></li>
+<li><p>connections:</p>
+<ul>
+<li>unbiased <span class="math inline">\(\implies\)</span> asymptotically unbiased (but the reverse is not true)</li>
+<li>unbiased <strong>plus</strong> var <span class="math inline">\(\rightarrow 0\)</span> <span class="math inline">\(\implies\)</span> consistent (but unbiased, alone, does not imply consistent)</li>
+<li>asymptotically unbiased <strong>plus</strong> var <span class="math inline">\(\rightarrow 0\)</span> <span class="math inline">\(\implies\)</span> consistent (but asymptotically unbiased, alone, does not imply consistent)</li>
+<li>consistent <span class="math inline">\(\nRightarrow\)</span> unbiased (you can construct an estimator that is consistent but not unbiased, eg Practice Problems #1)</li>
+<li>consistent <span class="math inline">\(\nRightarrow\)</span> asymptotically unbiased (you can construct an estimator that is consistent but not asymp unbiased, eg <span class="math inline">\(\hat\theta_n = 0\)</span> with probability <span class="math inline">\(\frac{n-1}{n}\)</span> and <span class="math inline">\(n\)</span> with prob. <span class="math inline">\(\frac{1}{n}\)</span> where we are trying to estimate <span class="math inline">\(\theta = 0\)</span>)</li>
+</ul></li>
+<li><p>Show the variance of the estimator approaches zero as <span class="math inline">\(n \rightarrow \infty\)</span> <strong>and</strong> the estimator is either unbiased (Corollary 1) or asymptotically unbiased (Corollary 2).</p></li>
+</ol>
 </details>
 <p><br>
 </p>
-<!-- practice problems -->
 </section>
 <section id="practice-problems" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="practice-problems">Practice Problems</h3>
@@ -600,7 +611,8 @@ Coming soon!
 <li><span class="math inline">\(\hat\mu_2 = \overline{Y} + \frac{1}{n}\)</span></li>
 <li><span class="math inline">\(\hat\mu_3 = Y_1\)</span></li>
 <li><span class="math inline">\(\hat\mu_4 = Y_1 + \frac{1}{n}\)</span></li>
-</ul></li>
+</ul>
+<p>NOTE: If an estimator does not satisfy the conditions necessary to use one of the Chebyshev’s Inequality Corollaries, think about <em>how</em> you would show it is not consistent, but no need to actually formally prove it is not.</p></li>
 <li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Unif}(0, \theta)\)</span>. In the <em>Consistency Examples</em> Video, we showed that the MLE, <span class="math inline">\(\hat\theta_{MLE} = Y_{(n)}\)</span>, is a consistent estimator of <span class="math inline">\(\theta\)</span> using the definition of consistency and techniques from calculus. Now, use a corollary of Chebyshev’s Inequality to show that <span class="math inline">\(\hat\theta_{MLE}\)</span> is consistent.</p>
 <p>HINT: Recall that <span class="math inline">\(f_{Y_{(n)}}(y) = n \theta^{-n} y^{n-1}, 0 \le y \le \theta\)</span>.</p></li>
 </ol>
@@ -608,7 +620,7 @@ Coming soon!
 <summary>
 Solutions
 </summary>
-Coming soon!
+See today’s <a href="https://drive.google.com/file/d/1xhGt8pn_2RLHFwKy7zXxFaYG24ff55i6/view?usp=sharing">board notes</a>.
 </details>
 <p><br>
 </p>
