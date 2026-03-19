@@ -1,0 +1,230 @@
+# Other Asymptotic Properties
+
+
+\
+
+<!-- Asymptotic Normality -->
+
+## Day 1 {-}
+
+### Settling In {-}
+
+- Catch up on recent [Slack](https://stattheorymac.slack.com) messages
+- Prepare to take notes
+
+\
+
+### Types of Convergence {-}
+
+Convergence in probability
+: A sequence of random variables $X_1, \dots, X_n$ *converges in probability* 
+  to the random variable $X$ (denoted $X_n \stackrel{p}{\to} X$) if 
+  $$\lim_{n \to \infty} \Pr(\lvert X_n - X\rvert < \epsilon) = 1 \quad \forall \epsilon > 0$$
+  
+:::{.callout-note}
+$X_1, \dots, X_n$ need not be a random sample (iid random variables). 
+This definition holds for any sequenec of random variables.
+:::
+
+
+
+\
+
+EXAMPLES:
+
+- **Weak Law of Large Numbers**: Let $Y_1, \dots, Y_n$ be a random sample from 
+  a distribution with mean $\mu$ and variance $\sigma^2 < \infty$ and define 
+  $\overline{Y}_n = \frac{1}{n} \sum_{i=1}^n Y_i$. Then, $\overline{Y}_n \stackrel{p}{\to} \mu$. 
+  
+  (Conceptually, this tells us that the sample mean, $\overline{Y}_n$, will be 
+  very close to the theoretical/population mean, $E(Y)$, as the sample size 
+  gets large. This is what makes $\overline{Y}$ such a popular estimator!)
+  
+- **Consistency** is a statement about convergence in probability! 
+  If $\hat\theta_n$ is a consistent estimator of $\theta$, then, equivalently,  
+  the sequence of estimators $\hat\theta_1, \hat\theta_2, \dots$ (where we 
+  repeat our estimation procedure for each sample size $1, 2, \dots$) converges 
+  in probability to $\theta$, ie $\hat\theta_n \stackrel{p}{\to} \theta$.
+
+
+
+
+
+\
+\
+
+Convergence almost surely
+: ("convergence almost everywhere", "convergence with probability 1")
+: A sequence of random variables *converges almost surely* to the random 
+  variable $X$ (denoted $X_n \stackrel{a.s.}{\to} X$) if 
+  $$\Pr(\lim_{n \to \infty} \lvert X_n - X \rvert < \epsilon) = 1 \quad \forall \epsilon > 0.$$
+
+
+:::{.callout-note}
+Although they look very similar, convergence almost surely is *stronger* than 
+convergence in probability. Here's a nice discussion of the conceptual 
+difference between the two on 
+[Stack Exchange](https://stats.stackexchange.com/questions/2230/convergence-in-probability-vs-almost-sure-convergence). 
+
+We'll focus on convergence in probability in this class, but you'll see 
+almost sure convergence again if you go to grad school in statistics.
+:::
+
+
+\
+
+EXAMPLE: 
+
+- **Strong Law of Large Numbers**: Let $Y_1, \dots, Y_n$ be a random sample from 
+  a distribution with mean $\mu$ and variance $\sigma^2 < \infty$ and define 
+  $\overline{Y}_n = \frac{1}{n} \sum_{i=1}^n Y_i$. Then, 
+  $\overline{Y}_n \stackrel{a.s.}{\to} \mu$.
+
+
+
+
+\
+\
+
+Convergence in distribution 
+: ("weak convergence", "convergence in law")
+: A sequence of random variables $X_1, \dots, X_n$  *converges in distribution* 
+  to the random variable $X$ (denoted $X_n \stackrel{d}{\to} X$) if 
+  $$\lim_{n \to \infty} F_{X_n}(x) = F_X(x)$$ 
+  for all $x$ at which $F_X(x)$ is continuous.
+
+:::{.callout-note}
+Convergence in distribution is particularly useful for inference, especially 
+constructing confidence intervals and hypothesis tests. 
+We'll use it a lot in our next unit!
+:::
+
+\
+
+EXAMPLE: 
+
+- **Central Limit Theorem**: Let $Y_1, \dots, Y_n$ be a random sample from 
+  a distribution with mean $\mu$ and variance $\sigma^2 < \infty$ and 
+  define $\overline{Y}_n = \frac{1}{n} \sum_{i=1}^n Y_i$. Then, 
+  $$\sqrt{n}\left(\frac{\overline{Y}_n - \mu}{\sigma}\right) \stackrel{d}{\to} Z,$$ 
+  where $Z \sim N(0, 1)$.
+  
+  This is sometimes written instead as
+  $\sqrt{n}(\overline{Y}_n - \mu) \stackrel{d}{\to} N(0, \sigma^2)$.
+
+
+
+\
+\
+
+**Connections**:
+
+- convergence almost surely $\implies$ convergence in probability $\implies$ convergence in distribution
+- $X_n \stackrel{d}{\to} c \implies X_n \stackrel{p}{\to} c$, and vice versa, 
+  if $c$ is a constant
+
+
+
+
+\
+\
+
+### Asymptotic Normality {-} 
+
+<!-- TODO: check this definition -->
+An estimator $\hat\theta_n$ is *asymptotically normal* if it converges in 
+distribution to a normally distributed random variable, ie
+$$\hat\theta_n \stackrel{d}{\to} Z,$$ 
+where $Z \sim N(\mu, \sigma^2)$ for some $\mu, \sigma^2$.
+
+
+
+
+<!-- TODO: asymptotic nromality implies consistency -->
+
+
+
+\
+\
+
+### Activity: Proving the CLT {-}
+
+:::{.callout-tip title="Probability Review"}
+Moment Generating Functions
+: The moment generating function of a random variable $X$ is defined 
+  $$M_X(t) = E[e^{tX}].$$ 
+
+Fun Facts about MGFs: 
+
+- $M_X(0) = 1$, always. 
+
+- The $r$th derivative of the MGF, evaluated at $t = 0$, can help us find 
+  moments. 
+  - For example, $M_X^{(1)}(0) = \frac{d}{dt} M_X(t) \rvert_{t = 0} = E[X]$.
+  
+- If two random variables have the same MGF, they have the same probability distribution! 
+
+- MGFS are useful for figuring out the distribution of transformations of RVs:
+  - If $V = aW + b$ then $M_V(t) = e^{bt} M_W(at)$. 
+  - If $W = W_1 + W_2 + \dots W_n$, where $W_1, \dots, W_n$ are independent, then 
+    $M_W(t) = M_{W_1}(t) M_{W_2}(t) \dots M_{W_{n}}(t)$.
+:::
+
+
+<!-- TODO: create proof activity -->
+<!--
+Add one more "fun" fact about MGFs to this list: 
+
+Theorem
+: Let $W_1, \dots, W_n$ be a sequence of RVs with MGFs $M_1(t), \dots, M_n(t)$. 
+-->
+
+Coming soon!
+
+
+\
+\
+
+### Wrapping Up {-}
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Continue PS4**, due April 1
+
+- [ ] **Continue Quiz 3 Revisions** (see Slack for instructions!)
+
+
+\
+\
+\
+
+## Day 2 {-}
+
+<!-- Asymptotics Tool Kit -->
+
+Coming soon!
+
+
+
+<!-- continuous mapping thm, slutsky's, delta method -->
+
+
+<!-- TODO: mention the Liapounov CLT? -->
+<!-- examples: regression CLT -->
+
+\
+\
+\
+
+## Day 3 {-}
+
+<!-- Asymptotic Properties of MLEs -->
+
+Coming soon!
+
+
+<!-- TODO: define asymptotic efficiency -->
+
+\
+\
+
