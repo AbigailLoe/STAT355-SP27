@@ -196,7 +196,11 @@ Welcome back from Spring Break! ☀️
 ### Settling In {-}
 
 - Catch up on recent [Slack](https://stattheorymac.slack.com) messages
-- Review your notes on *consistency*
+- Note the slightly revised [schedule](../logistics/schedule.qmd): 
+  - no checkpoint this week
+  - PS4 deadline: March 30 -> April 1
+  - Quiz 4: April 6 -> April 8
+- Review your notes on consistency and prepare to discuss!
 
 
 
@@ -337,7 +341,7 @@ See today's [board notes](https://drive.google.com/file/d/1xhGt8pn_2RLHFwKy7zXxF
 
 - [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
 
-- [ ] **Start PS4**, due March 30
+- [ ] **Start PS4**, due April 1
 
 - [ ] **Start Quiz 3 Revisions** (see Slack for instructions!)
 
