@@ -5,6 +5,7 @@
 % packages
 \usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
 \usepackage[most]{tcolorbox}
+\usepackage{bbm}
 
 \onehalfspacing
 
@@ -28,7 +29,12 @@
 \section*{Consistency}
 
 % Question 1
-\item 
+\item Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with 
+      mean $\mu$ and variance $\sigma^2 < \infty$. 
+      Define $\overline{Y}_n = \frac{1}{n} \sum_{i=1}^n Y_i$. 
+      Show that $\overline{Y}_n$ is a consistent estimator for $\mu$.
+      
+      (In other words, prove the Weak Law of Large Numbers!)
 
   % Answer 1
   % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -39,7 +45,15 @@
 
 
 % Question 2
-\item 
+\item Markov's Inequality, similar to Chebyshev's Inequality, states that if 
+      $X$ is a non-negative random variable (i.e., $X \ge 0$), then 
+      $\Pr(X \ge a) \le \frac{E(X)}{a}$ for all $a > 0$. 
+      Use this inequality, along with the squeeze/sandwich theorem and the 
+      relationship between MSE, variance, and bias to prove the following: 
+      
+      If $\hat\theta_n$ is an asymptotically unbiased estimator for $\theta$ 
+      and $\lim_{n \to \infty} \text{Var}(\hat\theta_n) = 0$, 
+      then $\hat\theta_n$ is a consistent estimator of $\theta$.
 
   % Answer 2
   % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -50,7 +64,9 @@
 
 
 % Question 3
-\item TBD
+\item Let $Y_1, \dots, Y_n$ be a random sample of size $n$ from a Normal 
+      distribution with mean 0 and variance $\sigma^2$. Show that 
+      $\hat\sigma_n^2 = \frac{1}{n}\sumn Y_i^2$ is a consistent estimator for $\sigma^2$.
 
     % Answer 3
     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -63,12 +79,29 @@
 \section*{Asymptotic Normality}
 
 % Question 4
-\item 
+\item Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with 
+      mean $\mu$ and variance $\sigma^2$. The Central Limit Theorem tells us 
+      that $\frac{\overline{Y}_n - \mu}{\sigma / \sqrt{n}} \stackrel{d}{\to} N(0, 1)$. 
+      This result motivates the frequent use of test statistics of the form 
+      $\frac{\overline{Y}_n - \mu_0}{\sigma / \sqrt{n}} \left( = \frac{\text{estimate} - \text{null}}{\text{standard error}} \right)$
+      when testing hypotheses about the population mean.
+      
+      When $\sigma^2$ is unknown (which it often is, in practice), we need to 
+      replace it with an estimate $S^2 = \frac{1}{n-1} \sumn (Y_i - \overline{Y})^2$. 
+      This yields what's known as the \textit{t-statistic}: 
+      $t = \frac{\overline{Y}_n - \mu}{s / \sqrt{n}}$. In this question, we'll 
+      derive the asymptotic distribution of this t-statistic.
 
   \begin{enumerate}
 
   % Question 4a
-  \item 
+  \item First, show that $S^2$ is a consistent estimator of $\sigma^2$. 
+  
+        HINTS: Start by showing $S^2 = \frac{n}{n-1}\left( \frac{1}{n} \sumn Y_i^2 - \overline{Y}^2 \right)$. 
+        If you find that you cannot easily apply Chebyshev's Inequality (or its 
+        corollaries) here, try instead using a combination of the Weak Law of
+        Large Numbers, Continuous Mapping Theorem, and Slutsky's Theorem. 
+        
 
     % Answer 4a
     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -77,15 +110,15 @@
 
 
 
-
-  % Question 4b
-  \item 
-
-    % Answer 4b
+  % Part c
+  \item Then, combine your work from (a) with the Central Limit Theorem and 
+        Slutsky's Theorem to find the asymptotic distribution of the t-statistic.
+  
+    % Answer c
     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
     % Your answer here.
-    % \end{tcolorbox}
-
+    % \end{tcolorbox}	
+    
   \end{enumerate}
 
 
@@ -93,12 +126,15 @@
 
 
 % Question 5
-\item 
+\item Suppose $X_1, \dots, X_n$ are a random sample from an Exponential pdf 
+      $$f_X(x; \beta) = \frac{1}{\beta} e^{-x / \beta}, \quad x \ge 0, \beta > 0$$
 
   \begin{enumerate}
     
   % Part a
-  \item 
+  \item Show that the MLE for $\beta$, $\hat\beta_{MLE} = \overline{X}$, is 
+        asymptotically normal. Specifically, show that 
+        $$\sqrt{n}(\hat\beta_{MLE} - \beta) \stackrel{d}{\to} N(0, \beta^2).$$
   
     % Answer a
     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -109,7 +145,8 @@
   
     
   % Part b
-  \item 
+  \item Suppose, instead, we were interested in the parameter $\lambda = 1 / \beta$. 
+        Find the asymptotic distribution of $\hat\lambda_{MLE} = (\overline{Y})^{-1}$.
   
     % Answer b
     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -119,7 +156,11 @@
     
   
   % Part c
-  \item 
+  \item Next, find the asymptotic distribution of 
+        $\sqrt{n}\left(\log(\hat\beta_{MLE}) - \log(\beta)\right)$.
+        
+        (NOTE: This is what's known as a \textit{variance-stabilizing transformation}. 
+        Can you see why?)
   
     % Answer c
     % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -134,7 +175,124 @@
 
 \section*{Asymptotic Efficiency}
 
-\item TBD
+% Question 6
+\item Suppose we have a random sample from a \textit{symmetric} distribution, 
+      eg $N(\mu, \sigma^2)$. In this case, $\mu$ represents both the mean and 
+      the median of the distribution, so both the sample mean and the sample 
+      median seem like reasonable estimators for $\mu$. Why do we tend to use 
+      the sample mean? In this problem, we'll compare the asymptotic efficiency 
+      of these two estimators. 
+      
+    \begin{enumerate}
+    
+        % Part a
+        \item Suppose $Y_1, \dots, Y_n$ are an iid sample from an \textit{unknown} 
+        probability distribution with support $(-\infty, \infty)$, and our goal 
+        is to estimate the theoretical CDF $F(y)$ based on what we observe. 
+        
+        Note that the CDF $F(y)$ can be rewritten as 
+        $$F(y) = \Pr(Y \le y) = E\left[ \mathbbm{1}(Y \le y) \right].$$ 
+        (Convince yourself this is true.) 
+        As such, a reasonable estimator of the CDF is 
+        $$F_n(y) = \frac{1}{n} \sumn \mathbbm{1}(Y_i \le y).$$
+        
+        What is the distribution of $nF_n(y) = \sumn \mathbbm{1}(Y_i \le y)$? \\
+        
+        HINT: First determine the distribution of the indicator variables 
+        $\mathbbm{1}(Y_i \le y)$. Then, consider what type of distribution you 
+        get when you add up those indicator variables.\\
+        
+        % Answer a
+        % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        % Your answer here.
+        % \end{tcolorbox}	     
+        
+        
+        
+        
+        % Part b
+        \item Determine the asymptotic distribution of $F_n(y)$ by applying the 
+              Central Limit Theorem. \\
+        
+        % Answer b
+        % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        % Your answer here.
+        % \end{tcolorbox}	           
+        
+        
+        
+        % Part c
+        \item From our answer to (b), it follows* that the asymptotic distribution 
+              of the $p$th sample quantile $X_{([n+1]p)}$, $0 < p < 1$, is given by
+              $$
+              \sqrt{n} (X_{([n + 1]p)} - F^{-1}(p)) \overset{d}{\to} N\left(0, \frac{p(1 - p)}{[f(F^{-1}(p)]^2}\right)
+              $$
+              
+              *We'll skip that math here and save it for a further course in statistical theory.
+              
+              Confirm that when $p = 1/2$, $X_{([n + 1]p)}$ is the sample median, 
+              assuming $n$ is odd. (Recall what you know about order statistics!)
+        
+        % Answer c
+        % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        % Your answer here.
+        % \end{tcolorbox}	   
+        
+        
+        
+        % Part d
+        \item Let $m = F^{-1}(1/2)$ denote the \textit{population} median and 
+              let $\tilde{X}$ denote the sample median. Simplify the result in 
+              part (c) to provide the asymptotic distribution of the sample median. 
+        
+        % Answer d
+        % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        % Your answer here.
+        % \end{tcolorbox}	     
+  
+  
+        
+        % Part e
+        \item Now, suppose that $X_i, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$,
+              where $\sigma^2 = 1$. Calculate the asymptotic variance of the 
+              sample median, taking what you derived in (d) combined with the 
+              fact that we now know 
+              $f(x) = \frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}(x - \mu)^2 \right)$.
+        
+        % Answer e
+        % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        % Your answer here.
+        % \end{tcolorbox}	 
+        
+        
+        
+        % Part f
+        \item As in part (e), suppose that $X_i, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2),$
+              where $\sigma^2 = 1$. Use the CLT to find the asymptotic variance 
+              of the sample mean $\overline{X} = \frac{1}{n} \sumn X_i$.
+        
+        % Answer f
+        % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        % Your answer here.
+        % \end{tcolorbox}	               
+              
+              
+        % Part g
+        \item Comparing your answers in (e) and (f), calculate the relative 
+              asymptotic efficiency of the sample median to the sample mean, 
+              when $X_i \stackrel{iid}{\sim} N(\mu, 1)$. Which estimator is 
+              (asymptotically) more efficient? 
+        
+        % Answer g
+        % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        % Your answer here.
+        % \end{tcolorbox}	    
+        
+        
+    \end{enumerate}
+    
+    
+    *Fun Fact: Parts (a) through (c) are some of the building blocks of nonparametric statistics! 
 
 
 
