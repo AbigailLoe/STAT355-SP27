@@ -83,7 +83,8 @@ ul.task-list li input[type="checkbox"] {
 
     const options = {
       valueNames: ['listing-Date','listing-Topic','listing-Before','listing-During','listing-After',{ data: ['index'] },{ data: ['categories'] }],
-      
+      page: 30,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
       searchColumns: ["listing-Date","listing-Topic","listing-Before","listing-During","listing-After","listing-Resources"],
     };
 
@@ -296,6 +297,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../notes/11-consistency.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/12-asymptotic-normality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Other Asymptotic Properties</span></span></a>
   </div>
 </li>
       </ul>
@@ -857,7 +864,7 @@ Note
 <span class="listing-During"><a href="../notes/11-consistency.html">Consistency</a></span>
 </td>
 <td>
-<span class="listing-After">Study for Quiz 3 <br><br> <strong>Finish Quiz 2 Revisions</strong> <br><br> Start PS4</span>
+<span class="listing-After">Study for Quiz 3 <br><br> <strong>Finish Quiz 2 Revisions</strong></span>
 </td>
 
 </tr>
@@ -876,7 +883,7 @@ Note
 <span class="listing-During"><mark><strong>Quiz 3</strong></mark> <br> - new: Efficiency, Sufficiency<br> - retakes: MOM, Bias, Variance</span>
 </td>
 <td>
-<span class="listing-After">Continue PS4</span>
+<span class="listing-After">&nbsp;</span>
 </td>
 
 </tr>
@@ -914,7 +921,7 @@ Note
 <span class="listing-During"><a href="../notes/11-consistency.html#day-2">Consistency</a> (continued)</span>
 </td>
 <td>
-<span class="listing-After">Continue PS4</span>
+<span class="listing-After">Start PS4 <br><br> Start Quiz 3 Revisions</span>
 </td>
 
 </tr>
@@ -927,13 +934,13 @@ Note
 <span class="listing-Topic">Asymptotic Properties</span>
 </td>
 <td>
-<span class="listing-Before">CP9</span>
+<span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During">Asymptotic Normality</span>
+<span class="listing-During"><a href="../notes/12-asymptotic-normality.html">Asymptotic Normality</a></span>
 </td>
 <td>
-<span class="listing-After">Continue PS4 <br><br> Start Quiz 3 Revisions</span>
+<span class="listing-After">Continue PS4 <br><br> Continue Quiz 3 Revisions</span>
 </td>
 
 </tr>
@@ -949,10 +956,10 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During">Useful Tools for Asymptotics</span>
+<span class="listing-During"><a href="../notes/12-asymptotic-normality.html#day-2">Asymptotics Tool Kit</a></span>
 </td>
 <td>
-<span class="listing-After"><strong>Finish PS4</strong> (due 03/30) <br><br> Continue Quiz 3 Revisions</span>
+<span class="listing-After">Continue PS4 <br><br> Continue Quiz 3 Revisions</span>
 </td>
 
 </tr>
@@ -968,17 +975,55 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During">Asymptotic Properties of MLEs</span>
+<span class="listing-During"><a href="../notes/12-asymptotic-normality.html#day-3">Asymptotic Properties of MLEs</a></span>
 </td>
 <td>
-<span class="listing-After">Continue Quiz 3 Revisions</span>
+<span class="listing-After"><strong>Finish PS4</strong> (due 04/01) <br><br> Study for Quiz 4</span>
 </td>
 
 </tr>
 
 <tr data-index="27">
 <td>
-<span class="listing-Date">04/01 to 04/17</span>
+<span class="listing-Date">04/01</span>
+</td>
+<td>
+<span class="listing-Topic">Inference</span>
+</td>
+<td>
+<span class="listing-Before">CP9</span>
+</td>
+<td>
+<span class="listing-During">Confidence Intervals via Pivots</span>
+</td>
+<td>
+<span class="listing-After">Start PS5 <br><br> Study for Quiz 4</span>
+</td>
+
+</tr>
+
+<tr data-index="28">
+<td>
+<span class="listing-Date">04/03</span>
+</td>
+<td>
+<span class="listing-Topic">Inference</span>
+</td>
+<td>
+<span class="listing-Before">CP10</span>
+</td>
+<td>
+<span class="listing-During">Confidence Intervals via Exact Methods</span>
+</td>
+<td>
+<span class="listing-After">Continue PS5 <br><br> Study for Quiz 4</span>
+</td>
+
+</tr>
+
+<tr data-index="29">
+<td>
+<span class="listing-Date">04/06</span>
 </td>
 <td>
 <span class="listing-Topic">Inference</span>
@@ -987,15 +1032,110 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><mark><strong>Quiz 4</strong></mark>: 04/06</span>
+<span class="listing-During">Coverage Simulations</span>
 </td>
 <td>
-<span class="listing-After">PS5 due 04/17&lt;</span>
+<span class="listing-After">Continue PS5 <br><br> Study for Quiz 4</span>
 </td>
 
 </tr>
 
-<tr data-index="28">
+<tr data-index="30">
+<td>
+<span class="listing-Date">04/08</span>
+</td>
+<td>
+<span class="listing-Topic">Quiz</span>
+</td>
+<td>
+<span class="listing-Before">study!</span>
+</td>
+<td>
+<span class="listing-During"><mark><strong>Quiz 4</strong></mark> <br> - new: Asymptotic Properties <br> - retakes: Efficiency, Sufficiency</span>
+</td>
+<td>
+<span class="listing-After">Continue PS5</span>
+</td>
+
+</tr>
+
+<tr data-index="31">
+<td>
+<span class="listing-Date">04/10</span>
+</td>
+<td>
+<span class="listing-Topic">Inference</span>
+</td>
+<td>
+<span class="listing-Before">CP11</span>
+</td>
+<td>
+<span class="listing-During">Hypothesis Testing</span>
+</td>
+<td>
+<span class="listing-After">Continue PS5</span>
+</td>
+
+</tr>
+
+<tr data-index="32">
+<td>
+<span class="listing-Date">04/13</span>
+</td>
+<td>
+<span class="listing-Topic">Inference</span>
+</td>
+<td>
+<span class="listing-Before">CP12</span>
+</td>
+<td>
+<span class="listing-During">Hypothesis Testing (continued)</span>
+</td>
+<td>
+<span class="listing-After">Continue PS5</span>
+</td>
+
+</tr>
+
+<tr data-index="33">
+<td>
+<span class="listing-Date">04/13</span>
+</td>
+<td>
+<span class="listing-Topic">Inference</span>
+</td>
+<td>
+<span class="listing-Before">CP13</span>
+</td>
+<td>
+<span class="listing-During">Hypothesis Testing (continued)</span>
+</td>
+<td>
+<span class="listing-After"><strong>Finish PS5</strong> (due 4/17)</span>
+</td>
+
+</tr>
+
+<tr data-index="34">
+<td>
+<span class="listing-Date">04/17</span>
+</td>
+<td>
+<span class="listing-Topic">Inference</span>
+</td>
+<td>
+<span class="listing-Before">&nbsp;</span>
+</td>
+<td>
+<span class="listing-During">Hypothesis Testing (continued)</span>
+</td>
+<td>
+<span class="listing-After">&nbsp;</span>
+</td>
+
+</tr>
+
+<tr data-index="35">
 <td>
 <span class="listing-Date">04/20 to 05/04</span>
 </td>
@@ -1014,7 +1154,7 @@ Note
 
 </tr>
 
-<tr data-index="29">
+<tr data-index="36">
 <td>
 <span class="listing-Date">05/07 to 05/11</span>
 </td>
@@ -1036,6 +1176,9 @@ Note
 </tbody>
 </table>
 <div class="listing-no-matching d-none">No matching items</div>
+<nav id="listing-pagination" class="listing-pagination" aria-label="Page Navigation">
+  <ul class="pagination"></ul>
+</nav>
 </div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
