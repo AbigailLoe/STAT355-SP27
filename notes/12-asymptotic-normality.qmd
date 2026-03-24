@@ -120,7 +120,7 @@ EXAMPLE:
 **Connections**:
 
 - convergence almost surely $\implies$ convergence in probability $\implies$ convergence in distribution
-- $X_n \stackrel{d}{\to} c \implies X_n \stackrel{p}{\to} c$, and vice versa, 
+- $X_n \stackrel{d}{\to} c \Longleftrightarrow X_n \stackrel{p}{\to} c$
   if $c$ is a constant
 
 
@@ -131,16 +131,11 @@ EXAMPLE:
 
 ### Asymptotic Normality {-} 
 
-<!-- TODO: check this definition -->
-An estimator $\hat\theta_n$ is *asymptotically normal* if it converges in 
-distribution to a normally distributed random variable, ie
-$$\hat\theta_n \stackrel{d}{\to} Z,$$ 
-where $Z \sim N(\mu, \sigma^2)$ for some $\mu, \sigma^2$.
+An estimator $\hat\theta_n$ is *asymptotically normal* if it (after appropriate scaling, eg $\sqrt{n}(\hat\theta_n - \theta)$) converges in 
+distribution to a normally distributed random variable.
 
 
-
-
-<!-- TODO: asymptotic nromality implies consistency -->
+<!-- TODO: asymptotic normality implies consistency -->
 
 
 
@@ -171,15 +166,34 @@ Fun Facts about MGFs:
 :::
 
 
+
+\
+
+Theorem 
+: Let $W_1, \dots, W_n$ be a sequence of random variables with MGFs 
+  $M_{W_1}(t), \dots, M_{W_n}(t)$, and let $V$ be another random variable with 
+  MGF $M_V(t)$. If 
+  $$\lim_{n \to \infty} M_{W_n}(t) = M_V(t) \quad \forall t \text{ in some neighborhood of } 0,$$
+  then $W_n \stackrel{d}{\to} V$.
+  
+<details>
+<summary>Proof</summary>
+We won't prove this one :)
+</details>
+
+💡 To show convergence in distribution, we just need to look at the MGFs!
+
+
+
+\
+
 <!-- TODO: create proof activity -->
-<!--
-Add one more "fun" fact about MGFs to this list: 
-
-Theorem
-: Let $W_1, \dots, W_n$ be a sequence of RVs with MGFs $M_1(t), \dots, M_n(t)$. 
--->
-
+Work through the [activity](../activities/CLT_proof.pdf) with your table. 
+<details>
+<summary>Solutions</summary>
 Coming soon!
+</details>
+
 
 
 \
