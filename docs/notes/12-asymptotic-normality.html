@@ -483,7 +483,7 @@ Note
 <p><strong>Connections</strong>:</p>
 <ul>
 <li>convergence almost surely <span class="math inline">\(\implies\)</span> convergence in probability <span class="math inline">\(\implies\)</span> convergence in distribution</li>
-<li><span class="math inline">\(X_n \stackrel{d}{\to} c \implies X_n \stackrel{p}{\to} c\)</span>, and vice versa, if <span class="math inline">\(c\)</span> is a constant</li>
+<li><span class="math inline">\(X_n \stackrel{d}{\to} c \Longleftrightarrow X_n \stackrel{p}{\to} c\)</span> if <span class="math inline">\(c\)</span> is a constant</li>
 </ul>
 <p><br>
 <br>
@@ -491,9 +491,8 @@ Note
 </section>
 <section id="asymptotic-normality" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="asymptotic-normality">Asymptotic Normality</h3>
-<!-- TODO: check this definition -->
-<p>An estimator <span class="math inline">\(\hat\theta_n\)</span> is <em>asymptotically normal</em> if it converges in distribution to a normally distributed random variable, ie <span class="math display">\[\hat\theta_n \stackrel{d}{\to} Z,\]</span> where <span class="math inline">\(Z \sim N(\mu, \sigma^2)\)</span> for some <span class="math inline">\(\mu, \sigma^2\)</span>.</p>
-<!-- TODO: asymptotic nromality implies consistency -->
+<p>An estimator <span class="math inline">\(\hat\theta_n\)</span> is <em>asymptotically normal</em> if it (after appropriate scaling, eg <span class="math inline">\(\sqrt{n}(\hat\theta_n - \theta)\)</span>) converges in distribution to a normally distributed random variable.</p>
+<!-- TODO: asymptotic normality implies consistency -->
 <p><br>
 <br>
 </p>
@@ -532,14 +531,31 @@ The moment generating function of a random variable <span class="math inline">\(
 </ul>
 </div>
 </div>
+<p><br>
+</p>
+<dl>
+<dt>Theorem</dt>
+<dd>
+Let <span class="math inline">\(W_1, \dots, W_n\)</span> be a sequence of random variables with MGFs <span class="math inline">\(M_{W_1}(t), \dots, M_{W_n}(t)\)</span>, and let <span class="math inline">\(V\)</span> be another random variable with MGF <span class="math inline">\(M_V(t)\)</span>. If <span class="math display">\[\lim_{n \to \infty} M_{W_n}(t) = M_V(t) \quad \forall t \text{ in some neighborhood of } 0,\]</span> then <span class="math inline">\(W_n \stackrel{d}{\to} V\)</span>.
+</dd>
+</dl>
+<details>
+<summary>
+Proof
+</summary>
+We won’t prove this one :)
+</details>
+<p>💡 To show convergence in distribution, we just need to look at the MGFs!</p>
+<p><br>
+</p>
 <!-- TODO: create proof activity -->
-<!--
-Add one more "fun" fact about MGFs to this list: 
-
-Theorem
-: Let $W_1, \dots, W_n$ be a sequence of RVs with MGFs $M_1(t), \dots, M_n(t)$. 
--->
-<p>Coming soon!</p>
+Work through the <a href="../activities/CLT_proof.pdf">activity</a> with your table.
+<details>
+<summary>
+Solutions
+</summary>
+Coming soon!
+</details>
 <p><br>
 <br>
 </p>
