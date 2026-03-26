@@ -1,0 +1,572 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+\usepackage[most]{tcolorbox}
+\usepackage{bbm}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{MATH/STAT 355: Problem Set 4 \\ Asymptotic Properties}
+\author{Solutions} % update to your name!
+\date{Due: April 1, 2026}
+
+\begin{document}
+	
+\maketitle
+	
+\begin{enumerate}
+
+
+\section*{Consistency}
+
+% Question 1
+\item Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with 
+      mean $\mu$ and variance $\sigma^2 < \infty$. 
+      Define $\overline{Y}_n = \frac{1}{n} \sum_{i=1}^n Y_i$. 
+      Show that $\overline{Y}_n$ is a consistent estimator for $\mu$.
+      
+      (In other words, prove the Weak Law of Large Numbers!)
+
+  % Answer 1
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with 
+  mean $\mu$ and variance $\sigma^2 < \infty$, and 
+  define $\overline{Y}_n = \frac{1}{n} \sum_{i=1}^n Y_i$.\\
+  
+  Then, 
+  \begin{align*}
+  E\left( \overline{Y}_n \right) & = E\left( \frac{1}{n} \sumn Y_i \right) \\
+    & = \frac{1}{n} \sumn E(Y_i) \\
+    & = \frac{1}{n} \sumn \mu, \text{ (by assumption)} \\
+    & = \frac{1}{n} n \mu \\
+    & = \mu.
+  \end{align*}
+  
+  So, $\overline{Y}_n$ is an unbiased estimator of $\mu$. \\
+  
+  Next, consider the variance of this estimator: 
+  \begin{align*}
+  \text{Var}\left(\overline{Y}_n\right) & = \text{Var}\left( \frac{1}{n} \sumn Y_i \right) \\
+    & = \left( \frac{1}{n}\right)^2 \text{Var}\left(\sumn Y_i \right) \\
+    & = \frac{1}{n^2} \sumn \text{Var}(Y_i), \text{ since } Y_1, \dots, Y_n \text{ are independent} \\
+    & = \frac{1}{n^2} \sumn \sigma^2, \text{ by assumption} \\
+    & = \frac{1}{n^2} n \sigma^2 \\
+    & = \frac{\sigma^2}{n}.
+  \end{align*}
+  
+  Notice that $\frac{\sigma^2}{n} \stackrel{n \to \infty}{\longrightarrow} 0$. \\
+  
+  Thus, by ``Corollary 1" of Chebyshev's Inequality, 
+  $\overline{Y}_n$ is a consistent estimator of $\mu$, as desired.
+  
+  
+  
+  \end{tcolorbox}
+  \vspace{0.5in}
+
+
+
+% Question 2
+\item Markov's Inequality, similar to Chebyshev's Inequality, states that if 
+      $X$ is a non-negative random variable (i.e., $X \ge 0$), then 
+      $\Pr(X \ge a) \le \frac{E(X)}{a}$ for all $a > 0$. 
+      Use this inequality, along with the squeeze/sandwich theorem and the 
+      relationship between MSE, variance, and bias to prove the following: 
+      
+      If $\hat\theta_n$ is an asymptotically unbiased estimator for $\theta$ 
+      and $\lim_{n \to \infty} \text{Var}(\hat\theta_n) = 0$, 
+      then $\hat\theta_n$ is a consistent estimator of $\theta$.
+
+  % Answer 2
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  Suppose $\hat\theta_n$ is an asymptotically unbiased estimator for $\theta$ 
+  (i.e., $\lim_{n \rightarrow \infty} \text{Bias}(\hat\theta_n) = 0$) and 
+  assume that $\lim_{n \rightarrow \infty} \text{Var}(\hat\theta_n) = 0$ as well. \\
+
+  Let $\epsilon > 0$. 
+  WMS $\lim_{n \rightarrow \infty}P(|\hat\theta_n - \theta| \ge \epsilon) = 0$. \\
+
+  First, note that 
+  $$
+  \begin{aligned}
+  0 & \le P(|\hat\theta_n - \theta| \ge \epsilon), \text{ by properties of probabilities } P \\
+  &= P((\hat\theta_n - \theta)^2 \ge \epsilon^2), \text{ since } P(X \ge a) = P(X^2 \ge a^2) \text{ for } X \ge 0, a \ge 0 \\
+  &\le E[(\hat\theta_n - \theta)^2] / \epsilon^2, \text{ by Markov's Inequality, since } (\hat\theta_n - \theta)^2 \ge 0 \text{ and } \epsilon > 0 \\
+  & = [\text{Var}(\hat\theta_n) + \text{Bias}(\hat\theta_n)^2]/\epsilon^2, \text{ since } MSE = Var + Bias^2 \text{, as we proved earlier},\\
+  \end{aligned}
+  $$
+
+  so $0 \le P(|\hat\theta_n - \theta| \ge \epsilon) \le [\text{Var}(\hat\theta_n) + \text{Bias}(\hat\theta_n)^2]/\epsilon^2$. \\
+  
+  IRTS that both the upper and lower bounds go to zero as $n$ goes to $\infty$ 
+  (ie that we've ``squeezed" our quantity of interest between two things going to zero).\\
+
+  Well, 
+  $$
+  \lim_{n \rightarrow \infty} 0 = 0 \text{(trivially),}
+  $$ 
+  and 
+  $$
+  \begin{aligned}
+  \lim_{n \rightarrow \infty} \frac{\text{Var}(\hat\theta_n) + \text{Bias}(\hat\theta_n)^2}{\epsilon^2} &= \frac{1}{\epsilon^2}\lim_{n \rightarrow \infty} (\text{Var}(\hat\theta_n) + \text{Bias}(\hat\theta_n)^2) \\
+  & = \frac{1}{\epsilon^2} [0 + 0], \text{ by our assumptions above} \\
+  & = 0
+  \end{aligned}
+  $$
+  
+  It follows, by the squeeze/sandwich theorem, that $\lim_{n \rightarrow \infty} P(|\hat\theta_n - \theta| \ge \epsilon) = 0$, as desired.
+  \end{tcolorbox}
+  \vspace{0.5in}
+
+
+
+
+% Question 3
+\item Let $Y_1, \dots, Y_n$ be a random sample of size $n$ from a Normal 
+      distribution with mean 0 and variance $\sigma^2$. Show that 
+      $\hat\sigma_n^2 = \frac{1}{n}\sumn Y_i^2$ is a consistent estimator for $\sigma^2$.
+
+    % Answer 3
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    There are two ways to approach this problem. 
+    One involves a Chebyshev Corollary.
+    The other uses the Weak Law of Large Numbers that we proved above. 
+    We'll start with the first approach... \\
+    
+    \textbf{Approach 1 (Chebyshev Corollary 1):}
+    First, note that 
+
+    $$
+    \begin{aligned}
+    E\left[S_n^2\right] & = E\left[ \frac{1}{n}\sum_{i=1}^n Y_i^2\right] \\
+    & = \frac{1}{n}\sum_{i=1}^n E\left[Y_i^2 \right] \\
+    & = \frac{1}{n}\sum_{i=1}^n \left(V[Y_i] + E^2[Y_i] \right) \\
+    & = \frac{1}{n}\sum_{i=1}^n \left(\sigma^2 + 0\right) \\
+    & = \sigma^2,
+    \end{aligned}
+    $$
+    
+    so $S_n^2$ is unbiased for $\sigma^2$. Then, by the Chebyshev Corollary we proved in class, it simply remains to show that $\lim_{n\rightarrow\infty}\text{Var}(S_n^2) = 0$. But
+    
+    $$
+    \begin{aligned}
+    \lim_{n\rightarrow\infty}\text{Var}(S_n^2) & = \lim_{n\rightarrow\infty}\text{Var}\left(\frac{1}{n}\sum_{i=1}^n Y_i^2\right) \\
+    & = \lim_{n\rightarrow\infty}\left(\frac{1}{n}\right)^2\sum_{i=1}^n \text{Var}(Y_i^2), \text{ since } Y_i \text{ are independent} \\
+    & = \lim_{n\rightarrow\infty}\left(\frac{1}{n}\right)^2 n \text{Var}(Y^2),  \text{ since } Y_i \text{ are identical} \\
+    & = \lim_{n\rightarrow\infty}\frac{\text{Var}(Y^2)}{n} \\
+    & = 0 \quad (*)
+    \end{aligned}
+    $$
+    
+    *Technically, we need to show that $\text{Var}(Y^2) < \infty$. 
+    It is! 
+    Since $Y_i \sim N(0, \sigma^2)$, we know that $\frac{Y_i}{\sigma} \sim N(0, 1)$, 
+    and thus $\left( \frac{Y_i}{\sigma} \right)^2 \sim \chi_1^2$. 
+    The variance of a chi-squared distribution with 1 degree of freedom is 2, 
+    ie $\text{Var}\left[\left( \frac{Y_i}{\sigma} \right)^2\right] = 2$. 
+    It follows that 
+    $$
+    \text{Var}(Y_i^2) = \text{Var}\left[\sigma^2\left( \frac{Y_i}{\sigma} \right)^2\right] = \sigma^4 \text{Var}\left[\left( \frac{Y_i}{\sigma} \right)^2\right] = \sigma^4 (2) = 2 \sigma^4.
+    $$
+    From here, it is more obvious that 
+    $$
+    \lim_{n \to \infty} \text{Var}(S_n^2) = \lim_{n\to\infty} \frac{\text{Var}(Y^2)}{n}  = \lim_{n\to\infty} \frac{2 \sigma^4}{n}  = 0
+    $$ \\
+    
+    \textbf{Approach 2 (WLLN):}
+    An alternate, simpler way to prove that $S_n^2$ is consistent is to use the 
+    Weak Law of Large Numbers. 
+    Notice that $S_n^2$ is simply a sample average:  
+    $$
+    S_n^2 = \overline{Z}_n = \frac{1}{n} \sumn Z_i,
+    $$ 
+    for $Z_i = Y_i^2$. 
+    Thus, by the WLLN, we know $S_n^2 \stackrel{p}{\to} E(Z)$, 
+    as long as $\text{Var}(Z) < \infty$. \\
+    
+    Let's confirm that the latter is true: 
+    \begin{align*}
+    \text{Var}(Z) & = \text{Var}(Y^2) \\ 
+      & = 2 \sigma^4 \text{ (see work above) } \\
+      & < \infty.
+    \end{align*}
+    
+    Thus, the WLLN applies and we know that $S_n^2 \stackrel{p}{\to} E(Z)$, 
+    where 
+    \begin{align*}
+    E(Z) & = E(Y^2) \\
+      & = \text{Var}(Y) + [E(Y)]^2 \\
+      & = \sigma^2 + 0^2 \\
+      & = \sigma^2
+    \end{align*}
+    
+    In other words, $S_n^2$ is a consistent estimator of $\sigma^2$.
+    
+    \end{tcolorbox}
+    \vspace{0.5in}
+    
+    
+
+\pagebreak
+\section*{Asymptotic Normality}
+
+% Question 4
+\item Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with 
+      mean $\mu$ and variance $\sigma^2$. The Central Limit Theorem tells us 
+      that $\frac{\overline{Y}_n - \mu}{\sigma / \sqrt{n}} \stackrel{d}{\to} N(0, 1)$. 
+      This result motivates the frequent use of test statistics of the form 
+      $\frac{\overline{Y}_n - \mu_0}{\sigma / \sqrt{n}} \left( = \frac{\text{estimate} - \text{null}}{\text{standard error}} \right)$
+      when testing hypotheses about the population mean.
+      
+      When $\sigma^2$ is unknown (which it often is, in practice), we need to 
+      replace it with an estimate $S^2 = \frac{1}{n-1} \sumn (Y_i - \overline{Y})^2$. 
+      This yields what's known as the \textit{t-statistic}: 
+      $t = \frac{\overline{Y}_n - \mu}{s / \sqrt{n}}$. In this question, we'll 
+      derive the asymptotic distribution of this t-statistic.
+
+  \begin{enumerate}
+
+  % Question 4a
+  \item First, show that $S^2$ is a consistent estimator of $\sigma^2$. 
+  
+        HINTS: Start by showing $S^2 = \frac{n}{n-1}\left( \frac{1}{n} \sumn Y_i^2 - \overline{Y}^2 \right)$. 
+        If you find that you cannot easily apply Chebyshev's Inequality (or its 
+        corollaries) here, try instead using a combination of the Weak Law of
+        Large Numbers, Continuous Mapping Theorem, and Slutsky's Theorem. 
+        
+
+    % Answer 4a
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    There are a few ways to approach this problem. 
+    In any case, it's helpful to first show that we can rewrite $S^2$ in terms 
+    of $\sumn Y_i^2$ and $\overline{Y}$: 
+    
+    \begin{align*}
+    S^2 & = \frac{1}{n-1} \sumn (Y_i - \overline{Y})^2 \\
+      & = \frac{1}{n-1} \sumn (Y_i^2 - 2Y_i \overline{Y} + \overline{Y}^2) \\
+      & = \frac{1}{n-1} \left( \sumn Y_i^2 - 2 \overline{Y} \sumn Y_i + n \overline{Y}^2 \right) \\
+      & = \frac{1}{n-1} \left( \sumn Y_i^2 - 2 \overline{Y} (n \overline{Y}) + n \overline{Y}^2 \right) \\
+      & = \frac{1}{n-1} \left( \sumn Y_i^2 - n \overline{Y}^2 \right) \\
+      & = \frac{n}{n-1} \left( \frac{1}{n} \sumn Y_i^2 - \overline{Y}^2 \right) \\
+    \end{align*}
+    
+    \textbf{Approach 1 (Chebyshev Corollary):}
+    From here, you might be tempted to use our familiar technique involving 
+    Chebyshev's Inequality, and corollaries thereof. 
+    We start by checking if $S^2$ is either unbiased or asymptotically unbiased for $\mu$:
+    \begin{align*}
+    E(S^2) & = E\left[ \frac{n}{n-1} \left( \frac{1}{n} \sumn Y_i^2 - \overline{Y}^2 \right)\right] \\
+      & = \frac{n}{n-1} \left(\frac{1}{n} \sumn E[Y_i^2] - E[\overline{Y}^2] \right) \\
+      & = \frac{n}{n-1} \left(\frac{1}{n} \sumn \left(V[Y_i] + E[Y_i]^2\right) - \left(V[\overline{Y}] + E[\overline{Y}]^2 \right) \right) \\
+      & = \frac{n}{n-1} \left(\frac{1}{n} \sumn \left(\sigma^2 + \mu^2\right) - \left(V\left[\frac{1}{n}\sumn Y_i\right] + \left(E\left[\frac{1}{n}\sumn Y_i\right]\right)^2 \right) \right) \\
+      & = \frac{n}{n-1} \left(\frac{1}{n} n \left(\sigma^2 + \mu^2\right) - \left(\frac{1}{n^2}\sumn V\left[Y_i\right] + \left(\frac{1}{n}\sumn E\left[Y_i\right]\right)^2 \right) \right), \\
+      & \qquad \qquad \qquad \text{since } Y_1, \dots, Y_n \text{ are independent} \\
+      & = \frac{n}{n-1} \left(\sigma^2 + \mu^2 - \left(\frac{1}{n^2}\sumn \sigma^2 + \left(\frac{1}{n}\sumn \mu\right)^2 \right) \right) \\
+      & = \frac{n}{n-1} \left(\sigma^2 + \mu^2 - \left(\frac{1}{n^2} n \sigma^2 + \left(\frac{1}{n} n \mu\right)^2 \right) \right) \\
+      & = \frac{n}{n-1} \left(\sigma^2 + \mu^2 - \left(\frac{1}{n} \sigma^2 + \mu^2 \right) \right) \\
+      & = \frac{n}{n-1} \left(\sigma^2- \frac{1}{n} \sigma^2 \right) \\
+      & = \frac{n}{n-1} \left(\frac{n}{n} \sigma^2- \frac{1}{n} \sigma^2 \right) \\
+      & = \frac{n}{n-1} \frac{n \sigma^2 - \sigma^2}{n} \\
+      & = \frac{n}{n-1} \frac{\sigma^2 (n - 1)}{n} \\
+      & = \sigma^2.
+    \end{align*}
+    
+    So, $S^2$ is an unbiased estimator of $\sigma^2$. 
+    Next, we need to check if its variance is shrinking to zero as $n \to \infty$.
+    \begin{align*}
+    V(S^2) & = V\left[ \frac{n}{n-1} \left( \frac{1}{n} \sumn Y_i^2 - \overline{Y}^2 \right)\right] \\
+      & = \left(\frac{n}{n-1}\right)^2 V\left[ \frac{1}{n} \sumn Y_i^2 - \overline{Y}^2\right]
+    \end{align*}
+    
+    But finding $V\left[ \frac{1}{n} \sumn Y_i^2 - \overline{Y}^2\right]$ is tricky. 
+    Can we solve this problem another way? \\
+    
+    \textbf{Approach 2 (WLLN):}
+    Recall that above we showed 
+    $S^2 = \frac{n}{n-1} \left( \frac{1}{n} \sumn Y_i^2 - \overline{Y}^2 \right)$.
+    Notice that this involves sample averages, the asymptotic behavior of which 
+    we know thanks to the WLLN! \\
+    
+    Specifically, $\frac{1}{n} \sumn Y_i^2 \stackrel{p}{\to} E(Y^2)$ and 
+    $\overline{Y}  = \frac{1}{n} \sumn Y_i \stackrel{p}{\to} E(Y)$, as long as 
+    $\text{Var}(Y_i^2)$ and $\text{Var}(Y_i)$ are finite. 
+    (The latter we know is true, by assumption: $\text{Var}(Y_i) = \sigma^2 < \infty$.
+    Let's assume the former is also true since I forgot to tell you to assume it was :))
+    We know $E(Y^2) = V(Y) + E(Y)^2 = \sigma^2 + \mu^2$ and $E(Y) = \mu$. \\
+    
+    Thus, by WLLN we know the following: 
+    $$\frac{1}{n} \sumn Y_i^2 \stackrel{p}{\to} \sigma^2 + \mu^2$$
+    and 
+    $$\overline{Y} \stackrel{p}{\to} \mu.$$ 
+    
+    Then, by the Continuous Mapping Theorem, we know
+    $$
+    \left( \overline{Y} \right)^2 \stackrel{p}{\to} (\mu)^2 = \mu^2.
+    $$
+  
+    From here, Slutsky's Theorem tells us that 
+    $$
+    \left(\frac{1}{n} \sumn Y_i^2\right) - \left( \overline{Y} \right)^2 \stackrel{p}{\to} 
+    (\sigma^2 + \mu^2) - (\mu^2) = \sigma^2
+    $$
+    
+    Applying Slutsky's Theorem one more time, we have 
+    $$
+    \left[\frac{n}{n-1}\right]\left[\frac{1}{n} \sumn Y_i^2 - \left( \overline{Y} \right)^2 \right] 
+    \stackrel{p}{\to} 
+    [1][\sigma^2] = \sigma^2,
+    $$
+    since $\lim_{n\to\infty}\frac{n}{n-1} = 1$.\\
+    
+    Thus, we have shown that 
+    $S^2 = \frac{n}{n-1}\left[\frac{1}{n} \sumn Y_i^2 - \left( \overline{Y} \right)^2 \right] \stackrel{p}{\to} \sigma^2$, 
+    ie $S^2$ is a consistent estimator of $\sigma^2$, as desired. 
+    
+    
+    % \textbf{Approach 3:}
+    % We can also solve this problem with a slightly different re-writing of $S^2$. 
+    % Consider...
+    
+    \end{tcolorbox}
+    \vspace{0.5in}
+
+
+  \pagebreak
+  % Part c
+  \item Then, combine your work from (a) with the Central Limit Theorem and 
+        Slutsky's Theorem to find the asymptotic distribution of the t-statistic.
+  
+    % Answer c
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Coming soon!
+    \end{tcolorbox}
+    \vspace{0.5in}
+    
+  \end{enumerate}
+
+
+
+
+
+% Question 5
+\item Suppose $X_1, \dots, X_n$ are a random sample from an Exponential pdf 
+      $$f_X(x; \beta) = \frac{1}{\beta} e^{-x / \beta}, \quad x \ge 0, \beta > 0$$
+
+  \begin{enumerate}
+    
+  % Part a
+  \item Show that the MLE for $\beta$, $\hat\beta_{MLE} = \overline{X}$, is 
+        asymptotically normal. Specifically, show that 
+        $$\sqrt{n}(\hat\beta_{MLE} - \beta) \stackrel{d}{\to} N(0, \beta^2).$$
+  
+    % Answer a
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Coming soon!
+    \end{tcolorbox}
+    \vspace{0.5in}
+    
+    
+  
+    
+  % Part b
+  \item Suppose, instead, we were interested in the parameter $\lambda = 1 / \beta$. 
+        Find the asymptotic distribution of $\hat\lambda_{MLE} = (\overline{Y})^{-1}$.
+  
+    % Answer b
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Coming soon!
+    \end{tcolorbox}
+    \vspace{0.5in}
+    
+    
+  
+  % Part c
+  \item Next, find the asymptotic distribution of 
+        $\sqrt{n}\left(\log(\hat\beta_{MLE}) - \log(\beta)\right)$.
+        
+        (NOTE: This is what's known as a \textit{variance-stabilizing transformation}. 
+        Can you see why?)
+  
+    % Answer c
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+    Coming soon!
+    \end{tcolorbox}
+    \vspace{0.5in}
+    
+  \end{enumerate}
+
+
+
+
+
+\section*{Asymptotic Efficiency}
+
+% Question 6
+\item Suppose we have a random sample from a \textit{symmetric} distribution, 
+      eg $N(\mu, \sigma^2)$. In this case, $\mu$ represents both the mean and 
+      the median of the distribution, so both the sample mean and the sample 
+      median seem like reasonable estimators for $\mu$. Why do we tend to use 
+      the sample mean? In this problem, we'll compare the asymptotic efficiency 
+      of these two estimators. 
+      
+    \begin{enumerate}
+    
+        % Part a
+        \item Suppose $Y_1, \dots, Y_n$ are an iid sample from an \textit{unknown} 
+        probability distribution with support $(-\infty, \infty)$, and our goal 
+        is to estimate the theoretical CDF $F(y)$ based on what we observe. 
+        
+        Note that the CDF $F(y)$ can be rewritten as 
+        $$F(y) = \Pr(Y \le y) = E\left[ \mathbbm{1}(Y \le y) \right].$$ 
+        (Convince yourself this is true.) 
+        As such, a reasonable estimator of the CDF is 
+        $$F_n(y) = \frac{1}{n} \sumn \mathbbm{1}(Y_i \le y).$$
+        
+        What is the distribution of $nF_n(y) = \sumn \mathbbm{1}(Y_i \le y)$? \\
+        
+        HINT: First determine the distribution of the indicator variables 
+        $\mathbbm{1}(Y_i \le y)$. Then, consider what type of distribution you 
+        get when you add up those indicator variables.\\
+        
+        % Answer a
+        \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Coming soon!
+        \end{tcolorbox}
+        \vspace{0.5in}
+
+        
+        
+        
+        % Part b
+        \item Determine the asymptotic distribution of $F_n(y)$ by applying the 
+              Central Limit Theorem. \\
+        
+        % Answer b
+        \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Coming soon!
+        \end{tcolorbox}
+        \vspace{0.5in}
+        
+        
+        
+        % Part c
+        \item From our answer to (b), it follows* that the asymptotic distribution 
+              of the $p$th sample quantile $X_{([n+1]p)}$, $0 < p < 1$, is given by
+              $$
+              \sqrt{n} (X_{([n + 1]p)} - F^{-1}(p)) \overset{d}{\to} N\left(0, \frac{p(1 - p)}{[f(F^{-1}(p)]^2}\right)
+              $$
+              
+              *We'll skip that math here and save it for a further course in statistical theory.
+              
+              Confirm that when $p = 1/2$, $X_{([n + 1]p)}$ is the sample median, 
+              assuming $n$ is odd. (Recall what you know about order statistics!)
+        
+        % Answer c
+        \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Coming soon!
+        \end{tcolorbox}
+        \vspace{0.5in}
+
+        
+        
+        % Part d
+        \item Let $m = F^{-1}(1/2)$ denote the \textit{population} median and 
+              let $\tilde{X}$ denote the sample median. Simplify the result in 
+              part (c) to provide the asymptotic distribution of the sample median. 
+        
+        % Answer d
+        \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Coming soon!
+        \end{tcolorbox}
+        \vspace{0.5in}
+  
+  
+        
+        % Part e
+        \item Now, suppose that $X_i, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$,
+              where $\sigma^2 = 1$. Calculate the asymptotic variance of the 
+              sample median, taking what you derived in (d) combined with the 
+              fact that we now know 
+              $f(x) = \frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}(x - \mu)^2 \right)$.
+        
+        % Answer e
+        \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Coming soon!
+        \end{tcolorbox}
+        \vspace{0.5in}
+            
+        
+        
+        % Part f
+        \item As in part (e), suppose that $X_i, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2),$
+              where $\sigma^2 = 1$. Use the CLT to find the asymptotic variance 
+              of the sample mean $\overline{X} = \frac{1}{n} \sumn X_i$.
+        
+        % Answer f
+        \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Coming soon!
+        \end{tcolorbox}
+        \vspace{0.5in}
+              
+              
+        % Part g
+        \item Comparing your answers in (e) and (f), calculate the relative 
+              asymptotic efficiency of the sample median to the sample mean, 
+              when $X_i \stackrel{iid}{\sim} N(\mu, 1)$. Which estimator is 
+              (asymptotically) more efficient? 
+        
+        % Answer g
+        \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        Coming soon!
+        \end{tcolorbox}
+        \vspace{0.5in}
+            
+        
+    \end{enumerate}
+    
+    
+    *Fun Fact: Parts (a) through (c) are some of the building blocks of nonparametric statistics! 
+
+
+
+% Resource Reflection
+\section*{Resource Reflection}
+
+\item List the resources you used to complete this assignment (e.g. course notes, 
+office hours, classmates, AI) and comment on which of these resources were the 
+most useful in helping you complete the assignment. 
+\textbf{NOTE:} If you used AI to help with this assignment, please be sure to 
+cite it appropriately (include prompts, dates accessed, etc.); check the Course 
+Syllabus for more detailed suggestions.
+
+  % Answer 
+  \begin{tcolorbox}
+    There is no ``correct" answer here. I'm just looking for a complete list of 
+    the resources you used (physical, human, etc.) to complete this assignment. 
+    Make note of any resources you found to be particulalry helpful! \\
+    
+    If you used AI, please be sure to appropriately cite it. I recommend that this 
+    include the AI tool you used (eg ChatGPT), the date accessed, and the exact 
+    prompt(s) that you entered. Check out the examples in this LibGuide: 
+    \href{https://libguides.macalester.edu/ailiteracy/students#s-lg-box-31130752}{AI Literacy and Critical Thinking}.
+    \\
+    
+    If I notice a pattern of frequent use of AI or other resources external to this 
+    course, I will follow up with you to discuss alternate study strategies!
+    
+  \end{tcolorbox}
+
+
+
+\end{enumerate}
+	
+\end{document}
