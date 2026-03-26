@@ -334,7 +334,7 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#day-1" id="toc-day-1" class="nav-link active" data-scroll-target="#day-1">Day 1</a>
+  <li><a href="#day-1-asymptotic-normality" id="toc-day-1-asymptotic-normality" class="nav-link active" data-scroll-target="#day-1-asymptotic-normality">Day 1: Asymptotic Normality</a>
   <ul class="collapse">
   <li><a href="#settling-in" id="toc-settling-in" class="nav-link" data-scroll-target="#settling-in">Settling In</a></li>
   <li><a href="#types-of-convergence" id="toc-types-of-convergence" class="nav-link" data-scroll-target="#types-of-convergence">Types of Convergence</a></li>
@@ -342,8 +342,15 @@ window.Quarto = {
   <li><a href="#activity-proving-the-clt" id="toc-activity-proving-the-clt" class="nav-link" data-scroll-target="#activity-proving-the-clt">Activity: Proving the CLT</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
-  <li><a href="#day-3" id="toc-day-3" class="nav-link" data-scroll-target="#day-3">Day 3</a></li>
+  <li><a href="#day-2-asymptotics-toolkit" id="toc-day-2-asymptotics-toolkit" class="nav-link" data-scroll-target="#day-2-asymptotics-toolkit">Day 2: Asymptotics Toolkit</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-1" id="toc-settling-in-1" class="nav-link" data-scroll-target="#settling-in-1">Settling In</a></li>
+  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation">Motivation</a></li>
+  <li><a href="#important-theorems" id="toc-important-theorems" class="nav-link" data-scroll-target="#important-theorems">Important Theorems</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
+  <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
+  </ul></li>
+  <li><a href="#day-3-asymptotic-properties-of-mles" id="toc-day-3-asymptotic-properties-of-mles" class="nav-link" data-scroll-target="#day-3-asymptotic-properties-of-mles">Day 3: Asymptotic Properties of MLEs</a></li>
   </ul>
 </nav>
     </div>
@@ -371,9 +378,8 @@ window.Quarto = {
 
 <p><br>
 </p>
-<!-- Asymptotic Normality -->
-<section id="day-1" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="day-1">Day 1</h2>
+<section id="day-1-asymptotic-normality" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="day-1-asymptotic-normality">Day 1: Asymptotic Normality</h2>
 <section id="settling-in" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h3>
 <ul>
@@ -477,6 +483,8 @@ Note
 <li><p><strong>Central Limit Theorem</strong>: Let <span class="math inline">\(Y_1, \dots, Y_n\)</span> be a random sample from a distribution with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2 &lt; \infty\)</span> and define <span class="math inline">\(\overline{Y}_n = \frac{1}{n} \sum_{i=1}^n Y_i\)</span>. Then, <span class="math display">\[\sqrt{n}\left(\frac{\overline{Y}_n - \mu}{\sigma}\right) \stackrel{d}{\to} Z,\]</span> where <span class="math inline">\(Z \sim N(0, 1)\)</span>.</p>
 <p>This is sometimes written instead as <span class="math inline">\(\sqrt{n}(\overline{Y}_n - \mu) \stackrel{d}{\to} N(0, \sigma^2)\)</span>.</p></li>
 </ul>
+<!-- TODO: mention the Liapounov CLT? -->
+<!-- examples: regression CLT -->
 <p><br>
 <br>
 </p>
@@ -548,13 +556,12 @@ We won’t prove this one :)
 <p>💡 To show convergence in distribution, we just need to look at the MGFs!</p>
 <p><br>
 </p>
-<!-- TODO: create proof activity -->
 Work through the <a href="../activities/CLT_proof.pdf">activity</a> with your table.
 <details>
 <summary>
 Solutions
 </summary>
-Coming soon!
+See today’s <a href="https://drive.google.com/file/d/1fR0gUXjCyr70_7SgC3Z8Cazf_hb1IZjD/view?usp=sharing">board notes</a>.
 </details>
 <p><br>
 <br>
@@ -573,21 +580,173 @@ Coming soon!
 </p>
 </section>
 </section>
-<section id="day-2" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
-<!-- Asymptotics Tool Kit -->
-<p>Coming soon!</p>
-<!-- continuous mapping thm, slutsky's, delta method -->
-<!-- TODO: mention the Liapounov CLT? -->
-<!-- examples: regression CLT -->
+<section id="day-2-asymptotics-toolkit" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="day-2-asymptotics-toolkit">Day 2: Asymptotics Toolkit</h2>
+<section id="settling-in-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-1">Settling In</h3>
+<ul>
+<li>Fill out this Midterm Survey <a href="https://forms.gle/DDcnVBaQnSWYPtqK9">[link]</a>
+<ul>
+<li>Includes questions about the quiz format, how you are engaging with the course material, etc.</li>
+<li><strong>Please share your thoughts!</strong></li>
+</ul></li>
+<li>Catch up on recent <a href="https://stattheorymac.slack.com">Slack</a> messages</li>
+</ul>
+<p><br>
+</p>
+</section>
+<section id="motivation" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="motivation">Motivation</h3>
+<p>The Central Limit Theorem and Weak (or Strong) Law of Large Numbers provide very nice results about the asymptotic behavior of sample averages:</p>
+<ul>
+<li><strong>WLLN</strong>: <span class="math inline">\(\overline{Y}_n \stackrel{p}{\to} \mu\)</span></li>
+<li><strong>CLT</strong>: <span class="math inline">\(\sqrt{n}(\overline{Y}_n - \mu) \stackrel{d}{\to} N(0, \sigma^2)\)</span></li>
+</ul>
+<p><br>
+</p>
+<p>As we’ve seen throughout the semester, estimators are often sample averages or functions thereof:</p>
+<ul>
+<li><p><span class="math inline">\(Y_i \stackrel{iid}{\sim} N(\mu, \sigma^2)\)</span>:</p>
+<ul>
+<li><span class="math inline">\(\hat\mu_{MLE} = \frac{1}{n}\sum_{i=1}^n Y_i\)</span></li>
+<li><span class="math inline">\(\hat\sigma^2_{MLE} = \frac{1}{n}\sum_{i=1}^n (Y_i - \overline{Y})^2\)</span></li>
+</ul></li>
+<li><p><span class="math inline">\(Y_i \stackrel{iid}{\sim} \text{Exponential}(\lambda)\)</span>:</p>
+<ul>
+<li><span class="math inline">\(\hat\lambda_{MLE} = \left( \frac{1}{n}\sum_{i=1}^n Y_i \right)^{-1}\)</span></li>
+</ul></li>
+<li><p><span class="math inline">\(X_i \stackrel{iid}{\sim} \text{Poisson}(\lambda)\)</span>:</p>
+<ul>
+<li><span class="math inline">\(\hat\lambda_{MLE} = \frac{1}{n} \sum_{i=1}^n X_i\)</span></li>
+</ul></li>
+<li><p><strong>Challenge:</strong> Look back at the many estimation problems we’ve done this semester (problem sets, quizzes, videos, in-class practice problems). How many estimators can you find that <em>are not</em> functions of a sample average? There aren’t many!</p></li>
+</ul>
+<p><br>
+</p>
+<p>For some of these estimators (eg <span class="math inline">\(\hat\mu_{MLE}\)</span>, <span class="math inline">\(\hat\lambda_{MLE}\)</span>), we can simply apply WLLN and CLT to prove they are consistent and asymptotically normal.</p>
+<p>But what about the estimators that are <em>functions</em> of sample averages (eg <span class="math inline">\(\hat\sigma^2_{MLE}, \hat\lambda_{MLE}\)</span>)?</p>
+<p><br>
+<br>
+</p>
+</section>
+<section id="important-theorems" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="important-theorems">Important Theorems</h3>
+<p><br>
+</p>
+<dl>
+<dt>Continuous Mapping Theorem</dt>
+<dd>
+If <span class="math inline">\(X_n \stackrel{p}{\to} X\)</span> and <span class="math inline">\(g\)</span> is a continuous function, then <span class="math inline">\(g(X_n) \stackrel{p}{\to} g(X)\)</span>.
+</dd>
+</dl>
+<details>
+<summary>
+Proof
+</summary>
+We won’t prove this one. Challenge: think about how you might approach this proof.
+</details>
+<p><br>
+</p>
+<dl>
+<dt>Slutsky’s Theorem</dt>
+<dd>
+Suppose <span class="math inline">\(X_n \stackrel{d}{\to} X\)</span> and <span class="math inline">\(Y_n \stackrel{p}{\to} c\)</span>, where <span class="math inline">\(c\)</span> is a constant. If <span class="math inline">\(g(x, y)\)</span> is a jointly continuous function, then <span class="math inline">\(g(X_n, Y_n) \stackrel{d}{\to} g(X, c)\)</span>.
+</dd>
+</dl>
+<details>
+<summary>
+Proof
+</summary>
+We won’t prove this one either :)
+</details>
+<p>EXAMPLES:</p>
+<ul>
+<li><p>If <span class="math inline">\(X_n \stackrel{d}{\to} X\)</span> and <span class="math inline">\(Y_n \stackrel{p}{\to} c\)</span>, then <span class="math inline">\(X_n + Y_n \stackrel{d}{\to} X + c\)</span>.</p></li>
+<li><p>If <span class="math inline">\(X_n \stackrel{d}{\to} X\)</span> and <span class="math inline">\(Y_n \stackrel{p}{\to} c\)</span>, then <span class="math inline">\(Y_n X_n \stackrel{d}{\to} cX\)</span>.</p></li>
+<li><p>If <span class="math inline">\(X_n \stackrel{p}{\to} a\)</span> and <span class="math inline">\(Y_n \stackrel{p}{\to} b\)</span>, then <span class="math inline">\(X_n + Y_n \stackrel{p}{\to} a + b\)</span> (recall that <span class="math inline">\(X_n \stackrel{p}{\to} c \Longleftrightarrow X_n \stackrel{d}{\to} c\)</span>)</p></li>
+</ul>
+<p><br>
+</p>
+<dl>
+<dt>Delta Method (aka “propagation of error”)</dt>
+<dd>
+Suppose <span class="math inline">\(\sqrt{n}(Y_n - c) \stackrel{d}{\to} N(0, t)\)</span> for some <span class="math inline">\(t &gt; 0\)</span>. If <span class="math inline">\(g(y)\)</span> is differentiable at <span class="math inline">\(c\)</span> and <span class="math inline">\(g'(c) \neq 0\)</span>, then <span class="math display">\[\sqrt{n}\left[g(Y_n) - g(c)\right] \stackrel{d}{\to} N\left(0, t [g'(c)]^2 \right).\]</span>
+</dd>
+</dl>
+<details>
+<summary>
+Proof
+</summary>
+See today’s <a href="https://drive.google.com/file/d/164aTIDBjGirAe88zAdRJw0LYgZpcDE_Q/view?usp=sharing">board notes</a>.
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="practice-problems" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practice-problems">Practice Problems</h3>
+<ol type="1">
+<li><p>Suppose <span class="math inline">\(Y_1, \dots, Y_n\)</span> are a random sample from an exponential distribution, parameterized as follows: <span class="math display">\[f_Y(y; \lambda) = \lambda e^{-\lambda y}, \quad y \ge 0, \quad \lambda &gt; 0.\]</span> Show that <span class="math inline">\(\hat\lambda_{MLE} = 1 / \overline{Y}\)</span> is a consistent estimator for <span class="math inline">\(\lambda\)</span>.</p>
+<p>HINT: <span class="math inline">\(E(Y) = 1 / \lambda\)</span>.</p></li>
+</ol>
+<p><br>
+</p>
+<ol start="2" type="1">
+<li><p>Suppose <span class="math inline">\(\sqrt{n}(Y_n - \mu) \stackrel{d}{\to} N(0, \sigma^2)\)</span>, where <span class="math inline">\(\sigma^2 &gt; 0\)</span>.</p>
+<ol type="a">
+<li><p>Find the asymptotic distribution of <span class="math inline">\(\sqrt{n}(Y_n^2 - \mu^2)\)</span>.</p></li>
+<li><p>What needs to be true about <span class="math inline">\(\mu\)</span> for this result to hold?</p></li>
+</ol></li>
+</ol>
+<p><br>
+</p>
+<ol start="3" type="1">
+<li><p>Suppose <span class="math inline">\(X_1, \dots, X_n\)</span> are a random sample from a bernoulli distribution with unknown probability of success <span class="math inline">\(p\)</span>. Recall that the MLE for <span class="math inline">\(p\)</span> is <span class="math inline">\(\hat{p} = \frac{1}{n} \sum_{i=1}^n X_i\)</span>.</p>
+<ol type="a">
+<li><p>Find the asymptotic distribution of <span class="math inline">\(\hat{p}\)</span> using the CLT.</p></li>
+<li><p>Find the asymptotic distribution of the estimated <em>odds</em> of success, <span class="math inline">\(\widehat{\text{odds}} = \frac{\hat{p}}{1- \hat{p}}\)</span>. What needs to be true about <span class="math inline">\(p\)</span> for this result to hold?</p></li>
+</ol></li>
+</ol>
+<p><br>
+</p>
+<details>
+<summary>
+Solutions
+</summary>
+See today’s <a href="https://drive.google.com/file/d/164aTIDBjGirAe88zAdRJw0LYgZpcDE_Q/view?usp=sharing">board notes</a>.
+</details>
+<p><br>
+</p>
+<p>If you finish all of the practice problems above, work on PS4! You’ll use this “asymptotics toolkit” to solve Problems 4–6.</p>
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-1">Wrapping Up</h3>
+<ul>
+<li><p>We use these theorems <em>a lot</em> when exploring asymptotic properties of estimators. In particular:</p>
+<ul>
+<li>Consistency: WLLN, Continuous Mapping Theorem, (sometimes Slutsky’s)</li>
+<li>Asymptotic Normality: CLT, Slutsky’s, Delta Method</li>
+</ul></li>
+<li><p>After class today, please work on the following:</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue PS4</strong>, due April 1</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue Quiz 3 Revisions</strong>, due April 6 (see Slack for instructions!)</label></p></li>
+<li><p><label><input type="checkbox">Fill out the Midterm Survey <a href="https://forms.gle/DDcnVBaQnSWYPtqK9">[link]</a></label></p></li>
+</ul></li>
+</ul>
 <p><br>
 <br>
 <br>
 </p>
 </section>
-<section id="day-3" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="day-3">Day 3</h2>
-<!-- Asymptotic Properties of MLEs -->
+</section>
+<section id="day-3-asymptotic-properties-of-mles" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="day-3-asymptotic-properties-of-mles">Day 3: Asymptotic Properties of MLEs</h2>
 <p>Coming soon!</p>
 <!-- TODO: define asymptotic efficiency -->
 <p><br>

@@ -3,9 +3,9 @@
 
 \
 
-<!-- Asymptotic Normality -->
 
-## Day 1 {-}
+
+## Day 1: Asymptotic Normality {-}
 
 ### Settling In {-}
 
@@ -111,6 +111,9 @@ EXAMPLE:
   
   This is sometimes written instead as
   $\sqrt{n}(\overline{Y}_n - \mu) \stackrel{d}{\to} N(0, \sigma^2)$.
+  
+<!-- TODO: mention the Liapounov CLT? -->
+<!-- examples: regression CLT -->
 
 
 
@@ -187,11 +190,11 @@ We won't prove this one :)
 
 \
 
-<!-- TODO: create proof activity -->
+
 Work through the [activity](../activities/CLT_proof.pdf) with your table. 
 <details>
 <summary>Solutions</summary>
-Coming soon!
+See today's [board notes](https://drive.google.com/file/d/1fR0gUXjCyr70_7SgC3Z8Cazf_hb1IZjD/view?usp=sharing).
 </details>
 
 
@@ -212,27 +215,196 @@ Coming soon!
 \
 \
 
-## Day 2 {-}
-
-<!-- Asymptotics Tool Kit -->
-
-Coming soon!
+## Day 2: Asymptotics Toolkit {-}
 
 
 
-<!-- continuous mapping thm, slutsky's, delta method -->
+### Settling In {-}
+
+- Fill out this Midterm Survey [[link]](https://forms.gle/DDcnVBaQnSWYPtqK9)
+    - Includes questions about the quiz format, how you are engaging with the course material, etc. 
+    - **Please share your thoughts!**
+- Catch up on recent [Slack](https://stattheorymac.slack.com) messages
 
 
-<!-- TODO: mention the Liapounov CLT? -->
-<!-- examples: regression CLT -->
+
+
+\
+
+### Motivation {-}
+
+The Central Limit Theorem and Weak (or Strong) Law of Large Numbers 
+provide very nice results about the asymptotic behavior of sample averages: 
+
+- **WLLN**: $\overline{Y}_n \stackrel{p}{\to} \mu$
+- **CLT**: $\sqrt{n}(\overline{Y}_n - \mu) \stackrel{d}{\to} N(0, \sigma^2)$
+
+
+\
+
+As we've seen throughout the semester, estimators are often sample averages or functions thereof: 
+
+- $Y_i \stackrel{iid}{\sim} N(\mu, \sigma^2)$: 
+
+    - $\hat\mu_{MLE} = \frac{1}{n}\sum_{i=1}^n Y_i$
+    - $\hat\sigma^2_{MLE} = \frac{1}{n}\sum_{i=1}^n (Y_i - \overline{Y})^2$
+    
+- $Y_i \stackrel{iid}{\sim} \text{Exponential}(\lambda)$: 
+
+    - $\hat\lambda_{MLE} = \left( \frac{1}{n}\sum_{i=1}^n Y_i \right)^{-1}$
+    
+- $X_i \stackrel{iid}{\sim} \text{Poisson}(\lambda)$: 
+
+    - $\hat\lambda_{MLE} = \frac{1}{n} \sum_{i=1}^n X_i$
+    
+- **Challenge:** Look back at the many estimation problems we've done this 
+  semester (problem sets, quizzes, videos, in-class practice problems). 
+  How many estimators can you find that *are not* functions of a sample average?
+  There aren't many!
+  
+
+\
+
+For some of these estimators (eg $\hat\mu_{MLE}$, $\hat\lambda_{MLE}$), we can 
+simply apply WLLN and CLT to prove they are consistent and asymptotically normal. 
+
+But what about the estimators that are *functions* of sample averages 
+(eg $\hat\sigma^2_{MLE}, \hat\lambda_{MLE}$)? 
+
+
+\
+\
+
+### Important Theorems {-}
+
+\
+
+Continuous Mapping Theorem
+: If $X_n \stackrel{p}{\to} X$ and $g$ is a continuous function, 
+  then $g(X_n) \stackrel{p}{\to} g(X)$.
+  
+<details>
+<summary>Proof</summary>
+We won't prove this one.
+Challenge: think about how you might approach this proof. 
+</details>
+
+\
+
+Slutsky's Theorem
+: Suppose $X_n \stackrel{d}{\to} X$ and $Y_n \stackrel{p}{\to} c$, where $c$ is 
+  a constant. If $g(x, y)$ is a jointly continuous function, then 
+  $g(X_n, Y_n) \stackrel{d}{\to} g(X, c)$.
+
+<details>
+<summary>Proof</summary>
+We won't prove this one either :) 
+</details>
+
+EXAMPLES: 
+
+- If $X_n \stackrel{d}{\to} X$ and $Y_n \stackrel{p}{\to} c$, then $X_n + Y_n \stackrel{d}{\to} X + c$.
+
+- If $X_n \stackrel{d}{\to} X$ and $Y_n \stackrel{p}{\to} c$, then $Y_n X_n \stackrel{d}{\to} cX$.
+
+- If $X_n \stackrel{p}{\to} a$ and $Y_n \stackrel{p}{\to} b$, then $X_n + Y_n \stackrel{p}{\to} a + b$ (recall that $X_n \stackrel{p}{\to} c \Longleftrightarrow X_n \stackrel{d}{\to} c$)
+
+
+
+
+\
+
+Delta Method (aka "propagation of error")
+: Suppose $\sqrt{n}(Y_n - c) \stackrel{d}{\to} N(0, t)$ for some $t > 0$.
+  If $g(y)$ is differentiable at $c$ and $g'(c) \neq 0$, then 
+  $$\sqrt{n}\left[g(Y_n) - g(c)\right] \stackrel{d}{\to} N\left(0, t [g'(c)]^2 \right).$$
+
+<details>
+<summary>Proof</summary>
+See today's [board notes](https://drive.google.com/file/d/164aTIDBjGirAe88zAdRJw0LYgZpcDE_Q/view?usp=sharing).
+</details>
+
+
+\
+\
+
+### Practice Problems {-}
+
+1. Suppose $Y_1, \dots, Y_n$ are a random sample from an exponential distribution, 
+   parameterized as follows: 
+   $$f_Y(y; \lambda) = \lambda e^{-\lambda y}, \quad y \ge 0, \quad \lambda > 0.$$ 
+   Show that $\hat\lambda_{MLE} = 1 / \overline{Y}$ is a consistent estimator 
+   for $\lambda$.
+   
+   HINT: $E(Y) = 1 / \lambda$.
+   
+   
+   
+\
+
+2. Suppose $\sqrt{n}(Y_n - \mu) \stackrel{d}{\to} N(0, \sigma^2)$, where $\sigma^2 > 0$. 
+   
+   (a) Find the asymptotic distribution of $\sqrt{n}(Y_n^2 - \mu^2)$. 
+   
+   (b) What needs to be true about $\mu$ for this result to hold? 
+   
+
+\
+
+3. Suppose $X_1, \dots, X_n$ are a random sample from a bernoulli distribution 
+   with unknown probability of success $p$. 
+   Recall that the MLE for $p$ is $\hat{p} = \frac{1}{n} \sum_{i=1}^n X_i$. 
+   
+   (a) Find the asymptotic distribution of $\hat{p}$ using the CLT. 
+   
+   (b) Find the asymptotic distribution of the estimated *odds* of success, 
+       $\widehat{\text{odds}} = \frac{\hat{p}}{1- \hat{p}}$. 
+       What needs to be true about $p$ for this result to hold?
+
+
+
+\
+
+<details>
+<summary>Solutions</summary>
+See today's [board notes](https://drive.google.com/file/d/164aTIDBjGirAe88zAdRJw0LYgZpcDE_Q/view?usp=sharing).
+</details>
+       
+\
+
+If you finish all of the practice problems above, work on PS4! 
+You'll use this "asymptotics toolkit" to solve Problems 4--6.
+
+
+\
+\
+
+### Wrapping Up {-}
+
+- We use these theorems *a lot* when exploring asymptotic properties of estimators. 
+  In particular: 
+  
+  - Consistency: WLLN, Continuous Mapping Theorem, (sometimes Slutsky's)
+  - Asymptotic Normality: CLT, Slutsky's, Delta Method
+  
+- After class today, please work on the following: 
+
+  - [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+  - [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+  
+  - [ ] **Continue PS4**, due April 1
+  
+  - [ ] **Continue Quiz 3 Revisions**, due April 6 (see Slack for instructions!)
+  
+  - [ ] Fill out the Midterm Survey [[link]](https://forms.gle/DDcnVBaQnSWYPtqK9)
 
 \
 \
 \
 
-## Day 3 {-}
+## Day 3: Asymptotic Properties of MLEs {-}
 
-<!-- Asymptotic Properties of MLEs -->
 
 Coming soon!
 
