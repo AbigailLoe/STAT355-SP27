@@ -350,7 +350,14 @@ window.Quarto = {
   <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
   <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-3-asymptotic-properties-of-mles" id="toc-day-3-asymptotic-properties-of-mles" class="nav-link" data-scroll-target="#day-3-asymptotic-properties-of-mles">Day 3: Asymptotic Properties of MLEs</a></li>
+  <li><a href="#day-3-asymptotic-properties-of-mles" id="toc-day-3-asymptotic-properties-of-mles" class="nav-link" data-scroll-target="#day-3-asymptotic-properties-of-mles">Day 3: Asymptotic Properties of MLEs</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-2" id="toc-settling-in-2" class="nav-link" data-scroll-target="#settling-in-2">Settling In</a></li>
+  <li><a href="#motivation-1" id="toc-motivation-1" class="nav-link" data-scroll-target="#motivation-1">Motivation</a></li>
+  <li><a href="#asymptotic-efficiency" id="toc-asymptotic-efficiency" class="nav-link" data-scroll-target="#asymptotic-efficiency">Asymptotic Efficiency</a></li>
+  <li><a href="#proof-asymptotic-properties-of-mles" id="toc-proof-asymptotic-properties-of-mles" class="nav-link" data-scroll-target="#proof-asymptotic-properties-of-mles">Proof: Asymptotic Properties of MLEs</a></li>
+  <li><a href="#wrapping-up-2" id="toc-wrapping-up-2" class="nav-link" data-scroll-target="#wrapping-up-2">Wrapping Up</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -747,13 +754,157 @@ See today’s <a href="https://drive.google.com/file/d/164aTIDBjGirAe88zAdRJw0LY
 </section>
 <section id="day-3-asymptotic-properties-of-mles" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-3-asymptotic-properties-of-mles">Day 3: Asymptotic Properties of MLEs</h2>
-<p>Coming soon!</p>
-<!-- TODO: define asymptotic efficiency -->
+<section id="settling-in-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-2">Settling In</h3>
+<ul>
+<li>Catch up on recent <a href="https://stattheorymac.slack.com">Slack</a> messages</li>
+<li><strong>FINAL REMINDER:</strong> please fill out the Midterm Survey! <a href="https://forms.gle/DDcnVBaQnSWYPtqK9">[link]</a>
+<ul>
+<li>(haven’t heard from ~15 of you)</li>
+</ul></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="motivation-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="motivation-1">Motivation</h3>
+<p><strong>Question:</strong> Why is maximum likelihood estimation so popular?</p>
+<p><strong>Answer:</strong> MLEs have nice asymptotic properties!</p>
+<p><br>
+</p>
+<p>Under certain “regularity conditions” (which are often met), we can prove MLEs:</p>
+<ul>
+<li>always exist</li>
+<li>are unique</li>
+<li>are “strongly” consistent (i.e <span class="math inline">\(\hat\theta_{MLE} \overset{a.s.}{\to} \theta\)</span>)</li>
+<li>are consistent (i.e <span class="math inline">\(\hat\theta_{MLE} \overset{p}{\to} \theta\)</span>)</li>
+<li>are asymptotically normal</li>
+<li>are asymptotically efficient (<strong>NEW</strong>)</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="asymptotic-efficiency" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="asymptotic-efficiency">Asymptotic Efficiency</h3>
+<dl>
+<dt>Asymptotic Variance</dt>
+<dd>
+Suppose <span class="math inline">\(c_n(T_n - \tau(\theta)) \stackrel{d}{\to} N(0, \sigma^2)\)</span> for some <span class="math inline">\(0 &lt; \sigma^2 &lt; \infty\)</span>. Then <span class="math inline">\(\sigma^2\)</span> is the <em>asymptotic variance</em> of <span class="math inline">\(T_n\)</span>.
+</dd>
+</dl>
+<p><br>
+</p>
+<dl>
+<dt>Asymptotically Efficient</dt>
+<dd>
+A sequence of estimators <span class="math inline">\(T_n\)</span> is <em>asymptotically efficient</em> for <span class="math inline">\(\tau(\theta)\)</span> if <span class="math display">\[\sqrt{n}(T_n - \tau(\theta)) \overset{d}{\to} N(0, v(\theta)),\]</span> where <span class="math display">\[v(\theta) = \frac{[\tau'(\theta)]^2}{E\left[ \left( \frac{\partial}{\partial\theta} \log f(\mathbf{x} \mid \theta \right)^2 \right]}.\]</span>
+</dd>
+</dl>
+<p><br>
+</p>
+<p>💡 In other words, <span class="math inline">\(T_n\)</span> is asymptotically efficient if its asymptotic variance achieves the CRLB.</p>
+<p><br>
+</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Notice that asymptotic efficiency is defined only in the context of asymptotic normality. Thus, <span class="math inline">\(\hat\theta_n\)</span> is asymptotically efficient <span class="math inline">\(\implies\)</span> <span class="math inline">\(\hat\theta_n\)</span> is asymptotically normal.</p>
+</div>
+</div>
+<p><br>
+<br>
+</p>
+</section>
+<section id="proof-asymptotic-properties-of-mles" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="proof-asymptotic-properties-of-mles">Proof: Asymptotic Properties of MLEs</h3>
+<p>Let’s prove that MLEs are asymptotically <strong>normal</strong> and <strong>efficient</strong> (and <strong>consistent</strong>)!</p>
+<dl>
+<dt>Theorem</dt>
+<dd>
+Suppose <span class="math inline">\(X_1, \dots, X_n\)</span> are a random sample from a pdf <span class="math inline">\(f_X(x \mid \theta)\)</span>, <span class="math inline">\(\hat\theta_n\)</span> is the MLE for <span class="math inline">\(\theta\)</span>, and <span class="math inline">\(\tau(\theta)\)</span> is a continuous function of <span class="math inline">\(\theta\)</span>. If <span class="math inline">\(f_X(x \mid \theta)\)</span> satisfies certain <em>regularity conditions</em><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, then <span class="math display">\[\sqrt{n}(\tau(\hat\theta_n) - \tau(\theta)) \overset{d}{\to} N(0, v(\theta)),\]</span> where <span class="math inline">\(v(\theta)\)</span> is the CRLB.
+</dd>
+</dl>
+<details>
+<summary>
+Proof
+</summary>
+Coming soon!
+</details>
+<p><br>
+</p>
+<p>For our proof, we’ll need to use various tools from our <em>Asymptotics Toolkit</em>! Before we start, let’s remind ourselves of the following:</p>
+<ul>
+<li>WLLN</li>
+<li>CLT</li>
+<li>Slutsky’s Theorem</li>
+<li>Delta Method</li>
+</ul>
+<p><br>
+</p>
+<dl>
+<dt>Claim</dt>
+<dd>
+The asymptotic normality of MLEs implies that they are consistent.
+</dd>
+</dl>
+<details>
+<summary>
+Proof
+</summary>
+Coming soon!
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-2">Wrapping Up</h3>
+<p>Highlights from today:</p>
+<ul>
+<li>new property: asymptotic efficiency</li>
+<li>connections between properties: asymptotic efficiency <span class="math inline">\(\implies\)</span> asymptotic normality <span class="math inline">\(\implies\)</span> consistency</li>
+<li>another example of how to use the various tools from our <em>Asymptotics Toolkit</em> to explore the asymptotic behavior of estimators</li>
+<li>explanation of why MLEs are so popular!</li>
+</ul>
+<p><br>
+</p>
+<p>What’s next?</p>
+<ul>
+<li>using the asymptotic behavior of estimators to derive confidence intervals!</li>
+</ul>
+<p><br>
+</p>
+<p>After class today, please:</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Complete CP9</strong> (confidence intervals), due before next class</label></p>
+<ul>
+<li>Warning: this is a long one!</li>
+</ul></li>
+<li><p><label><input type="checkbox"><strong>Finish PS4</strong>, due at start of next class</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue Quiz 3 Revisions</strong>, due next Monday (see Slack for instructions!)</label></p></li>
+</ul>
 <p><br>
 <br>
 </p>
 
 
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>among other things, the support cannot depend on <span class="math inline">\(\theta\)</span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
 </section>
 
 </main> <!-- /main -->

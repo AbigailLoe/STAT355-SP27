@@ -405,12 +405,149 @@ You'll use this "asymptotics toolkit" to solve Problems 4--6.
 
 ## Day 3: Asymptotic Properties of MLEs {-}
 
+### Settling In {-}
 
+- Catch up on recent [Slack](https://stattheorymac.slack.com) messages
+- **FINAL REMINDER:** please fill out the Midterm Survey! [[link]](https://forms.gle/DDcnVBaQnSWYPtqK9)
+    - (haven't heard from ~15 of you)
+  
+
+\
+\
+
+### Motivation {-}
+
+**Question:** Why is maximum likelihood estimation so popular?
+
+**Answer:** MLEs have nice asymptotic properties! 
+
+\
+
+Under certain "regularity conditions" (which are often met), we can prove MLEs: 
+
+- always exist
+- are unique
+- are "strongly" consistent (i.e $\hat\theta_{MLE} \overset{a.s.}{\to} \theta$)
+- are consistent (i.e $\hat\theta_{MLE} \overset{p}{\to} \theta$)
+- are asymptotically normal
+- are asymptotically efficient (**NEW**)
+
+
+\
+\
+
+### Asymptotic Efficiency {-}
+
+Asymptotic Variance
+: Suppose $c_n(T_n - \tau(\theta)) \stackrel{d}{\to} N(0, \sigma^2)$
+  for some $0 < \sigma^2 < \infty$. 
+  Then $\sigma^2$ is the *asymptotic variance* of $T_n$.
+  
+\
+
+Asymptotically Efficient
+: A sequence of estimators $T_n$ is *asymptotically efficient* for $\tau(\theta)$ 
+  if 
+  $$\sqrt{n}(T_n - \tau(\theta)) \overset{d}{\to} N(0, v(\theta)),$$ 
+  where
+  $$v(\theta) = \frac{[\tau'(\theta)]^2}{E\left[ \left( \frac{\partial}{\partial\theta} \log f(\mathbf{x} \mid \theta \right)^2 \right]}.$$
+
+\
+
+💡 In other words, $T_n$ is asymptotically efficient if its asymptotic variance 
+achieves the CRLB.
+
+\
+
+:::{.callout-note}
+Notice that asymptotic efficiency is defined only in the context of asymptotic 
+normality. Thus, $\hat\theta_n$ is asymptotically efficient $\implies$ 
+$\hat\theta_n$ is asymptotically normal.
+:::
+
+
+\
+\
+
+### Proof: Asymptotic Properties of MLEs {-}
+
+Let's prove that MLEs are asymptotically **normal** and **efficient** (and **consistent**)!
+
+
+Theorem
+: Suppose $X_1, \dots, X_n$ are a random sample from a pdf 
+  $f_X(x \mid \theta)$, $\hat\theta_n$ is the MLE for $\theta$, 
+  and $\tau(\theta)$ is a continuous function of $\theta$. 
+  If $f_X(x \mid \theta)$ satisfies certain *regularity conditions*[^1],
+  then 
+  $$\sqrt{n}(\tau(\hat\theta_n) - \tau(\theta)) \overset{d}{\to} N(0, v(\theta)),$$
+  where $v(\theta)$ is the CRLB.
+  
+[^1]: among other things, the support cannot depend on $\theta$
+
+<details>
+<summary>Proof</summary>
 Coming soon!
+</details>
+
+\
+
+For our proof, we'll need to use various tools from our 
+*Asymptotics Toolkit*! Before we start, let's remind ourselves of the following: 
+
+- WLLN
+- CLT
+- Slutsky's Theorem
+- Delta Method
 
 
-<!-- TODO: define asymptotic efficiency -->
+\
+
+Claim
+: The asymptotic normality of MLEs implies that they are consistent.
+
+<details>
+<summary>Proof</summary>
+Coming soon!
+</details>
+
+
+
 
 \
 \
 
+### Wrapping Up {-}
+
+Highlights from today: 
+
+- new property: asymptotic efficiency
+- connections between properties: asymptotic efficiency $\implies$ asymptotic normality $\implies$ consistency
+- another example of how to use the various tools from our 
+*Asymptotics Toolkit* to explore the asymptotic behavior of estimators
+- explanation of why MLEs are so popular!
+
+
+\
+
+What's next?
+
+- using the asymptotic behavior of estimators to derive confidence intervals!
+
+
+\
+
+After class today, please: 
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Complete CP9** (confidence intervals), due before next class
+  
+    - Warning: this is a long one!
+
+- [ ] **Finish PS4**, due at start of next class
+  
+- [ ] **Continue Quiz 3 Revisions**, due next Monday (see Slack for instructions!)
+
+\
+\
