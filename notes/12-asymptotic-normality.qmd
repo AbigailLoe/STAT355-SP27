@@ -473,6 +473,7 @@ $\hat\theta_n$ is asymptotically normal.
 
 Let's prove that MLEs are asymptotically **normal** and **efficient** (and **consistent**)!
 
+\
 
 Theorem
 : Suppose $X_1, \dots, X_n$ are a random sample from a pdf 
@@ -487,7 +488,7 @@ Theorem
 
 <details>
 <summary>Proof</summary>
-Coming soon!
+See today's [board notes](https://drive.google.com/file/d/159a8lLGyrXP02hBds8Bdf4BFaFbyLlpl/view?usp=drive_link).
 </details>
 
 \
@@ -508,7 +509,7 @@ Claim
 
 <details>
 <summary>Proof</summary>
-Coming soon!
+See today's [board notes](https://drive.google.com/file/d/159a8lLGyrXP02hBds8Bdf4BFaFbyLlpl/view?usp=drive_link).
 </details>
 
 
@@ -547,7 +548,7 @@ After class today, please:
 
 - [ ] **Finish PS4**, due at start of next class
   
-- [ ] **Continue Quiz 3 Revisions**, due next Monday (see Slack for instructions!)
+- [ ] **Continue Quiz 3 Revisions**, due next Monday
 
 \
 \
