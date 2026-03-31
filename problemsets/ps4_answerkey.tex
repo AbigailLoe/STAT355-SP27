@@ -112,7 +112,7 @@
 
   Well, 
   $$
-  \lim_{n \rightarrow \infty} 0 = 0 \text{(trivially),}
+  \lim_{n \rightarrow \infty} 0 = 0 \text{ (trivially),}
   $$ 
   and 
   $$
@@ -329,12 +329,14 @@
     
     Thus, we have shown that 
     $S^2 = \frac{n}{n-1}\left[\frac{1}{n} \sumn Y_i^2 - \left( \overline{Y} \right)^2 \right] \stackrel{p}{\to} \sigma^2$, 
-    ie $S^2$ is a consistent estimator of $\sigma^2$, as desired. 
+    ie $S^2$ is a consistent estimator of $\sigma^2$, as desired. \\
     
     
-    % \textbf{Approach 3:}
-    % We can also solve this problem with a slightly different re-writing of $S^2$. 
-    % Consider...
+    \textbf{Approach 3:}
+    We can also solve this problem with a slightly different re-writing of $S^2$. 
+    Recall that on PS3 we showed that $S^2$ can be rewritten as $$S^2 = \frac{1}{n-1} \left[\sumn (X_i - \mu)^2 - n(\bar{X} - \mu)^2 \right].$$ 
+    We can then use WLLN, CMT, and Slutsky's to show $S^2$ is consistent. 
+    (\textbf{verify!})
     
     \end{tcolorbox}
     \vspace{0.5in}
@@ -347,7 +349,23 @@
   
     % Answer c
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    Coming soon!
+    First, rewrite the t-statistic as follows: 
+    $$t = \frac{\bar{Y}_n - \mu}{S / \sqrt{n}} = \frac{\sqrt{n}(\bar{Y}_n - \mu)}{S} = \left[\frac{\sigma}{S}\right] \left[\frac{\sqrt{n}(\bar{Y}_n - \mu)}{\sigma}\right].$$
+    
+    From the CLT, we know what's happening to the second term in this product:
+    $$\frac{\sqrt{n}(\bar{Y}_n - \mu)}{\sigma} \overset{d}{\to} N(0, 1).$$
+    
+    For the first term, $\frac{\sigma}{S}$, we'll break our argument into a few steps.
+    First note that, from Part (a), we know $$S^2 \overset{p}{\to} \sigma^2.$$
+    It follows, by the CMT, that$$S = \sqrt{S^2} \overset{p}{\to} \sqrt{\sigma^2} = \sigma,$$
+    since $\sqrt{x}$ is a continuous function.
+    Combining this with the fact that $\sigma \overset{p}{\to} \sigma$, trivially, Slutsky's Theorem tells us that 
+    $$\frac{\sigma}{S} \overset{p}{\to} \frac{\sigma}{\sigma} = 1.$$
+    
+    We can now use Slutsky's Theorem one more time to show that 
+    $$t = \left[\frac{\sigma}{S}\right] \left[\frac{\sqrt{n}(\bar{Y}_n - \mu)}{\sigma}\right] 
+    \overset{d}{\to}
+    \left[1\right] \left[N(0, 1)\right] \overset{d}{=} N(0,1).$$
     \end{tcolorbox}
     \vspace{0.5in}
     
@@ -356,7 +374,7 @@
 
 
 
-
+\pagebreak
 % Question 5
 \item Suppose $X_1, \dots, X_n$ are a random sample from an Exponential pdf 
       $$f_X(x; \beta) = \frac{1}{\beta} e^{-x / \beta}, \quad x \ge 0, \beta > 0$$
@@ -370,7 +388,11 @@
   
     % Answer a
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    Coming soon!
+    Since $\hat\beta = \overline{X}$, we can apply the CLT here! 
+    Recall that the CLT tells us $$\sqrt{n}(\bar{X} - E[X]) \overset{d}{\to} N(0, V[X]).$$
+    In this case, $E(X) = \beta$ and $V(X) = \beta^2$ (you can look this up in a distribution table!). 
+    Thus, by the CLT we have $$\sqrt{n}(\hat\beta - \beta) = \sqrt{n}(\bar{X} - \beta) \overset{d}{\to} N(0, \beta^2),$$
+    as desired.
     \end{tcolorbox}
     \vspace{0.5in}
     
@@ -379,11 +401,27 @@
     
   % Part b
   \item Suppose, instead, we were interested in the parameter $\lambda = 1 / \beta$. 
-        Find the asymptotic distribution of $\hat\lambda_{MLE} = (\overline{Y})^{-1}$.
+        Find the asymptotic distribution of $\hat\lambda_{MLE} = (\overline{X})^{-1}$.
   
     % Answer b
-    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    Coming soon!
+    \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]    
+    First, note that $\hat\lambda$ and $\lambda$ are just simple functions of $\hat\beta$ and $\beta$, respectively: 
+    	$$\hat\lambda = (\hat\beta)^{-1}, \quad \lambda = \beta^{-1}.$$
+    In part (a), we showed $$\sqrt{n}(\hat\beta - \beta) \overset{d}{\to} N(0, \beta^2).$$
+    Consider $g(x) = 1/x = x^{-1}$.
+    Since $\beta > 0$, we know $g(x) = x^{-1}$ is differentiable at $\beta$. 
+    Also, the first derivative evaluated at $\beta$ is $$g'(\beta) = \frac{d}{dx} g(x) \rvert_{x = \beta} = -x^{-2} \rvert_{x = \beta} = - \frac{1}{\beta^2} \neq 0$$
+    Thus, we can apply the Delta Method: 
+    $$
+    \sqrt{n}(\hat\lambda - \lambda) 
+    = \sqrt{n} (\hat\beta^{-1} - \beta^{-1}) 
+    \overset{d}{\to} 
+    N\left(0, \beta^2 \left[ - \frac{1}{\beta^2} \right]^2\right) 
+    \overset{d}{=}
+    N\left(0, \beta^{-2}\right) 
+    \overset{d}{=}
+    N(0, \lambda^2)
+    $$
     \end{tcolorbox}
     \vspace{0.5in}
     
@@ -398,7 +436,22 @@
   
     % Answer c
     \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-    Coming soon!
+    Here, we'll use Delta Method again, this time considering $g(x) = \log(x)$. \\
+    
+    First, note that $\log(x)$ is differentiable for all $x > 0$ (thus $\log(x)$ is differentiable at $\beta$, since $\beta > 0$).
+    Second, we confirm that $g'(\beta) = \frac{1}{\beta} \neq 0$.\\
+    
+    So, by the Delta Method (combined with our answer to part a), we have:
+    $$\sqrt{n}\left(\log(\hat\beta_{MLE}) - \log(\beta)\right) \overset{d}{\to} 
+    N\left( 0, \beta^2 \left[ \frac{1}{\beta} \right]^2 \right)
+    \overset{d}{=}
+    N(0, 1).
+    $$ \\
+    
+    \textbf{Going Deeper:} Notice how the asymptotic variance of $\log(\hat\beta)$ does not depend on $\beta$, our unknown parameter, 
+    whereas the asymptotic variance of both $\hat\beta$ and $\hat\lambda$ did.
+    This is what makes this a ``variance-stabilizing" distribution. 
+    When we talk about hypothesis testing and confidence interval construction we'll see why this sort of transformation might be useful.
     \end{tcolorbox}
     \vspace{0.5in}
     
@@ -408,6 +461,7 @@
 
 
 
+\pagebreak
 \section*{Asymptotic Efficiency}
 
 % Question 6
@@ -439,20 +493,33 @@
         
         % Answer a
         \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-        Coming soon!
+        Since $\mathbbm{1}(Y_i \le y)$ can only take the values 1 and 0, the Bernoulli distribution is the natural (and only) choice here! 
+       	In other words, 
+	$$\mathbbm{1}(Y_i \le y) \stackrel{iid}{\sim} \text{Bernoulli}(p),$$
+	where $p = \Pr\left(Y \le y \right) = F(y)$.\\
+	
+	Thus, 
+	$$n F_n(y) \sim \text{Bernoulli}(n, F_(y)),$$ since we are just adding up $n$ independent Bernoulli random variables with probability of success $F(y)$.
         \end{tcolorbox}
         \vspace{0.5in}
 
         
         
-        
+      	\pagebreak  
         % Part b
         \item Determine the asymptotic distribution of $F_n(y)$ by applying the 
               Central Limit Theorem. \\
         
         % Answer b
         \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-        Coming soon!
+        Note that $F_n(y) = \frac{1}{n} \sumn \mathbbm{1}(Y_i \le y)$ is just a sample average, so we can apply the CLT! \\
+        
+        Specifically, 
+       $$\sqrt{n}(F_n(y) - E[\mathbbm{1}(Y \le y)]) \stackrel{d}{\to} N(0, \text{Var}[\mathbbm{1}(Y \le y)]),$$
+       where $$E[\mathbbm{1}(Y \le y)] = F(y)$$ and $$\text{Var}[\mathbbm{1}(Y \le y)] = F(y) [1- F(y)]$$ since $\mathbbm{1}(Y \le y) \sim \text{Bernoulli}(F(y))$. \\
+       
+       Thus, 
+       $$\sqrt{n}(F_n(y) - F(y)) \stackrel{d}{\to} N(0, F(y)[1- F(y)]).$$
         \end{tcolorbox}
         \vspace{0.5in}
         
@@ -472,7 +539,13 @@
         
         % Answer c
         \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-        Coming soon!
+        If $p = 1/2$, then $X_{([n + 1]p)} = X_{[n+1]/2}$. But this is just the median! 
+        There will be $(n+1)/2 - 1 = (n-1)/2$ observations smaller than this value: $$X_{(1)}, \dots, X_{([n+1]/2 - 1)},$$ 
+        and $n - ([n+1]/2 + 1) +1 = n - (n+1)/2  = (2n - n - 1)/2 = (n - 1)/2$ observations larger than this value: $$X_{([n+1]/2 + 1)}, \dots, X_{(n)}.$$
+        Half of the sample is below it, and half above! This is precisely what being the ``median" means. \\
+        
+        Not convinced? Consider a specific value of $n$, say $n = 5$.  If we consider our sample and arrange things from smallest to largest, 
+        we have $X_{(1)}, X_{(2)}, X_{(3)}, X_{(4)}, X_{(5)}$. Thus, the median is $X_{(3)}$. Note that $3 = (5 + 1)/2$.
         \end{tcolorbox}
         \vspace{0.5in}
 
@@ -485,7 +558,14 @@
         
         % Answer d
         \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-        Coming soon!
+        Plugging in $p = 1/2$ to the result described in (c), we have 
+        $$\sqrt{n} (X_{([n + 1]/2)} - F^{-1}(1/2)) \overset{d}{\to} N\left(0, \frac{(1/2)(1 - 1/2)}{[f(F^{-1}(1/2)]^2}\right).$$
+       
+        From here, we recognize that $X_{([n + 1]/2)}$ is just the sample median, $\tilde{X}$, and $F^{-1}(1/2)$ is the population median $m$. 
+        So, this becomes
+        $$\sqrt{n} (\tilde{X} - m) \overset{d}{\to} N\left(0, \frac{1/2(1/2)}{f(m)^2} \right) 
+        \overset{d}{=} N\left( 0, \frac{1/4}{f(m)^2}\right) 
+        \overset{d}{=} N\left( 0, \frac{1}{4f(m)^2}\right).$$
         \end{tcolorbox}
         \vspace{0.5in}
   
@@ -500,7 +580,18 @@
         
         % Answer e
         \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-        Coming soon!
+        From our result in (d), we know that the asymptotic variance of the median is $\frac{1}{4 f(m)^2}$. \\
+        
+        If $X_i \stackrel{iid}{\sim} N(\mu, 1)$, then $f(m)$ simplifies as follows: 
+        \begin{align*}
+        f(m) 	& = \frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}(m - \mu)^2 \right) \\
+        		& = \frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}(0)^2 \right), \text{ since } m = \mu \text{ for symmetric distributions } \\
+		& = \frac{1}{\sqrt{2\pi}} [1 ]  \\
+		& = (2\pi)^{-1/2}
+        \end{align*}
+        
+        Thus, the asymptotic variance simplifies to:
+        $$\frac{1}{4 f(m)^2} = \frac{1}{4[(2\pi)^{-1/2}]^2} = \frac{2\pi}{4} = \frac{\pi}{2} \approx 1.57$$
         \end{tcolorbox}
         \vspace{0.5in}
             
@@ -513,7 +604,12 @@
         
         % Answer f
         \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-        Coming soon!
+        Here, we can much more simply apply the CLT to find the asymptotic variance of the sample mean, $\bar{X}$. \\
+        
+        From the CLT, we know
+        $$\sqrt{n}(\bar{X} - \mu) \stackrel{d}{\to} N(0, 1),$$
+        since $\sigma^2 = 1$. 
+        Thus, the asymptotic variance of the sample mean is just $1$.
         \end{tcolorbox}
         \vspace{0.5in}
               
@@ -526,7 +622,8 @@
         
         % Answer g
         \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-        Coming soon!
+        The asymptotic variance of the sample mean (1) is smaller than the asymptotic variance of the sample median ($\approx 1.57$). 
+        Thus, the sample mean is more efficient!
         \end{tcolorbox}
         \vspace{0.5in}
             
@@ -538,6 +635,7 @@
 
 
 
+\pagebreak
 % Resource Reflection
 \section*{Resource Reflection}
 
