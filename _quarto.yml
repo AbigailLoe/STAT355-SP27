@@ -42,6 +42,8 @@ book:
         - notes/11-consistency.qmd
         - notes/12-asymptotic-normality.qmd
     - part: "Inference"
+      chapters:
+        - notes/13-confidence-intervals.qmd
     - part: "Special Topics"
     #- intro.qmd
     #- summary.qmd
