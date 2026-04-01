@@ -1,11 +1,249 @@
 # Confidence Intervals
 
-Coming soon!
+
 
 ## Day 1 {-}
 
+### Settling In {-}
+
+- Check [Slack](https://stattheorymac.slack.com) for announcements
+<!-- - MCS Debrief (part 1) -->
+
+
+\
+
+### Motivation {-}
+
+
+**Q**: How can we quantify the *uncertainty* in our estimates? 
+
+**A**: Think back to STAT 155...
+
+  - [standard errors](https://mac-stat.github.io/Stat155Notes/standard-error.html)  
+  - [confidence intervals](https://mac-stat.github.io/Stat155Notes/confidence-intervals.html)
+
+\
+
+#### Standard Errors {-}
+
+**Goal:** Quantify how much our estimates vary from sample to sample.
+
+We've already seen how to derive these!
+$$\text{SE}(\hat\theta) = \sqrt{\text{Var}(\hat\theta)}$$
+
+
+
+\
+
+#### Confidence Intervals {-}
+
+**Goal:** Provide a range of plausible values for the unknown parameter. 
+
+(Bonus: the width of the interval also communicates amount of uncertainty in our estimate.)
+
+
+\
+
+Questions we'll answer in this class: 
+
+  - Where does the formula 95% CI formula that you learned in STAT 155 come from? $$\text{95\% CI} = (\text{estimate} - 2 \times \text{SE}, \text{estimate} + 2 \times \text{SE})$$
+  - Does this formula always yield a "correct" confidence interval? 
+    If not, what do we do? 
+  - What do we mean by "correct"?
+
+
+\
+
+FYI: We will see some nice connections to our recent discussions about asymptotic properties!
+
+
+
+\
+\
+
+### Example {-}
+
+Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with unknown mean $\mu$ and known variance $\sigma^2$. 
+Derive a 95% CI for $\mu$.
+
+<details>
+<summary>Solution</summary>
+Thanks to the CLT, we know 
+$$\sqrt{n}\left(\bar{Y} - \mu\right) \stackrel{d}{\to} N(0, \sigma^2),$$
+or equivalently,
+$$\sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right) \stackrel{d}{\to} N(0, 1).$$
+
+
+\
+
+Thus, for large enough $n$, we can say that 
+$$\sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right) \dot\sim N(0, 1),$$
+ie $\sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right)$ is "approximately" normally distributed. 
+
+\
+
+This means that 
+$$0.95 \approx \Pr\left(-1.96 < \sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right) < 1.96 \right).$$
+(Recall the 68-95-99.7 rule for normal distributions!)
+
+\
+
+Rearranging this statement we get, 
+$$
+\begin{align*}
+0.95 &\approx \Pr\left(-1.96 \le \sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right) \le 1.96 \right) \\
+& = \Pr\left(-1.96 \frac{\sigma}{\sqrt{n}} \le \bar{Y} - \mu \le 1.96 \frac{\sigma}{\sqrt{n}} \right) \\
+& = \Pr\left( - \bar{Y}  -1.96 \frac{\sigma}{\sqrt{n}} \le -\mu \le - \bar{Y} + 1.96 \frac{\sigma}{\sqrt{n}} \right) \\
+& = \Pr\left(-\left[ - \bar{Y}  -1.96 \frac{\sigma}{\sqrt{n}}\right] \ge \mu \ge -\left[- \bar{Y} + 1.96 \frac{\sigma}{\sqrt{n}} \right] \right) \\
+& = \Pr\left(\bar{Y} + 1.96 \frac{\sigma}{\sqrt{n}} \ge \mu \ge \bar{Y} - 1.96 \frac{\sigma}{\sqrt{n}}\right). \\
+\end{align*}
+$$ 
+
+\
+
+Thus, $\left(\bar{Y} - 1.96 \frac{\sigma}{\sqrt{n}}, \bar{Y} + 1.96 \frac{\sigma}{\sqrt{n}}\right)$ is an (approximate) 95% CI for $\mu$.
+
+Notice that this CI takes the familiar form from STAT 155, $\text{estimate} \pm 2 \times \text{SE}$: 
+
+- estimate = $\hat\mu = \bar{Y}$
+- std error = $\sqrt{\text{Var}(\hat\mu)} = \sqrt{\sigma^2 / n} = \sigma / \sqrt{n}$
+
+</details>
+
+
+
+\
+\
+
+### Pivotal Quantities {-}
+
+At your tables, discuss:
+
+- What is a *pivotal quantity*? 
+- What's the difference between an *exact* and *approximate* pivot? 
+- What was our pivotal quantity in the previous example? Is it an exact pivot or an approximate pivot? 
+
+\
+
+<details>
+<summary>Solutions</summary>
+See today's [board notes](https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2zQwh1Bj2/view?usp=sharing).
+</details>
+
+
+\
+\
+
+
+### Practice Problems {-}
+
+1. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Exponential}(\lambda)$, 
+   where $$f_Y(y\mid \lambda) = \lambda e^{-\lambda y}, y > 0, \lambda > 0.$$
+   Construct a 95% confidence interval for $\lambda$ using an **exact** pivot.
+   We'll break this into a few steps...
+   
+   (a) Is $Z = \sum_{i=1}^n Y_i$ an exact pivotal quantity for $\lambda$? 
+       Why or why not?
+       
+       HINT: $Y_i \stackrel{iid}{\sim} \text{Exponential}(\lambda)$ $\implies$ $\sum_{i=1}^n Y_i \sim \text{Gamma}(n,\lambda)$
+   
+   
+   (b) How about $W = \frac{\lambda}{n}\sum_{i=1}^n Y_i$? Why/why not?
+   
+       HINT: $Y_i \stackrel{iid}{\sim} \text{Exponential}(\lambda)$ $\implies$ $\frac{\lambda}{n}\sum_{i=1}^n Y_i \sim \text{Gamma}(n,n)$
+       
+   
+   (c) Make a probability statement involving the pivotal quantity and use it 
+       to derive a $100(1-\alpha)$% confidence interval for $\lambda$. 
+       Use the notation $q_a$ to represent the $a$th quantile of the 
+       involved distribution.
+       
+ 
+\
+
+2. Consider the example problem above. What happens if we don't know $\sigma^2$? 
+   Do we run into any issues here?  If yes, what should we do?
+   
+   HINT: Use your work from PS4 Question 4 to help you here!      
+
+\
+
+3. How can you use tools from MATH/STAT 354 to confirm the two HINTS 
+   provided in Practice Problem 1? 
+
+
+\
+
+<details>
+<summary>Solutions</summary>
+See today's [board notes](https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2zQwh1Bj2/view?usp=sharing).
+</details>
+
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+#### Deriving Confidence Intervals via Pivots {-}
+
+1. **Propose a pivotal quantity** (and confirm it is, in fact, a pivot). 
+
+   To do this, you'll either need to find the *exact* distribution of your 
+   pivot, using techniques from MATH/STAT 354: Probability, or you can find 
+   the *approximate* distribution of your pivot using tools from this class 
+   (CLT, Delta Method, Slutsky's Theorem).
+   
+   
+2. **Write down a probability statement involving the quantiles** of your 
+   pivot's (exact or approximate) distribution: 
+   $1- \alpha = \Pr(q_{\alpha/2} \le g(\mathbf{Y},\theta) \le q_{1-\alpha/2})$.
+   
+   If the distribution is Normal, use the 68-95-99.7 rule!
+   Otherwise, you need to figure out the quantiles of your distribution, 
+   using techniques from MATH/STAT 354 and/or R (`qbinom`, `qgamma`, etc.).
+
+
+3. **Re-arrange** until you have a probability statement involving the unknown 
+   parameter on its own: $1 - \alpha = \Pr(??? \le \theta \le ???)$.
+
+
+
+\
+
+#### After Class Today {-}
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Complete CP10**, due before next class
+  
+- [ ] **Continue Quiz 3 Revisions**, due by EOD next Monday
+
+- [ ] **Study for Quiz 4**, in class next Wednesday
+
+- [ ] (PS5 will be posted soon!)
+
+\
+\
 
 ## Day 2 {-}
 
+<!-- inspo: https://docs.google.com/presentation/d/1NJ1K5rhrAg3BPSXyGNAQI_n8Ku8ShtI7ZrVKxhW6-o4/edit?usp=sharing -->
+
+Coming soon!
+
+
+\
+\
 
 ## Day 3 {-}
+
+Coming soon!
+
+
+\
+\
