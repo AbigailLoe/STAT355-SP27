@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -356,7 +391,14 @@ window.Quarto = {
   <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a></li>
   <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a></li>
+  <li><a href="#day-2" id="toc-day-2" class="nav-link" data-scroll-target="#day-2">Day 2</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-1" id="toc-settling-in-1" class="nav-link" data-scroll-target="#settling-in-1">Settling In</a></li>
+  <li><a href="#review-constructing-cis-via-pivots" id="toc-review-constructing-cis-via-pivots" class="nav-link" data-scroll-target="#review-constructing-cis-via-pivots">Review: Constructing CIs via Pivots</a></li>
+  <li><a href="#constructing-cis-via-exact-methods" id="toc-constructing-cis-via-exact-methods" class="nav-link" data-scroll-target="#constructing-cis-via-exact-methods">Constructing CIs via Exact Methods</a></li>
+  <li><a href="#activity-comparing-exact-and-approximate-cis-part-1" id="toc-activity-comparing-exact-and-approximate-cis-part-1" class="nav-link" data-scroll-target="#activity-comparing-exact-and-approximate-cis-part-1">Activity: Comparing Exact and Approximate CIs (Part 1)</a></li>
+  <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
+  </ul></li>
   <li><a href="#day-3" id="toc-day-3" class="nav-link" data-scroll-target="#day-3">Day 3</a></li>
   </ul>
 </nav>
@@ -556,14 +598,126 @@ See today’s <a href="https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2
 </section>
 <section id="day-2" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-2">Day 2</h2>
-<!-- inspo: https://docs.google.com/presentation/d/1NJ1K5rhrAg3BPSXyGNAQI_n8Ku8ShtI7ZrVKxhW6-o4/edit?usp=sharing -->
-<p>Coming soon!</p>
+<section id="settling-in-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-1">Settling In</h3>
+<ul>
+<li>Check <a href="https://stattheorymac.slack.com">Slack</a> for announcements</li>
+<li>MCS Debrief (part 1)</li>
+</ul>
+<p><br>
+</p>
+</section>
+<section id="review-constructing-cis-via-pivots" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="review-constructing-cis-via-pivots">Review: Constructing CIs via Pivots</h3>
+<ol type="1">
+<li><p>Propose a pivotal quantity and confirm that it is in fact a pivot: function of data and unknown parameter, distribution doesn’t depend on unknown parameter</p>
+<p>EXAMPLE 1: <span class="math inline">\(\sqrt{n}\left( \frac{\bar{X} - \mu}{S}\right) \overset{d}{\to} N(0,1)\)</span></p>
+<p>EXAMPLE 2: <span class="math inline">\(\frac{\lambda}{n} \sum_{i=1}^n Y_i \sim \text{Gamma}(n,n)\)</span></p></li>
+</ol>
+<p><br>
+</p>
+<ol start="2" type="1">
+<li><p>Write down a probability statement involving the quantiles of our pivot’s distribution, <span class="math display">\[1-\alpha = \Pr(q_{\alpha/2} \le g(\mathbf{Y}, \theta) \le q_{1 - \alpha/2})\]</span></p>
+<p>EXAMPLE 1: <span class="math inline">\(0.95 = \Pr(-1.96 \le Z \le 1.96)\)</span> if <span class="math inline">\(Z \sim N(0,1)\)</span></p>
+<p>EXAMPLE 2: <span class="math inline">\(0.95 = \Pr(q_{0.025} \le W \le q_{0.975})\)</span>, where <span class="math display">\[a = \int_{0}^{q_a} \frac{n^n}{\Gamma(n)}w^{n-1}e^{-nw} dw\]</span></p>
+<p>Can use <code>R</code> to help find quantiles!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qnorm</span>(<span class="fl">0.025</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>) <span class="co"># N(0, 1)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.959964</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qgamma</span>(<span class="fl">0.025</span>, <span class="at">shape =</span> <span class="dv">10</span>, <span class="at">rate =</span> <span class="dv">10</span>) <span class="co"># Gamma(10, 10)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4795389</code></pre>
+</div>
+</div></li>
+</ol>
+<p><br>
+</p>
+<ol start="3" type="1">
+<li>Re-arrange until you have a probability statement involving the unknown parameter, <span class="math display">\[1 - \alpha = \Pr(??? &lt; \theta &lt; ???)\]</span></li>
+</ol>
 <p><br>
 <br>
 </p>
 </section>
+<section id="constructing-cis-via-exact-methods" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="constructing-cis-via-exact-methods">Constructing CIs via Exact Methods</h3>
+<p>Many of the confidence intervals we construct using pivots rely on asymptotic results: <span class="math inline">\(\overset{d}{\to}\)</span> rather than <span class="math inline">\(\sim\)</span>.</p>
+<p>EXAMPLE:</p>
+<ul>
+<li>95% CI for <span class="math inline">\(\mu\)</span> when <span class="math inline">\(Y_i \overset{iid}{\sim} (\mu, \sigma^2)\)</span>: <span class="math inline">\(\bar{Y} \pm 1.96 \frac{s}{\sqrt{n}}\)</span></li>
+<li>anything else involving an approximate pivot</li>
+</ul>
+<p><br>
+</p>
+<p>If <span class="math inline">\(n\)</span> is large, these <strong>“approximate” CIs</strong> work well!</p>
+<p>But if <span class="math inline">\(n\)</span> is too small, our asymptotic results won’t have “kicked in” yet, and the CI could be wrong.</p>
+<p><br>
+</p>
+<p>In those cases, it’s desirable to have an <strong>exact CI</strong> that doesn’t rely on asymptotic results. This will require knowing <em>exact</em>, finite sample distributions.</p>
+<p>EXAMPLES:</p>
+<ul>
+<li>95% CI for <span class="math inline">\(\lambda\)</span> when <span class="math inline">\(Y_i \overset{iid}{\sim} \text{Exponential}(\lambda)\)</span>: <span class="math inline">\(\left(\frac{q_{\alpha/2}}{\bar{Y}}, \frac{q_{1-\alpha/2}}{\bar{Y}}\right)\)</span></li>
+<li>anything else involving an exact pivot</li>
+<li>95% CI for <span class="math inline">\(p\)</span> when <span class="math inline">\(Y_i \overset{iid}{\sim}\text{Bernoulli}(p)\)</span>: Clopper-Pearson Interval</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="activity-comparing-exact-and-approximate-cis-part-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="activity-comparing-exact-and-approximate-cis-part-1">Activity: Comparing Exact and Approximate CIs (Part 1)</h3>
+<p>Let <span class="math inline">\(X_1, \dots, X_n\)</span> be a random sample from a Bernoulli distribution with probability of success <span class="math inline">\(p\)</span>.</p>
+<section id="approximate-ci" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="approximate-ci">Approximate CI</h4>
+<ol type="1">
+<li><p>Construct a 95% CI for <span class="math inline">\(p\)</span> using <span class="math inline">\(Z_1 = \frac{\hat{p}-p}{\sqrt{p(1-p)/n}}\)</span> as an <em>approximate</em> pivot, where <span class="math inline">\(\hat{p} = \frac{1}{n} \sum_{i=1}^n X_i\)</span>.</p>
+<ol type="a">
+<li><p>Confirm <span class="math inline">\(Z_1\)</span> is in fact an approximate pivot. (HINT: CLT)</p></li>
+<li><p>Try to construct a 95% CI for <span class="math inline">\(p\)</span> using this pivot. Do you run into any issues?</p></li>
+</ol></li>
+<li><p>Next, construct a 95% CI for <span class="math inline">\(p\)</span> using <span class="math inline">\(Z_2 = \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}}\)</span> as an <em>approximate</em> pivot.</p>
+<ol type="a">
+<li><p>Confirm this is an approximate pivot. (HINT: CLT + WLLN + CMT + Slutsky’s)</p></li>
+<li><p>Use this pivot to construct a 95% CI for <span class="math inline">\(p\)</span>.</p></li>
+</ol></li>
+</ol>
+<p><br>
+</p>
+</section>
+<section id="exact-ci" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="exact-ci">Exact CI</h4>
+<ol start="3" type="1">
+<li><p>To find an interval estimate for <span class="math inline">\(p\)</span> without resorting to a CLT-based Normal approximation, we can use what we know about the exact distribution of <span class="math inline">\(X = \sum_{i=1}^n X_i\)</span> instead. What’s the distribution of <span class="math inline">\(X\)</span>?</p></li>
+<li><p>Is <span class="math inline">\(X\)</span> an exact pivot? If not, do you have any ideas on how you could modify <span class="math inline">\(X\)</span> to create an exact pivot?</p></li>
+<li><p>Stuck on the second part of the last question? Me too! Let’s try something else…</p>
+<!-- todo: add link -->
+<p>Download <a href="../activities/comparing_CIs.qmd">this QMD file</a> and complete the rest of the activity in R.</p></li>
+</ol>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="wrapping-up-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-1">Wrapping Up</h3>
+<p>After class today…</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue Quiz 3 Revisions</strong>, due by EOD next Monday</label></p></li>
+<li><p><label><input type="checkbox"><strong>Study for Quiz 4</strong>, in class next Wednesday</label></p></li>
+<li><p><label><input type="checkbox">(PS5 will be posted soon!)</label></p></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+</section>
 <section id="day-3" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-3">Day 3</h2>
+<!-- ### Activity: Comparing Exact and Approximate CIs (Part 2) {-} -->
 <p>Coming soon!</p>
 <p><br>
 <br>

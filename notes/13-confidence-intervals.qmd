@@ -232,17 +232,158 @@ See today's [board notes](https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf
 
 ## Day 2 {-}
 
-<!-- inspo: https://docs.google.com/presentation/d/1NJ1K5rhrAg3BPSXyGNAQI_n8Ku8ShtI7ZrVKxhW6-o4/edit?usp=sharing -->
 
-Coming soon!
+### Settling In {-}
 
+- Check [Slack](https://stattheorymac.slack.com) for announcements
+- MCS Debrief (part 1)
+
+
+\
+
+### Review: Constructing CIs via Pivots {-}
+
+1. Propose a pivotal quantity and confirm that it is in fact a pivot: function of data and unknown parameter, distribution doesn't depend on unknown parameter
+
+   EXAMPLE 1: $\sqrt{n}\left( \frac{\bar{X} - \mu}{S}\right) \overset{d}{\to} N(0,1)$
+   
+   EXAMPLE 2: $\frac{\lambda}{n} \sum_{i=1}^n Y_i \sim \text{Gamma}(n,n)$
+
+
+\
+
+2. Write down a probability statement involving the quantiles of our pivot's distribution,
+   $$1-\alpha = \Pr(q_{\alpha/2} \le g(\mathbf{Y}, \theta) \le q_{1 - \alpha/2})$$
+
+   EXAMPLE 1: $0.95 = \Pr(-1.96 \le Z \le 1.96)$ if $Z \sim N(0,1)$
+   
+   EXAMPLE 2: $0.95 = \Pr(q_{0.025} \le W \le q_{0.975})$, 
+   where
+   $$a = \int_{0}^{q_a} \frac{n^n}{\Gamma(n)}w^{n-1}e^{-nw} dw$$
+
+   Can use `R` to help find quantiles! 
+   
+   ```{r}
+   qnorm(0.025, mean = 0, sd = 1) # N(0, 1)
+   qgamma(0.025, shape = 10, rate = 10) # Gamma(10, 10)
+   ```
+
+
+\
+
+3. Re-arrange until you have a probability statement involving the unknown parameter, 
+   $$1 - \alpha = \Pr(??? < \theta < ???)$$
+
+
+
+
+
+\
+\
+
+### Constructing CIs via Exact Methods {-}
+
+Many of the confidence intervals we construct using pivots rely on asymptotic results: $\overset{d}{\to}$ rather than $\sim$. 
+
+EXAMPLE: 
+
+- 95% CI for $\mu$ when $Y_i \overset{iid}{\sim} (\mu, \sigma^2)$: $\bar{Y} \pm 1.96 \frac{s}{\sqrt{n}}$
+- anything else involving an approximate pivot
+
+
+\
+
+If $n$ is large, these **"approximate" CIs** work well! 
+
+But if $n$ is too small, our asymptotic results won't have "kicked in" yet, and the CI could be wrong.
+
+\
+
+In those cases, it's desirable to have an **exact CI** that doesn't rely on asymptotic results. This will require knowing *exact*, finite sample distributions. 
+
+
+EXAMPLES: 
+
+- 95% CI for $\lambda$ when $Y_i \overset{iid}{\sim} \text{Exponential}(\lambda)$:  $\left(\frac{q_{\alpha/2}}{\bar{Y}}, \frac{q_{1-\alpha/2}}{\bar{Y}}\right)$ 
+- anything else involving an exact pivot
+- 95% CI for $p$ when $Y_i \overset{iid}{\sim}\text{Bernoulli}(p)$: Clopper-Pearson Interval
+
+
+\
+\
+
+### Activity: Comparing Exact and Approximate CIs (Part 1) {-}
+
+Let $X_1, \dots, X_n$ be a random sample from a Bernoulli distribution with probability of success $p$.
+
+#### Approximate CI {-}
+
+1. Construct a 95% CI for $p$ using 
+   $Z_1 = \frac{\hat{p}-p}{\sqrt{p(1-p)/n}}$ as an *approximate* pivot, 
+   where $\hat{p} = \frac{1}{n} \sum_{i=1}^n X_i$.
+
+   (a) Confirm $Z_1$ is in fact an approximate pivot. (HINT: CLT)
+  
+   (b) Try to construct a 95% CI for $p$ using this pivot. 
+       Do you run into any issues? 
+       
+2. Next, construct a 95% CI for $p$ using 
+   $Z_2 = \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}}$ 
+   as an *approximate* pivot.
+   
+   (a) Confirm this is an approximate pivot. (HINT: CLT + WLLN + CMT + Slutsky's)
+   
+   (b) Use this pivot to construct a 95% CI for $p$.
+   
+\
+
+#### Exact CI {-}
+
+3. To find an interval estimate for $p$ without resorting to a 
+   CLT-based Normal approximation, we can use what we know about the exact
+   distribution of $X = \sum_{i=1}^n X_i$ instead. 
+   What's the distribution of $X$?
+   
+   
+4. Is $X$ an exact pivot? If not, do you have any ideas on how you could 
+   modify $X$ to create an exact pivot? 
+   
+5. Stuck on the second part of the last question? Me too! Let's try something else...
+
+   <!-- todo: add link -->
+   Download [this QMD file](../activities/comparing_CIs.qmd) and complete the rest of the activity in R. 
+
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+After class today...
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Continue Quiz 3 Revisions**, due by EOD next Monday
+
+- [ ] **Study for Quiz 4**, in class next Wednesday
+
+- [ ] (PS5 will be posted soon!)
 
 \
 \
 
 ## Day 3 {-}
 
+
+<!-- ### Activity: Comparing Exact and Approximate CIs (Part 2) {-} -->
+
+
 Coming soon!
+
 
 
 \
