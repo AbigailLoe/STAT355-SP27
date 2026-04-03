@@ -683,6 +683,42 @@ See today’s <a href="https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2
 <li><p>Use this pivot to construct a 95% CI for <span class="math inline">\(p\)</span>.</p></li>
 </ol></li>
 </ol>
+<details>
+<summary>
+Solutions
+</summary>
+<ol type="1">
+<li><p><span class="math inline">\(Z_1 = \frac{\hat{p}-p}{\sqrt{p(1-p)/n}}\)</span></p>
+<ol type="a">
+<li><p>Yes, <span class="math inline">\(Z_1\)</span> is an approximate pivot. It depends on the data (<span class="math inline">\(\hat{p} = \bar{X}\)</span>) and the unknown parameter, <span class="math inline">\(p\)</span>. By the CLT, we know <span class="math inline">\(Z_1 \overset{d}{\to} N(0,1)\)</span>. Thus, the (asymptotic) distribution of <span class="math inline">\(Z_1\)</span> does not depend on <span class="math inline">\(p\)</span>.</p></li>
+<li><p>We start by writing down a probability statement involving <span class="math inline">\(Z_1\)</span>: <span class="math display">\[
+\begin{align*}
+0.95 &amp;\approx \Pr(-1.96 \le \frac{\hat{p}-p}{\sqrt{p(1-p)/n}} \le 1.96) \\
+&amp; = \dots \\
+&amp; = \Pr\left(\hat{p} - 1.96 \sqrt{p(1-p)/n} \le p \le \hat{p} + 1.96 \sqrt{p(1-p)/n}\right)
+\end{align*}
+\]</span> But this doesn’t work as a CI! The lower and upper bounds of this interval still involve <span class="math inline">\(p\)</span>, which we don’t know. Can you find a way to re-arrange further to isolate <span class="math inline">\(p\)</span>? (I couldn’t!)</p></li>
+</ol></li>
+<li><p><span class="math inline">\(Z_2 = \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}}\)</span></p>
+<ol type="a">
+<li><p>First, note that <span class="math display">\[
+\frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} =
+  \left(\frac{\hat{p}-p}{\sqrt{p(1-p)/n}}\right)
+  \left(\frac{\sqrt{p(1-p)}}{\sqrt{\hat{p}(1-\hat{p})}}\right)
+\]</span> We know that the first term converges in distribution to <span class="math inline">\(N(0,1)\)</span> thanks to the CLT. For the second term, consider the denominator. The WLLN tells us <span class="math inline">\(\hat{p} = \bar{X} \overset{p}{\to} E(X) = p\)</span>. By the continuous mapping theorem, it follows that <span class="math inline">\(\sqrt{\hat{p}(1-\hat{p})} \overset{p}{\to} \sqrt{p(1-p)}\)</span>. Combining this with Slutsky’s Theorem, we know that the second term is converging in probability to <span class="math inline">\(1\)</span>. Thus, using Slutsky’s Theorem again, we know <span class="math display">\[
+\frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} \overset{d}{\to} \left[ N(0, 1) \right] \left[ 1 \right] \overset{d}{=} N(0, 1)
+\]</span> So, yes, <span class="math inline">\(Z_2\)</span> is an approximate pivot! It depends on the data and <span class="math inline">\(p\)</span>, and its approximate distribution does not depend on <span class="math inline">\(p\)</span>.</p></li>
+<li><p>Our 95% CI for <span class="math inline">\(p\)</span> is: <span class="math display">\[
+\begin{align*}
+0.95 &amp;\approx
+\Pr\left(-1.96 \le \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} \le 1.96 \right) \\
+&amp; = \dots \\
+&amp; = \Pr\left(\hat{p} - 1.96 \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \le p \le \hat{p} + 1.96 \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \right)
+\end{align*}
+\]</span></p></li>
+</ol></li>
+</ol>
+</details>
 <p><br>
 </p>
 </section>
@@ -692,9 +728,18 @@ See today’s <a href="https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2
 <li><p>To find an interval estimate for <span class="math inline">\(p\)</span> without resorting to a CLT-based Normal approximation, we can use what we know about the exact distribution of <span class="math inline">\(X = \sum_{i=1}^n X_i\)</span> instead. What’s the distribution of <span class="math inline">\(X\)</span>?</p></li>
 <li><p>Is <span class="math inline">\(X\)</span> an exact pivot? If not, do you have any ideas on how you could modify <span class="math inline">\(X\)</span> to create an exact pivot?</p></li>
 <li><p>Stuck on the second part of the last question? Me too! Let’s try something else…</p>
-<!-- todo: add link -->
 <p>Download <a href="../activities/comparing_CIs.qmd">this QMD file</a> and complete the rest of the activity in R.</p></li>
 </ol>
+<details>
+<summary>
+Solutions
+</summary>
+<ol start="3" type="1">
+<li><p><span class="math inline">\(X \sim \text{Binomial}(n, p)\)</span></p></li>
+<li><p><span class="math inline">\(X\)</span> is not an exact (or approximate) pivot. It’s <em>not</em> a function of <span class="math inline">\(p\)</span>, and its distribution <em>does</em> depend on <span class="math inline">\(p\)</span>. I couldn’t come up with any ideas on how to modify <span class="math inline">\(X\)</span> to get a pivot — could you?</p></li>
+<li><p>See here: <a href="../activities/comparing_CIs_solutions.html">Activity Solutions</a> (but don’t peek at Part 2!)</p></li>
+</ol>
+</details>
 <p><br>
 <br>
 </p>
@@ -717,8 +762,10 @@ See today’s <a href="https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2
 </section>
 <section id="day-3" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-3">Day 3</h2>
-<!-- ### Activity: Comparing Exact and Approximate CIs (Part 2) {-} -->
 <p>Coming soon!</p>
+<!-- ### Settling In {-} -->
+<!-- ### Activity: Comparing Exact and Approximate CIs (Part 2) {-} -->
+<!-- ### Wrapping Up {-} -->
 <p><br>
 <br>
 </p>

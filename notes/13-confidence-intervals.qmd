@@ -335,6 +335,65 @@ Let $X_1, \dots, X_n$ be a random sample from a Bernoulli distribution with prob
    
    (b) Use this pivot to construct a 95% CI for $p$.
    
+
+<details>
+<summary>Solutions</summary>
+1. $Z_1 = \frac{\hat{p}-p}{\sqrt{p(1-p)/n}}$
+   
+   a. Yes, $Z_1$ is an approximate pivot. 
+      It depends on the data ($\hat{p} = \bar{X}$) and the unknown parameter, $p$. 
+      By the CLT, we know $Z_1 \overset{d}{\to} N(0,1)$. 
+      Thus, the (asymptotic) distribution of $Z_1$ does not depend on $p$. 
+      
+      
+   b. We start by writing down a probability statement involving $Z_1$: 
+      $$
+      \begin{align*}
+      0.95 &\approx \Pr(-1.96 \le \frac{\hat{p}-p}{\sqrt{p(1-p)/n}} \le 1.96) \\
+      & = \dots \\
+      & = \Pr\left(\hat{p} - 1.96 \sqrt{p(1-p)/n} \le p \le \hat{p} + 1.96 \sqrt{p(1-p)/n}\right)
+      \end{align*}
+      $$
+      But this doesn't work as a CI! 
+      The lower and upper bounds of this interval still involve $p$, which we don't know. 
+      Can you find a way to re-arrange further to isolate $p$? 
+      (I couldn't!)
+
+2. $Z_2 = \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}}$
+
+   a. First, note that 
+      $$
+      \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} =
+        \left(\frac{\hat{p}-p}{\sqrt{p(1-p)/n}}\right)
+        \left(\frac{\sqrt{p(1-p)}}{\sqrt{\hat{p}(1-\hat{p})}}\right)
+      $$
+      We know that the first term converges in distribution to $N(0,1)$ thanks to the CLT. 
+      For the second term, consider the denominator. 
+      The WLLN tells us $\hat{p} = \bar{X} \overset{p}{\to} E(X) = p$.
+      By the continuous mapping theorem, it follows that 
+      $\sqrt{\hat{p}(1-\hat{p})} \overset{p}{\to} \sqrt{p(1-p)}$. 
+      Combining this with Slutsky's Theorem, we know that the second term 
+      is converging in probability to $1$. 
+      Thus, using Slutsky's Theorem again, we know 
+      $$
+      \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} \overset{d}{\to} \left[ N(0, 1) \right] \left[ 1 \right] \overset{d}{=} N(0, 1)
+      $$
+      So, yes, $Z_2$ is an approximate pivot! It depends on the data and $p$, and its approximate distribution does not depend on $p$. 
+
+   b. Our 95% CI for $p$ is:
+      $$
+      \begin{align*}
+      0.95 &\approx 
+      \Pr\left(-1.96 \le \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} \le 1.96 \right) \\
+      & = \dots \\
+      & = \Pr\left(\hat{p} - 1.96 \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \le p \le \hat{p} + 1.96 \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \right)
+      \end{align*}
+      $$
+      
+  
+</details>
+
+   
 \
 
 #### Exact CI {-}
@@ -350,11 +409,17 @@ Let $X_1, \dots, X_n$ be a random sample from a Bernoulli distribution with prob
    
 5. Stuck on the second part of the last question? Me too! Let's try something else...
 
-   <!-- todo: add link -->
    Download [this QMD file](../activities/comparing_CIs.qmd) and complete the rest of the activity in R. 
 
 
+<details>
+<summary>Solutions</summary>
+3. $X \sim \text{Binomial}(n, p)$
 
+4. $X$ is not an exact (or approximate) pivot. It's *not* a function of $p$, and its distribution *does* depend on $p$. I couldn't come up with any ideas on how to modify $X$ to get a pivot --- could you?
+
+5. See here: [Activity Solutions](../activities/comparing_CIs_solutions.html) (but don't peek at Part 2!)
+</details>
 
 \
 \
@@ -378,11 +443,15 @@ After class today...
 
 ## Day 3 {-}
 
+Coming soon!
+
+<!-- ### Settling In {-} -->
 
 <!-- ### Activity: Comparing Exact and Approximate CIs (Part 2) {-} -->
 
+<!-- ### Wrapping Up {-} -->
 
-Coming soon!
+
 
 
 
