@@ -236,7 +236,7 @@ See today's [board notes](https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf
 ### Settling In {-}
 
 - Check [Slack](https://stattheorymac.slack.com) for announcements
-- MCS Debrief (part 1)
+- Midterm Survey Debrief Debrief (part 1)
 
 
 \
@@ -443,13 +443,119 @@ After class today...
 
 ## Day 3 {-}
 
-Coming soon!
+### Settling In {-}
 
-<!-- ### Settling In {-} -->
+- Check [Slack](https://stattheorymac.slack.com) for announcements
+- Note the revised OH schedule this week! (calendar on [Moodle](https://moodle.macalester.edu/course/view.php?id=8102))
+- Midterm Survey Debrief (part 2)
+    - Should be spending ~ 10 hrs per week on this class. (Expectation for college accreditation!)
+        - If more, and stressed: set up a meeting with me to discuss *how* you're spending that time!
+        - If less, and unhappy with how things are going: make time!
+    - Checkpoint video tips: take notes! 
+    - AI: reflect on whether using AI on problem sets is helping your *long term learning* (beyond helping you complete the assignment)
 
-<!-- ### Activity: Comparing Exact and Approximate CIs (Part 2) {-} -->
 
-<!-- ### Wrapping Up {-} -->
+\
+
+### Activity: Comparing Exact and Approximate CIs (Part 2) {-}
+
+Continue wherever you left off last Friday.
+
+**Goal for today:** compare the exact and approximate CIs using a simulation study!
+
+<details>
+<summary>Solutions</summary>
+[Activity Solutions](../activities/comparing_CIs_solutions.html)
+
+You should find that the approximate CI has poor coverage when $n$ is small.
+</details>
+
+
+
+
+\
+
+### Coverage {-}
+
+Coverage simulations are a useful way to assess if a proposed confidence interval construction process is working. 
+
+If we have a method that is supposed to yield a 95% confidence interval, 
+then when we repeat this method across repeated samples we should see that the resulting CIs actually *cover* the true parameter 95% of the time. If not, that's a problem!
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+
+approx_ci <- function(alpha, phat, n){
+  zL <- qnorm(alpha/2)
+  zU <- qnorm(1 - alpha/2)
+  approxCI <- c(phat - zU*sqrt(phat*(1-phat)/n), 
+                phat - zL*sqrt(phat*(1-phat)/n))
+  return(approxCI)
+}
+
+do_one_sim <- function(n, p, alpha = 0.05){
+  # generate sample of size n from Binom(1,p)
+  x <- rbinom(n, size = 1, prob = p)
+  phat <- mean(x)
+  
+  # construct ci
+  ci <- approx_ci(alpha = alpha, phat = phat, n = n)
+  return(ci)
+}
+
+# do_one_sim(n = 10, p = 0.3)
+
+set.seed(455)
+simres <- replicate(100, do_one_sim(n = 10, p = 0.3))
+
+simdat <- t(simres) %>%
+  as.data.frame() %>%
+  rename(LB = V1, UB = V2) %>%
+  mutate(rep = 1:ncol(simres)) %>%
+  mutate(cover = ((0.3 >= LB) & (0.3 <= UB)))
+
+simdat %>%
+  ggplot(aes(x = rep)) + 
+  geom_segment(aes(y = LB, yend = UB, color = cover)) + 
+  geom_hline(yintercept = 0.3, linetype = 2) + 
+  theme_bw() + 
+  ylab('p')+
+  ggtitle('Empirical coverage of approximate CI \n(n = 10, p = 0.3)')
+```
+
+Coverage = how often (across repeated samples from the population) does the confidence interval actually contain the true parameter?
+
+
+\
+
+### CI Interpretation {-}
+
+When we talk about a 95% probability, we're talking about the performance (ie coverage) of this interval construction process across *repeated samples*.
+$$\Pr\left(\hat{p}-1.96\sqrt{\frac{\hat{p}\left(1-\hat{p}\right)}{n}} \le p \le \hat{p}+1.96\sqrt{\frac{\hat{p}\left(1-\hat{p}\right)}{n}}\right) \approx 0.95$$
+$$\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i$$
+
+For the interval resulting from a *single sample*, $p$ is either in the observed interval or not. There's nothing random! 
+$$\Pr\left(p_e-1.96\sqrt{\frac{p_e\left(1-p_e\right)}{n}} \le p \le p_e+1.96\sqrt{\frac{p_e\left(1-p_e\right)}{n}}\right) \in \{0, 1\}$$
+$$p_e = \frac{1}{n}\sum_{i=1}^n x_i$$
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Finish Quiz 3 Revisions**, due by EOD [today]{.mark}
+
+- [ ] **Study for Quiz 4**, in class Wednesday
+
+- [ ] **Start PS5**, due April 17
+
+- [ ] **Complete CP11**, due before class Friday
 
 
 

@@ -399,7 +399,14 @@ window.Quarto = {
   <li><a href="#activity-comparing-exact-and-approximate-cis-part-1" id="toc-activity-comparing-exact-and-approximate-cis-part-1" class="nav-link" data-scroll-target="#activity-comparing-exact-and-approximate-cis-part-1">Activity: Comparing Exact and Approximate CIs (Part 1)</a></li>
   <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-3" id="toc-day-3" class="nav-link" data-scroll-target="#day-3">Day 3</a></li>
+  <li><a href="#day-3" id="toc-day-3" class="nav-link" data-scroll-target="#day-3">Day 3</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-2" id="toc-settling-in-2" class="nav-link" data-scroll-target="#settling-in-2">Settling In</a></li>
+  <li><a href="#activity-comparing-exact-and-approximate-cis-part-2" id="toc-activity-comparing-exact-and-approximate-cis-part-2" class="nav-link" data-scroll-target="#activity-comparing-exact-and-approximate-cis-part-2">Activity: Comparing Exact and Approximate CIs (Part 2)</a></li>
+  <li><a href="#coverage" id="toc-coverage" class="nav-link" data-scroll-target="#coverage">Coverage</a></li>
+  <li><a href="#ci-interpretation" id="toc-ci-interpretation" class="nav-link" data-scroll-target="#ci-interpretation">CI Interpretation</a></li>
+  <li><a href="#wrapping-up-2" id="toc-wrapping-up-2" class="nav-link" data-scroll-target="#wrapping-up-2">Wrapping Up</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -602,7 +609,7 @@ See today’s <a href="https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2
 <h3 class="unnumbered anchored" data-anchor-id="settling-in-1">Settling In</h3>
 <ul>
 <li>Check <a href="https://stattheorymac.slack.com">Slack</a> for announcements</li>
-<li>MCS Debrief (part 1)</li>
+<li>Midterm Survey Debrief Debrief (part 1)</li>
 </ul>
 <p><br>
 </p>
@@ -762,15 +769,79 @@ Solutions
 </section>
 <section id="day-3" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-3">Day 3</h2>
-<p>Coming soon!</p>
-<!-- ### Settling In {-} -->
-<!-- ### Activity: Comparing Exact and Approximate CIs (Part 2) {-} -->
-<!-- ### Wrapping Up {-} -->
+<section id="settling-in-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-2">Settling In</h3>
+<ul>
+<li>Check <a href="https://stattheorymac.slack.com">Slack</a> for announcements</li>
+<li>Note the revised OH schedule this week! (calendar on <a href="https://moodle.macalester.edu/course/view.php?id=8102">Moodle</a>)</li>
+<li>Midterm Survey Debrief (part 2)
+<ul>
+<li>Should be spending ~ 10 hrs per week on this class. (Expectation for college accreditation!)
+<ul>
+<li>If more, and stressed: set up a meeting with me to discuss <em>how</em> you’re spending that time!</li>
+<li>If less, and unhappy with how things are going: make time!</li>
+</ul></li>
+<li>Checkpoint video tips: take notes!</li>
+<li>AI: reflect on whether using AI on problem sets is helping your <em>long term learning</em> (beyond helping you complete the assignment)</li>
+</ul></li>
+</ul>
+<p><br>
+</p>
+</section>
+<section id="activity-comparing-exact-and-approximate-cis-part-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="activity-comparing-exact-and-approximate-cis-part-2">Activity: Comparing Exact and Approximate CIs (Part 2)</h3>
+<p>Continue wherever you left off last Friday.</p>
+<p><strong>Goal for today:</strong> compare the exact and approximate CIs using a simulation study!</p>
+<details>
+<summary>
+Solutions
+</summary>
+<p><a href="../activities/comparing_CIs_solutions.html">Activity Solutions</a></p>
+You should find that the approximate CI has poor coverage when <span class="math inline">\(n\)</span> is small.
+</details>
+<p><br>
+</p>
+</section>
+<section id="coverage" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="coverage">Coverage</h3>
+<p>Coverage simulations are a useful way to assess if a proposed confidence interval construction process is working.</p>
+<p>If we have a method that is supposed to yield a 95% confidence interval, then when we repeat this method across repeated samples we should see that the resulting CIs actually <em>cover</em> the true parameter 95% of the time. If not, that’s a problem!</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="13-confidence-intervals_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Coverage = how often (across repeated samples from the population) does the confidence interval actually contain the true parameter?</p>
+<p><br>
+</p>
+</section>
+<section id="ci-interpretation" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ci-interpretation">CI Interpretation</h3>
+<p>When we talk about a 95% probability, we’re talking about the performance (ie coverage) of this interval construction process across <em>repeated samples</em>. <span class="math display">\[\Pr\left(\hat{p}-1.96\sqrt{\frac{\hat{p}\left(1-\hat{p}\right)}{n}} \le p \le \hat{p}+1.96\sqrt{\frac{\hat{p}\left(1-\hat{p}\right)}{n}}\right) \approx 0.95\]</span> <span class="math display">\[\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i\]</span></p>
+<p>For the interval resulting from a <em>single sample</em>, <span class="math inline">\(p\)</span> is either in the observed interval or not. There’s nothing random! <span class="math display">\[\Pr\left(p_e-1.96\sqrt{\frac{p_e\left(1-p_e\right)}{n}} \le p \le p_e+1.96\sqrt{\frac{p_e\left(1-p_e\right)}{n}}\right) \in \{0, 1\}\]</span> <span class="math display">\[p_e = \frac{1}{n}\sum_{i=1}^n x_i\]</span></p>
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-2">Wrapping Up</h3>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Re-organize and review your notes</strong> to help deepen your understanding, solidify your learning, and make homework go more smoothly!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Finish Quiz 3 Revisions</strong>, due by EOD <mark>today</mark></label></p></li>
+<li><p><label><input type="checkbox"><strong>Study for Quiz 4</strong>, in class Wednesday</label></p></li>
+<li><p><label><input type="checkbox"><strong>Start PS5</strong>, due April 17</label></p></li>
+<li><p><label><input type="checkbox"><strong>Complete CP11</strong>, due before class Friday</label></p></li>
+</ul>
 <p><br>
 <br>
 </p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
