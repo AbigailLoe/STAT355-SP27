@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+\usepackage[most]{tcolorbox}
+\usepackage{bbm}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{MATH/STAT 355: Problem Set 4 \\ Confidence Intervals and Hypothesis Testing}
+\author{Prof. Kelsey Grinde} % update to your name!
+\date{Due: April 17, 2026}
+
+\begin{document}
+	
+\maketitle
+	
+\begin{enumerate}
+
+
+\section*{Confidence Intervals}
+
+% Question 1
+\item Suppose a sample of size $n$ is drawn from a Normal distribution with unknown $\mu$ and known $\sigma = 14.3$. 
+	How large does $n$ have to be to guarantee that the length of the 95\% confidence interval for $\mu$ will be 
+	less than 3.06?
+
+  % Answer 1
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+% Question 2
+\item Suppose $Y_1, \dots, Y_n$ are a random sample from an Exponential distribution parameterized as 
+	$$f_Y(y; \beta) = \frac{1}{\beta}e^{-y / \beta}, \quad y > 0, \beta > 0.$$ 
+
+  	% Part a
+  	\begin{enumerate}
+  	\item Propose an exact pivotal quantity for $\beta$ and explain why it meets the definition of a pivotal quantity. 
+		(HINT: Review the very similar question that we solved in class!)
+	
+  		% Answer 2a
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}		
+	
+	
+	
+	% Part b
+	\item Make a probability statement involving your proposed pivotal quantity, and use it to derive a $100(1-\alpha)\%$
+		confidence interval for $\beta$. Use the notation $q_a$ to represent the $a$th quantile of the distribution of the 
+		pivot you proposed in (a).
+			
+  		% Answer 2b
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}
+	
+	
+		
+  	% Part c
+  	\item Propose an approximate pivotal quantity for $\beta$, and explain why it is a pivot. (HINT: CLT)
+	
+  		% Answer 2c
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}		
+	
+	
+	
+	% Part d
+	\item Use this approximate pivot to construct an approximate $100(1-\alpha)\%$ confidence interval for $\beta$.  
+		Use the notation $z_a$ to represent the $a$th quantile of the appropriate distribution.
+			
+  		% Answer 2d
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}
+	
+	
+		
+	% Part e
+	\item Suppose we observe the following data: 0.168, 0.211, 0.190, 0.295, 0.142. 
+		Calculate \textbf{both} the exact and approximate 95\% CIs for $\beta$. 
+		You can use the \texttt{qdist} functions in R to find the necessary quantiles. 
+			
+  		% Answer 2e
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}		
+		
+	\end{enumerate}  
+    
+    
+% Question 3
+\item Let $Y_1, \dots, Y_n$ be a random sample from a $\text{Unif}(0, \theta)$ distribution, ie
+	$$f_Y(y; \theta) = \frac{1}{\theta}, \quad 0 \le y \le \theta.$$
+	
+	% Part a
+	\begin{enumerate}
+	\item Show that $Y_{(n)} / \theta$ is a pivotal quantity for $\theta$.
+	
+  		% Answer 3a
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}		
+	
+	
+	
+	% Part b	
+	\item Use this pivot to derive a 95\% CI for $\theta$. Provide an analytic expression for the 2.5th and 97.5th quantiles 
+		of the distribution of $Y_{(n)} / \theta$ so that we could calculate those values if we knew $n$.
+	
+  		% Answer 3b
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}			
+		
+		
+    	\end{enumerate}
+
+
+
+
+
+
+\section*{Hypothesis Testing}
+
+\item Coming soon! (Will be more than one question.)
+
+   
+   
+   
+   
+   
+% Resource Reflection
+\section*{Resource Reflection}
+
+\item List the resources you used to complete this assignment (e.g. course notes, 
+office hours, classmates, AI) and comment on which of these resources were the 
+most useful in helping you complete the assignment. 
+\textbf{NOTE:} If you used AI to help with this assignment, please be sure to 
+cite it appropriately (include prompts, dates accessed, etc.); check the Course 
+Syllabus for more detailed suggestions.
+
+  % Answer 
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here. 
+  % \end{tcolorbox}
+
+
+
+\end{enumerate}
+	
+\end{document}
