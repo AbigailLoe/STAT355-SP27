@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{MATH/STAT 355: Quiz 4}
+\author{Prof. Kelsey Grinde}
+\date{April 8, 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{0.2in}
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+\vspace{0.2in}
+
+\section*{Instructions}
+
+This quiz has two parts: 
+\begin{itemize}
+\item Part 1 (Retakes): 
+	\begin{itemize}
+	\item EFF-01: Question 1
+	\item EFF-02: Question 2 
+	\item SUF-01: Question 3
+	\item SUF-02: Question 4
+	\end{itemize}
+\item Part 2 (New Content): 
+	\begin{itemize}
+	\item Consistency: Question 5
+	\item Other Asymptotic Properties: Question 6 \\
+	\end{itemize}
+\end{itemize} 
+
+\noindent As you work through the questions, please make sure to 
+\textbf{\textit{SHOW YOUR WORK}} and \textbf{\textit{EXPLAIN / JUSTIFY}} your 
+answers wherever applicable. The more steps you show, the better I can assess your 
+understanding (and help guide you if anything could be improved).\\
+
+\noindent There are a few pieces of scratch paper at the end of this quiz. If you 
+want me to grade any work on those pages, please be sure it is clearly labeled 
+and indicated. 
+
+%\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+%
+%\vspace{1cm}
+%
+%\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: EFF-01 Retakes}
+
+\noindent 
+\textbf{(a)} Define, using mathematical notation, what it means for an estimator to be \textbf{efficient}.
+
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(b)} All efficient estimators are UMVUEs.
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+
+Circle one: \quad \textbf{TRUE} \quad \textbf{FALSE} 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent 
+\textbf{(c)} It is possible for an estimator to have a variance that is smaller than the Cramer-Rao Lower Bound.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+Circle one: \quad \textbf{TRUE} \quad \textbf{FALSE} \\
+
+Explain: 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent
+\textbf{(c)} It is possible for an \textit{unbiased} estimator to have a variance that is smaller than the Cramer-Rao Lower Bound.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+Circle one: \quad \textbf{TRUE} \quad \textbf{FALSE} \\
+
+Explain: 
+
+\end{tcolorbox}
+
+
+
+
+\newpage
+
+\section*{Question 2: EFF-02 Retakes}
+
+Consider an iid random sample $Y_1, \dots, Y_n$ from the Normal distribution with pdf
+$$
+f_Y(y \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{1}{2\sigma^2}(y - \mu)^2}, \quad -\infty < y < \infty, \  -\infty < \mu < \infty, \ \sigma > 0.
+$$ 
+
+\noindent 
+Recall $E(Y) = \mu$ and $\text{Var}(Y) = \sigma^2$. 
+Assume that $\sigma^2$ is known, but $\mu$ is unknown. \\
+
+\noindent
+We've previously shown that the MLE for $\mu$ is $\hat\mu_{MLE} = \frac{1}{n}\sum_{i=1}^n Y_i$. 
+Is $\hat\mu_{MLE}$ an \textbf{efficient} estimator of $\mu$? Show your work!
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 3: SUF-01 Retakes}
+
+
+\noindent 
+\textbf{(a)}
+
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+\noindent 
+\textbf{(b)} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+
+\noindent 
+\textbf{(c)} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 4: SUF-02 Retakes}\
+
+\noindent 
+\textbf{(a)}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+
+
+
+
+
+
+
+\newpage 
+
+\section*{Question 5: Consistency}
+
+\noindent 
+\textbf{(a)} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(b)} 
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(c)} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox}
+
+
+\noindent
+\textbf{(d)} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 6: Other Asymptotic Properties}
+
+\noindent 
+\textbf{(a)} 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent 
+\textbf{(b)}
+
+\begin{tcolorbox}[sharp corners, colback = white]
+\begin{itemize} \itemsep -2pt
+\item 
+\item 
+\item 
+\end{itemize}
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent 
+\textbf{(c)}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+
+\end{tcolorbox}
+
+
+
+\noindent 
+\textbf{(d)}
+\begin{tcolorbox}[sharp corners, colback = white, height = 7.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+
+
+
+\end{document}
