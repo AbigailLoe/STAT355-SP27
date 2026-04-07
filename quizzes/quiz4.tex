@@ -4,6 +4,7 @@
 
 % packages
 \usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+\usepackage{multicol}
 
 \onehalfspacing
 
@@ -124,10 +125,12 @@ Recall $E(Y) = \mu$ and $\text{Var}(Y) = \sigma^2$.
 Assume that $\sigma^2$ is known, but $\mu$ is unknown. \\
 
 \noindent
-We've previously shown that the MLE for $\mu$ is $\hat\mu_{MLE} = \frac{1}{n}\sum_{i=1}^n Y_i$. 
+We've previously shown that the MLE for $\mu$ is $\hat\mu_{MLE} = \frac{1}{n}\sum_{i=1}^n Y_i$, and that the following are true about its expected value and variance: $E[\hat\mu_{MLE}] = \mu$, $\text{Var}(\hat\mu_{MLE}) = \frac{\sigma^2}{n}$. \\
+
+\noindent
 Is $\hat\mu_{MLE}$ an \textbf{efficient} estimator of $\mu$? Show your work!
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 6.5in] 
 
 \end{tcolorbox}
 
@@ -145,29 +148,61 @@ Is $\hat\mu_{MLE}$ an \textbf{efficient} estimator of $\mu$? Show your work!
 \section*{Question 3: SUF-01 Retakes}
 
 
+%\noindent 
+%\textbf{(a)} Define what it means for a statistic $T(\mathbf{X})$ to be \textit{sufficient}, using mathematical notation.
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+%
+%\end{tcolorbox}
+%\vspace{0.2in}
+
 \noindent 
-\textbf{(a)}
+\textbf{(a)} Explain what ``sufficiency" means in \textit{intuitive terms}.
 
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
 
 \end{tcolorbox}
 \vspace{0.2in}
 
-\noindent 
-\textbf{(b)} 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+%\noindent 
+%\textbf{(c)} Match the theorem name to what it tells us about sufficiency and/or UMVUEs.
+%
+%\begin{tcolorbox}[sharp corners, colback = white] 
+%
+%\noindent
+%\begin{minipage}[t]{0.4\textwidth}
+%\raggedright
+%\begin{itemize}
+%\item Factorization Criterion 
+%\item Rao-Blackwell-Lehman-Scheffe
+%\item Cramer-Rao Lower Bound 
+%\item None of the above. (In fact, this is an incorrect statement!)
+%\end{itemize}
+%\end{minipage}%
+%\begin{minipage}[t]{0.6\textwidth}
+%\raggedleft
+%\begin{itemize}
+%\item Gives us a lower bound on what the variance of an unbiased estimator can be, thus helping us find UMVUEs; does not help with sufficiency
+%\item Helps us find UMVUEs by giving us a way to prove that a statistic is sufficient.
+%%\item It helps us find UMVUEs by giving us a way to prove that a statistic is complete.
+%\item Helps us find UMVUEs by telling us that sufficient statistics, or any functions thereof, will be UMVUEs for their expectation.
+%\item Helps us find UMVUEs by telling us that all sufficient statistics, or any functions thereof, are UMVUE for the unknown parameter for which they are sufficient.
+%\end{itemize}
+%\end{minipage}
+%
+%\end{tcolorbox}
+
+
+\noindent
+\textbf{(b)} Suppose $T(\mathbf{X})$ is a sufficient statistic for $\theta$. In a few sentences, describe how we can use this sufficient statistic to find a UMVUE for $\theta$. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
 
 \end{tcolorbox}
 
 
-\noindent 
-\textbf{(c)} 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
-
-\end{tcolorbox}
 
 
 
@@ -180,9 +215,12 @@ Is $\hat\mu_{MLE}$ an \textbf{efficient} estimator of $\mu$? Show your work!
 \section*{Question 4: SUF-02 Retakes}\
 
 \noindent 
-\textbf{(a)}
+\textbf{(a)} Suppose we have a random sample from a Bernoulli distribution with unknown parameter $\theta$. 
+Find a sufficient statistic for $\theta$. 
+Recall that the pmf of a Bernoulli random variable $Y$ is: 
+$$f_{Y}(y; \theta) = \theta^{y} (1-\theta)^{1-y} , \quad y \in \{0, 1\}, \quad 0 \le \theta \le 1.$$
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
 
 \end{tcolorbox} 
 \vspace{0.2in}
@@ -200,38 +238,69 @@ Is $\hat\mu_{MLE}$ an \textbf{efficient} estimator of $\mu$? Show your work!
 \section*{Question 5: Consistency}
 
 \noindent 
-\textbf{(a)} 
+\textbf{(a)} Define what it means for an estimator $\hat\theta_n$ to be a consistent estimator of the parameter $\theta$, either in words or in mathematical notation (\textit{you choose!}).
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
 
 \end{tcolorbox}
 \vspace{0.3in}
 
 
 \noindent 
-\textbf{(b)} 
+\textbf{(b)} All asymptotically unbiased estimators are consistent.
 
-\begin{tcolorbox}[sharp corners, colback = white] 
-\textbf{TRUE} / \textbf{FALSE} \qquad (circle one!)
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+Circle one: \quad \textbf{TRUE} \quad \textbf{FALSE} \\
+
+\noindent
+Explain:
+
+
 \end{tcolorbox}
 \vspace{0.3in}
 
 
 \noindent 
-\textbf{(c)} 
+\textbf{(c)} The property of \textit{consistency} is most closely related to which type of convergence? 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+\begin{tcolorbox}[sharp corners, colback = white]
+\begin{itemize}
+\item convergence almost surely
+\item convergence in probability
+\item convergence in distribution
+\end{itemize} 
+\end{tcolorbox}
+
+
+\pagebreak
+
+% other ideas: MOM from Unif(0, \theta); MOM from 3 \alpha^3 / y^4
+\noindent
+\textbf{(d)} Suppose we have a random sample $Y_1, \dots, Y_n$ from the lognormal distribution with parameters $\mu$ (unknown) and $\sigma^2$ (known): 
+$$
+f_Y(y; \mu, \sigma^2) = \frac{1}{y} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{[\log(y) - \mu]^2}{2\sigma^2}}, \quad y \ge 0.
+$$
+On previous quizzes, you've shown that the MLE for $\mu$ is $\hat\mu_{MLE} = \frac{1}{n} \sum_{i=1}^n \log(Y_i)$, and that the
+following are true about its expected value and variance: $E(\hat\mu_{MLE})= \mu$, $\text{Var}(\hat\mu_{MLE}) = \frac{\sigma^2}{n}$. \\
+
+\noindent
+Is $\hat\mu_{MLE}$ a \textbf{consistent} estimator of $\mu$? Show your work and cite any theorems you use along the way.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
+
 
 \end{tcolorbox}
+\vspace{0.3in}
 
 
 \noindent
-\textbf{(d)} 
+\textbf{(e)} What other technique could you have used to solve the previous question? You don't actually need to implement that technique -- just name it!
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
 
 \end{tcolorbox}
-
 
 
 
@@ -247,22 +316,31 @@ Is $\hat\mu_{MLE}$ an \textbf{efficient} estimator of $\mu$? Show your work!
 \section*{Question 6: Other Asymptotic Properties}
 
 \noindent 
-\textbf{(a)} 
-\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
-
+\textbf{(a)} The property of \textbf{asymptotic normality} is most closely related to which type of convergence?
+\begin{tcolorbox}[sharp corners, colback = white] 
+\begin{itemize}\itemsep - 2pt
+\item convergence almost surely
+\item convergence in probability
+\item convergence in distribution
+\end{itemize} 
 \end{tcolorbox}
 \vspace{0.3in}
 
 
 
 \noindent 
-\textbf{(b)}
+\textbf{(b)} Which of the following theorems are useful for proving results related to \textbf{asymptotic normality} (or the type of convergence you circled above, more generally)? 
+Circle \textbf{all} that apply.
 
 \begin{tcolorbox}[sharp corners, colback = white]
-\begin{itemize} \itemsep -2pt
-\item 
-\item 
-\item 
+\begin{itemize} \itemsep - 2pt
+\item Central Limit Theorem
+\item Chebyshev's Inequality (and Corollaries!)
+\item Continuous Mapping Theorem
+\item Delta Method
+\item Slutsky's Theorem
+\item Strong Law of Large Numbers
+\item Weak Law of Large Numbers
 \end{itemize}
 \end{tcolorbox}
 \vspace{0.3in}
@@ -270,18 +348,25 @@ Is $\hat\mu_{MLE}$ an \textbf{efficient} estimator of $\mu$? Show your work!
 
 
 \noindent 
-\textbf{(c)}
+\textbf{(c)} What does it mean for an estimator $\hat\theta_n$ to be \textbf{asymptotically efficient}?
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
-
-
+\begin{tcolorbox}[sharp corners, colback = white] 
+\begin{itemize}
+\item $\text{Var}(\hat\theta_n) \stackrel{n \to \infty}{\longrightarrow} \frac{1}{I(\theta)}$
+\item $\sqrt{n}(\hat\theta_n - \theta) \stackrel{d}{\to} N\left(0, \frac{1}{I(\theta)}\right)$
+\end{itemize}
 \end{tcolorbox}
 
 
-
+\pagebreak
 \noindent 
-\textbf{(d)}
-\begin{tcolorbox}[sharp corners, colback = white, height = 7.5in] 
+\textbf{(d)} Suppose we observe a random sample from a Gamma distribution with parameters $\alpha>0$ (known) and $\beta>0$ (unknown). The pdf is written as follows: 
+$$f_X(x; \alpha, \beta) = \frac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{- \beta x}, \quad x \ge 0.$$
+Recall that $E(X) = \alpha / \beta$ and $\text{Var}(X) = \alpha / \beta^2$. \\
+
+\noindent
+Find the asymptotic distribution of $\hat\beta_{MLE} = \alpha / \overline{X}$, clearly noting all theorems you use along the way!
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
 
 \end{tcolorbox}
 \vspace{0.3in}
