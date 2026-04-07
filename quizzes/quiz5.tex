@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+\usepackage{multicol}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{MATH/STAT 355: Quiz 5}
+\author{Prof. Kelsey Grinde}
+\date{April 24, 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{0.2in}
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+\vspace{0.2in}
+
+\section*{Instructions}
+
+This quiz has two parts: 
+\begin{itemize}
+\item Part 1 (Retakes): 
+	\begin{itemize}
+	\item CON-01: Question 1
+	\item CON-02: Question 2 
+	\item OAP-01: Question 3
+	\item OAP-02: Question 4
+	\end{itemize}
+\item Part 2 (New Content): 
+	\begin{itemize}
+	\item Confidence Intervals: Question 5
+	\item Hypothesis Testing: Question 6 \\
+	\end{itemize}
+\end{itemize} 
+
+\noindent As you work through the questions, please make sure to 
+\textbf{\textit{SHOW YOUR WORK}} and \textbf{\textit{EXPLAIN / JUSTIFY}} your 
+answers wherever applicable. The more steps you show, the better I can assess your 
+understanding (and help guide you if anything could be improved).\\
+
+\noindent There are a few pieces of scratch paper at the end of this quiz. If you 
+want me to grade any work on those pages, please be sure it is clearly labeled 
+and indicated. 
+
+%\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+%
+%\vspace{1cm}
+%
+%\noindent Signed: \rule{16.5cm}{0.4pt}
+
+\newpage
+
+\section*{Question 1: CON-01 Retakes}
+
+\noindent 
+\textbf{(a)} Define, using mathematical notation, what it means for an estimator to be \textbf{consistent}.
+
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(b)} Explain, in words, the similarities and differences between the following properties: \textit{asymptotically unbiased} and \textit{consistent}.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent 
+\textbf{(c)} If $\hat\theta_n$ is a \textit{consistent} estimator of $\theta$, which of the following is true?
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+
+\begin{itemize}
+\item $\hat\theta_n \stackrel{a.s.}{\to} \theta$
+\item $\hat\theta_n \stackrel{p}{\to} \theta$
+\item $\hat\theta_n \stackrel{d}{\to} \theta$
+\end{itemize}
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+\begin{center}
+\textbf{Continued on next page!} Make sure you answer part (d), too.
+\end{center}
+
+\newpage
+\noindent
+\textbf{(d)} We've proven two corollaries of Chebyshev's Inequality that provide a fairly straightforward way to show an estimator is consistent. State those two corollaries here.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+
+
+\section*{Question 2: CON-02 Retakes}
+
+Consider a random sample $Y_1, \dots, Y_n$ from the distribution with pdf
+$$
+f_Y(y \mid \alpha) = \frac{3 \alpha^3}{y^4}, \quad 0 < \alpha \le y.
+$$ 
+
+\noindent 
+On previous quizzes, we've shown $E(Y) = \frac{3}{2} \alpha$, $\text{Var}(Y) = \frac{3}{4} \alpha^2$. 
+We've also shown that the MOM estimator for $\alpha$ is $\hat\alpha_{MOM} = \frac{2}{3} \overline{Y}$, 
+and that is has the following expected value and variance: $E\left(\hat\alpha\right) = \alpha$, $\text{Var}(\hat\alpha) = \frac{\alpha^2}{3n}$. \\
+
+\noindent
+Use the WLLN, in combination with at least one other theorem, to show that $\hat\alpha_{MOM}$ is a \textbf{consistent} estimator of $\alpha$. Show your work, and clearly cite any theorems you use along the way!
+
+\begin{tcolorbox}[sharp corners, colback = white, height =3in] 
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 3: OAP-01 Retakes}
+
+\noindent 
+\textbf{(a)} If $\sqrt{n}(\hat\theta_n - \theta) \stackrel{d}{\to} N\left(0, \frac{1}{I(\theta)}\right)$, which of the following are true? Circle \textbf{all} that apply.
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+\begin{itemize}
+\item $\hat\theta_n$ is asymptotically normal
+\item $\hat\theta_n$ is asymptotically efficient
+\item $\hat\theta_n$ is consistent
+\end{itemize}
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+\noindent
+\textbf{(b)} Name an estimation technique that (under certain regularity conditions) yields estimators that satisfy the criterion posed in the previous question, ie $\sqrt{n}(\hat\theta_n - \theta) \stackrel{d}{\to} N\left(0, \frac{1}{I(\theta)}\right)$.
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+\noindent 
+\textbf{(c)} For each theorem, circle the type(s) of convergence that it helps prove. Your options are convergence almost surely ($\stackrel{a.s.}{\to}$), convergence in probability ($\stackrel{p}{\to}$), and convergence in distribution ($\stackrel{p}{\to}$). Circle \textbf{all} correct answers (at least one per bullet!).
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+\begin{itemize} 
+\item Central Limit Theorem: \quad $\stackrel{a.s.}{\to}$ \quad $\stackrel{p}{\to}$ \quad $\stackrel{d}{\to}$ 
+\item Continuous Mapping Theorem:  \quad $\stackrel{a.s.}{\to}$ \quad $\stackrel{p}{\to}$ \quad $\stackrel{d}{\to}$ 
+\item Delta Method:  \quad $\stackrel{a.s.}{\to}$ \quad $\stackrel{p}{\to}$ \quad $\stackrel{d}{\to}$ 
+\item Slutsky's Theorem:  \quad $\stackrel{a.s.}{\to}$ \quad $\stackrel{p}{\to}$ \quad $\stackrel{d}{\to}$ 
+\item Strong Law of Large Numbers:   \quad $\stackrel{a.s.}{\to}$ \quad $\stackrel{p}{\to}$ \quad $\stackrel{d}{\to}$ 
+\item Weak Law of Large Numbers:  \quad $\stackrel{a.s.}{\to}$ \quad $\stackrel{p}{\to}$ \quad $\stackrel{d}{\to}$ 
+\end{itemize}
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 4: OAP-02 Retakes}\
+
+% TODO: find something that uses CLT + slutsky's or CLT + delta method
+\noindent 
+\textbf{(a)} Find the asymptotic distribution of ???, clearly noting all theorems you use along the way!
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+
+
+
+
+
+
+
+\newpage 
+
+\section*{Question 5: Confidence Intervals}
+
+% concepts: pivots, limitations of approximate pivots, interpretation?
+
+\noindent 
+\textbf{(a)} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+\noindent 
+\textbf{(b)} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent
+\textbf{(c)}
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+% derivation question: gamma approximate pivot, building on Quiz 4 question
+\noindent
+\textbf{(d)} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 6: Hypothesis Testing}
+
+\noindent 
+\textbf{(a)} \begin{tcolorbox}[sharp corners, colback = white] 
+\begin{itemize}\itemsep - 2pt
+\item 
+\item 
+\item 
+\end{itemize} 
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent 
+\textbf{(b)}
+
+\begin{tcolorbox}[sharp corners, colback = white]
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+\noindent 
+\textbf{(c)} 
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+
+\end{tcolorbox}
+
+
+\pagebreak
+
+% TODO: build off the same gamma problem
+
+\noindent 
+\textbf{(d)} 
+\begin{tcolorbox}[sharp corners, colback = white, height = 7in] 
+
+\end{tcolorbox}
+\vspace{0.3in}
+
+
+
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+
+
+
+\end{document}
