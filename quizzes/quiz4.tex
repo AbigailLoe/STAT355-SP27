@@ -115,7 +115,7 @@ Explain:
 
 \section*{Question 2: EFF-02 Retakes}
 
-Consider an iid random sample $Y_1, \dots, Y_n$ from the Normal distribution with pdf
+Consider a random sample $Y_1, \dots, Y_n$ from the Normal distribution with pdf
 $$
 f_Y(y \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{1}{2\sigma^2}(y - \mu)^2}, \quad -\infty < y < \infty, \  -\infty < \mu < \infty, \ \sigma > 0.
 $$ 
@@ -125,7 +125,7 @@ Recall $E(Y) = \mu$ and $\text{Var}(Y) = \sigma^2$.
 Assume that $\sigma^2$ is known, but $\mu$ is unknown. \\
 
 \noindent
-We've previously shown that the MLE for $\mu$ is $\hat\mu_{MLE} = \frac{1}{n}\sum_{i=1}^n Y_i$, and that the following are true about its expected value and variance: $E[\hat\mu_{MLE}] = \mu$, $\text{Var}(\hat\mu_{MLE}) = \frac{\sigma^2}{n}$. \\
+We've previously shown that the MLE for $\mu$ is $\hat\mu_{MLE} = \frac{1}{n}\sum_{i=1}^n Y_i$, and that the following are true about its expected value and variance: $E\left(\hat\mu_{MLE}\right) = \mu$, $\text{Var}\left(\hat\mu_{MLE}\right) = \frac{\sigma^2}{n}$. \\
 
 \noindent
 Is $\hat\mu_{MLE}$ an \textbf{efficient} estimator of $\mu$? Show your work!
@@ -277,17 +277,22 @@ Explain:
 
 % other ideas: MOM from Unif(0, \theta); MOM from 3 \alpha^3 / y^4
 \noindent
-\textbf{(d)} Suppose we have a random sample $Y_1, \dots, Y_n$ from the lognormal distribution with parameters $\mu$ (unknown) and $\sigma^2$ (known): 
+\textbf{(d)} Suppose we have a random sample $Y_1, \dots, Y_n$ from the lognormal distribution with pdf: 
 $$
 f_Y(y; \mu, \sigma^2) = \frac{1}{y} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{[\log(y) - \mu]^2}{2\sigma^2}}, \quad y \ge 0.
 $$
+\noindent 
+Recall that $Y \sim \text{Lognormal}(\mu, \sigma^2)$ implies $\log(Y) \sim N(\mu,\sigma^2)$, thus $E\left[ \log(Y) \right] = \mu$ and $\text{Var}\left[\log(Y)\right] = \sigma^2$. 
+Assume that $\sigma^2$ is known, but $\mu$ is unknown. \\
+
+\noindent
 On previous quizzes, you've shown that the MLE for $\mu$ is $\hat\mu_{MLE} = \frac{1}{n} \sum_{i=1}^n \log(Y_i)$, and that the
 following are true about its expected value and variance: $E(\hat\mu_{MLE})= \mu$, $\text{Var}(\hat\mu_{MLE}) = \frac{\sigma^2}{n}$. \\
 
 \noindent
 Is $\hat\mu_{MLE}$ a \textbf{consistent} estimator of $\mu$? Show your work and cite any theorems you use along the way.
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
 
 
 \end{tcolorbox}
