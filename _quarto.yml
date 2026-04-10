@@ -44,6 +44,7 @@ book:
     - part: "Inference"
       chapters:
         - notes/13-confidence-intervals.qmd
+        - notes/14-hypothesis-testing.qmd
     - part: "Special Topics"
     #- intro.qmd
     #- summary.qmd

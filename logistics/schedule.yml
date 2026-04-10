@@ -271,7 +271,7 @@
 - Date: "04/10"
   Topic: "Inference"
   Before: "CP11"
-  During: "Hypothesis Testing"
+  During: "[Hypothesis Testing](../notes/14-hypothesis-testing.qmd)"
   After: "Continue PS5"  
   Resources: "" 
   
@@ -283,7 +283,7 @@
   Resources: "" 
   
   
-- Date: "04/13"
+- Date: "04/15"
   Topic: "Inference"
   Before: "CP13"
   During: "Hypothesis Testing (continued)"

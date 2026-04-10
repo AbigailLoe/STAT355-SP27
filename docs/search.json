@@ -1,0 +1,35 @@
+[
+  {
+    "objectID": "notes/14-hypothesis-testing.html",
+    "href": "notes/14-hypothesis-testing.html",
+    "title": "14  Hypothesis Testing",
+    "section": "",
+    "text": "Day 1",
+    "crumbs": [
+      "Inference",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Hypothesis Testing</span>"
+    ]
+  },
+  {
+    "objectID": "notes/14-hypothesis-testing.html#day-1",
+    "href": "notes/14-hypothesis-testing.html#day-1",
+    "title": "14  Hypothesis Testing",
+    "section": "",
+    "text": "Settling In\n\nCheck Slack for announcements\n\n\n\n\n\nMotivation\nGoal: Make a decision about what’s happening in the population based on what we observe in the data\nExample:\n\nsummary(mod1)\n\n\nCall:\nlm(formula = fev ~ smoke + height, data = fevdat)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-1.7505 -0.2660 -0.0041  0.2447  2.1207 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -5.427620   0.187577 -28.935   &lt;2e-16 ***\nsmokesmoker  0.006319   0.058686   0.108    0.914    \nheight       0.131883   0.003081  42.808   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 0.431 on 651 degrees of freedom\nMultiple R-squared:  0.7537,    Adjusted R-squared:  0.7529 \nF-statistic: 995.9 on 2 and 651 DF,  p-value: &lt; 2.2e-16\n\n\n\nIn STAT 155, we talk about how to interpret the test-statistics (t value) and p-values (Pr(&gt;|t|)).\nIn this class, we’ll explore the following:\n\nhow are p-values calculated?\nhow do we choose our significance level?\nhow do we know what test statistic to use?\n\n\n\n\n\n\nHypothesis Testing Process\n\nState our hypotheses (\\(H_0\\), \\(H_1\\))\nChoose a test statistic (\\(T\\))\nFind the distribution of that test statistic under the null hypothesis (\\(T \\overset{H_0}{\\sim} \\ ?\\))\nChoose a significance level (\\(\\alpha\\)) and derive the corresponding critical value (\\(t^*\\))\nCalculate the observed test statistic (\\(t\\))\nCompare the observed test statistic to the critical value, and make a decision\n\n\n\n\n\n\nPractice Problems\nWe’ll do the first one together…\n\n\\(Y_1, \\dots, Y_n \\stackrel{iid}{\\sim} N(\\mu, \\sigma^2)\\). Derive a hypothesis test to test the one-sided hypotheses \\(H_0: \\mu = 8\\) vs \\(H_1: \\mu &gt; 8\\) at the \\(\\alpha = 0.05\\) significance level.\n\n \nYour turn!\n\nRevisit the scenario in Question 1. How will our procedure change if…\n\nwe use \\(\\alpha = 0.01\\)?\nwe use a two-sided alternative hypothesis: \\(H_1: \\mu \\neq 8\\)?\nwe use a different test statistic: \\(T_2 = \\frac{\\bar{Y}-8}{\\sigma / \\sqrt{n}}\\)?\nwe don’t know \\(\\sigma^2\\)?\n\nCalculate a p-value for the scenario described in Question 1, assuming \\(n = 64\\) and \\(\\sigma^2 = 25\\). What decision do you make?\nHINT: Use the pnorm function in R.\nSuppose we have a random sample of size \\(n\\) from a Bernoulli with probability of success \\(p\\), and we want to test the hypotheses \\(H_0: p = 0.5\\) vs \\(H_1: p \\neq 0.5\\). Derive a hypothesis test for this scenario, using the test statistic \\(T = \\frac{\\hat{p} - 0.5}{\\sqrt{\\hat{p}(1-\\hat{p})/n}}\\) and a significance level of 0.05.\nConsider the scenario in Question 3, but suppose the sample size is small. Do you have any concerns about the test you derived above? If so, propose and derive an alternate test.\n\n\n\n\n\n\nWrapping Up\n\nPost your board work on Slack so your whole group can access those notes.\nFinish any practice problems you didn’t complete during class time today.\nContinue PS5, due April 17. (Part 2 will be posted soon!)\nComplete CP12, due before next class.",
+    "crumbs": [
+      "Inference",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Hypothesis Testing</span>"
+    ]
+  },
+  {
+    "objectID": "notes/14-hypothesis-testing.html#day-2",
+    "href": "notes/14-hypothesis-testing.html#day-2",
+    "title": "14  Hypothesis Testing",
+    "section": "Day 2",
+    "text": "Day 2\nComing soon!",
+    "crumbs": [
+      "Inference",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Hypothesis Testing</span>"
+    ]
+  }
+]
