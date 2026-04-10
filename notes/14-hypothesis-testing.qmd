@@ -66,10 +66,11 @@ We'll do the first one together...
 
 (@) $Y_1, \dots, Y_n \stackrel{iid}{\sim} N(\mu, \sigma^2)$. 
     
-    a. Derive a hypothesis test to test the one-sided hypotheses $H_0: \mu = 8$ vs $H_1: \mu > 8$ at the $\alpha = 0.05$ significance level.
+    a. Derive a hypothesis test to test the one-sided hypotheses $H_0: \mu = 8$ vs $H_1: \mu > 8$ at the $\alpha = 0.05$ significance level. 
+       Assume $\sigma^2 = 64$ and we suppose observe 
+       $\bar{Y} = 10$ based on a sample of size $n = 64$.
     
-    b. Calculate a p-value assuming $n = 64$ and $\sigma^2 = 25$. 
-       Do we make the same decision?
+    b. Calculate a p-value. Do we make the same decision?
 
 
 
