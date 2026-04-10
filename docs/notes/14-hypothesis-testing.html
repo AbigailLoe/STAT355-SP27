@@ -489,12 +489,16 @@ In STAT 155, we talk about how to <strong>interpret</strong> the test-statistics
 <section id="practice-problems" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="practice-problems">Practice Problems</h3>
 <p>We’ll do the first one together…</p>
-<ol type="1">
-<li><span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} N(\mu, \sigma^2)\)</span>. Derive a hypothesis test to test the one-sided hypotheses <span class="math inline">\(H_0: \mu = 8\)</span> vs <span class="math inline">\(H_1: \mu &gt; 8\)</span> at the <span class="math inline">\(\alpha = 0.05\)</span> significance level.</li>
+<ol class="example" type="1">
+<li><p><span class="math inline">\(Y_1, \dots, Y_n \stackrel{iid}{\sim} N(\mu, \sigma^2)\)</span>.</p>
+<ol type="a">
+<li><p>Derive a hypothesis test to test the one-sided hypotheses <span class="math inline">\(H_0: \mu = 8\)</span> vs <span class="math inline">\(H_1: \mu &gt; 8\)</span> at the <span class="math inline">\(\alpha = 0.05\)</span> significance level.</p></li>
+<li><p>Calculate a p-value assuming <span class="math inline">\(n = 64\)</span> and <span class="math inline">\(\sigma^2 = 25\)</span>. Do we make the same decision?</p></li>
+</ol></li>
 </ol>
 <p>&nbsp;</p>
 <p>Your turn!</p>
-<ol start="2" type="1">
+<ol start="2" class="example" type="1">
 <li><p>Revisit the scenario in Question 1. How will our procedure change if…</p>
 <ol type="a">
 <li>we use <span class="math inline">\(\alpha = 0.01\)</span>?</li>
@@ -502,8 +506,6 @@ In STAT 155, we talk about how to <strong>interpret</strong> the test-statistics
 <li>we use a different test statistic: <span class="math inline">\(T_2 = \frac{\bar{Y}-8}{\sigma / \sqrt{n}}\)</span>?</li>
 <li>we don’t know <span class="math inline">\(\sigma^2\)</span>?</li>
 </ol></li>
-<li><p>Calculate a p-value for the scenario described in Question 1, assuming <span class="math inline">\(n = 64\)</span> and <span class="math inline">\(\sigma^2 = 25\)</span>. What decision do you make?</p>
-<p>HINT: Use the <code>pnorm</code> function in R.</p></li>
 <li><p>Suppose we have a random sample of size <span class="math inline">\(n\)</span> from a Bernoulli with probability of success <span class="math inline">\(p\)</span>, and we want to test the hypotheses <span class="math inline">\(H_0: p = 0.5\)</span> vs <span class="math inline">\(H_1: p \neq 0.5\)</span>. Derive a hypothesis test for this scenario, using the test statistic <span class="math inline">\(T = \frac{\hat{p} - 0.5}{\sqrt{\hat{p}(1-\hat{p})/n}}\)</span> and a significance level of 0.05.</p></li>
 <li><p>Consider the scenario in Question 3, but suppose the sample size is small. Do you have any concerns about the test you derived above? If so, propose and derive an alternate test.</p></li>
 </ol>

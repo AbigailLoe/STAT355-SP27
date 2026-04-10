@@ -64,35 +64,37 @@ In this class, we'll explore the following:
 
 We'll do the first one together...
 
-1. $Y_1, \dots, Y_n \stackrel{iid}{\sim} N(\mu, \sigma^2)$. Derive a hypothesis test to test the one-sided hypotheses $H_0: \mu = 8$ vs $H_1: \mu > 8$ at the $\alpha = 0.05$ significance level. 
+(@) $Y_1, \dots, Y_n \stackrel{iid}{\sim} N(\mu, \sigma^2)$. 
+    
+    a. Derive a hypothesis test to test the one-sided hypotheses $H_0: \mu = 8$ vs $H_1: \mu > 8$ at the $\alpha = 0.05$ significance level.
+    
+    b. Calculate a p-value assuming $n = 64$ and $\sigma^2 = 25$. 
+       Do we make the same decision?
+
 
 
 \ 
 
 Your turn!
 
-2. Revisit the scenario in Question 1. How will our procedure change if...
+(@) Revisit the scenario in Question 1. How will our procedure change if...
 
-   (a) we use $\alpha = 0.01$?
-   (b) we use a two-sided alternative hypothesis: $H_1: \mu \neq 8$?
-   (c) we use a different test statistic: $T_2 = \frac{\bar{Y}-8}{\sigma / \sqrt{n}}$?
-   (d) we don't know $\sigma^2$?
+    a. we use $\alpha = 0.01$?
+    b. we use a two-sided alternative hypothesis: $H_1: \mu \neq 8$?
+    c. we use a different test statistic: $T_2 = \frac{\bar{Y}-8}{\sigma / \sqrt{n}}$?
+    d. we don't know $\sigma^2$?
 
-3. Calculate a p-value for the scenario described in Question 1, 
-   assuming $n = 64$ and $\sigma^2 = 25$. What decision do you make?
    
-   HINT: Use the `pnorm` function in R.
-   
-4. Suppose we have a random sample of size $n$ from a Bernoulli with 
-   probability of success $p$, and we want to test the hypotheses 
-   $H_0: p = 0.5$ vs $H_1: p \neq 0.5$. Derive a hypothesis test for 
-   this scenario, using the test statistic 
-   $T = \frac{\hat{p} - 0.5}{\sqrt{\hat{p}(1-\hat{p})/n}}$ 
-   and a significance level of 0.05.
+(@) Suppose we have a random sample of size $n$ from a Bernoulli with 
+    probability of success $p$, and we want to test the hypotheses 
+    $H_0: p = 0.5$ vs $H_1: p \neq 0.5$. Derive a hypothesis test for 
+    this scenario, using the test statistic 
+    $T = \frac{\hat{p} - 0.5}{\sqrt{\hat{p}(1-\hat{p})/n}}$ 
+    and a significance level of 0.05.
 
-5. Consider the scenario in Question 3, but suppose the sample size is 
-   small. Do you have any concerns about the test you derived above? 
-   If so, propose and derive an alternate test.
+(@) Consider the scenario in Question 3, but suppose the sample size is 
+    small. Do you have any concerns about the test you derived above? 
+    If so, propose and derive an alternate test.
 
 
 
