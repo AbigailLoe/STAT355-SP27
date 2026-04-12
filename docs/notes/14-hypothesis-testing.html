@@ -404,7 +404,13 @@ window.Quarto = {
   <li><a href="#practice-problems-1" id="toc-practice-problems-1" class="nav-link" data-scroll-target="#practice-problems-1">Practice Problems</a></li>
   <li><a href="#wrapping-up-1" id="toc-wrapping-up-1" class="nav-link" data-scroll-target="#wrapping-up-1">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-3-errors-and-power" id="toc-day-3-errors-and-power" class="nav-link" data-scroll-target="#day-3-errors-and-power">Day 3: Errors and Power</a></li>
+  <li><a href="#day-3-errors-and-power" id="toc-day-3-errors-and-power" class="nav-link" data-scroll-target="#day-3-errors-and-power">Day 3: Errors and Power</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-2" id="toc-settling-in-2" class="nav-link" data-scroll-target="#settling-in-2">Settling In</a></li>
+  <li><a href="#errors-and-power" id="toc-errors-and-power" class="nav-link" data-scroll-target="#errors-and-power">Errors and Power</a></li>
+  <li><a href="#practice-problems-2" id="toc-practice-problems-2" class="nav-link" data-scroll-target="#practice-problems-2">Practice Problems</a></li>
+  <li><a href="#wrapping-up-2" id="toc-wrapping-up-2" class="nav-link" data-scroll-target="#wrapping-up-2">Wrapping Up</a></li>
+  </ul></li>
   <li><a href="#day-4-neyman-pearson-lemma" id="toc-day-4-neyman-pearson-lemma" class="nav-link" data-scroll-target="#day-4-neyman-pearson-lemma">Day 4: Neyman-Pearson Lemma</a></li>
   </ul>
 </nav>
@@ -677,14 +683,224 @@ See today’s <a href="https://drive.google.com/file/d/1pjZYJPkd5qPRDkFVIHgOlPzG
 </section>
 <section id="day-3-errors-and-power" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-3-errors-and-power">Day 3: Errors and Power</h2>
-<p>Coming soon!</p>
+<section id="settling-in-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-2">Settling In</h3>
+<ul>
+<li>Check <a href="https://stattheorymac.slack.com">Slack</a> for announcements</li>
+</ul>
 <p><br>
 <br>
 </p>
 </section>
+<section id="errors-and-power" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="errors-and-power">Errors and Power</h3>
+<section id="checkpoint-debrief" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="checkpoint-debrief">Checkpoint Debrief</h4>
+<p>At your table, DISCUSS:</p>
+<ol type="1">
+<li><p>What’s the difference between <em>type I error</em> and <em>type II error</em>?</p></li>
+<li><p>Which type of error is most closely connected to the significance level, <span class="math inline">\(\alpha\)</span>? How are they related?</p></li>
+<li><p>What is <em>power</em>? Which type of error is most closely connected to the concept of power? How are they related?</p></li>
+</ol>
+<details>
+<summary>
+Solutions
+</summary>
+<ol type="1">
+<li><ul>
+<li><p>type I = reject <span class="math inline">\(H_0\)</span> when <span class="math inline">\(H_0\)</span> is true</p></li>
+<li><p>type II = fail to reject <span class="math inline">\(H_0\)</span> when <span class="math inline">\(H_1\)</span> is true</p></li>
+</ul></li>
+<li><p><span class="math inline">\(\alpha = \Pr(\text{type I error})\)</span></p></li>
+<li><ul>
+<li>power = <span class="math inline">\(\Pr(\text{reject } H_0 \mid H_1 \text{ true} )\)</span></li>
+<li>power = 1 - type II error</li>
+</ul></li>
+</ol>
+</details>
+<p><br>
+</p>
+</section>
+<section id="why-care" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="why-care">Why Care?</h4>
+<ul>
+<li>Choosing a significance level</li>
+<li>Choosing between two or more possible tests</li>
+<li>Designing a study (power analyses)</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="practice-problems-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practice-problems-2">Practice Problems</h3>
+<ol type="1">
+<li>Will <span class="math inline">\(n = 45\)</span> be a sufficiently large sample to test <span class="math inline">\(H_0: \mu = 10\)</span> versus <span class="math inline">\(H_1: \mu \neq 10\)</span> at the <span class="math inline">\(\alpha =0.05\)</span> level of significance if the experimenter wants the Type II error probability to be no greater than 0.20 when <span class="math inline">\(\mu = 12\)</span>? Assume that <span class="math inline">\(\sigma =4\)</span>.</li>
+</ol>
+<p><br>
+</p>
+<ol start="2" type="1">
+<li><p>Suppose <span class="math inline">\(n=36\)</span> observations are taken from a Normal distribution where <span class="math inline">\(\sigma = 8.0\)</span> for the purpose of testing <span class="math inline">\(H_0:\mu=60\)</span> versus <span class="math inline">\(H_1: \mu \not=60\)</span> at the <span class="math inline">\(\alpha = 0.07\)</span> level of significance. The lead investigator skipped statistics class the day decision rules were being discussed and intends to reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\bar{y}\)</span> falls in the region <span class="math inline">\((60 - \bar{y}^*, 60+ \bar{y}^*)\)</span>.</p>
+<ol type="a">
+<li><p>Explain why this rejection region doesn’t make much sense.</p></li>
+<li><p>Find <span class="math inline">\(\bar{y}^*\)</span> that would give you the right level of significance.</p></li>
+<li><p>What is the power of the test when <span class="math inline">\(\mu=62\)</span>?</p></li>
+<li><p>What would the power of the test be when <span class="math inline">\(\mu=62\)</span> if the rejection region had been defined the correct way?</p></li>
+</ol></li>
+</ol>
+<p><br>
+</p>
+<details>
+<summary>
+Solutions
+</summary>
+<ol type="1">
+<li>This question is on your problem set this week. Check your answer with a classmate :)</li>
+</ol>
+<p><br>
+</p>
+<ol start="2" type="1">
+<li>…</li>
+</ol>
+<p><strong>(a)</strong> This investigator set up their rejection region such that we will reject the null hypothesis if the estimate, <span class="math inline">\(\bar{y}\)</span> is <em>close</em> to the null value, 60. This is the opposite of what we would usually do!</p>
+<p><br>
+</p>
+<p><strong>(b)</strong> We need to find <span class="math inline">\(\bar{y}^*\)</span> that satisfies</p>
+<p><span class="math display">\[
+\begin{aligned}
+0.07 &amp;= P(\bar{y} \in \text{rejection region} \mid H_0)\\
+  &amp; = P(60 - \bar{y}^* \le \bar{y} \le 60+ \bar{y}^* \mid \mu = 60) \\
+  &amp; = P(- \bar{y}^* \le \bar{y} - 60 \le\bar{y}^* \mid \mu = 60) \\
+  &amp; = P(\frac{- \bar{y}^*}{8/\sqrt{36}} \le \frac{\bar{y} - 60}{8/\sqrt{36}} \le \frac{\bar{y}^*}{8/\sqrt{36}}\mid \mu = 60) \\
+  &amp; = P(-z^* \le \frac{\bar{y} - 60}{8/\sqrt{36}} \le z^* \mid \mu = 60),
+\end{aligned}
+\]</span> where <span class="math inline">\(\frac{\bar{y} - 60}{8/\sqrt{36}} \stackrel{\mu = 60}{\sim} N(0,1)\)</span>.</p>
+<p>So, we need to find <span class="math inline">\(-z^*, z^*\)</span> between which a standard Normal distribution falls 7% of the time, or, equivalently, outside which a standard Normal distribution falls 93% of the time.</p>
+<p>Since this rejection region is symmetric, this implies that we want to find the value <span class="math inline">\(-z^*\)</span> below which a standard Normal falls <span class="math inline">\(\frac{93}{2}\)</span>% of the time, and then the distribution will fall above <span class="math inline">\(z^*\)</span> the other <span class="math inline">\(\frac{93}{2}\)</span>% of the time:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="do">## find -z* such that a N(0,1) falls below it (93/2)% of the time</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qnorm</span>(.<span class="dv">93</span><span class="sc">/</span><span class="dv">2</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.08784484</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="do">## z*</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qnorm</span>(.<span class="dv">93</span><span class="sc">/</span><span class="dv">2</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> F)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.08784484</code></pre>
+</div>
+</div>
+<p>This implies that <span class="math inline">\(\bar{y}^* = z^*\frac{8}{6} = 0.1171265\)</span>.</p>
+<p><br>
+</p>
+<p><strong>(c)</strong> The power of the test under the alternative <span class="math inline">\(\mu = 62\)</span> is</p>
+<p><span class="math display">\[
+\begin{aligned}
+1 - \beta &amp;= P(\bar{y} \in \text{rejection region} \mid H_1)\\
+&amp; = P(60 - \bar{y}^* \le \bar{y} \le 60+ \bar{y}^* \mid \mu = 62) \\
+&amp; = P(60 - 0.117 \le \bar{y} \le 60+ 0.117 \mid \mu = 62), \text{ from (a)} \\
+&amp; = P(\bar{y} \le 60+ 0.117 \mid \mu = 62) - P(60 - 0.117 \le \bar{y} \mid \mu = 62), \\
+\end{aligned}
+\]</span></p>
+<p>where <span class="math inline">\(\bar{y} \stackrel{\mu = 62}{\sim} N(62, \frac{8^2}{36})\)</span>.</p>
+<p>Thus, the power is:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="do">## calculate power</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">60</span><span class="fl">+0.117</span>, <span class="at">mean =</span> <span class="dv">62</span>, <span class="at">sd =</span> <span class="dv">8</span><span class="sc">/</span><span class="dv">6</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">60</span><span class="fl">-0.117</span>, <span class="at">mean =</span> <span class="dv">62</span>, <span class="at">sd =</span> <span class="dv">8</span><span class="sc">/</span><span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.02276674</code></pre>
+</div>
+</div>
+<p>This is very small!</p>
+<p><br>
+</p>
+<p><strong>(d)</strong> To do this test correctly, we reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\bar{y} \not\in (60 - \bar{y}^*, 60+ \bar{y}^*)\)</span>. To find the power of this test when <span class="math inline">\(\mu = 62\)</span>, we first need to find the value of <span class="math inline">\(\bar{y}^*\)</span> that gives us the right level of significance:</p>
+<p><span class="math display">\[
+\begin{aligned}
+0.07 &amp; = P(\bar{y} \not\in (60 - \bar{y}^*, 60+ \bar{y}^*) \mid \mu = 60) \\
+\implies 0.93 &amp; = P(\bar{y} \in (60 - \bar{y}^*, 60+ \bar{y}^*) \mid \mu = 60) \\
+&amp; = P(60 - \bar{y}^* &lt; \bar{y} &lt; 60 + \bar{y}^* \mid \mu = 60) \\
+&amp; = P(\frac{- \bar{y}^*}{8/\sqrt{36}} \le \frac{\bar{y} - 60}{8/\sqrt{36}} \le \frac{\bar{y}^*}{8/\sqrt{36}}\mid \mu = 60) \\
+&amp; = P(-z^* \le \frac{\bar{y} - 60}{8/\sqrt{36}} \le z^* \mid \mu = 60),
+\end{aligned}
+\]</span></p>
+<p>where, as before, we have <span class="math inline">\(\frac{\bar{y} - 60}{8/\sqrt{36}} \stackrel{H_0}{\sim} N(0,1)\)</span>.</p>
+<p>To find <span class="math inline">\(-z^*,z^*\)</span> we now need to find the values between which a standard Normal falls 93% of the time (or, equivalently, outside which a standard Normal falls 7% of the time).</p>
+<p>This means that we need to find <span class="math inline">\(-z^*\)</span> below which a standard Normal falls <span class="math inline">\(\frac{7}{2}\)</span>% of the time, and <span class="math inline">\(z^*\)</span> above which a standard Normal falls the other <span class="math inline">\(\frac{7}{2}\)</span>% of the time:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># find -z* such that a N(0,1) falls below it (7/2)% of the time</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qnorm</span>(<span class="fl">0.07</span><span class="sc">/</span><span class="dv">2</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.811911</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># find z* such that a N(0,1) falls above it (7/2)% of the time</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qnorm</span>(<span class="fl">0.07</span><span class="sc">/</span><span class="dv">2</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> F)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.811911</code></pre>
+</div>
+</div>
+<p>This implies that our critical value is <span class="math inline">\(\bar{y}^* = z^*\frac{8}{6} = 2.4158809\)</span>.</p>
+<p>Now that we have <span class="math inline">\(\bar{y}^*\)</span>, we can find the power of this test under the alternative <span class="math inline">\(\mu = 62\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+1 - \beta &amp;= P(\bar{y} \in \text{rejection region} \mid H_1)\\
+\implies \beta &amp; = P(\bar{y} \not\in \text{rejection region} \mid H_1)\\
+&amp; = P(\bar{y} \in (60 - \bar{y}^*, 60+ \bar{y}^*) \mid H_1) \\
+&amp; = P(60 - \bar{y}^* \le \bar{y} \le 60+ \bar{y}^* \mid \mu = 62) \\
+&amp; = P(60 - 2.4216 \le \bar{y} \le 60+ 2.4216 \mid \mu = 62) \\
+&amp; = P(\bar{y} \le 60+ 2.4216 \mid \mu = 62) - P(\bar{y} \le 60 - 2.4216  \mid \mu = 62),
+\end{aligned}
+\]</span></p>
+<p>where, as above, <span class="math inline">\(\bar{y} \stackrel{\mu = 62}{\sim} N(62, \frac{8^2}{36})\)</span>. Thus <span class="math inline">\(\beta\)</span> is</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="do">## calculate beta (1 - power)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">60</span><span class="fl">+2.4216</span>, <span class="at">mean =</span> <span class="dv">62</span>, <span class="at">sd =</span> <span class="dv">8</span><span class="sc">/</span><span class="dv">6</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">60</span><span class="fl">-2.4216</span>, <span class="at">mean =</span> <span class="dv">62</span>, <span class="at">sd =</span> <span class="dv">8</span><span class="sc">/</span><span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6236184</code></pre>
+</div>
+</div>
+<p>which implies that the power <span class="math inline">\(1-\beta = 0.3763816\)</span>. This is much higher than the power of the initially proposed test!</p>
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-2">Wrapping Up</h3>
+<section id="concept-debrief" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="concept-debrief">Concept Debrief</h4>
+<ul>
+<li><p>A “good” hypothesis test has low type I error, low type II error, and high power.</p></li>
+<li><p>Type I error is influenced by the significance level (<span class="math inline">\(\alpha\)</span>).</p></li>
+<li><p>Power and type II error are influenced by:</p>
+<ul>
+<li>the rejection region (which comes from our choice of <span class="math inline">\(\alpha\)</span>)</li>
+<li>the true value of the parameter under <span class="math inline">\(H_1\)</span></li>
+<li>the sample size</li>
+<li>the variability of data</li>
+</ul></li>
+<li><p>In applied analysis, it is common practice to calculate the power of your study before collecting data and use this to help choose a sample size. (But in order to do this, you need to make assumptions about all of the factors listed above!)</p></li>
+</ul>
+<p><br>
+</p>
+</section>
+<section id="after-class-today" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="after-class-today">After Class Today…</h4>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes.</label></p></li>
+<li><p><label><input type="checkbox"><strong>Finish PS5</strong>, due Friday.</label></p></li>
+</ul>
+<p><br>
+<br>
+<br>
+</p>
+</section>
+</section>
+</section>
 <section id="day-4-neyman-pearson-lemma" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-4-neyman-pearson-lemma">Day 4: Neyman-Pearson Lemma</h2>
 <p>Coming soon!</p>
+<!-- see Taylor's notes -->
 <p><br>
 <br>
 </p>

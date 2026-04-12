@@ -277,15 +277,236 @@ After class today, please work on the following:
 
 ## Day 3: Errors and Power {-}
 
-Coming soon!
+
+### Settling In {-}
+
+- Check [Slack](https://stattheorymac.slack.com) for announcements
 
 
+\
+\
+
+### Errors and Power {-}
+
+
+#### Checkpoint Debrief {-}
+
+At your table, DISCUSS: 
+
+1. What's the difference between *type I error* and *type II error*?
+
+2. Which type of error is most closely connected to the significance level, $\alpha$? How are they related?
+
+3. What is *power*? Which type of error is most closely connected to the concept of power? How are they related?
+
+<details>
+<summary>Solutions</summary>
+1. 
+   - type I = reject $H_0$ when $H_0$ is true
+   
+   - type II = fail to reject $H_0$ when $H_1$ is true
+   
+2. $\alpha = \Pr(\text{type I error})$
+
+3. 
+   - power = $\Pr(\text{reject } H_0 \mid H_1 \text{ true} )$ 
+   - power = 1 - type II error
+</details>
+
+\
+
+#### Why Care? {-}
+
+- Choosing a significance level
+- Choosing between two or more possible tests
+- Designing a study (power analyses)
+
+
+\
+\
+
+### Practice Problems {-}
+
+
+
+1. Will $n = 45$ be a sufficiently large sample to test $H_0: \mu = 10$ versus $H_1: \mu \neq 10$ at the $\alpha =0.05$ level of significance if the experimenter wants the Type II error probability to be no greater than 0.20 when $\mu = 12$? Assume that $\sigma =4$.
+
+\
+
+2. Suppose $n=36$ observations are taken from a Normal distribution where $\sigma = 8.0$ for the purpose of testing $H_0:\mu=60$ versus $H_1: \mu \not=60$ at the $\alpha = 0.07$ level of significance. The lead investigator skipped statistics class the day decision rules were being discussed and intends to reject $H_0$ if $\bar{y}$ falls in the region $(60 - \bar{y}^*, 60+ \bar{y}^*)$.
+
+   (a) Explain why this rejection region doesn't make much sense. 
+   
+   (b) Find $\bar{y}^*$ that would give you the right level of significance.
+
+   (c) What is the power of the test when $\mu=62$?
+
+   (d) What would the power of the test be when $\mu=62$ if the rejection region had been defined the correct way?
+   
+
+\
+
+<details>
+<summary>Solutions</summary>
+1. This question is on your problem set this week. Check your answer with a classmate :)
+
+\
+
+2. ...
+
+**(a)** This investigator set up their rejection region such that we will reject 
+the null hypothesis if the estimate, $\bar{y}$ is *close* to the null value, 60. This is the opposite of what we would usually do!
+  
+\
+
+**(b)** We need to find $\bar{y}^*$ that satisfies 
+
+$$
+\begin{aligned}
+0.07 &= P(\bar{y} \in \text{rejection region} \mid H_0)\\
+  & = P(60 - \bar{y}^* \le \bar{y} \le 60+ \bar{y}^* \mid \mu = 60) \\
+  & = P(- \bar{y}^* \le \bar{y} - 60 \le\bar{y}^* \mid \mu = 60) \\
+  & = P(\frac{- \bar{y}^*}{8/\sqrt{36}} \le \frac{\bar{y} - 60}{8/\sqrt{36}} \le \frac{\bar{y}^*}{8/\sqrt{36}}\mid \mu = 60) \\
+  & = P(-z^* \le \frac{\bar{y} - 60}{8/\sqrt{36}} \le z^* \mid \mu = 60),
+\end{aligned}
+$$
+where $\frac{\bar{y} - 60}{8/\sqrt{36}} \stackrel{\mu = 60}{\sim} N(0,1)$.
+       
+So, we need to find $-z^*, z^*$ between which a standard Normal distribution falls 7% of the time, or, equivalently, outside which a standard Normal distribution falls 93% of the time. 
+
+Since this rejection region is symmetric, this implies that we want to find the value $-z^*$ below which a standard Normal falls $\frac{93}{2}$% of the time, and then the distribution will fall above $z^*$ the other $\frac{93}{2}$% of the time:
+      
+```{r, echo = T}
+## find -z* such that a N(0,1) falls below it (93/2)% of the time
+qnorm(.93/2, mean = 0, sd = 1)
+          
+## z*
+qnorm(.93/2, mean = 0, sd = 1, lower.tail = F)
+```
+       
+This implies that $\bar{y}^* = z^*\frac{8}{6} = `r -qnorm((1-0.07)/2, mean = 0, sd = 1)*8/6`$.
+
+
+\
+   
+**(c)** The power of the test under the alternative $\mu = 62$ is
+
+$$
+\begin{aligned}
+1 - \beta &= P(\bar{y} \in \text{rejection region} \mid H_1)\\
+& = P(60 - \bar{y}^* \le \bar{y} \le 60+ \bar{y}^* \mid \mu = 62) \\
+& = P(60 - 0.117 \le \bar{y} \le 60+ 0.117 \mid \mu = 62), \text{ from (a)} \\
+& = P(\bar{y} \le 60+ 0.117 \mid \mu = 62) - P(60 - 0.117 \le \bar{y} \mid \mu = 62), \\
+\end{aligned}
+$$
+
+where $\bar{y} \stackrel{\mu = 62}{\sim} N(62, \frac{8^2}{36})$. 
+
+Thus, the power is:
+
+```{r, echo = T}
+## calculate power
+pnorm(60+0.117, mean = 62, sd = 8/6) - pnorm(60-0.117, mean = 62, sd = 8/6)
+```
+
+This is very small!
+
+
+\
+
+**(d)** To do this test correctly, we reject $H_0$ if $\bar{y} \not\in (60 - \bar{y}^*, 60+ \bar{y}^*)$. To find the power of this test when $\mu = 62$, we first need to find the value of $\bar{y}^*$ that gives us the right level of significance:
+
+$$
+\begin{aligned}
+0.07 & = P(\bar{y} \not\in (60 - \bar{y}^*, 60+ \bar{y}^*) \mid \mu = 60) \\
+\implies 0.93 & = P(\bar{y} \in (60 - \bar{y}^*, 60+ \bar{y}^*) \mid \mu = 60) \\
+& = P(60 - \bar{y}^* < \bar{y} < 60 + \bar{y}^* \mid \mu = 60) \\
+& = P(\frac{- \bar{y}^*}{8/\sqrt{36}} \le \frac{\bar{y} - 60}{8/\sqrt{36}} \le \frac{\bar{y}^*}{8/\sqrt{36}}\mid \mu = 60) \\
+& = P(-z^* \le \frac{\bar{y} - 60}{8/\sqrt{36}} \le z^* \mid \mu = 60),
+\end{aligned}
+$$
+
+where, as before, we have $\frac{\bar{y} - 60}{8/\sqrt{36}} \stackrel{H_0}{\sim} N(0,1)$. 
+
+To find $-z^*,z^*$ we now need to find the values between which a standard Normal falls 93% of the time (or, equivalently, outside which a standard Normal falls 7% of the time). 
+
+This means that we need to find $-z^*$ below which a standard Normal falls $\frac{7}{2}$% of the time, and $z^*$ above which a standard Normal falls the other $\frac{7}{2}$% of the time:
+
+```{r, echo = T}
+# find -z* such that a N(0,1) falls below it (7/2)% of the time
+qnorm(0.07/2, mean = 0, sd = 1)
+
+# find z* such that a N(0,1) falls above it (7/2)% of the time
+qnorm(0.07/2, mean = 0, sd = 1, lower.tail = F)
+```
+
+This implies that our critical value is $\bar{y}^* = z^*\frac{8}{6} = `r -qnorm((1-0.93)/2, mean = 0, sd = 1)*8/6`$.
+
+Now that we have $\bar{y}^*$, we can find the power of this test under the alternative $\mu = 62$:
+
+$$
+\begin{aligned}
+1 - \beta &= P(\bar{y} \in \text{rejection region} \mid H_1)\\
+\implies \beta & = P(\bar{y} \not\in \text{rejection region} \mid H_1)\\
+& = P(\bar{y} \in (60 - \bar{y}^*, 60+ \bar{y}^*) \mid H_1) \\
+& = P(60 - \bar{y}^* \le \bar{y} \le 60+ \bar{y}^* \mid \mu = 62) \\
+& = P(60 - 2.4216 \le \bar{y} \le 60+ 2.4216 \mid \mu = 62) \\
+& = P(\bar{y} \le 60+ 2.4216 \mid \mu = 62) - P(\bar{y} \le 60 - 2.4216  \mid \mu = 62),
+\end{aligned}
+$$
+
+where, as above, $\bar{y} \stackrel{\mu = 62}{\sim} N(62, \frac{8^2}{36})$. Thus $\beta$ is
+
+```{r, echo = T}
+## calculate beta (1 - power)
+pnorm(60+2.4216, mean = 62, sd = 8/6) - pnorm(60-2.4216, mean = 62, sd = 8/6)
+```
+
+which implies that the power $1-\beta = `r 1-(pnorm(60+2.4216, mean = 62, sd = 8/6) - pnorm(60-2.4216, mean = 62, sd = 8/6))`$. This is much higher than the power of the initially proposed test!
+
+
+</details>
+
+\
+\
+
+### Wrapping Up {-}
+
+#### Concept Debrief {-}
+
+- A "good" hypothesis test has low type I error, low type II error, and high power. 
+
+- Type I error is influenced by the significance level ($\alpha$).
+
+- Power and type II error are influenced by:
+  - the rejection region (which comes from our choice of $\alpha$)
+  - the true value of the parameter under $H_1$ 
+  - the sample size
+  - the variability of data
+
+- In applied analysis, it is common practice to calculate the power of your study before collecting data and use this to help choose a sample size. (But in order to do this, you need to make assumptions about all of the factors listed above!)
+
+
+
+\
+
+
+#### After Class Today... {-}
+
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Finish PS5**, due Friday.
+
+\
 \
 \
 
 ## Day 4: Neyman-Pearson Lemma {-}
 
 Coming soon!
+
+<!-- see Taylor's notes -->
 
 \
 \
