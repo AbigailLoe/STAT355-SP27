@@ -257,7 +257,7 @@ and we want to test the hypotheses $H_0: p = 0.5$ vs $H_1: p \neq 0.5$.
 
 <details>
 <summary>Solutions</summary>
-Coming soon!
+See today's [board notes](https://drive.google.com/file/d/1pjZYJPkd5qPRDkFVIHgOlPzGCOJx_Dhm/view?usp=sharing).
 </details>
 
 \
