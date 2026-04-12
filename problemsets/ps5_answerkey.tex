@@ -1,0 +1,664 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+\usepackage[most]{tcolorbox}
+\usepackage{bbm}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{MATH/STAT 355: Problem Set 5  \\ Confidence Intervals and Hypothesis Testing}
+\author{Solutions} % update to your name!
+\date{Due: April 17, 2026}
+
+\begin{document}
+	
+\maketitle
+	
+\begin{enumerate}
+
+
+\section*{Confidence Intervals}
+
+% Question 1
+\item Suppose a sample of size $n$ is drawn from a Normal distribution with unknown $\mu$ and known $\sigma = 14.3$. 
+	How large does $n$ have to be to guarantee that the length of the 95\% confidence interval for $\mu$ will be 
+	less than 3.06?
+
+  % Answer 1
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  
+  As we have shown previously, a 95\% CI for $\mu$ will be 
+
+$$\left(\bar{y} - 1.96 \times \frac{\sigma}{\sqrt{n}},  \bar{y} + 1.96 \times \frac{\sigma}{\sqrt{n}}\right),$$ 
+so the length of this interval is 
+
+$$2 \times 1.96 \times \frac{\sigma}{\sqrt{n}}.$$ 
+
+Plugging in what we know about $\sigma$, we get a length of 
+
+$$2 \times 1.96 \times \frac{\sigma}{\sqrt{n}}= 2 \times 1.96 \times \frac{14.3}{\sqrt{n}} = \frac{56.056}{\sqrt{n}}$$
+
+If we want this length to be less than 3.06, that is 
+
+$$\frac{56.056}{\sqrt{n}} < 3.06,$$ 
+
+this implies that 
+
+$$\sqrt{n} > \frac{56.056}{3.06} = 18.31895 \quad \implies \quad n > \left(\frac{56.056}{3.06}\right)^2 = 335.5841.$$ 
+
+Thus, the sample size $n$ would need to be at least 336.\\
+
+NOTE: This is the sort of question you might ask yourself \textit{before} collecting data. If you're interested in achieving a certain amount of precision in your estimation procedure, how big of a dataset do you need to collect?
+  
+  
+  \end{tcolorbox}
+
+
+
+
+% Question 2
+\item Suppose $Y_1, \dots, Y_n$ are a random sample from an Exponential distribution parameterized as 
+	$$f_Y(y; \beta) = \frac{1}{\beta}e^{-y / \beta}, \quad y > 0, \beta > 0.$$ 
+
+  	% Part a
+  	\begin{enumerate}
+  	\item Propose an exact pivotal quantity for $\beta$ and explain why it meets the definition of a pivotal quantity. 
+		(HINT: Review the very similar question that we solved in class!)
+	
+  		% Answer 2a
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		
+		In class, we showed $\frac{\lambda}{n} W \sim \text{Gamma}(n,n)$ is a pivotal quantity for $\lambda$ when $Y_i \stackrel{iid}{\sim} \text{Exponential}(\lambda)$ (ie $f_Y(y; \lambda) = \lambda e ^{-\lambda y}$) and $W = \frac{1}{n} \sumn Y_i$. \\
+		
+		This problem is just a slight variation on that context, focusing instead on $\beta = \frac{1}{\lambda}$. 
+		We can re-write $W = \lambda\overline{Y} = \overline{Y}/\beta$. Note that $W$ meets all three criteria for an (exact) pivot: 
+		
+		\begin{itemize}
+		\item $W$ is a function of our data ($\overline{Y}$) 
+		\item $W$ is a function of our unknown parameter $\beta$
+		\item the (exact) distribution of $W$, $W \sim \text{Gamma}(n,n)$, does not depend on $\beta$
+		\end{itemize}
+		
+  		\end{tcolorbox}	
+		\vspace{0.2in}		
+	
+	
+	
+	% Part b
+	\item Make a probability statement involving your proposed pivotal quantity, and use it to derive a $100(1-\alpha)\%$
+		confidence interval for $\beta$. Use the notation $q_a$ to represent the $a$th quantile of the distribution of the 
+		pivot you proposed in (a).
+			
+  		% Answer 2b
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		
+		Since $W \sim \text{Gamma}(n,n)$, it follows that 
+		$$1 - \alpha = P(q_{\alpha/2} \le W \le q_{1-\alpha/2}) = P(q_{\alpha/2} \le \bar{Y}/\beta \le q_{1-\alpha/2}),$$
+		where $q_a$ represents the $a$th quantile of a $ \text{Gamma}(n,n)$ distribution, ie 
+		$$a = \int_0^{q_a} \frac{n^n}{\Gamma(n)}w^{n-1} e^{-nw} dw.$$\\
+		
+		This implies
+		$$P\left(\frac{q_{\alpha/2}}{\bar{Y}} \le \frac{1}{\beta} \le \frac{q_{1-\alpha/2}}{\bar{Y}}\right) = 1 - \alpha,$$
+		and 
+		$$P\left(\frac{\bar{Y}}{q_{\alpha/2}} \ge \beta \ge \frac{\bar{Y}}{q_{1-\alpha/2}}\right) = 1 - \alpha,$$
+		so $\left(\frac{\bar{Y}}{q_{1 - \alpha/2}}, \frac{\bar{Y}}{q_{\alpha/2}} \right)$ is a $100(1-\alpha)$ percent confidence interval for $\beta$.
+		
+  		\end{tcolorbox}	
+	
+	
+	\pagebreak	
+  	% Part c
+  	\item Propose an approximate pivotal quantity for $\beta$, and explain why it is a pivot. (HINT: CLT)
+	
+  		% Answer 2c
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		
+		The CLT tells us 
+		$$\sqrt{n}(\overline{Y}_n - E[Y]) \stackrel{d}{\to} N(0, V[Y]),$$ 
+		or, equivalently,
+		$$\sqrt{n}\Bigg(\frac{\overline{Y}_n - E[Y]}{\sqrt{V[Y])}}\Bigg)  \stackrel{d}{\to} N(0,1).$$
+		
+		For a $Y \sim \text{Exponential}(\beta)$ we know $E[Y] = \beta$ and $V[Y] = \beta^2$. Plugging this in, we get
+		$$\sqrt{n} \Bigg(\frac{\overline{Y}_n - \beta}{\sqrt{\beta^2}}\Bigg) =  \sqrt{n} \Bigg(\frac{\overline{Y}_n - \beta}{\beta}\Bigg) \stackrel{d}{\to} N(0,1).$$
+		
+		Thus, $\sqrt{n} \Bigg(\frac{\overline{Y}_n - \beta}{\beta}\Bigg)$ is an approximate pivot for $\beta$:
+		\begin{itemize}
+		\item it's a function of our data,
+		\item it's a function of our unknown parameter,
+		\item and its approximate distribution, $N(0,1)$, does not depend on $\beta$ \\
+		\end{itemize} 
+		
+		NOTE: $\sqrt{n}(\overline{Y}_n - \beta)$ would \textit{not} be a pivotal quantity for $\beta$: its distribution, $N(0, \beta^2)$, \textit{does} depend on our unknown parameter.
+  		\end{tcolorbox}	
+		\vspace{0.2in}	
+		
+	
+	
+	
+	% Part d
+	\item Use this approximate pivot to construct an approximate $100(1-\alpha)\%$ confidence interval for $\beta$.  
+		Use the notation $z_a$ to represent the $a$th quantile of the appropriate distribution.
+			
+  		% Answer 2d
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		
+		Using $\frac{\overline{Y}- \beta}{\beta/\sqrt{n}}$ as an approximate pivot for $\beta$, we can use what we know about standard Normal distributions to first write down the probability statement
+		$$P\left(z_{\alpha/2} \le \frac{\overline{Y}- \beta}{\beta/\sqrt{n}} \le z_{1-\alpha/2}\right) =  1-\alpha,$$ 
+		where $z_a$ is the $a$th quantile of a standard normal distribution, ie 
+		$$a = \int_{-\infty}^{z_a} \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2} x^2} dx.$$ \\
+
+		Then, doing some re-arranging we have...
+		
+		$$
+		\begin{aligned}
+		P\left(z_{\alpha/2}/\sqrt{n} \le \frac{\overline{Y}- \beta}{\beta} \le z_{1-\alpha/2}/\sqrt{n}\right) &=  1-\alpha \\
+		P\left(z_{\alpha/2}/\sqrt{n} \le \frac{\overline{Y}}{\beta} - \frac{\beta}{\beta} \le z_{1-\alpha/2}/\sqrt{n}\right) &=  1-\alpha \\
+		P\left(z_{\alpha/2}/\sqrt{n} \le \frac{\overline{Y}}{\beta} - 1 \le z_{1-\alpha/2}/\sqrt{n}\right) &=  1-\alpha \\
+		P\left(1 + z_{\alpha/2}/\sqrt{n} \le \frac{\overline{Y}}{\beta} \le 1 + z_{1-\alpha/2}/\sqrt{n}\right) &=  1-\alpha \\
+		P\left(\frac{1 + z_{\alpha/2}/\sqrt{n}}{\bar{Y}} \le \frac{1}{\beta} \le \frac{1 + z_{1-\alpha/2}/\sqrt{n}}{\bar{Y}}\right) &=  1-\alpha \\
+		P\left(\frac{\bar{Y}}{1 + z_{\alpha/2}/\sqrt{n}} \ge \beta \ge \frac{\bar{Y}}{1 + z_{1-\alpha/2}/\sqrt{n}} \right) &=  1-\alpha,
+		\end{aligned}
+		$$
+
+		so $\left(\frac{\bar{Y}}{1 + z_{1-\alpha/2}/\sqrt{n}}, \frac{\bar{Y}}{1 + z_{\alpha/2}/\sqrt{n}} \right)$---or, equivalently (since the standard normal distribution is symmetric), $\left(\frac{\bar{Y}}{1 + z_{1-\alpha/2}/\sqrt{n}}, \frac{\bar{Y}}{1 - z_{1-\alpha/2}/\sqrt{n}} \right)$---is a $100(1-\alpha)$ percent CI for $\beta$.
+		
+  		\end{tcolorbox}	
+		\vspace{0.2in}
+	
+	
+		
+	% Part e
+	\item Suppose we observe the following data: 0.168, 0.211, 0.190, 0.295, 0.142. 
+		Calculate \textbf{both} the exact and approximate 95\% CIs for $\beta$. 
+		You can use the \texttt{qdist} functions in R to find the necessary quantiles. 
+			
+  		% Answer 2e
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+		For $\alpha = 0.05$, the Gamma quantiles we need for our exact CI are 
+		$$q_{0.025} = \texttt{qgamma(0.025, shape = 5, rate = 5)} = 0.3246973$$
+		and 
+		$$q_{0.975} = \texttt{qgamma(0.975, shape = 5, rate = 5)} = 2.048318.$$
+		Thus, our 95\% exact CI for $\beta$ is 
+		$$\left(\frac{0.2012}{2.048318}, \frac{0.2012}{0.3246973} \right) = (0.098, 0.620).$$\\
+		
+		For the approximate CI, our quantiles are $z_{0.025} = -1.96$ and $z_{0.975} = 1.96$ (use the \texttt{qnorm} function to confirm if needed!).
+		Thus, our 95\% approximate CI for $\beta$ is
+		$$\left(\frac{\bar{Y}}{1 + z_{1-\alpha/2}/\sqrt{n}}, \frac{\bar{Y}}{1 + z_{\alpha/2}/\sqrt{n}} \right) = 
+		\left(\frac{0.2012}{1 + 1.96/\sqrt{5}}, \frac{0.2012}{1 - 1.96/\sqrt{5}} \right) = (0.107, 1.630).$$
+		
+  		\end{tcolorbox}			
+		
+	\end{enumerate}  
+    
+  
+ \pagebreak   
+% Question 3
+\item Let $Y_1, \dots, Y_n$ be a random sample from a $\text{Unif}(0, \theta)$ distribution, ie
+	$$f_Y(y; \theta) = \frac{1}{\theta}, \quad 0 \le y \le \theta.$$
+	
+	% Part a
+	\begin{enumerate}
+	\item Show that $Y_{(n)} / \theta$ is a pivotal quantity for $\theta$.
+	
+  		% Answer 3a
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		It's clear that $Y_{(n)} / \theta$ is a function of both the data ($Y_{(n)}$) and the unknown parameter ($\theta$). 
+		Next, we need to find the distribution of $Z = \frac{Y_{max}}{\theta}$ and confirm it does not depend on $\theta$. 
+		Using the CDF Method:
+		$$
+		\begin{aligned}
+		F_Z(z) & = P(Z \le z) \\
+			& = P\left(\frac{Y_{max}}{\theta} \le z \right) \\
+			& = P\left(Y_{max} \le \theta z\right) \\
+			& = F_{Y_{max}}(\theta z) \\
+		f_Z(z) & = \frac{d}{dz}F_Z(z) \\
+			& = \frac{d}{dz}F_{Y_{max}}(\theta z) \\
+			& = f_{Y_{max}}(\theta z) \cdot \theta, \quad \text{(chain rule)}
+		\end{aligned}
+		$$
+		
+		Next, we need to find $f_{Y_{max}}(y)$. To start, let's derive the CDF of $Y_{\max}$:
+		$$
+		\begin{aligned}
+		F_{Y_{\max}}(z) &= P(Y_{\max} \le z) \\
+			& = P(Y_1 \le z, \dots, Y_n \le z) \\
+			& = \prod_{i=1}^n P(Y_i \le z) \\
+			& = \prod_{i=1}^n \left[ \frac{z}{\theta}\right], \text{ since } Y_i \sim \text{Uniform}(0,\theta) \\
+			& = \left[ \frac{z}{\theta}\right]^n \\
+		\end{aligned}
+		$$
+		
+		Now we can get the pdf:
+		$$
+		\begin{aligned}
+		f_{Y_{\max}}(z) & = \frac{d}{dz} F_{Y_{\max}}(z) \\
+			&= \frac{d}{dz}\left[ \frac{z}{\theta}\right]^n\\
+			& = \frac{n}{\theta}\left[ \frac{z}{\theta}\right]^{n-1} \\
+			& = \frac{n}{\theta^n} z^{n-1}, \quad 0 \le z \le \theta
+		\end{aligned}
+		$$
+		
+		We can now use this pdf, combine with our results above, to find the pdf of $Z = Y_{max}/\theta$:
+		$$
+		\begin{aligned}
+		f_Z(z) & = f_{Y_{max}}(\theta z) \cdot \theta \\
+			& = \left[\frac{n}{\theta^n}(\theta z)^{n-1}\right] \theta \\
+			& = nz^{n-1}, \quad 0 \le z \le 1
+		\end{aligned}
+		$$
+		(Fun fact: this is a Beta distribution with $\alpha = n$ and $\beta = 1$! 
+		There's a cool connection between the Uniform and Beta distributions.) \\
+		
+		So, the distribution of $Z = \frac{Y_{max}}{\theta}$ is independent of $\theta$, and thus $Z$ is a pivot for $\theta$. 
+		
+  		\end{tcolorbox}	
+		\vspace{0.2in}	
+	
+	
+	
+	% Part b	
+	\item Use this pivot to derive a 95\% CI for $\theta$. Provide an analytic expression for the 2.5th and 97.5th quantiles 
+		of the distribution of $Y_{(n)} / \theta$ so that we could calculate those values if we knew $n$.
+	
+  		% Answer 3b
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		
+		We have 
+		$$P\left(d_{\alpha/2} \le \frac{Y_{max}}{\theta} \le d_{1-\alpha/2}  \right) = 1-\alpha,$$ 
+		where $d_{a}$ is the $(a)^{th}$ quantile of the distribution with pdf $f_Z(z) = n z^{n-1}, 0 \le z \le 1$.  \\
+		
+		Thus, a $100(1-\alpha)\%$ CI for $\theta$ is 
+		$\left(\frac{Y_{max}}{d_{1-\alpha/2}}, \frac{Y_{max}}{d_{\alpha/2}}\right).$ \\
+		
+		To find $d_{\alpha/2}$ and $d_{1-\alpha/2}$, consider the definition of a quantile of a distribution: 
+		$d^{\alpha^*}$ is the $\alpha^*$th quantile of the distribution of $Z$ if 
+		$$\alpha^* = \int_0^{d_{\alpha^*}} n z^{n-1}dz$$ 
+
+		But 
+		$$\int_0^{d_{\alpha^*}} n z^{n-1}dz = z^n \Big|^{d_{\alpha^*}}_0 = (d_{\alpha^*})^n.$$ 
+		
+		So we have $(d_{\alpha^*})^n = \alpha^*$, but this implies that $d_{\alpha^*} = (\alpha^*)^{1/n}$. \\
+
+		Thus, the 2.5th and 97.5th quantiles of the distribution of $\frac{Y_{max}}{\theta}$ are $(0.025)^{1/n}$ and $(0.975)^{1/n}$, respectively, and our 95\% CI for $\theta$ becomes:
+		$$\left(\frac{Y_{max}}{(0.975)^{1/n}}, \frac{Y_{max}}{(0.025)^{1/n}}\right).$$ \\
+		
+		NOTE: Since $Y_{(n)} \le \theta$, this is a context where might want a ``one-sided" CI. 
+		Do a quick web search and see if you can figure out what that is and why it might be helpful here!
+  		\end{tcolorbox}				
+		
+		
+    	\end{enumerate}
+
+
+
+
+
+\pagebreak
+\section*{Hypothesis Testing}
+
+% testing bernoulli probabilities
+\item Defeated in his most recent attempt to win a congressional seat because of a sizeable gender gap, a politician has spent the last two years speaking out in favor of women's rights issues. A newly released poll claims to have contacted a random sample of 120 of the politician's current supporters and found that 72 were men. In the election that he lost, exit polls indicated that 65\% of those who voted for him were men. Using $\alpha = 0.05$ level of significance, test the null hypothesis that the proportion of his male supporters has remained the same. Make the alternative hypothesis one-sided. State the hypotheses, test statistic, p-value, and decision based on: 
+
+	\begin{enumerate}
+	\item a large-sample test
+     	
+  		% Answer a
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		
+		1. State hypotheses: $$H_0: p = 0.65 \quad \text{vs} \quad H_1: p < 0.65$$
+
+		2. Choose a test statistic: 
+		$$T_1 = \frac{\hat{p}-0.65}{\sqrt{0.65(1-0.65)/n}} 
+		\qquad \text{or} \qquad 
+		T_2 = \frac{\hat{p}-0.65}{\sqrt{\hat{p}(1-\hat{p})/n}}  $$ 
+
+		3. Derive the distribution of $T$ under $H_0$: 
+		$$T_1 \dot\sim N(0,1) \text{ under } H_0 \text{ by the CLT}$$
+		$$T_2 \dot\sim N(0,1) \text{ under } H_0 \text{ by the CLT plus Slutsky's Theorem}$$
+		
+		4. Find the critical value $t^*$: (skipping this since we're calculating p-values instead)
+
+		5. Calculate the test statistic in our observed data: $\hat{p} = 72/120 = 0.6$, so
+		$$t_1=\frac{0.6-0.65}{\sqrt{0.65(1-0.65)/120}} = -1.148339$$
+		$$t_2 = \frac{0.6-0.65}{\sqrt{0.6(1-0.6)/120}} = -1.118034$$
+
+		6. Compare $t$ to $t^*$ (or calculate a p-value and compare it to $\alpha$):
+		$$p_1 = P(T_1 \le -1.148339 \mid H_0)=  0.1254144$$
+		$$p_2 = P(T_2 \le -1.118034 \mid H_0)=  0.1317762$$
+		
+		where the last calculations come from the \texttt{pnorm} function in R, eg
+		\begin{verbatim}
+		# get p-value
+		pnorm(-1.148339, mean = 0, sd = 1)
+		\end{verbatim}
+		
+		In both cases, we fail to reject $H_0$ since our p-values are larger than $\alpha = 0.05$.
+		
+  		\end{tcolorbox}	
+     	
+	
+	
+	
+	\item a small-sample test
+     	
+  		% Answer b
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		
+		1. Hypotheses:  $H_0: p = 0.65 \quad \text{vs} \quad H_1: p < 0.65$
+		
+		2. Test Statistic: $T_3 = \sum X_i$, where $X_i = 1$ if a voter is male, and $X_i = 0$ otherwise. 
+				
+		3. $T_3 {\sim} \text{Binom}(n, 0.65)$ under $H_0$ since it's the sum of (assumed independent) Bernoulli trials
+		
+		4. $t_3=72$
+		
+		5. $p_3 = P(T_3 \le 72 \mid H_0) = P(X \le 72) \text{ where } X \sim \text{Binom}(120, 0.65) = 0.1464327$
+		
+		\begin{verbatim}
+		## p-value for exact binomial test
+		pbinom(72, size = 120, prob = 0.65)
+		\end{verbatim}
+
+		
+		NOTE: In this example, both the large- and small-sample tests yield similar p-values and ultimately lead to the same
+		conclusion: we fail to reject $H_0$ because the p-value is greater than $\alpha = 0.05$. \\
+
+		In practice, just as it's important to choose your significance level $\alpha$ before you see your data, it's also important to 
+		choose your hypothesis test beforehand. Otherwise, you run the risk of unintentionally (or intentionally) ``p-hacking":
+		running multiple tests and only reporting the results of the one that yields statistically significant results. 
+		
+  		\end{tcolorbox}	
+		\vspace{0.3in}
+     
+	\end{enumerate}
+
+
+% compare 3 common tests
+\item Suppose we observe a random sample $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is known. 
+	 Recall that the MLE for $\mu$ is given by $\hat{\mu}_{MLE} = \overline{X}$. 
+	 Suppose we are interested in testing the hypotheses $H_0: \mu = 0$ vs $H_1: \mu \neq 0$.
+	 
+    \begin{enumerate}
+    \item[]\textcolor{blue}{Note: for this question, the \textit{finite sample} distributions of the test statistics are actually \textit{also} $\chi^2_1$, since we assumed the random sample $X_1, \dots, X_n$ followed a normal distribution.}
+    
+    % Part a
+     \item Derive the Wald test statistic. Then, show that the asymptotic distribution of the squared Wald test statistic is chi-squared 
+     with one degree of freedom under $H_0$. 
+     (HINT: remember the connection between standard normal distributions and chi-squared distributions!)
+     	
+  		% Answer a
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+   		 When $H_0$ is true, $E[X_i] = 0$. The CLT (and Slutsky) tells us that
+   		 \begin{align*}
+      		 \sqrt{n} \left( \overline{X} - 0\right) & \overset{d}{\to} N(0, \sigma^2) \\
+	        \frac{\overline{X}}{\sigma/\sqrt{n}} &\overset{d}{\to} N(0,1)
+   		 \end{align*}
+    		where we can note that the left-hand side is $\sqrt{\lambda_W}$, the square root of the Wald test statistic, under the null. \\
+    
+    		Squaring this test statistic, we get 
+   		 \begin{align*}
+    		\lambda_W &= \left( \frac{\overline{X}}{\sigma/\sqrt{n}} \right)^2 \\
+			& \stackrel{d}{\to} \left( N(0, 1) \right)^2, \text{ by the Continuous Mapping Theorem} \\
+			& \overset{d}{=} \chi^2_1, \text{ using a known property of normal distributions}.
+  		 \end{align*}
+  		\end{tcolorbox}	
+		\vspace{0.2in}
+     
+     
+     
+     % Part b
+     \item Derive the LRT statistic. Show that the asymptotic distribution of the LRT statistic is also $\chi^2_1$ when $H_0$ is true.
+     	
+  		% Answer b
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+
+		When $H_0$ is true, we have the pdf
+		$$
+		f_X(x \mid \mu = 0, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp( - \frac{x^2}{2\sigma^2}).
+		$$
+
+		The form of the LRT statistic is then given by
+		\begin{align*}
+   		 \lambda_{LRT} & = -2 \log\left(\frac{ L(\mu_0)}{ L(\hat{\mu}_{MLE})} \right) \\
+   		& = -2 \log( \frac{ \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp( - \frac{X_i^2}{2\sigma^2})}{ \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp( - \frac{(X_i - \overline{X})^2}{2\sigma^2})} ) \\
+  		%& = -2 \log( \frac{\exp(\frac{- \sum_{i = 1}^n X_i^2}{2\sigma^2})}{\exp(- \frac{\sum_{i = 1}^n (X_i - \overline{X})^2}{2\sigma^2})}  ) \\
+    		%& = -2 \log( \frac{\left( 2\pi\sigma^2\right)^{-n/2} \exp(- \frac{1}{2\sigma^2}\sum_{i = 1}^n X_i^2)}{\left( 2\pi\sigma^2\right)^{-n/2}\exp(- \frac{1}{2\sigma^2} \sum_{i = 1}^n (X_i - \overline{X})^2)}  ) \\
+		& =  -2 \log( \frac{\exp(- \frac{1}{2\sigma^2}\sum_{i = 1}^n X_i^2)}{\exp(- \frac{1}{2\sigma^2} \sum_{i = 1}^n (X_i - \overline{X})^2)}  ) \\
+   		& = -2 \log( \exp(- \frac{1}{2\sigma^2}\sum_{i = 1}^n X_i^2 + \frac{1}{2\sigma^2}\sum_{i = 1}^n (X_i - \overline{X})^2)) \\
+    		& = -2 \left( -\frac{1}{2\sigma^2}\sum_{i = 1}^n X_i^2 +\frac{1}{2\sigma^2} \sum_{i = 1}^n (X_i - \overline{X})^2 \right)\\
+    		& = \frac{1}{\sigma^2}\sum_{i = 1}^n X_i^2 -\frac{1}{\sigma^2} \sum_{i = 1}^n ( X_i^2 - 2 \overline{X} X_i + \overline{X}^2) \\
+    		& = \frac{2}{\sigma^2} \overline{X} \sum_{i = 1}^n X_i - \frac{n}{\sigma^2} \overline{X}^2 \\
+   		& = \frac{2n}{\sigma^2} \overline{X}^2 -  \frac{n}{\sigma^2} \overline{X}^2 \\
+   		& = \frac{n}{\sigma^2} \overline{X}^2 \\
+   		& = \left(\frac{\overline{X}}{\sigma/\sqrt{n}} \right)^2
+		\end{align*}
+		and by the same arguments as in part $a$, $\lambda_{LRT} \overset{d}{\to} \chi^2_1$.
+
+  		\end{tcolorbox}	     
+     
+     
+     
+     
+     % Part c
+     \item Derive the score test statistic. Show that its asymptotic distribution is also $\chi^2_1$ under $H_0$.
+     	
+  		% Answer c
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+		We can write
+		\begin{align*}
+    		L(\mu_0) & = \prod_{i = 1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2} (x_i - \mu_0)^2) \\
+    			& = \left(2 \pi \sigma^2\right)^{-n/2} \exp\left(-\frac{1}{2\sigma^2}  \sumn (x_i - \mu_0)^2 \right)\\
+		l(\mu_0) &= -\frac{n}{2} \log(2\pi\sigma^2) -\frac{1}{2\sigma^2}  \sumn (x_i - \mu_0)^2 \\
+		S(\mu_0) & = - \frac{1}{2\sigma^2} \sumn 2(x_i - \mu_0)(-1) \\
+			& = \frac{1}{\sigma^2} \sumn (x_i - \mu_0) \\
+			& =  \frac{1}{\sigma^2} \sumn x_i - \frac{n\mu_0}{\sigma^2} \\
+		S'(\mu_0) & = -\frac{n}{\sigma^2}\\
+		I(\mu_0) & = - E\left[  -\frac{n}{\sigma^2} \right] \\
+			& = \frac{n}{\sigma^2}
+   		 \end{align*}
+		 
+		 Plugging in $\mu_0 = 0$ we at last have,
+		 \begin{align*}
+   		 \lambda_{S} & = \frac{S(\mu_0 = 0)^2}{I(\mu_0 = 0)} \\
+		 	& = \frac{\left( \frac{1}{\sigma^2} \sum_{i = 1}^n x_i - \frac{n \times 0}{\sigma^2}  \right)^2}{n/\sigma^2} \\
+			& = \frac{\left( \frac{1}{\sigma^2} \sum_{i = 1}^n x_i \right)^2}{n/\sigma^2} \\
+			& = \frac{ (n \bar{X} / \sigma^2)^2 }{n / \sigma^2} \\
+			& = n \bar{X}^2 / \sigma^2 \\
+    			& = \left( \frac{\overline{X}}{\sigma / \sqrt{n}}\right)^2,
+		\end{align*}
+		so by the same arguments as in part $a$, $\lambda_{S} \overset{d}{\to} \chi^2_1$.
+  		\end{tcolorbox}	
+		
+		
+		     
+    \end{enumerate}
+    
+    \item[]*Note: This result is not a coincidence! Although we're only looking at one example here, we can actually show that these
+    test statistics are asymptotically equivalent more generally.
+
+
+\pagebreak
+% Wald stat
+\item Suppose we have iid observations $X_1, \dots, X_n$, where $E[X_i] = \theta$ (unknown) and $Var[X_i] = \sigma^2$ (known). 
+For this question, let $n = 5$, $\sigma^2 = 10$, $\{X_1, X_2, X_3, X_4, X_5\} = \{3.5, 7, 8, 2.75, 6\}$, and assume $\theta > 0$.
+
+One downside to the Wald test statistic is that is \textit{non-invariant to reparameterization}. 
+This means that the test statistic may have a different value if we reparameterize our hypotheses, even if they are technically testing the same thing. 
+Demonstrate this property, by showing that the following two sets of hypotheses lead to different Wald test statistics in this scenario:
+	 
+    \begin{enumerate}
+    % Part a
+     \item $H_0: \theta = 1$, $H_1: \theta \neq 1$
+     	
+  		% Answer a
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+        		The CLT tells us
+       		 $$
+       		 \left( \frac{\overline{X} - \theta}{\sigma / \sqrt{n}} \right) \overset{d}{\to} N(0,1),
+       		 $$
+       		 and so our Wald test statistic for this set of hypotheses is given by
+       		 $$
+       		 \lambda_{W,a} = \left( \frac{\overline{X} - 1}{\sigma / \sqrt{n}} \right)^2.
+       		 $$
+        		Plugging in our observed data we get
+        		\begin{align*}
+           	\lambda_{W,a} & =  \left( \frac{\overline{X} - 1}{\sigma / \sqrt{n}} \right)^2 \\
+            		& = \left( \frac{5.45 - 1}{\sqrt{10} / \sqrt{5}} \right)^2 \\
+            		& \approx 9.90125
+        		\end{align*}
+  		\end{tcolorbox}	
+		\vspace{0.2in}
+     
+     
+     
+     % Part b
+     \item $H_0: \log(\theta) = 0$, $H_1: \log(\theta) \neq 0$ (HINT: Delta Method)
+     	
+  		% Answer b
+  		\begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+
+		Recall that the Delta Method tells us that if $\sqrt{n}(Y_n - \mu) \overset{d}{\to} N(0, \sigma^2)$, 
+		then $\sqrt{n}(\log(Y_n) - \log(\mu)) \overset{d}{\to} N(0, \sigma^2 / \mu^2)$, when $\mu > 0$. \\
+		
+		Applying this to our setting, we have
+        		$$
+        		\sqrt{n}(\log(\overline{X}) - \log(\theta)) \overset{d}{\to} N(0, \sigma^2 / \theta^2)
+    		$$
+     		and then Slutsky's gives us (noting that $\overline{X} \overset{p}{\to} \theta$)that
+        		$$
+        		\sqrt{n} \left( \frac{\log(\overline{X}) - \log(\theta)}{\sigma / \overline{X} } \right) \overset{d}{\to} N(0,1).
+       	 	$$
+        		
+		Then our Wald test statistic for Hypothesis (b) is given by
+        		$$
+        		\lambda_{W, b} = \left( \frac{\log(\overline{X}) - 0}{\sigma /  \overline{X} \sqrt{n}} \right)^2.
+       		$$
+
+		Plugging in our observed data we get
+		\begin{align*}
+           	 \lambda_{W, b} & =  \left( \frac{\log(\overline{X}) - 0}{\sigma / \overline{X} \sqrt{n}} \right)^2 \\
+	            & = \left( \frac{\log(5.45)}{\sqrt{10} / (5.45 \sqrt{5})} \right)^2 \\
+        		    & \approx 42.699,
+	        \end{align*}
+	        which is a very different number than we got in (a). 
+	        \textbf{Note:} $\lambda_{W,a}$ and $\lambda_{W,b}$ will actually only be equal when $\overline{X} = 1$ 
+	        (if our MLE is \textit{exactly} equal to our assumed value of our null hypothesis!).
+	        So, although we are testing the same hypotheses we get very different results!
+	        This is unsatisfying, and one potential downside of using a Wald test.  
+  		\end{tcolorbox}	
+		\vspace{0.3in}
+
+    \end{enumerate}     
+    
+    
+    
+% type 2 error
+\item Will $n = 45$ be a sufficiently large sample to test $H_0: \mu = 10$ versus $H_A: \mu \neq 10$ at the $\alpha =0.05$ level of significance if the experimenter wants the Type II error probability to be no greater than 0.20 when $\mu = 12$? Assume that $\sigma =4$.
+
+  % Answer 
+  \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]  
+  	
+	Let $X_1, \dots, X_{45} \sim N(\mu,\sigma^2)$ with $\sigma = 4$. \\
+
+	1. Our hypotheses are $H_0: \mu = 10$ vs $H_1: \mu \neq 10$ \\
+
+	2. Let's use $T = \bar{X}$ as our test statistic. (There are other reasonable options here! Your answer to the rest of the question may differ if you choose a different test stat.) \\
+
+	3. In general, $\bar{X} \sim N(\mu, \sigma^2/n)$. Under $H_0: \mu = 10$, $\bar{X} \overset{H_0}{\sim} N(10, \sigma^2/n)$ \\
+
+	4. To find a critical value/rejection region for this level $\alpha = 0.05$ test, we want to find $x^*$ such that
+
+	$$
+	\begin{aligned}
+	0.05 & = P(T \in \text{rejection region} \mid H_0) \\
+	& = P(\bar{X} \ge 10 + x^* \text{ or } \bar{X} \le 10 - x^* \mid \mu = 10) \\
+	\implies 0.95 & = P(10 - x^* \le \bar{X} \le 10 + x^* \mid \mu = 10) \\
+	& = P\left(-\frac{\sqrt{45}}{\sigma} x^* \le \frac{\bar{X} - 10}{\sigma/\sqrt{45}} \le  \frac{\sqrt{45}}{\sigma} x^ \mid \mu = 10\right) \\
+	& = P(-z^* \le \frac{\bar{X} - 10}{\sigma/\sqrt{45}} \le z^* \mid \mu = 10),
+	\end{aligned}
+	$$
+	
+	where $\frac{\bar{X} - 10}{\sigma/\sqrt{45}} \sim N(0,1)$ under $H_0: \mu = 10$. 
+	So, $z^* = 1.96$, which in turn implies that $x^* = 1.96 \frac{\sigma}{\sqrt{45}} = 1.96 \frac{4}{\sqrt{45}} =  1.168718$ 
+	and we reject $H_0$ if $\bar{X} > 10 + x^* = 11.16872$ or $\bar{X} < 10 - x^* = 8.831282$. \\
+	
+	5. To find the type 2 error rate, we need to know the distribution of $T$ under the alternative $\mu = 12$. 
+	Assuming $\mu = 12$ implies  $\bar{X} \sim N(12, \sigma^2/n)$. \\
+	
+	6. Finally, we can calculate the probability of a type 2 error:
+
+	$$
+	\begin{aligned}
+	\beta &= P(T \not\in \text{rejection region} \mid H_1) \\
+	& = P(10 - x^* \le \bar{X} \le 10 + x^* \mid \mu = 12) \\
+	& = P(8.831 \le \bar{X} \le 11.169 \mid \mu = 12) \\
+	& = P(\bar{X} \le 11.169 \mid \mu = 12) - P(\bar{X} \le 8.831 \mid \mu = 12)\\
+	& =  0.08164335
+	\end{aligned}
+	$$ 
+	\begin{verbatim}
+	## calculate x*
+	xstar <- 1.96*4/sqrt(45)
+  
+	## calculate beta
+	pnorm(10 + xstar, mean = 12, sd = 4/sqrt(45)) - 
+		pnorm(10 - xstar, mean = 12, sd = 4/sqrt(45))
+	\end{verbatim}
+	
+	So, it looks like $n = 45$ \textit{is} sufficient to yield a type 2 probability smaller than 20\%.
+  \end{tcolorbox}
+  \vspace{0.2in}
+
+   
+   
+   
+   
+   
+
+
+   
+   
+   
+   
+ \pagebreak
+% Resource Reflection
+\section*{Resource Reflection}
+
+\item List the resources you used to complete this assignment (e.g. course notes, 
+office hours, classmates, AI) and comment on which of these resources were the 
+most useful in helping you complete the assignment. 
+\textbf{NOTE:} If you used AI to help with this assignment, please be sure to 
+cite it appropriately (include prompts, dates accessed, etc.); check the Course 
+Syllabus for more detailed suggestions.
+
+  % Answer 
+  \begin{tcolorbox}
+    There is no ``correct" answer here. I'm just looking for a complete list of 
+    the resources you used (physical, human, etc.) to complete this assignment. 
+    Make note of any resources you found to be particulalry helpful! \\
+    
+    If you used AI, please be sure to appropriately cite it. I recommend that this 
+    include the AI tool you used (eg ChatGPT), the date accessed, and the exact 
+    prompt(s) that you entered. Check out the examples in this LibGuide: 
+    \href{https://libguides.macalester.edu/ailiteracy/students#s-lg-box-31130752}{AI Literacy and Critical Thinking}.
+    \\
+    
+    If I notice a pattern of frequent use of AI or other resources external to this 
+    course, I will follow up with you to discuss alternate study strategies!
+    
+  \end{tcolorbox}
+
+
+
+\end{enumerate}
+	
+\end{document}
