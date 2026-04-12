@@ -1,6 +1,6 @@
 # Hypothesis Testing
 
-## Day 1 {-}
+## Day 1: Framework {-}
 
 ### Settling In {-}
 
@@ -98,6 +98,10 @@ Your turn!
     If so, propose and derive an alternate test.
 
 
+<details>
+<summary>Solutions</summary>
+See today's [board notes](https://drive.google.com/file/d/1dkQBTLkD6Qx1wjvabX1Z91rUUeJYfm5o/view?usp=sharing).
+</details>
 
 \
 \
@@ -115,7 +119,174 @@ Your turn!
 
 \
 \
+\
 
-## Day 2 {-}
+## Day 2: Classical Tests {-}
+
+### Settling In {-}
+
+- Check [Slack](https://stattheorymac.slack.com) for announcements
+
+
+\
+\
+
+### Three Classical Hypothesis Tests {-}
+
+There are three "classical" hypothesis tests for testing the following hypotheses: 
+$$H_0: \theta = \theta_0 \text{ vs }  H_1: \theta \neq \theta_0$$
+
+Suppose $\hat\theta_{MLE}$ is an MLE for $\theta$. 
+Then...
+
+#### Wald Test {-}
+
+The Wald test statistic $\lambda_W$ is given by 
+$$\lambda_W = \left( \frac{\hat\theta_{MLE} - \theta_0}{se(\hat\theta_{MLE})} \right)^2$$
+
+
+We reject $H_0$ for *large* values of $\lambda_W$.
+
+> Intuition: 
+> 
+> - $\theta_0$ close to observed MLE $\rightarrow$ small numerator $\rightarrow$ small $\lambda_W$ (fail to reject $H_0$)
+> - $\theta_0$ far from MLE $\rightarrow$ large numerator $\rightarrow$ large $\lambda_W$ (reject $H_0$)
+
+
+
+
+
+\
+
+#### Likelihood Ratio Test (aka Wilks Test) {-}
+
+The Likelihood Ratio test statistic $\lambda_{LRT}$ is given by 
+$$\lambda_{LRT} = -2 \log \left( \frac{\sup_{\theta = \theta_0} L(\theta)}{\sup_{\theta \in \Theta}L(\theta)} \right) =  -2 \log \left( \frac{L(\theta_0)}{L(\hat\theta_{MLE})} \right),$$
+where $\Theta$ is the set of all possible values of $\theta$.
+
+We reject $H_0$ for large values of $\lambda_{LRT}$.
+
+> Intuition: 
+> 
+> - $\theta_0$ close to  MLE $\rightarrow$ numerator similar to denominator $\rightarrow$ ratio close to 1 $\rightarrow$ $\lambda_{LRT}$ close to 0 (fail to reject $H_0$)
+> - $\theta_0$ far from MLE $\rightarrow$ numerator much smaller than denominator $\rightarrow$ ratio close to 0 $\rightarrow$ $\lambda_{LRT}$ gets really big (reject $H_0$)
+
+
+
+\
+
+#### Score Test {-}
+
+The score test statistic $\lambda_S$ is given by 
+$$\lambda_S = \frac{[S(\theta_0)]^2}{I(\theta_0)},$$
+where $S(\theta) = \frac{\partial}{\partial \theta} \log L(\theta)$ and $I(\theta) = E\left[ \left( \frac{\partial}{\partial \theta} \log L(\theta)\right)^2 \right]$.
+
+<!-- NOTE, this is equivalent to  -->
+<!-- $$\lambda_S = \frac{(S(\theta_0) - E[S(\theta_0)])^2}{\text{Var}[S(\theta_0)]} = \left(\frac{S(\theta_0) - E[S(\theta_0)]}{\sqrt{\text{Var}[S(\theta_0)]}} \right)^2,$$ -->
+<!-- since $E[S(\theta)] = 0$, as we've shown previously! -->
+
+
+As above, reject $H_0$ for large values of $\lambda_S$.
+
+> Intuition: 
+> 
+> - $\theta_0$ close to MLE $\rightarrow$ $S(\theta_0)$ close to zero $\rightarrow$ small $\lambda_S$ (fail to reject $H_0$)
+> - $\theta_0$ far from MLE $\rightarrow$ large $\lambda_S$ (reject $H_0$)
+
+
+
+
+\
+
+### Comparison {-}
+
+#### Similarities {-}
+
+Asymptotically, these three tests are equivalent! 
+
+All three test statistics have the same asymptotic distribution: 
+
+$$\lambda_W \stackrel{d}{\to} \chi_1^2, \quad \lambda_{LRT} \stackrel{d}{\to} \chi_1^2, \quad \lambda_S \stackrel{d}{\to} \chi_1^2$$
+
+<details>
+<summary>Proof</summary>
+You'll prove this is true for a specific case on PS5!
+
+More generally, we can prove this result using a combination of the [asymptotic normality of MLEs](../notes/12-asymptotic-normality.qmd) + Slutsky's /  Continuous Mapping Theorem + Taylor Expansion
+
+</details>
+
+\
+
+#### Differences {-}
+
+If they're "equivalent," why pick one over another? 
+
+**Wald**: 
+
+- easy to compute
+- con: "non-invariant" to reparameterization (PS5)
+
+**LRT**: 
+
+- *uniformly most powerful* for simple alternatives ($H_0: \theta = \theta_0$ vs $H_1: \theta = \theta_1$)
+
+**Score**: 
+
+- don't need the MLE! (helpful if MLE has no closed form, eg logistic regression)
+
+\
+\
+
+### Practice Problems {-}
+
+Suppose $X_1, \dots, X_n$ are a random sample from a Bernoulli 
+distribution with unknown probability of success $p$, 
+and we want to test the hypotheses $H_0: p = 0.5$ vs $H_1: p \neq 0.5$. 
+
+1. Derive the Wald test statistic. 
+
+2. Derive the LRT statistic. 
+
+3. Derive the score test statistic.
+
+4. Calculate the p-values for all three tests if $\hat{p} = 0.4$ and $n = 300$. 
+
+5. Calculate the p-values for all three tests if $\hat{p} = 0.4$ and $n = 95$. 
+
+
+<details>
+<summary>Solutions</summary>
+Coming soon!
+</details>
+
+\
+\
+
+### Wrapping Up {-}
+
+After class today, please work on the following: 
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+- [ ] **Continue PS5**, due Friday. (You can do all but the last problem after today's class!)
+- [ ] **Complete CP13**, due before next class.
+
+\
+\
+\
+
+## Day 3: Errors and Power {-}
 
 Coming soon!
+
+
+\
+\
+
+## Day 4: Neyman-Pearson Lemma {-}
+
+Coming soon!
+
+\
+\
+
