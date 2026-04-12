@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk}
+\usepackage[most]{tcolorbox}
+\usepackage{bbm}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+% set title, author, date
+\title{MATH/STAT 355: Problem Set 5  \\ Confidence Intervals and Hypothesis Testing}
+\author{Prof. Kelsey Grinde} % update to your name!
+\date{Due: April 17, 2026}
+
+\begin{document}
+	
+\maketitle
+	
+\begin{enumerate}
+
+
+\section*{Confidence Intervals}
+
+% Question 1
+\item Suppose a sample of size $n$ is drawn from a Normal distribution with unknown $\mu$ and known $\sigma = 14.3$. 
+	How large does $n$ have to be to guarantee that the length of the 95\% confidence interval for $\mu$ will be 
+	less than 3.06?
+
+  % Answer 1
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+
+
+% Question 2
+\item Suppose $Y_1, \dots, Y_n$ are a random sample from an Exponential distribution parameterized as 
+	$$f_Y(y; \beta) = \frac{1}{\beta}e^{-y / \beta}, \quad y > 0, \beta > 0.$$ 
+
+  	% Part a
+  	\begin{enumerate}
+  	\item Propose an exact pivotal quantity for $\beta$ and explain why it meets the definition of a pivotal quantity. 
+		(HINT: Review the very similar question that we solved in class!)
+	
+  		% Answer 2a
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}		
+	
+	
+	
+	% Part b
+	\item Make a probability statement involving your proposed pivotal quantity, and use it to derive a $100(1-\alpha)\%$
+		confidence interval for $\beta$. Use the notation $q_a$ to represent the $a$th quantile of the distribution of the 
+		pivot you proposed in (a).
+			
+  		% Answer 2b
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}
+	
+	
+		
+  	% Part c
+  	\item Propose an approximate pivotal quantity for $\beta$, and explain why it is a pivot. (HINT: CLT)
+	
+  		% Answer 2c
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}		
+	
+	
+	
+	% Part d
+	\item Use this approximate pivot to construct an approximate $100(1-\alpha)\%$ confidence interval for $\beta$.  
+		Use the notation $z_a$ to represent the $a$th quantile of the appropriate distribution.
+			
+  		% Answer 2d
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}
+	
+	
+		
+	% Part e
+	\item Suppose we observe the following data: 0.168, 0.211, 0.190, 0.295, 0.142. 
+		Calculate \textbf{both} the exact and approximate 95\% CIs for $\beta$. 
+		You can use the \texttt{qdist} functions in R to find the necessary quantiles. 
+			
+  		% Answer 2e
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}		
+		
+	\end{enumerate}  
+    
+    
+% Question 3
+\item Let $Y_1, \dots, Y_n$ be a random sample from a $\text{Unif}(0, \theta)$ distribution, ie
+	$$f_Y(y; \theta) = \frac{1}{\theta}, \quad 0 \le y \le \theta.$$
+	
+	% Part a
+	\begin{enumerate}
+	\item Show that $Y_{(n)} / \theta$ is a pivotal quantity for $\theta$.
+	
+  		% Answer 3a
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}		
+	
+	
+	
+	% Part b	
+	\item Use this pivot to derive a 95\% CI for $\theta$. Provide an analytic expression for the 2.5th and 97.5th quantiles 
+		of the distribution of $Y_{(n)} / \theta$ so that we could calculate those values if we knew $n$.
+	
+  		% Answer 3b
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}			
+		
+		
+    	\end{enumerate}
+
+
+
+
+
+
+\section*{Hypothesis Testing}
+
+% testing bernoulli probabilities
+\item Defeated in his most recent attempt to win a congressional seat because of a sizeable gender gap, a politician has spent the last two years speaking out in favor of women's rights issues. A newly released poll claims to have contacted a random sample of 120 of the politician's current supporters and found that 72 were men. In the election that he lost, exit polls indicated that 65\% of those who voted for him were men. Using $\alpha = 0.05$ level of significance, test the null hypothesis that the proportion of his male supporters has remained the same. Make the alternative hypothesis one-sided. State the hypotheses, test statistic, p-value, and decision based on: 
+
+	\begin{enumerate}
+	\item a large-sample test
+     	
+  		% Answer a
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}	
+     	
+	\item a small-sample test
+     	
+  		% Answer b
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}	
+     
+	\end{enumerate}
+
+
+% compare 3 common tests
+\item Suppose we observe a random sample $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$, where $\sigma^2$ is known. 
+	 Recall that the MLE for $\mu$ is given by $\hat{\mu}_{MLE} = \overline{X}$. 
+	 Suppose we are interested in testing the hypotheses $H_0: \mu = 0$ vs $H_1: \mu \neq 0$.
+	 
+    \begin{enumerate}
+    % Part a
+     \item Derive the Wald test statistic. Then, show that the asymptotic distribution of the squared Wald test statistic is chi-squared 
+     with one degree of freedom under $H_0$. 
+     (HINT: remember the connection between standard normal distributions and chi-squared distributions!)
+     	
+  		% Answer a
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}	
+     
+     
+     
+     % Part b
+     \item Derive the LRT statistic. Show that the asymptotic distribution of the LRT statistic is also $\chi^2_1$ when $H_0$ is true.
+     	
+  		% Answer b
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}	     
+     
+     
+     
+     
+     % Part c
+     \item Derive the score test statistic. Show that its asymptotic distribution is also $\chi^2_1$ under $H_0$.
+     	
+  		% Answer c
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}	
+		
+		
+		     
+    \end{enumerate}
+    
+    \item[]*Note: This result is not a coincidence! Although we're only looking at one example here, we can actually show that these
+    test statistics are asymptotically equivalent more generally.
+
+
+
+% Wald stat
+\item Suppose we have iid observations $X_1, \dots, X_n$, where $E[X_i] = \theta$ (unknown) and $Var[X_i] = \sigma^2$ (known). 
+For this question, let $n = 5$, $\sigma^2 = 10$, $\{X_1, X_2, X_3, X_4, X_5\} = \{3.5, 7, 8, 2.75, 6\}$, and assume $\theta > 0$.
+
+One downside to the Wald test statistic is that is \textit{non-invariant to reparameterization}. 
+This means that the test statistic may have a different value if we reparameterize our hypotheses, even if they are technically testing the same thing. 
+Demonstrate this property, by showing that the following two sets of hypotheses lead to different Wald test statistics in this scenario:
+	 
+    \begin{enumerate}
+    % Part a
+     \item $H_0: \theta = 1$, $H_1: \theta \neq 1$
+     	
+  		% Answer a
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}	
+     
+     
+     
+     % Part b
+     \item $H_0: \log(\theta) = 0$, $H_1: \log(\theta) \neq 0$ (HINT: Delta Method)
+     	
+  		% Answer b
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}	
+
+    \end{enumerate}     
+    
+    
+    
+% type 2 error
+\item Will $n = 45$ be a sufficiently large sample to test $H_0: \mu = 10$ versus $H_A: \mu \neq 10$ at the $\alpha =0.05$ level of significance if the experimenter wants the Type II error probability to be no greater than 0.20 when $\mu = 12$? Assume that $\sigma =4$.
+
+  % Answer 
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here.
+  % \end{tcolorbox}
+
+
+   
+   
+   
+   
+   
+% Resource Reflection
+\section*{Resource Reflection}
+
+\item List the resources you used to complete this assignment (e.g. course notes, 
+office hours, classmates, AI) and comment on which of these resources were the 
+most useful in helping you complete the assignment. 
+\textbf{NOTE:} If you used AI to help with this assignment, please be sure to 
+cite it appropriately (include prompts, dates accessed, etc.); check the Course 
+Syllabus for more detailed suggestions.
+
+  % Answer 
+  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  % Your answer here. 
+  % \end{tcolorbox}
+
+
+
+\end{enumerate}
+	
+\end{document}
