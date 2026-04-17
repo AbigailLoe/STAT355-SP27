@@ -547,9 +547,9 @@ $$
 Uniformly Most Powerful
 : Let $\mathcal{C}$ represent the class of all level $\alpha$ tests, ie 
 $$
-\mathcal{C} = \{\gamma(\theta) : \sup_{\theta \in \theta_0} \gamma(\theta) = \alpha \}.
+\mathcal{C} = \{\gamma(\theta) : \sup_{\theta \in \Theta_0} \gamma(\theta) = \alpha \}.
 $$
-A hypothesis test, with power function $\gamma^*(\theta)$, is a **uniformly most powerful level $\alpha$ test** if $\gamma^*(\theta) \in \mathcal{C}$ and $\gamma^*(\theta) \ge \gamma\prime(\theta)$ for all $\theta \in \theta_0^C$ and all $\gamma\prime(\theta) \in \mathcal{C}$.
+A hypothesis test, with power function $\gamma^*(\theta)$, is a **uniformly most powerful level $\alpha$ test** if $\gamma^*(\theta) \in \mathcal{C}$ and $\gamma^*(\theta) \ge \gamma\prime(\theta)$ for all $\theta \in \Theta_0^C$ and all $\gamma\prime(\theta) \in \mathcal{C}$.
 
 > Intuition: A hypothesis test is "uniformly most powerful" if, when compared to all other tests with the same significance level $\alpha$, it has higher power for *all* values of the parameter under the alternative hypothesis. 
 > (This should remind you of of UMVUEs!)
