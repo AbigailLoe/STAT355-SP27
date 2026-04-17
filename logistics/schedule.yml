@@ -287,17 +287,103 @@
   Topic: "Inference"
   Before: "CP13"
   During: "[Errors and Power](../notes/14-hypothesis-testing.qmd#day-3-errors-and-power)"
-  After: "**Finish PS5** (due 4/17)"  
+  After: "**Finish PS5** (due 4/17) <br><br>
+    Start Quiz 4 Revisions"  
   Resources: "" 
   
 - Date: "04/17"
   Topic: "Inference"
   Before: ""
   During: "[Neyman-Pearson Lemma](../notes/14-hypothesis-testing.qmd#day-4-neyman-pearson-lemma)"
-  After: ""  
+  After: "Study for Quiz 5 <br><br> Continue Quiz 4 Revisions"  
+  Resources: "" 
+    
+  
+  
+############################################
+########### Special Topics #################
+############################################
+
+- Date: "04/20"
+  Topic: "Special Topics"
+  Before: "CP14"
+  During: "Intro to Bayesian Statistics"
+  After: "Study for Quiz 5 <br><br> 
+    Continue Quiz 4 Revisions <br><br> 
+    Start PS6"  
+  Resources: "" 
+  
+- Date: "04/22"
+  Topic: "Special Topics"
+  Before: "CP15"
+  During: "Bayesian Estimation"
+  After: "Study for Quiz 5 <br><br> 
+    Finish Quiz 4 Revisions <br><br>
+    Continue PS6"  
+  Resources: "" 
+  
+- Date: "04/24"
+  Topic: "Quiz"
+  Before: "study!"
+  During: "[**Quiz 5**]{.mark} <br> 
+    - new: Confidence Intervals, Hypothesis Testing<br>
+    - retakes: Asymptotic Properties"
+  After: "Continue PS6" 
+  Resources: "" 
+  
+- Date: "04/27"
+  Topic: "Special Topics"
+  Before: ""
+  During: "Omitted Variable Bias"
+  After: "Continue PS6  <br><br>
+    Study for Quiz 6"  
+  Resources: "" 
+  
+- Date: "04/29"
+  Topic: "Special Topics"
+  Before: "CP16"
+  During: "History & Ethics"
+  After: "**Finish PS6** (due 05/01) <br><br>
+    Study for Quiz 6"  
+  Resources: "" 
+
+- Date: "05/01"
+  Topic: "Special Topics"
+  Before: ""
+  During: "Wrapping Up"
+  After: "Study for Quiz 6"  
+  Resources: "" 
+  
+
+- Date: "05/04"
+  Topic: "Quiz"
+  Before: "study!"
+  During: "[**Quiz 6**]{.mark} (retake day)"
+  After: "Study for Final" 
   Resources: "" 
   
   
+  
+  
+############################################
+########### Finals  ########################
+############################################
+
+- Date: "05/05 to 05/06"
+  Topic: "Finals" 
+  Before: ""
+  During: "**Study Days** (no class)"
+  After: "Study for Final"
+  Resources: ""
+  
+- Date: "05/09"
+  Topic: "Finals"
+  Before: "study!"
+  During: "[**Final Exam**]{.mark} (cumulative) <br>
+    - Saturday, 8--10am "
+  After: "enjoy your summer ☀️"
+  Resources: ""
+
 ############################################
 ################## Outline #################
 ############################################
@@ -325,20 +411,21 @@
 #   After: "PS5 due 04/17"
 #   Resources: ""
   
-- Date: "04/20 to 05/04"
-  Topic: "Special Topics"
-  Before: ""
-  During: "[**Quiz 5**]{.mark}: 04/24 <br>
-          [**Quiz 6**]{.mark}: 05/04"
-  After: "PS6 due 04/28"
-  Resources: ""
-  
-- Date: "05/07 to 05/11"
-  Topic: "Finals"
-  Before: ""
-  During: "[**Final Exam**]{.mark}: 05/09, 8--10am <br>"
-  After: ""
-  Resources: ""
+# - Date: "04/20 to 05/04"
+#   Topic: "Special Topics"
+#   Before: ""
+#   During: "[**Quiz 5**]{.mark}: 04/24 <br>
+#           [**Quiz 6**]{.mark}: 05/04"
+#   After: "PS6 due 04/28"
+#   Resources: ""
+
+# - Date: "05/07 to 05/11"
+#   Topic: "Finals"
+#   Before: "study!"
+#   During: "[**Final Exam**]{.mark} (cumulative) <br>
+#     - Saturday, 05/09, 8--10am "
+#   After: "️"
+#   Resources: ""
 
 ######################################## 
 ########## TEMPLATE ####################  
