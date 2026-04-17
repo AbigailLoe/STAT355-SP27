@@ -411,7 +411,15 @@ window.Quarto = {
   <li><a href="#practice-problems-2" id="toc-practice-problems-2" class="nav-link" data-scroll-target="#practice-problems-2">Practice Problems</a></li>
   <li><a href="#wrapping-up-2" id="toc-wrapping-up-2" class="nav-link" data-scroll-target="#wrapping-up-2">Wrapping Up</a></li>
   </ul></li>
-  <li><a href="#day-4-neyman-pearson-lemma" id="toc-day-4-neyman-pearson-lemma" class="nav-link" data-scroll-target="#day-4-neyman-pearson-lemma">Day 4: Neyman-Pearson Lemma</a></li>
+  <li><a href="#day-4-neyman-pearson-lemma" id="toc-day-4-neyman-pearson-lemma" class="nav-link" data-scroll-target="#day-4-neyman-pearson-lemma">Day 4: Neyman-Pearson Lemma</a>
+  <ul class="collapse">
+  <li><a href="#settling-in-3" id="toc-settling-in-3" class="nav-link" data-scroll-target="#settling-in-3">Settling In</a></li>
+  <li><a href="#review-power" id="toc-review-power" class="nav-link" data-scroll-target="#review-power">Review: Power</a></li>
+  <li><a href="#uniformly-most-powerful-tests" id="toc-uniformly-most-powerful-tests" class="nav-link" data-scroll-target="#uniformly-most-powerful-tests">Uniformly Most Powerful Tests</a></li>
+  <li><a href="#neyman-pearson-lemma" id="toc-neyman-pearson-lemma" class="nav-link" data-scroll-target="#neyman-pearson-lemma">Neyman-Pearson Lemma</a></li>
+  <li><a href="#putting-it-all-together" id="toc-putting-it-all-together" class="nav-link" data-scroll-target="#putting-it-all-together">Putting it All Together</a></li>
+  <li><a href="#wrapping-up-3" id="toc-wrapping-up-3" class="nav-link" data-scroll-target="#wrapping-up-3">Wrapping Up</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -899,13 +907,125 @@ Solutions
 </section>
 <section id="day-4-neyman-pearson-lemma" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="day-4-neyman-pearson-lemma">Day 4: Neyman-Pearson Lemma</h2>
-<p>Coming soon!</p>
-<!-- see Taylor's notes -->
+<section id="settling-in-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="settling-in-3">Settling In</h3>
+<ul>
+<li>Check <a href="https://stattheorymac.slack.com">Slack</a> for announcements</li>
+<li>Turn in PS5 on the side table</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="review-power" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="review-power">Review: Power</h3>
+<p>DISCUSS at your table:</p>
+<ol type="1">
+<li><p>What is <em>power</em>? (In words <strong>and</strong> mathematical notation)</p></li>
+<li><p>Does a “good” test have large (close to 1) or small (close to 0) power?</p></li>
+<li><p>Suppose we are interested in testing the hypotheses <span class="math inline">\(H_0: \theta = \theta_0\)</span> vs <span class="math inline">\(H_1: \theta \neq \theta_0\)</span>. Come up with a test that will have power exactly equal to 1, and another that will have power exactly equal to 0.</p></li>
+</ol>
+<p><br>
+<br>
+</p>
+</section>
+<section id="uniformly-most-powerful-tests" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="uniformly-most-powerful-tests">Uniformly Most Powerful Tests</h3>
+<dl>
+<dt>Power Function</dt>
+<dd>
+The power function of a hypothesis test is defined <span class="math display">\[
+\gamma(\theta)
+= \Pr(\mathbf{X} \in R \mid \theta)
+= \begin{cases}
+\Pr(\text{T1E}) &amp; \text{ if } \theta \in \Theta_0 \\
+\text{power} &amp; \text{ if } \theta \in \Theta_0^c
+\end{cases}
+\]</span>
+</dd>
+</dl>
+<p><br>
+</p>
+<dl>
+<dt>Uniformly Most Powerful</dt>
+<dd>
+Let <span class="math inline">\(\mathcal{C}\)</span> represent the class of all level <span class="math inline">\(\alpha\)</span> tests, ie <span class="math display">\[
+\mathcal{C} = \{\gamma(\theta) : \sup_{\theta \in \theta_0} \gamma(\theta) = \alpha \}.
+\]</span> A hypothesis test, with power function <span class="math inline">\(\gamma^*(\theta)\)</span>, is a <strong>uniformly most powerful level <span class="math inline">\(\alpha\)</span> test</strong> if <span class="math inline">\(\gamma^*(\theta) \in \mathcal{C}\)</span> and <span class="math inline">\(\gamma^*(\theta) \ge \gamma\prime(\theta)\)</span> for all <span class="math inline">\(\theta \in \theta_0^C\)</span> and all <span class="math inline">\(\gamma\prime(\theta) \in \mathcal{C}\)</span>.
+</dd>
+</dl>
+<blockquote class="blockquote">
+<p>Intuition: A hypothesis test is “uniformly most powerful” if, when compared to all other tests with the same significance level <span class="math inline">\(\alpha\)</span>, it has higher power for <em>all</em> values of the parameter under the alternative hypothesis. (This should remind you of of UMVUEs!)</p>
+</blockquote>
+<p><br>
+</p>
+<p>Q: Can we always find a uniformly most powerful test?</p>
+<p>A: In general, no. But in some scenarios, yes!</p>
+<p><br>
+<br>
+</p>
+</section>
+<section id="neyman-pearson-lemma" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="neyman-pearson-lemma">Neyman-Pearson Lemma</h3>
+<p>Suppose we are interested in testing the “simple” hypotheses <span class="math inline">\(H_0: \theta = \theta_0\)</span> vs <span class="math inline">\(H_1: \theta = \theta_1\)</span>.</p>
+<p>The <strong>Neyman-Pearson Lemma</strong> tells us that the simplified likelihood ratio test with test statistic <span class="math inline">\(\lambda_{LRT} = \frac{L(\theta_1)}{L(\theta_0)}\)</span> (where we reject <span class="math inline">\(H_0\)</span> for <em>large</em> values of <span class="math inline">\(\lambda\)</span>) is a UMP test in this scenario.</p>
+<details>
+<summary>
+Proof
+</summary>
+Check out Section 7.4 of the <a href="https://mac-stat.github.io/MathStat355Notes/hypothesis.html#theorems">MATH/STAT 355 Notes</a>. This is a fun proof and uses a similar technique to the proof of Chebyshev’s Inequality!
+</details>
+<p><br>
+<br>
+</p>
+</section>
+<section id="putting-it-all-together" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="putting-it-all-together">Putting it All Together</h3>
+<p>The end of the semester is quickly approaching! This is our final day of “required” content. (The next few class periods will cover “bonus” topics.)</p>
+<p>We’ve covered <em>a lot</em> this semester. How does it all connect??</p>
+<section id="activity" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="activity">Activity</h4>
+<p>Create a study guide for one of the following topics:</p>
+<ol type="1">
+<li>estimation techniques: MLE, least squares, and MOM</li>
+<li>finite sample properties: bias, variance, MSE</li>
+<li>finite sample properties (cont): efficiency and sufficiency</li>
+<li>asymptotic properties of estimators: asymptotically unbiased, consistency, asymptotic normality, asymptotic efficiency</li>
+<li>confidence intervals</li>
+<li>hypothesis testing</li>
+</ol>
+<p>For your topic, consider:</p>
+<ul>
+<li>definitions (mathematical notation + intuitive explanations)</li>
+<li>important theorems</li>
+<li>proof or derivation techniques</li>
+<li>examples (make a list of corresponding videos, in-class practice problems, homework problems, past quiz problems, etc)</li>
+<li>make a concept map!
+<ul>
+<li>connections between the various definitions, theorems, and techniques</li>
+<li>connections to other topics</li>
+</ul></li>
+</ul>
+<p>Format is up to you! Use the whiteboards, create a google doc, etc.</p>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="wrapping-up-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="wrapping-up-3">Wrapping Up</h3>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your study guide on Slack</strong> so the whole class can access your notes!</label></p></li>
+<li><p><label><input type="checkbox"><strong>Complete CP14</strong>, due before next class</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue Quiz 4 Revisions</strong>, due April 23</label></p></li>
+<li><p><label><input type="checkbox"><strong>Study for Quiz 5</strong>, in class April 24</label></p></li>
+</ul>
 <p><br>
 <br>
 </p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
