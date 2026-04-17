@@ -504,10 +504,129 @@ which implies that the power $1-\beta = `r 1-(pnorm(60+2.4216, mean = 62, sd = 8
 
 ## Day 4: Neyman-Pearson Lemma {-}
 
-Coming soon!
+### Settling In {-}
 
-<!-- see Taylor's notes -->
+- Check [Slack](https://stattheorymac.slack.com) for announcements
+- Turn in PS5 on the side table
+
 
 \
 \
 
+### Review: Power {-}
+
+DISCUSS at your table: 
+
+1. What is *power*? (In words **and** mathematical notation)
+
+2. Does a "good" test have large (close to 1) or small (close to 0) power? 
+
+3. Suppose we are interested in testing the hypotheses $H_0: \theta = \theta_0$ vs $H_1: \theta \neq \theta_0$. Come up with a test that will have power exactly equal to 1, and another that will have power exactly equal to 0. 
+
+
+
+\
+\
+
+### Uniformly Most Powerful Tests {-}
+
+Power Function 
+: The power function of a hypothesis test is defined 
+$$
+\gamma(\theta) 
+= \Pr(\mathbf{X} \in R \mid \theta) 
+= \begin{cases}
+\Pr(\text{T1E}) & \text{ if } \theta \in \Theta_0 \\
+\text{power} & \text{ if } \theta \in \Theta_0^c
+\end{cases}
+$$
+
+
+\
+
+Uniformly Most Powerful
+: Let $\mathcal{C}$ represent the class of all level $\alpha$ tests, ie 
+$$
+\mathcal{C} = \{\gamma(\theta) : \sup_{\theta \in \theta_0} \gamma(\theta) = \alpha \}.
+$$
+A hypothesis test, with power function $\gamma^*(\theta)$, is a **uniformly most powerful level $\alpha$ test** if $\gamma^*(\theta) \in \mathcal{C}$ and $\gamma^*(\theta) \ge \gamma\prime(\theta)$ for all $\theta \in \theta_0^C$ and all $\gamma\prime(\theta) \in \mathcal{C}$.
+
+> Intuition: A hypothesis test is "uniformly most powerful" if, when compared to all other tests with the same significance level $\alpha$, it has higher power for *all* values of the parameter under the alternative hypothesis. 
+> (This should remind you of of UMVUEs!)
+
+\
+
+Q: Can we always find a uniformly most powerful test? 
+
+A: In general, no. But in some scenarios, yes!
+
+
+
+\
+\
+
+### Neyman-Pearson Lemma {-}
+
+Suppose we are interested in testing the "simple" hypotheses $H_0: \theta = \theta_0$ vs $H_1: \theta = \theta_1$.
+
+The **Neyman-Pearson Lemma** tells us that the simplified likelihood ratio test with test statistic $\lambda_{LRT} = \frac{L(\theta_1)}{L(\theta_0)}$ (where we reject $H_0$ for *large* values of $\lambda$) is a UMP test in this scenario.
+
+<details>
+<summary>Proof</summary>
+Check out Section 7.4 of the [MATH/STAT 355 Notes](https://mac-stat.github.io/MathStat355Notes/hypothesis.html#theorems). 
+This is a fun proof and uses a similar technique to the proof of Chebyshev's Inequality!
+</details>
+
+
+\
+\
+
+### Putting it All Together {-}
+
+The end of the semester is quickly approaching! This is our final day of "required" content. (The next few class periods will cover "bonus" topics.)
+
+We've covered *a lot* this semester.  How does it all connect??
+
+#### Activity {-}
+
+Create a study guide for one of the following topics: 
+
+1. estimation techniques: MLE, least squares, and MOM
+2. finite sample properties: bias, variance, MSE
+3. finite sample properties (cont): efficiency and sufficiency
+4. asymptotic properties of estimators: asymptotically unbiased, consistency, asymptotic normality, asymptotic efficiency
+5. confidence intervals
+6. hypothesis testing
+
+
+For your topic, consider: 
+
+- definitions (mathematical notation + intuitive explanations)
+- important theorems
+- proof or derivation techniques
+- examples (make a list of corresponding videos, in-class practice problems, homework problems, past quiz problems, etc)
+- make a concept map!
+  - connections between the various definitions, theorems, and techniques 
+  - connections to other topics
+  
+
+Format is up to you! Use the whiteboards, create a google doc, etc.
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+- [ ] **Post your study guide on Slack** so the whole class can access your notes!
+
+- [ ] **Complete CP14**, due before next class
+
+- [ ] **Continue Quiz 4 Revisions**, due April 23
+
+- [ ] **Study for Quiz 5**, in class April 24
+
+
+\
+\
