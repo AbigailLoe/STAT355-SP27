@@ -46,8 +46,10 @@ book:
         - notes/13-confidence-intervals.qmd
         - notes/14-hypothesis-testing.qmd
     - part: "Special Topics"
-    #- intro.qmd
-    #- summary.qmd
+      chapters: 
+        - notes/15-bayesian-statistics.qmd
+        # - notes/16-theory-linear-models.qmd
+        # - notes/17-history.qmd
   appendices: 
     - resources/r_setup.qmd
     - resources/latex.qmd
