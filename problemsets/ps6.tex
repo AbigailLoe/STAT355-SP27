@@ -29,22 +29,57 @@
 \section*{Bayesian Statistics}
 
 % Question 1
-\item 
+\item Suppose we have a random sample $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$ 
+	with \textit{known} mean $\mu$, and \textit{unknown} variance $\sigma^2$. 
+	Suppose we use an $\text{Inverse-Gamma}(\alpha, \beta)$ prior for $\sigma^2$.  
+	Recall: the pdf of a random variable $W \sim \text{Inverse-Gamma}(\alpha, \beta)$ is given by
+    	$$
+   	 \pi(w \mid \alpha, \beta) = \frac{\beta^\alpha}{\Gamma(\alpha)} \left( \frac{1}{w} \right)^{\alpha + 1} e^{-\beta / w}.
+   	$$
+    	
+	
+	% Part a
+  	\begin{enumerate}
+  	\item Find the posterior distribution for $\sigma^2$. 
+		(Suggestion: replace $\sigma^2$ with another symbol, eg $\tau$ or $\nu$, 
+		so you don't get thrown off by the squared term!)
+	
+  		% Answer 1a
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}
+	
+	
+	
+	% Part b
+	\item Find the Bayes estimator for $\sigma^2$ under squared error loss. 
+			
+  		% Answer 1b
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}
+	
+	
+		
+  	% Part c
+  	\item Show that the Bayes estimator you derived in (b) can be rewritten as a weighted combination of the prior mean 
+		and MLE. (Recall: $\hat\sigma^2_{MLE} = \frac{1}{n} \sum_{i=1}^n (X_i - \mu)^2$ when $\mu$ is known!)
+	
+  		% Answer 1c
+  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
+  		% Your answer here.
+  		% \end{tcolorbox}	
+		
+	\end{enumerate}
 
-  % Answer 1
-  % \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  % Your answer here.
-  % \end{tcolorbox}
 
 
-
-
-% Question 2
-\item 
+% Question 2 (non-informative priors)
+\item Suppose we have a random sample of size $n$ from a Bernoulli distribution with unknown probability of success, $p$. 
 
   	% Part a
   	\begin{enumerate}
-  	\item 
+  	\item Derive the posterior distribution of $p$ using a $\text{Uniform}(0, 1)$ prior for $p$.
 	
   		% Answer 2a
   		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -54,7 +89,7 @@
 	
 	
 	% Part b
-	\item 
+	\item Find the posterior mean (the Bayes estimator under squared error loss) \textbf{and} the posterior mode (the Bayes estimator under 0-1 loss).
 			
   		% Answer 2b
   		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -64,7 +99,7 @@
 	
 		
   	% Part c
-  	\item 
+  	\item Explain why this could be considered a ``non-informative" prior for $p$.
 	
   		% Answer 2c
   		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -74,7 +109,9 @@
 	
 	
 	% Part d
-	\item 
+	\item \textit{Jeffreys Prior} is another ``non-informative" prior that has the form $\pi(\theta) \propto \sqrt{I(\theta)}$, 
+		where $I(\theta)$ denotes the information. Derive Jeffrey's prior $\pi(p)$ for these data. 
+		What recognizable distributional form does it take?
 			
   		% Answer 2d
   		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -84,7 +121,7 @@
 	
 		
 	% Part e
-	\item 
+	\item Derive the posterior distribution for $p$ under Jeffreys prior.
 			
   		% Answer 2e
   		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -93,66 +130,67 @@
 		
 	\end{enumerate}  
     
-    
-% Question 3
-\item 
+   
+\section*{Bayes + Linear Models}    
+% Question 3 (Ridge Regression)
+\item Consider the linear regression model 
+	$$\textbf{y} = \textbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$$
+	where $\textbf{y}$ is a vector of dimension $n$, $\textbf{X}$ is a matrix of dimension $n \times p$, 
+	$\boldsymbol{\beta}$ is a vector of unknown regression coefficients of dimension $p$, 
+	and $\boldsymbol\epsilon$ is a vector of multivariate normally distributed errors, i.e., $\boldsymbol\epsilon \sim MVN(\mathbf{0}, \sigma^2 \mathbf{I}_{n})$, 
+	where $\textbf{I}_{n}$ is the \textit{identity matrix} of dimension $n\times n$.
+	Equivalently,
+	$$
+	\textbf{y} \mid \boldsymbol{\beta} \sim MVN(\textbf{X} \boldsymbol{\beta}, \sigma^2 \textbf{I}_{ n}).
+	$$
 	
-	% Part a
-	\begin{enumerate}
-	\item 
+
+	Recall that, way back at the start of the semester, we derived the MLE (and OLS estimator) for $\boldsymbol\beta$:
+	$$
+	\hat{\boldsymbol\beta}_{MLE} = \hat{\boldsymbol\beta}_{OLS} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{y}.
+	$$
+
+	\noindent \textit{Now}, suppose that we approach regression from a Bayesian framework. 
+	In particular, suppose we put a Multivariate normal prior on $\boldsymbol{\beta}$ such that $\boldsymbol{\beta} \sim MVN(0, \lambda \textbf{I}_p)$. 
+	Show that the \textit{posterior mean} for $\boldsymbol\beta$ is the Ridge Regression estimator,
+	$$
+	\hat{\boldsymbol\beta}_R = \left(\textbf{X}^\top \textbf{X} + \frac{\sigma^2}{\lambda} \textbf{I}\right)^{-1} \textbf{X}^\top \textbf{y}
+	$$
+	\vspace{0.5cm}
+
+	\noindent \textbf{Hint:} The matrix ``version" of completing the square can be written as
+	\begin{align*}
+    	\textbf{Y} & =  \textbf{X}^\top \textbf{A} \textbf{X} + \textbf{B} \textbf{X} + \textbf{C} \\
+   	 & = (\textbf{X} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top)^\top \textbf{A}(\textbf{X} + \frac{1}{2}\textbf{A}^{-1}\textbf{B}^\top) + \textbf{C} - \frac{1}{4}\textbf{B}^\top \textbf{A}^{-1}\textbf{B} \\
+	\end{align*}
+
+	\noindent \textbf{Fun Fact:} If you instead set the prior on $\boldsymbol{\beta}$ to be 
+	$\boldsymbol{\beta} \sim Laplace(0, \lambda \textbf{I}_p)$, you end up with the LASSO estimator! Wow! Connections to Stat 253!
 	
-  		% Answer 3a
-  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  		% Your answer here.
-  		% \end{tcolorbox}		
-	
-	
-	
-	% Part b	
-	\item 
-	
-  		% Answer 3b
-  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  		% Your answer here.
-  		% \end{tcolorbox}			
-		
-		
-    	\end{enumerate}
 
 
 
 
 
-
-\section*{Linear Models}
+\section*{(Frequentist) Linear Models}
 
 % Question 4
-\item 
+\item Assume that $\textbf{y} = \textbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$ and $E[\boldsymbol\epsilon] = \mathbf{0}$.
+	Show that the least squares estimator $\hat{\boldsymbol\beta} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{y}$ 
+	is an unbiased estimator of $\boldsymbol\beta$.
 
-	\begin{enumerate}
-	\item 
-     	
-  		% Answer a
-  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  		% Your answer here.
-  		% \end{tcolorbox}	
-     	
-	\item 
-     	
-  		% Answer b
-  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  		% Your answer here.
-  		% \end{tcolorbox}	
-     
-	\end{enumerate}
 
 
 % Question 5
-\item 
+\item Now, assume that $\textbf{y} = \textbf{X}\boldsymbol{\beta} + \textbf{Z} \boldsymbol\gamma + \boldsymbol{\epsilon}$ and 
+	$E[\boldsymbol\epsilon] = \mathbf{0}$, but we continue to fit a linear regression model that only includes the predictors $\mathbf{X}$ 
+	(i.e., we forget to include $\mathbf{Z}$ in our model!). 
+	
 	 
     \begin{enumerate}
     % Part a
-     \item 
+     \item Show that the estimator $\hat{\boldsymbol\beta} = (\textbf{X}^\top \textbf{X})^{-1}\textbf{X}^\top \textbf{y}$ 
+     	is \textit{not}, in general, an unbiased estimator of $\boldsymbol\beta$.
      	
   		% Answer a
   		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
@@ -162,56 +200,19 @@
      
      
      % Part b
-     \item 
+     \item Based on your answer in (a), what conditions must be true about $\boldsymbol\gamma$, $\mathbf{X}$, and/or $\mathbf{Z}$ 
+     	for $\hat{\boldsymbol\beta}$ to be unbiased?
      	
   		% Answer b
   		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
   		% Your answer here.
   		% \end{tcolorbox}	     
-     
-     
-     
-     
-     % Part c
-     \item      	
-  		% Answer c
-  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  		% Your answer here.
-  		% \end{tcolorbox}	
-		
 		
 		     
     \end{enumerate}
 
 
 
-% Question 6
-\item 
-	 
-    \begin{enumerate}
-    % Part a
-     \item 
-     	
-  		% Answer a
-  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  		% Your answer here.
-  		% \end{tcolorbox}	
-     
-     
-     
-     % Part b
-     \item 
-     	
-  		% Answer b
-  		% \begin{tcolorbox}[enhanced, breakable, skin first=enhanced, skin middle=enhanced, skin last=enhanced]
-  		% Your answer here.
-  		% \end{tcolorbox}	
-
-    \end{enumerate}     
-    
-    
-    
-   
    
    
    
