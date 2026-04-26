@@ -48,7 +48,7 @@ book:
     - part: "Special Topics"
       chapters: 
         - notes/15-bayesian-statistics.qmd
-        # - notes/16-theory-linear-models.qmd
+        - notes/16-linear-models.qmd
         # - notes/17-history.qmd
   appendices: 
     - resources/r_setup.qmd
