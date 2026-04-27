@@ -71,6 +71,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -338,8 +367,23 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#settling-in" id="toc-settling-in" class="nav-link active" data-scroll-target="#settling-in">Settling In</a></li>
+  <li><a href="#review-estimation-techniques" id="toc-review-estimation-techniques" class="nav-link" data-scroll-target="#review-estimation-techniques">Review: Estimation Techniques</a></li>
+  <li><a href="#properties-of-least-squares-estimators" id="toc-properties-of-least-squares-estimators" class="nav-link" data-scroll-target="#properties-of-least-squares-estimators">Properties of Least Squares Estimators</a>
+  <ul class="collapse">
+  <li><a href="#bias" id="toc-bias" class="nav-link" data-scroll-target="#bias">Bias</a></li>
+  <li><a href="#variance" id="toc-variance" class="nav-link" data-scroll-target="#variance">Variance</a></li>
+  <li><a href="#gauss-markov-theorem" id="toc-gauss-markov-theorem" class="nav-link" data-scroll-target="#gauss-markov-theorem">Gauss-Markov Theorem</a></li>
+  </ul></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up">Wrapping Up</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -363,9 +407,195 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon!</p>
+<section id="settling-in" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="settling-in">Settling In</h2>
+<ul>
+<li>Check <a href="https://stattheorymac.slack.com">Slack</a> for announcements</li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="review-estimation-techniques" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="review-estimation-techniques">Review: Estimation Techniques</h2>
+<p>We can write a linear regression model as follows: <span class="math display">\[\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon,\]</span></p>
+<p>where <span class="math display">\[
+\mathbf{y} = \begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{bmatrix}, \
+\mathbf{X} = \begin{bmatrix}
+1 &amp; x_{11} &amp; x_{21} &amp; \dots &amp; x_{p1} \\
+1 &amp; x_{12} &amp; x_{22} &amp; \dots &amp; x_{p2} \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+1 &amp; x_{1n} &amp; x_{2n} &amp; \dots &amp; x_{pn}
+\end{bmatrix} \
+\boldsymbol\beta = \begin{bmatrix} \beta_0 \\ \beta_1 \\ \vdots \\ \beta_p \end{bmatrix}, \
+\boldsymbol\epsilon = \begin{bmatrix} \epsilon_1 \\ \epsilon_2 \\ \vdots \\ \epsilon_n \end{bmatrix}.
+\]</span></p>
+<p><br>
+</p>
+<p><a href="../notes/04-linear.html">Earlier in the semester</a>, we showed that we can estimate the regression coefficients <span class="math inline">\(\boldsymbol\beta\)</span> using <em>(ordinary) least squares</em> estimation (<strong>OLS</strong>) or <em>maximum likelihood estimation</em> (<strong>MLE</strong>), in both cases yielding the estimator</p>
+<p><span class="math display">\[\hat{\boldsymbol\beta}_{OLS} = \hat{\boldsymbol\beta}_{MLE} = \left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}.\]</span></p>
+<p><br>
+</p>
+<p>How “good” is this estimator?</p>
+<p><br>
+<br>
+</p>
+</section>
+<section id="properties-of-least-squares-estimators" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="properties-of-least-squares-estimators">Properties of Least Squares Estimators</h2>
+<section id="bias" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="bias">Bias</h3>
+<p>Assume that <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon\)</span> and <span class="math inline">\(E[\boldsymbol\epsilon] = \mathbf{0}\)</span>. Then, the least squares estimator <span class="math inline">\(\hat{\boldsymbol\beta}_{OLS} = \left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}\)</span> is an <strong>unbiased</strong> estimator of <span class="math inline">\(\boldsymbol\beta\)</span>.</p>
+<blockquote class="blockquote">
+<p>In other words, if we fit the “correct” model and our errors have mean zero, then the OLS estimator will be unbiased. No other assumptions (e.g.&nbsp;normality, independence, homoskedasticity) needed!</p>
+</blockquote>
+<details>
+<summary>
+Proof
+</summary>
+See PS6!
+</details>
+<p><br>
+</p>
+<p>What if we fit the wrong model, ie <span class="math inline">\(\mathbf{y} \neq \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon\)</span>?</p>
+<details>
+<summary>
+Proof
+</summary>
+See PS6!
+</details>
+<p><br>
+</p>
+</section>
+<section id="variance" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="variance">Variance</h3>
+<p>Assume that <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon\)</span>, where <span class="math inline">\(E[\boldsymbol\epsilon] = \mathbf{0}\)</span> <span class="math inline">\(\text{Var}[\boldsymbol\epsilon] = \sigma^2 \mathbf{I}_n\)</span>. Then, the variance of the least squares estimator is <span class="math inline">\(\text{Var}[\hat{\boldsymbol\beta}] = \sigma^2\left( \mathbf{X}^\top \mathbf{X}\right)^{-1}\)</span>.</p>
+<blockquote class="blockquote">
+<p>In other words, this is the variance of our OLS estimator if we fit the “correct” model and our errors are independent with mean zero and equal variance. No assumptions about normality needed!</p>
+</blockquote>
+<details>
+<summary>
+Proof
+</summary>
+<p><span class="math display">\[
+\begin{aligned}
+\text{Var}[\hat{\boldsymbol\beta}] &amp; = \text{Var}\left[ \left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y} \right] \\
+&amp; = \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \right] \left[\text{Var}(\mathbf{y})\right] \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top\right]^\top,  \\
+&amp; \qquad \qquad \text{ since } \text{Var}(\mathbf{A}\mathbf{x}) = \mathbf{A}\text{Var}(\mathbf{x}) \mathbf{A}^\top\\
+&amp; = \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \right] \left[\text{Var}(\mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon)\right] \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top\right]^\top, \\
+&amp; \qquad \qquad \text{ since } \mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon \text{ by assumption }  \\
+&amp; = \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \right] \left[\text{Var}(\boldsymbol\epsilon)\right] \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top\right]^\top, \\
+&amp; \qquad \qquad \text{ since } \mathbf{X}, \boldsymbol\beta \text{ are fixed }  \\
+&amp; = \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \right] \left[\sigma^2 \mathbf{I}_n\right] \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top\right]^\top, \\
+&amp; \qquad \qquad \text{ since } \text{Var}(\mathbf{y}) = \sigma^2 \mathbf{I}_n \text{ by assumption }  \\
+&amp; = \sigma^2 \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \right] \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top\right]^\top, \\
+&amp; = \sigma^2 \left[\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \right] \left[\mathbf{X} \left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \right], \\
+&amp; \qquad \qquad \text{ since } (\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top \text{ and } \left(\mathbf{A}^{-1}\right)^\top = \left(\mathbf{A}^\top\right)^{-1} \\
+&amp; = \sigma^2 \left(\mathbf{X}^\top \mathbf{X}\right)^{-1}
+\end{aligned}
+\]</span></p>
+</details>
+<p><br>
+</p>
+<p>What if <span class="math inline">\(\text{Var}[\boldsymbol\epsilon] \neq \sigma^2 \mathbf{I}_n\)</span>?</p>
+<details>
+<summary>
+Proof
+</summary>
+Take <em>STAT 452: Correlated Data</em> to find out!
+</details>
+<p><br>
+</p>
+</section>
+<section id="gauss-markov-theorem" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gauss-markov-theorem">Gauss-Markov Theorem</h3>
+<p>Assume that <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon\)</span>, where <span class="math inline">\(E[\boldsymbol\epsilon] = \mathbf{0}\)</span> <span class="math inline">\(\text{Var}[\boldsymbol\epsilon] = \sigma^2 \mathbf{I}_n\)</span>. Then, the least squares estimator <span class="math inline">\(\hat{\boldsymbol\beta}_{OLS} = \left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}\)</span> is the <strong>best linear unbiased estimator</strong> (BLUE).</p>
+<blockquote class="blockquote">
+<p>In other words, compared to all other unbiased linear estimators of <span class="math inline">\(\boldsymbol\beta\)</span>, <span class="math inline">\(\hat{\boldsymbol\beta}_{OLS}\)</span> has the smallest variance!</p>
+</blockquote>
+<details>
+<summary>
+Proof
+</summary>
+<p>Let <span class="math inline">\(\hat{\boldsymbol\beta} = \mathbf{C}\mathbf{y}\)</span> be another linear estimator of <span class="math inline">\(\boldsymbol\beta\)</span>, with <span class="math inline">\(\mathbf{C} = (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top + \mathbf{D}\)</span> for some non-zero matrix <span class="math inline">\(\mathbf{D}\)</span>.</p>
+<p>Then,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[\hat{\boldsymbol\beta}] &amp; = E[\mathbf{C}\mathbf{y}] \\
+&amp; = E[((\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top + \mathbf{D})\mathbf{y}] \\
+&amp; = E[(\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y} + \mathbf{D}\mathbf{y}] \\
+&amp; = E[(\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}] + E[\mathbf{D}\mathbf{y}] \\
+&amp; = \boldsymbol\beta + E[\mathbf{D}\mathbf{y}], \text{ from above} \\
+&amp; = \boldsymbol\beta + \mathbf{D}E[\mathbf{y}] \\
+&amp; = \boldsymbol\beta + \mathbf{D}E[\mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon], \text{ since } \mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon \text{ by assumption} \\
+&amp; = \boldsymbol\beta + \mathbf{D}(\mathbf{X}\boldsymbol\beta + E[\boldsymbol\epsilon]) \\
+&amp; = \boldsymbol\beta + \mathbf{D}(\mathbf{X}\boldsymbol\beta + \mathbf{0}), \text{ since } E[\boldsymbol\epsilon] = \mathbf{0} \text{ by assumption} \\
+&amp; = \boldsymbol\beta + \mathbf{D}\mathbf{X}\boldsymbol\beta \\
+&amp; = (\mathbf{I} + \mathbf{D}\mathbf{X}) \boldsymbol\beta
+\end{aligned}
+\]</span></p>
+<p>In order for <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> to be unbiased (and thus in the running to be BLUE), we need <span class="math inline">\(\mathbf{D}\mathbf{X} = \mathbf{0}\)</span>.</p>
+<p>Next, let’s consider the variance:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{Var}[\hat{\boldsymbol\beta}] &amp; = \text{Var}[\mathbf{C}\mathbf{y}] \\
+&amp; = \mathbf{C} \text{Var}[\mathbf{y}] \mathbf{C}^\top \\
+&amp; = \mathbf{C} (\sigma^2 \mathbf{I}) \mathbf{C}^\top, \text{ since } \text{Var}[\mathbf{y}] = \sigma^2 \mathbf{I}, \text{ as shown above} \\
+&amp; = \sigma^2 \mathbf{C}\mathbf{C}^\top \\
+&amp; = \sigma^2 ((\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top + \mathbf{D}) ((\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top + \mathbf{D})^\top \\
+&amp; = \sigma^2 ((\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top + \mathbf{D}) (\mathbf{X}(\mathbf{X}^\top \mathbf{X})^{-1} + \mathbf{D}^\top) \\
+&amp; = \sigma^2 \left[(\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{X}(\mathbf{X}^\top \mathbf{X})^{-1} + (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{D}^\top + \mathbf{D}\mathbf{X}(\mathbf{X}^\top \mathbf{X})^{-1} + \mathbf{D}\mathbf{D}^\top\right] \\
+&amp; = \sigma^2 \left[(\mathbf{X}^\top \mathbf{X})^{-1} +  (\mathbf{X}^\top \mathbf{X})^{-1} (\mathbf{D} \mathbf{X})^\top + \mathbf{D}\mathbf{X}(\mathbf{X}^\top \mathbf{X})^{-1} + \mathbf{D}\mathbf{D}^\top\right]
+\end{aligned}
+\]</span></p>
+<p>But, if <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is unbiased, then <span class="math inline">\(\mathbf{D}\mathbf{X} = \mathbf{0}\)</span> and the variance becomes:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{Var}[\hat{\boldsymbol\beta}] &amp; =\sigma^2 \left[(\mathbf{X}^\top \mathbf{X})^{-1} +  (\mathbf{X}^\top \mathbf{X})^{-1} (\mathbf{D} \mathbf{X})^\top + \mathbf{D}\mathbf{X}(\mathbf{X}^\top \mathbf{X})^{-1} + \mathbf{D}\mathbf{D}^\top\right] \\
+&amp; = \sigma^2 \left[(\mathbf{X}^\top \mathbf{X})^{-1} +  (\mathbf{X}^\top \mathbf{X})^{-1} (\mathbf{0})^\top + \mathbf{0}(\mathbf{X}^\top \mathbf{X})^{-1} + \mathbf{D}\mathbf{D}^\top\right] \\
+&amp; = \sigma^2 \left[(\mathbf{X}^\top \mathbf{X})^{-1} + \mathbf{D}\mathbf{D}^\top\right] \\
+&amp; = \sigma^2 (\mathbf{X}^\top \mathbf{X})^{-1} + \sigma^2\mathbf{D}\mathbf{D}^\top \\
+&amp; = \text{Var}(\hat{\boldsymbol\beta}_{OLS}) + \sigma^2\mathbf{D}\mathbf{D}^\top,
+\end{aligned}
+\]</span></p>
+<p>which exceeds <span class="math inline">\(\text{Var}(\hat{\boldsymbol\beta}_{OLS})\)</span> provided that <span class="math inline">\(\mathbf{D}\mathbf{D}^\top\)</span> is positive semi-definite (which it is).</p>
+Thus, <span class="math inline">\(\hat{\boldsymbol\beta}_{OLS}\)</span> is a best linear unbiased estimator of <span class="math inline">\(\boldsymbol\beta\)</span>.
+</details>
+<p><br>
+<br>
+</p>
+</section>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<p>Find some whiteboard space and work on PS6 Problems #4 and #5.</p>
+<p><embed src="../problemsets/ps6.pdf" style="width:100.0%" height="400"></p>
+<p>NOTE: If <span class="math inline">\(\mathbf{x}_{n \times 1}\)</span> is a vector of random variables, <span class="math inline">\(\mathbf{A}_{p \times n}\)</span> is a matrix of constants, and <span class="math inline">\(\mathbf{b}_{n\times 1}\)</span> is a vector of constants, then…</p>
+<ul>
+<li><span class="math inline">\(E[\mathbf{A}] = \mathbf{A}\)</span></li>
+<li><span class="math inline">\(E[\mathbf{b}] = \mathbf{b}\)</span></li>
+<li><span class="math inline">\(E[\mathbf{A}\mathbf{x}] = \mathbf{A} E[\mathbf{x}]\)</span></li>
+<li><span class="math inline">\(E[\mathbf{x} + \mathbf{b}] = E[\mathbf{x}] + \mathbf{b}\)</span></li>
+</ul>
+<p><br>
+<br>
+</p>
+</section>
+<section id="wrapping-up" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="wrapping-up">Wrapping Up</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Post your board work on Slack</strong> so your whole group can access those notes</label></p></li>
+<li><p><label><input type="checkbox"><strong>Complete CP16</strong> (<mark><strong>last one!</strong></mark>) before next class</label></p></li>
+<li><p><label><input type="checkbox"><strong>Continue PS6</strong> (<mark><strong>last one!</strong></mark>), due Friday</label></p></li>
+<li><p><label><input type="checkbox"><strong>Study for Quiz 6</strong> (retake day), in class next Monday</label></p></li>
+</ul>
+<!-- - [ ] Start Quiz 5 Revisions, due May 6 -->
+<p><br>
+<br>
+</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
