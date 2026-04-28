@@ -3,6 +3,7 @@
 ## Settling In {-}
 
 - Check [Slack](https://stattheorymac.slack.com) for announcements
+- Review your notes from the pre-class reading and prepare to discuss!
 
 
 \
@@ -12,17 +13,17 @@
 
 In small groups, reflect on the article you read before class today: [*How Eugenics Shaped Statistics: Exposing the damned lies of three science pioneers*](https://nautil.us/how-eugenics-shaped-statistics-238014).
 
-Take 20--30 minutes to discuss the prompts below, or anything else about the article that you would like to discuss!
+Take 20--30 minutes to discuss the prompts below, or anything else about the article that comes to mind.
 Use [this Google Doc](https://docs.google.com/document/d/1LoSKdkbi0QATTaPiPESiDYnTDZRgxnNrrG2qKINCNeA/edit?usp=sharing) to take notes on and share highlights from your discussion.
 
-- If you had to summarize the author's main argument in a single sentence, what would it be?
+- Summarize the author's main arguments.
 
-- Was there a specific passage or quote that particularly stands out to you? 
+- Share and discuss any specific passages or quotes that particularly stand out to you. 
 
-- What aspects of this article did you find most surprising? What aspects of the article resonated most with you? Why?
-
-- How did this article connect to, or contradict, ideas you've come across in other courses?
-
+- What aspects of this article did you find most surprising? 
+  What aspects of the article resonated most with you? 
+  How did this article connect to, or contradict, ideas you've come across in other courses?
+  *Why?*
 
 - Galton, Pearson, and Fisher all made arguments in support of the eugenics movement on the basis of the objectivity of statistics and, by extension, statisticians. However, many statisticians would now argue that statistics is not objective. How have you viewed data and statistics in the past? Can you think of any examples that highlight how our opinions and worldview can impact our work as (theoretical) statisticians?
 
@@ -56,4 +57,7 @@ Use [this Google Doc](https://docs.google.com/document/d/1LoSKdkbi0QATTaPiPESiDY
 
 - [ ] **Continue Quiz 5 Revisions** (see Slack for instructions)
 
-- [ ] **Complete the End-of-Course Survey** (link on Moodle) <!-- TODO: add link -->
+- [ ] **Complete the End-of-Course Survey** ([link](https://forms.gle/Rbc5VXveaE76KgLLA)) if you will not be in class on Friday
+
+\
+\
