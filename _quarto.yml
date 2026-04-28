@@ -50,6 +50,9 @@ book:
         - notes/15-bayesian-statistics.qmd
         - notes/16-linear-models.qmd
         - notes/17-history.qmd
+    - part: "Offboarding"
+      chapters: 
+        - notes/18-wrapping-up.qmd
   appendices: 
     - resources/r_setup.qmd
     - resources/latex.qmd
