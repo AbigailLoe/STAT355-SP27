@@ -600,13 +600,13 @@ See today’s <a href="https://drive.google.com/file/d/1HP3mZo-0OKKUW7S6KgyHx-2o
 </section>
 <section id="posterior-median" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="posterior-median">Posterior Median</h4>
-<p>If you want to minimize absolute error loss, <span class="math inline">\(L(\hat\theta, \theta) = |\hat\theta - \theta|\)</span>, use the posterior mean: <span class="math display">\[\hat\theta_{Bayes} = m, \text{ where } P(\theta \le m \mid \mathbf{X}) = P(\theta \ge m \mid \mathbf{X}) = 0.5\]</span></p>
+<p>If you want to minimize absolute error loss, <span class="math inline">\(L(\hat\theta, \theta) = |\hat\theta - \theta|\)</span>, use the posterior median: <span class="math display">\[\hat\theta_{Bayes} = m, \text{ where } P(\theta \le m \mid \mathbf{X}) = P(\theta \ge m \mid \mathbf{X}) = 0.5\]</span></p>
 <p><br>
 </p>
 </section>
 <section id="posterior-mode" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="posterior-mode">Posterior Mode</h4>
-<p>If you want to minimize zero-one loss, <span class="math inline">\(L(\hat\theta, \theta) = 0*\mathbb{1}(\hat\theta - \theta \le K) + L*\mathbb{1}(\hat\theta - \theta &gt; K)\)</span>, use the posterior mean: <span class="math display">\[\hat\theta_{Bayes} = \arg\max_\theta g(\theta \mid \mathbf{X})\]</span></p>
+<p>If you want to minimize zero-one loss, <span class="math inline">\(L(\hat\theta, \theta) = 0*\mathbb{1}(\hat\theta - \theta \le K) + L*\mathbb{1}(\hat\theta - \theta &gt; K)\)</span>, use the posterior mode: <span class="math display">\[\hat\theta_{Bayes} = \arg\max_\theta g(\theta \mid \mathbf{X})\]</span></p>
 <p><br>
 </p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Going Deeper">

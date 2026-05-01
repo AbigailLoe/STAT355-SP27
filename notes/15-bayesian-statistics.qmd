@@ -184,7 +184,7 @@ $$\hat\theta_{Bayes} = E[\theta \mid \mathbf{X}]$$
 
 #### Posterior Median {-}
 
-If you want to minimize absolute error loss, $L(\hat\theta, \theta) = |\hat\theta - \theta|$, use the posterior mean: 
+If you want to minimize absolute error loss, $L(\hat\theta, \theta) = |\hat\theta - \theta|$, use the posterior median: 
 $$\hat\theta_{Bayes} = m, \text{ where } P(\theta \le m \mid \mathbf{X}) = P(\theta \ge m \mid \mathbf{X}) = 0.5$$
 
 
@@ -192,7 +192,7 @@ $$\hat\theta_{Bayes} = m, \text{ where } P(\theta \le m \mid \mathbf{X}) = P(\th
 
 #### Posterior Mode {-}
 
-If you want to minimize zero-one loss, $L(\hat\theta, \theta) = 0*\mathbb{1}(\hat\theta - \theta \le K) + L*\mathbb{1}(\hat\theta - \theta > K)$, use the posterior mean: 
+If you want to minimize zero-one loss, $L(\hat\theta, \theta) = 0*\mathbb{1}(\hat\theta - \theta \le K) + L*\mathbb{1}(\hat\theta - \theta > K)$, use the posterior mode: 
 $$\hat\theta_{Bayes} = \arg\max_\theta g(\theta \mid \mathbf{X})$$
 
 
