@@ -1,0 +1,655 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+\usepackage{multicol}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{MATH/STAT 355: Quiz 6}
+\author{Prof. Kelsey Grinde}
+\date{May 4, 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{0.2in}
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+\vspace{0.2in}
+
+\section*{Instructions}
+
+This quiz represents an extra opportunity to demonstrate understanding of the 20 learning objectives covered on earlier quizzes. 
+You may complete as many questions as time allows, although I recommend you prioritize those topics you have not already passed. 
+I'll make these questions available after class time so you can work through the rest as practice for the Final Exam! \\
+
+
+\noindent As you work through the questions, please make sure to 
+\textbf{\textit{SHOW YOUR WORK}} and \textbf{\textit{EXPLAIN / JUSTIFY}} your 
+answers wherever applicable. The more steps you show, the better I can assess your 
+understanding (and help guide you if anything could be improved).\\
+
+%\noindent There are a few pieces of scratch paper at the end of this quiz. If you 
+%want me to grade any work on those pages, please be sure it is clearly labeled 
+%and indicated. 
+
+%\noindent \textbf{Stat Theory Honor Code:} In accordance with Macalester's policy on academic integrity, I will neither discuss nor distribute the content of this quiz with any student not enrolled in the course for the Spring, 2025 Semester, nor with any student currently enrolled in the course who has not yet taken the quiz. \\
+%
+%\vspace{1cm}
+%
+%\noindent Signed: \rule{16.5cm}{0.4pt}
+
+
+
+\newpage
+
+\section*{Question 1: MLE-01}
+
+\noindent (a) Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution 
+with pdf $f_Y(y; \theta)$. How is the likelihood, $L(\theta)$, similar to and different from the joint pdf, $f_\mathbf{Y}(y_1, \dots, y_n ; \theta)$?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+\noindent (b) Define a maximum likelihood estimate for an unknown parameter $\theta$ 
+using mathematical notation. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+\noindent (c) In deriving an MLE, we often maximize the log likelihood instead of the likelihood. Why do we do this, and why is this allowed?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.8in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+
+
+
+
+
+
+\newpage
+\section*{Question 2: MLE-03}
+
+\noindent (a) Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $$f_Y(y; \theta) = \frac{2y}{\theta^2}, \quad 0 \le y \le \theta.$$ Find the MLE for $\theta$.
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.7in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+
+\noindent (b) Is this a scenario where the Newton-Raphson algorithm would be helpful? If yes, explain why. If no, explain why not \textbf{and} provide an example of a scenario where it would be helpful.
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.3in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 3: OLS-01}
+
+\noindent (a) Explain, in intuitive terms, the idea behind least squares estimation. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+\noindent (b) When we have many predictor variables ($x_1$, $x_2$, etc.), it is 
+often helpful to write our linear regression model, and the least squares estimation problem, 
+using vectors and matrices. Do so here, making sure to define any vectors or matrices that you use in your answer.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+\textbf{Model:}
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+\textbf{Estimation Problem:} (ie define the least squares estimator using mathematical notation)
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+\noindent (c) Provide an advantage of least squares estimation relative to MLE.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox} 
+%\vspace{0.2in}
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 4: MOM-01}
+
+\noindent (a) Suppose we have a random sample from a probability distribution with \textbf{three} unknown parameters: $\theta_1, \theta_2, \theta_3$. Write down \textbf{both versions} of the system of equations we would need to solve to find the Method of Moments estimators for these parameters. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.2in] 
+\underline{\textbf{Version 1} (moments)} \hspace{2in} \underline{\textbf{Version 2} (central moments)}
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+\noindent (b) What's the difference between $E(Y)$ and $\overline{Y}$, if any?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 5: MOM-02} 
+
+\noindent (a) Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $$f_Y(y; \theta) = \frac{2y}{\theta^2}, \quad 0 \le y \le \theta.$$ Find the Method of Moments estimator for $\theta$. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7.5in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 6: B\&V-01} 
+
+\noindent (a) Suppose $\hat\theta$ is an estimator for the unknown parameter $\theta$. Define what it means for $\hat\theta$ to be an \textbf{unbiased} estimator of $\theta$ using mathematical notation. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.2in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+\noindent (b) Describe, in words, what looking at the \textbf{variance} of $\hat\theta$ tells us about that estimator.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.3in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+%\noindent (c) Provide a formula describing the relationship between the \textbf{mean squared error} (MSE), variance, and bias of an estimator $\hat\theta$.
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+%
+%\end{tcolorbox} 
+%\vspace{0.2in}
+
+\noindent (c) Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $f_Y(y; \theta) = \frac{2y}{\theta^2}$, where  $0 \le y \le \theta$. Provide an intuitive argument as to why $\hat\theta = Y_{(n)}$ is a \textbf{biased} estimator for $\theta$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox} 
+
+
+
+
+\newpage
+
+\section*{Question 7: B\&V-02} 
+
+\noindent (a) Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $f_Y(y; \theta) = \frac{2y}{\theta^2}$,  $0 \le y \le \theta$. Is $\hat\theta = \frac{3}{2} \overline{Y}$ an \textbf{unbiased} esimator of $\theta$? Show your work.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.4in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+\noindent (b) Consider the same scenario as above. Find the \textbf{variance} of $\hat\theta = \frac{3}{2} \overline{Y}$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 8: EFF-01}
+
+\noindent (a) Define, using mathematical notation, what it means for an estimator to be \textbf{efficient}. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+\noindent
+Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $f_Y(y; \theta) = \frac{2y}{\theta^2}$,  $0 \le y \le \theta$. Consider two possible estimators of $\theta$: $\hat\theta_1 = Y_{(n)}$ and $\hat\theta_2 = \frac{2n+1}{2n} Y_{(n)}$. The following is true: 
+
+\begin{itemize}
+\item $E(\hat\theta_1) = \frac{2n}{2n+1}\theta$, $E(\hat\theta_2) = \theta$
+\item $\text{Var}(\hat\theta_1) = \frac{n\theta^2}{(n+1)(2n+1)^2}$, $\text{Var}(\hat\theta_2) = \frac{\theta^2}{4n(n+1)}$
+\item $I(\theta) = \frac{4n^2}{\theta^2}$
+\end{itemize} 
+
+\noindent
+Use these results to answer the questions below. \\
+
+\noindent (b) Is $\hat\theta_1$ a \textbf{UMVUE} for $\theta$? 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+Circle One: \qquad \textbf{Yes} \qquad \textbf{No} \qquad \textbf{Not Enough Information to Say} \\ 
+Explain: 
+\end{tcolorbox} 
+\vspace{0.1in}
+
+\noindent (c) Is $\hat\theta_2$ a UMVUE for $\theta$? 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+Circle One: \qquad \textbf{Yes} \qquad \textbf{No} \qquad \textbf{Not Enough Information to Say} \\ 
+Explain: 
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+
+
+
+
+\newpage
+
+\section*{Question 9: SUF-01} 
+
+\noindent (a) Define what it means, mathematically, for a statistic $T(\mathbf{X})$ to be \textbf{sufficient}.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.7in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+\noindent (b) Fill in the blanks below to match the theorem name to its description. 
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+Theorem Names:
+\begin{itemize}
+\item Cramer-Rao Inequality: \underline{\hspace{1in}}
+\item Factorization Criterion: \underline{\hspace{1in}}
+\item Rao-Blackwell-Lehmann-Scheffe: \underline{\hspace{1in}}
+\item None of the above: \underline{\hspace{1in}} \\
+\end{itemize}
+
+Theorem Descriptions:
+\begin{itemize}
+\item[i.] It helps us find UMVUEs by telling us that sufficient statistics, or any functions thereof, will be UMVUEs for their expectation.
+\item[ii.] It helps us find UMVUEs by telling us that all sufficient statistics, or any functions thereof, are UMVUE for the unknown parameter for which they are sufficient.
+\item[iii.] It helps us find UMVUEs by giving us a way to prove that a statistic is sufficient.
+\item[iv.] It gives us a lower bound on what the variance of an unbiased estimator can be, and thus helps us find UMVUEs: if we can find an unbiased estimator whose variance attains that lower bound, we know we have a UMVUE.
+\end{itemize}
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+
+
+
+\newpage
+
+\section*{Question 10: SUF-02}
+
+\noindent (a) Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $$f_Y(y; \theta) = \frac{2y}{\theta^2}, \quad 0 \le y \le \theta.$$ Find a sufficient statistic for $\theta$. 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7.5in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+%\noindent (b) Use this result, combined with the results on page 9 of this quiz, to find a UMVUE for $\theta$.
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+%
+%\end{tcolorbox} 
+
+
+
+
+
+
+\newpage
+
+\section*{Question 11: CON-01}
+
+\noindent (a) Define, using mathematical notation, what it means for an estimator to be \textbf{consistent}.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+\noindent (b) Which of the following are true? Circle \textbf{all} correct answers.
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+\begin{itemize} \itemsep -2pt
+\item All unbiased estimators are consistent
+\item All consistent estimators are unbiased
+\item All asymptotically unbiased estimators are consistent
+\item All consistent estimators are asymptotically unbiased
+\item None of the above
+\end{itemize}
+\end{tcolorbox} 
+\vspace{0.2in}
+
+\noindent (c) Describe what the \textbf{Weak Law of Large Numbers} tells us and how it relates to the idea of consistency.
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.8in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 12: CON-02}
+
+Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $f_Y(y; \theta) = \frac{2y}{\theta^2}$, $0 \le y \le \theta$. \\
+
+\noindent (a) Show that $\hat\theta_2 = \frac{3}{2}\overline{Y}$ is a consistent estimator of $\theta$. Cite any theorems you use along the way.
+\begin{tcolorbox}[sharp corners, colback = white, height = 7.5in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+%\noindent (b) It turns out that the estimator $\hat\theta_1 = Y_{(n)}$ is also a consistent estimator of $\theta$. Use this result, along with at least one theorem, to show that the UMVUE $\hat\theta_3 = \frac{2n+1}{2n} Y_{(n)}$ is also a consistent estimator of $\theta$.
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+%
+%\end{tcolorbox} 
+
+
+
+
+
+\newpage
+
+\section*{Question 13: OAP-01}
+
+\noindent (a) Define, using mathematical notation, what it means for an estimator to be \textbf{asymptotically efficient}.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+\end{tcolorbox} 
+\vspace{0.3in}
+
+
+\noindent (b) Which of the following asymptotic properties do MLEs, under certain regularity conditions, have? Circle \textbf{all} correct answers.
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+\begin{itemize} \itemsep -2pt
+\item they are consistent
+\item they are asymptotically normal
+\item they are asymptotically efficient
+\end{itemize}
+\end{tcolorbox} 
+\vspace{0.3in}
+
+\noindent (c) Suppose that we know that $\hat\theta \stackrel{p}{\to} \theta$ and we want to figure out the asymptotic behavior of a related estimator, $\hat\theta^* =\frac{2n+1}{2n} \hat\theta$: does $\hat\theta^*$ also converge in probability to $\theta$, or to something else? What theorem would be most useful here? Circle \textbf{one} answer.
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+\begin{itemize} \itemsep -2pt
+\item Central Limit Theorem
+\item Chebyshev's Inequality (and Corollaries!)
+\item Continuous Mapping Theorem
+\item Delta Method
+\item Slutsky's Theorem
+\item Strong Law of Large Numbers
+\item Weak Law of Large Numbers
+\end{itemize}
+\end{tcolorbox} 
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 14: OAP-02}
+
+Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $f_Y(y; \theta) = \frac{2y}{\theta^2}$, $0 \le y \le \theta$. \\
+
+\noindent (a) Find the \textbf{asymptotic distribution} of $\hat\theta_2 = \frac{3}{2}\overline{Y}$, suitably standardized. Cite any theorems you use along the way.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 7.9in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 15: INT-01}
+
+\noindent 
+\textbf{(a)} What must be true for a quantity, $Z$, to be a \textit{pivotal quantity} for an unknown parameter $\theta$?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+\noindent
+\textbf{(b)} Confidence intervals constructed using \textit{exact methods} are more trustworthy than confidence intervals constructed using \textit{approximate pivots} when the sample size is small.  
+
+\begin{tcolorbox}[sharp corners, colback = white] 
+Circle one: \quad \textbf{TRUE} \quad \textbf{FALSE}
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+\noindent
+\textbf{(c)} What does the previous question mean when it refers to how \textit{trustworthy} a confidence interval is? What quantity or metric captures the ``trustworthiness" of a confidence interval? 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.7in] 
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+\noindent
+\textbf{(d)} A wider confidence interval indicates \textit{less} uncertainty in our estimation of the unknown parameter. 
+\begin{tcolorbox}[sharp corners, colback = white] 
+Circle one: \quad \textbf{TRUE} \quad \textbf{FALSE}
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+
+
+
+
+\newpage
+
+\section*{Question 16: INT-02}
+
+Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $f_Y(y; \theta) = \frac{2y}{\theta^2}$, $0 \le y \le \theta$. \\
+
+\noindent (a)
+Consider the quantity $W = \frac{Y_{(n)}}{ \theta}$, where $f_W(w) = 2n w^{2n-1}, 0 \le w \le 1$ (i.e., $W \sim \text{Beta}(2n, 1)$). 
+Use $W$ to construct a 95\% CI for $\theta$, letting $q_a$ denote the $a$th quantile of the appropriate distribution.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 5in] 
+
+\end{tcolorbox}
+\vspace{0.1in}
+
+
+\noindent (b) Describe how you would find the quantiles involved in your CI, either analytically or using R.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.45in] 
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section*{Question 17: HYP-01}
+
+% retakes: asymptotic distn or equivalence of classical tests, connection between power and type II error, UMP definition (conceptually)
+
+\noindent 
+\textbf{(a)} What is a \textbf{p-value}, in words or mathematical notation?
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in]
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+
+\noindent 
+\textbf{(b)} Suppose we are interested in testing the hypotheses $H_0: \theta = \theta_0$ vs $H_1: \theta \neq \theta_0$. Using appropriate mathematical notation, define the test statistic for a \textbf{Wald test}.
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.5in] 
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+%\noindent
+%\textbf{(c)} What is the asymptotic distribution of your test statistic from (b), assuming $H_0$ is true?
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+%
+%\end{tcolorbox}
+%\vspace{0.2in}
+
+
+
+\noindent
+\textbf{(c)} What is the \textbf{power} of a hypothesis test, in words or mathematical notation.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in]
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+
+\noindent 
+\textbf{(d)} What is the connection between the \textit{power} of a test and the following concepts?
+\begin{tcolorbox}[sharp corners, colback = white]
+\begin{itemize} \itemsep -2pt
+\item power = $1 - \Pr(\text{type I error})$
+\item power = $1 - \Pr(\text{type II error})$
+\item none of the above
+\end{itemize}
+\end{tcolorbox}
+
+
+
+\newpage
+
+\section*{Question 18: HYP-02}
+
+Suppose we have a random sample $Y_1, \dots, Y_n$ from the distribution with pdf $f_Y(y; \theta) = \frac{2y}{\theta^2}$, $0 \le y \le \theta$, 
+and we are interested in testing the hypotheses $H_0: \theta = 1$ vs $H_1: \theta \neq 1$. \\
+
+\noindent (a) Derive the \textbf{likelihood ratio test statistic}, $\lambda_{LRT}$, for this scenario. (HINT: $\hat\theta_{MLE} = Y_{(n)}$.)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 5.5in] 
+
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+\noindent (b) If our significance level is $\alpha = 0.05$, for which values of $\lambda_{LRT}$ will we \textbf{reject} $H_0$?
+\begin{tcolorbox}[sharp corners, colback = white]
+\begin{itemize} \itemsep -2pt
+\item $\lambda_{LRT} \ge \texttt{qchisq(0.05, df = 1, lower.tail = F)}$ = 3.841
+\item $\lambda_{LRT} \le \texttt{qchisq(0.95, df = 1, lower.tail = T)}$ = 3.841
+\item $\lambda_{LRT} \ge \texttt{qchisq(0.95, df = 1, lower.tail = F)}$ = 0.004
+\item $\lambda_{LRT} \le \texttt{qchisq(0.05, df = 1, lower.tail = T)}$ = 0.004
+\item $\lambda_{LRT} \le \texttt{qchisq(0.025, df = 1, lower.tail = T)}$ = 0.001 \\ \textbf{or} $\lambda_{LRT} \ge \texttt{qchisq(0.975, df = 1, lower.tail = T)}$ = 5.024
+\end{itemize} 
+\end{tcolorbox}
+\vspace{0.2in}
+
+
+
+\newpage
+
+This page is intentionally blank. Use it for scratch work, as needed.
+
+
+
+
+\newpage
+
+This page is intentionally blank. Use it for scratch work, as needed.
+
+
+
+
+
+
+\newpage
+
+This page is intentionally blank. Use it for scratch work, as needed.
+
+
+
+
+
+
+
+
+\end{document}
