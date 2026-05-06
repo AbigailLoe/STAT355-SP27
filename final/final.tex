@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=2cm, right=2cm, top=2cm, bottom = 2cm]{geometry}
+
+% packages
+\usepackage{enumerate,amsmath,amsthm, amsfonts, float, amssymb,physics, graphicx, authblk, marvosym, hyperref, listings, setspace, placeins, caption, dsfont, setspace, authblk, tcolorbox}
+\usepackage{multicol}
+
+\onehalfspacing
+
+% define any shortcuts you want for yourself
+\def\sumn{{\sum_{i = 1}^n}}
+\def\prodn{{\prod_{i = 1}^n}}
+
+% set title, author, date
+\title{MATH/STAT 355: Final Exam}
+\author{Prof. Kelsey Grinde}
+\date{May 9, 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{0.2in}
+\noindent \textbf{Name:} \rule{8cm}{0.4pt}
+\vspace{0.2in}
+
+\section*{Instructions}
+
+As you settle in: 
+
+\begin{itemize}
+\item Write your name above.
+\item Put away \textbf{everything} besides this exam and your writing utensil. (No phones, computers, calculators, notes, etc.)
+\end{itemize}
+
+
+\vspace{0.5in}
+
+\noindent
+Other notes: 
+
+\begin{itemize}
+\item As you work through the questions, please make sure to 
+\textbf{\textit{show your work}} and \textbf{\textit{explain/justify}} your 
+answers wherever applicable. The more steps you show, the better I can assess your 
+understanding.
+\item There are a few pieces of scratch paper at the end of this exam. If you 
+want me to grade any work on those pages, please be sure it is clearly labeled 
+and indicated. 
+\end{itemize}
+
+
+\vspace{1in}
+
+\noindent
+\textbf{Good luck!}
+
+
+
+\newpage
+
+\section*{Definitions (5 points each)}
+
+Pick any \textbf{FOUR} terms from the list below. In each of the following boxes, provide the name of a term followed by its definition, using appropriate mathematical notation.
+
+\begin{tcolorbox}
+\noindent
+MLE, MOM estimate, least squares estimate, score, unbiased, MSE, efficient, UMVUE, information, sufficient,  consistent, converge in distribution, asymptotically efficient, pivot, standard error, confidence interval, critical region, p-value, significance level, power, uniformly most powerful test
+\end{tcolorbox}
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+\textbf{(a)} \underline{\hspace{2in}}
+\end{tcolorbox} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+\textbf{(b)} \underline{\hspace{2in}}
+\end{tcolorbox} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+\textbf{(c)} \underline{\hspace{2in}}
+\end{tcolorbox} 
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+\textbf{(d)} \underline{\hspace{2in}}
+\end{tcolorbox} 
+
+%\begin{tcolorbox}[sharp corners, colback = white, height = 1.4in] 
+%\textbf{(e)} \underline{\hspace{2in}}
+%\end{tcolorbox} 
+
+
+
+\newpage
+
+\section*{Important Concepts (5 points each)}
+
+Answer \textbf{FOUR} of the following five questions. (Extra credit if you can correctly answer all five!) \vspace{0.1in}
+
+\noindent \textbf{(a)} What's the difference between a \textit{parameter}, an \textit{estimator}, and an \textit{estimate}?
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+\noindent \textbf{(b)} Pick one of the estimation techniques we covered this semester. Provide a brief discussion of its pros and cons (at least one of each!), either in general or relative to another estimation technique we discussed.
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.4in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+\noindent \textbf{(c)} Pick \textit{three} of the properties of estimators that we discussed this semester. Describe the connections between those properties (does one ever imply the other? are they ever equivalent? etc.). 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.4in] 
+
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+
+\noindent \textbf{(d)} Pick one of the following theorems. State the theorem, using appropriate mathematical notation, and describe a scenario in which it is useful. 
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+\vspace{0.1in}
+\textbf{Circle One:}  Cram\'er-Rao Inequality, RBLS, factorization criterion, Chebyshev's Inequality, Chebyshev's Corollary (1 or 2), WLLN, CMT, Slutsky's, CLT, Delta Method, Neyman-Pearson
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+
+\noindent \textbf{(e)} CIs and p-values are notoriously difficult to interpret. Consider the following \textbf{\emph{mis}}interpretations: 
+\begin{itemize} \itemsep -2pt
+\item[i.] CI = (10,2):  \textit{There is a 95\% probability that the true parameter lies between 10 and 20.}
+\item[ii.] p-value = 0.03: \textit{There is a 3\% probability that the null hypothesis is true.}
+%\item[iii.] p-value = 0.03: \textit{There is a 3\% probability that we've made a type I error.}
+\item[iii.] p-value = 0.03: \textit{There is a 3\% probability that our observed results are due to chance alone.}
+\end{itemize} 
+Pick one of these misinterpretations and explain why it is wrong, using your theoretical understanding of the corresponding concept.
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+\newpage
+
+\section*{Derivations: Part 1}
+
+Suppose we have a random sample $Y_1, \dots, Y_n$ from the lognormal distribution with parameters $\mu$ and $\tau$:
+$$f_Y(y; \mu, \tau) = \frac{1}{y} \frac{1}{\sqrt{2\pi\tau}} e^{-\frac{1}{2\tau}[\log(y) - \mu]^2}, \quad y \ge 0, \quad -\infty < \mu < \infty, \quad \tau > 0.$$
+Recall: $Y \sim \text{LogN}(\mu, \tau) \implies \log(Y) \sim N(\mu, \tau)$. \\
+
+\noindent 
+\textbf{(a)} Find the MLEs for \textbf{both} $\mu$ and $\tau$.
+\begin{tcolorbox}[sharp corners, colback = white, height = 7.2in] 
+
+\end{tcolorbox} 
+
+
+
+\noindent 
+\textbf{(b)} Show that $\hat\mu_{MLE}$ is an \textbf{unbiased} estimator of $\mu$. 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+\noindent 
+\textbf{(c)} Show that $\text{Var}(\hat\mu_{MLE}) = \frac{\tau}{n}$.
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+
+\noindent
+\textbf{(d)} Show that $\hat\mu_{MLE}$ is an \textbf{efficient} estimator of $\mu$.  (Re-use work from above!)
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+
+\noindent
+\textbf{(e)} Prove $\hat\mu_{MLE}$ is a \textbf{consistent} estimator of $\mu$ using two different techniques. (Re-use work from above!)
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+\textbf{Approach 1:}
+\end{tcolorbox} 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+\textbf{Approach 2:}
+\end{tcolorbox} 
+\vspace{0.5in}
+
+
+\noindent
+\textbf{Background for next two questions (READ ME):} 
+\begin{tcolorbox}
+\noindent
+The \textit{geometric mean}, $e^{\frac{1}{n} \sumn \log(a_i)}$ is a measure of central tendency for a finite collection of positive real numbers $a_1, \dots, a_n$. 
+It provides an alternative to other measures of central tendency, like the median or the \textit{arithmetic mean}, $\frac{1}{n}\sum_{i=1}^n a_i$, and is a quantity of interest in many applications where you're dealing with things that are changing multiplicatively (compound interest, investment returns, biological growth rates, drug absorption rates, etc.). \\
+%Suppose we are interested in estimating, and performing inference on, the geometric mean in the scenario we have been exploring in the previous questions.  \\
+
+\noindent
+Note that for $Y_i \stackrel{iid}{\sim} \text{LogN}(\mu, \tau)$, the population geometric mean can be represented by $\theta  = e^\mu$. 
+Due to the invariance property of MLEs, we know that the maximum likelihood estimator for $\theta$ is simply $\hat\theta_{MLE} = e^{\hat{\mu}_{MLE}}$, where $\hat\mu_{MLE}$ is the MLE for $\mu$ that you derived above. \\
+
+\noindent
+What else we can learn about the geometric mean in this scenario?
+\end{tcolorbox}
+
+\pagebreak
+
+\noindent
+\textbf{(f)} Thanks to the theorem telling us about the asymptotic normality and efficiency of MLEs, combined with our work earlier on this exam, we know $\sqrt{n}(\hat\mu - \mu) \stackrel{d}{\to} N(0, \tau)$. Use this result, along with at least one additional theorem, to show that $\sqrt{n}(\hat\theta - \theta) \stackrel{d}{\to} N(0, \theta^2 \tau)$. (Cite any theorems you use along the way!)
+\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+\noindent 
+\textbf{(g)} Use the result from (f) to construct a 95\% CI for $\theta$. Cite any theorems you use along the way.
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
+
+\end{tcolorbox} 
+
+
+
+% TODO: add hypothesis test
+% TODO: add uniform UMVUE question
+
+
+\newpage
+
+\section*{Reflection (5 points each)}
+
+\noindent \textbf{(a)} Tell me about something (a technique, a concept, etc.) that you saw in a previous statistics course that you now understand more deeply after taking MATH/STAT 355. How has your understanding of that topic changed? What was most helpful for fostering that deeper understanding?
+\begin{tcolorbox}[sharp corners, colback = white, height = 5.1in] 
+
+\end{tcolorbox} 
+\vspace{0.1in}
+
+%\noindent \textbf{(b)} Do you think this course should be a required part of the statistics major? Why/why not? 
+%\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
+%
+%\end{tcolorbox} 
+%\vspace{0.1in}
+
+\noindent \textbf{(b)} What is your favorite topic that we covered this semester? Why? 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
+
+\end{tcolorbox} 
+
+
+\end{document}
+
