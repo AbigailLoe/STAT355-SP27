@@ -225,9 +225,56 @@ What else we can learn about the geometric mean in this scenario?
 
 
 
-% TODO: add hypothesis test
-% TODO: add uniform UMVUE question
+\noindent
+\textbf{(h)} Suppose we are interested in testing the hypotheses $H_0: \theta = 1$ versus $H_1: \theta \neq 1$ (or, equivalently, $H_0: \mu = 0$ vs $H_1: \mu \neq 0$). Use your results from above to construct a hypothesis test at the 0.05 significance level. In your response, make sure to include (i) the form of the test statistic, (ii) the distribution of the test statistic under $H_0$, and (iii) the critical region. You can do any type of hypothesis test here: Wald, LRT, Score, or otherwise. Use the \texttt{R} output on the last page as needed!
 
+\begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
+
+\end{tcolorbox} 
+
+
+
+% TODO: decide whether to keep this section or just add a sufficiency/UMVUE question to the lognormal setting
+\newpage
+\section*{Derivations: Part 2}
+
+Suppose $X_1, \dots, X_n$ are a random sample of size $n$ from the distribution with pdf $f_X(x;\theta) = \frac{2x}{\theta^2}, 0 \le x \le \theta$. \\
+
+\noindent 
+\textbf{(a)} We have previously shown that $\hat\theta_{MLE} = X_{(n)}$. Show that $\hat\theta_{MLE}$ is a \textbf{biased} estimator of $\theta$. For this question, you can use without proof the fact that $f_{X_{(n)}}(x) = \frac{2n}{\theta^{2n}} x^{2n-1}, 0 \le x \le \theta$.)
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox} 
+
+\noindent
+\textbf{(b)} (Extra Credit) Prove that $f_{X_{(n)}}(x) = \frac{2n}{\theta^{2n}} x^{2n-1}, 0 \le x \le \theta$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+
+\end{tcolorbox} 
+
+\noindent
+\textbf{(c)} Is $\hat{\theta}_{MLE}$ asymptotically unbiased? Explain/justify your response.
+\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+
+\end{tcolorbox} 
+
+
+\noindent
+\textbf{(d)} Prove that $\hat{\theta}_{MLE} = X_{(n)}$ is a \textbf{sufficient} statistic for $\theta$.
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox} 
+\vspace{0.2in}
+
+
+\noindent
+\textbf{(e)} Use your work from above to find a UMVUE for $\theta$. Cite any theorems you use along the way!
+ \begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+
+\end{tcolorbox}
 
 \newpage
 
@@ -249,6 +296,48 @@ What else we can learn about the geometric mean in this scenario?
 \begin{tcolorbox}[sharp corners, colback = white, height = 2.5in] 
 
 \end{tcolorbox} 
+
+
+
+
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+
+\newpage
+
+\noindent This page is left intentionally blank for scratch work.
+
+\newpage
+
+
+\newpage
+
+\section*{R Output}
+
+\begin{verbatim}
+> qnorm(0.025, mean = 0, sd = 1, lower.tail = T)
+[1] -1.959964
+> qnorm(0.05, mean = 0, sd = 1, lower.tail = T)
+[1] -1.644854
+> qnorm(0.95, mean = 0, sd = 1, lower.tail = T)
+[1] 1.644854
+> qnorm(0.975, mean = 0, sd = 1, lower.tail = T)
+[1] 1.959964
+
+> qchisq(0.025, df = 1, lower.tail = T)
+[1] 0.0009820691
+> qchisq(0.05, df = 1, lower.tail = T)
+[1] 0.00393214
+> qchisq(0.95, df = 1, lower.tail = T)
+[1] 3.841459
+> qchisq(0.975, df = 1, lower.tail = T)
+[1] 5.023886
+\end{verbatim}
 
 
 \end{document}
