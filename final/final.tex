@@ -34,8 +34,7 @@ As you settle in:
 \item Put away \textbf{everything} besides this exam and your writing utensil. (No phones, computers, calculators, notes, etc.)
 \end{itemize}
 
-
-\vspace{0.5in}
+%\vspace{0.2in}
 
 \noindent
 Other notes: 
@@ -48,6 +47,7 @@ understanding.
 \item There are a few pieces of scratch paper at the end of this exam. If you 
 want me to grade any work on those pages, please be sure it is clearly labeled 
 and indicated. 
+\item There are a couple ``extra credit" questions sprinkled throughout the exam. Answer these only if you have time remaining at the end! Don't worry about them otherwise.
 \end{itemize}
 
 
@@ -62,26 +62,26 @@ and indicated.
 
 \section*{Definitions (5 points each)}
 
-Pick any \textbf{FOUR} terms from the list below. In each of the following boxes, provide the name of a term followed by its definition, using appropriate mathematical notation.
+Pick any \textbf{FOUR} terms from the list below. In each of the answer boxes, provide the name of a term followed by its definition, using appropriate mathematical notation.
 
 \begin{tcolorbox}
 \noindent
 MLE, MOM estimate, least squares estimate, score, unbiased, MSE, efficient, UMVUE, information, sufficient,  consistent, converge in distribution, asymptotically efficient, pivot, standard error, confidence interval, critical region, p-value, significance level, power, uniformly most powerful test
 \end{tcolorbox}
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.8in] 
 \textbf{(a)} \underline{\hspace{2in}}
 \end{tcolorbox} 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.8in] 
 \textbf{(b)} \underline{\hspace{2in}}
 \end{tcolorbox} 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.8in] 
 \textbf{(c)} \underline{\hspace{2in}}
 \end{tcolorbox} 
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 1.7in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 1.75in] 
 \textbf{(d)} \underline{\hspace{2in}}
 \end{tcolorbox} 
 
@@ -95,7 +95,7 @@ MLE, MOM estimate, least squares estimate, score, unbiased, MSE, efficient, UMVU
 
 \section*{Important Concepts (5 points each)}
 
-Answer \textbf{FOUR} of the following five questions. (Extra credit if you can correctly answer all five!) \vspace{0.1in}
+Answer \textbf{FOUR} of the following five questions. (Extra credit if you correctly answer all five!) \vspace{0.1in}
 
 \noindent \textbf{(a)} What's the difference between a \textit{parameter}, an \textit{estimator}, and an \textit{estimate}?
 \begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
@@ -133,7 +133,7 @@ Answer \textbf{FOUR} of the following five questions. (Extra credit if you can c
 %\item[iii.] p-value = 0.03: \textit{There is a 3\% probability that we've made a type I error.}
 \item[iii.] p-value = 0.03: \textit{There is a 3\% probability that our observed results are due to chance alone.}
 \end{itemize} 
-Pick one of these misinterpretations and explain why it is wrong, using your theoretical understanding of the corresponding concept.
+Pick one and explain why it is wrong, given what you know about the theoretical underpinnings of the corresponding concept.
 \begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
 
 \end{tcolorbox} 
@@ -144,22 +144,21 @@ Pick one of these misinterpretations and explain why it is wrong, using your the
 
 \newpage
 
-\section*{Derivations: Part 1}
+\section*{Derivations (50 points)}
 
 Suppose we have a random sample $Y_1, \dots, Y_n$ from the lognormal distribution with parameters $\mu$ and $\tau$:
 $$f_Y(y; \mu, \tau) = \frac{1}{y} \frac{1}{\sqrt{2\pi\tau}} e^{-\frac{1}{2\tau}[\log(y) - \mu]^2}, \quad y \ge 0, \quad -\infty < \mu < \infty, \quad \tau > 0.$$
-Recall: $Y \sim \text{LogN}(\mu, \tau) \implies \log(Y) \sim N(\mu, \tau)$. \\
 
 \noindent 
 \textbf{(a)} Find the MLEs for \textbf{both} $\mu$ and $\tau$.
-\begin{tcolorbox}[sharp corners, colback = white, height = 7.2in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 7.7in] 
 
 \end{tcolorbox} 
 
 
 
 \noindent 
-\textbf{(b)} Show that $\hat\mu_{MLE}$ is an \textbf{unbiased} estimator of $\mu$. 
+\textbf{(b)} Show that $\hat\mu_{MLE}$ is an \textbf{unbiased} estimator of $\mu$. Recall: $Y \sim \text{LogN}(\mu, \tau) \implies \log(Y) \sim N(\mu, \tau)$. 
 \begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
 
 \end{tcolorbox} 
@@ -182,51 +181,62 @@ Recall: $Y \sim \text{LogN}(\mu, \tau) \implies \log(Y) \sim N(\mu, \tau)$. \\
 
 
 \noindent
-\textbf{(e)} Prove $\hat\mu_{MLE}$ is a \textbf{consistent} estimator of $\mu$ using two different techniques. (Re-use work from above!)
-\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+\textbf{(e)} Prove $\hat\mu_{MLE}$ is a \textbf{consistent} estimator of $\mu$ using two different techniques. Cite any theorems that you use along the way, and remember to re-use work from above (don't start from scratch!).
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
 \textbf{Approach 1:}
 \end{tcolorbox} 
-\begin{tcolorbox}[sharp corners, colback = white, height = 2.2in] 
+\begin{tcolorbox}[sharp corners, colback = white, height = 2in] 
 \textbf{Approach 2:}
 \end{tcolorbox} 
-\vspace{0.5in}
+\vspace{0.1in}
+
 
 
 \noindent
-\textbf{Background for next two questions (READ ME):} 
+\textbf{(f)} Show that $\left(\sumn \log(y_i), \sumn \log(y_i)^2\right)$ are jointly \textbf{sufficient} for $(\mu, \tau)$. HINT: Expand the square!
+
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.1in] 
+
+\end{tcolorbox} 
+
+
+
+
+
+\noindent
+\textbf{Background for next three questions (READ ME):} 
 \begin{tcolorbox}
 \noindent
-The \textit{geometric mean}, $e^{\frac{1}{n} \sumn \log(a_i)}$ is a measure of central tendency for a finite collection of positive real numbers $a_1, \dots, a_n$. 
-It provides an alternative to other measures of central tendency, like the median or the \textit{arithmetic mean}, $\frac{1}{n}\sum_{i=1}^n a_i$, and is a quantity of interest in many applications where you're dealing with things that are changing multiplicatively (compound interest, investment returns, biological growth rates, drug absorption rates, etc.). \\
+The \textbf{geometric mean}, $e^{\frac{1}{n} \sumn \log(a_i)}$ is a measure of central tendency for a collection of positive real numbers $a_1, \dots, a_n$. 
+It provides an alternative to other measures of central tendency, like the median or the \textit{arithmetic mean}, $\frac{1}{n}\sum_{i=1}^n a_i$, and is often a quantity of interest in applications where change happens multiplicatively (compound interest, biological growth rates, etc.). \\
 %Suppose we are interested in estimating, and performing inference on, the geometric mean in the scenario we have been exploring in the previous questions.  \\
 
 \noindent
-Note that for $Y_i \stackrel{iid}{\sim} \text{LogN}(\mu, \tau)$, the population geometric mean can be represented by $\theta  = e^\mu$. 
-Due to the invariance property of MLEs, we know that the maximum likelihood estimator for $\theta$ is simply $\hat\theta_{MLE} = e^{\hat{\mu}_{MLE}}$, where $\hat\mu_{MLE}$ is the MLE for $\mu$ that you derived above. \\
-
-\noindent
-What else we can learn about the geometric mean in this scenario?
+Note that for $Y \sim \text{LogN}(\mu, \tau)$, the population geometric mean can be represented by $\theta  = e^\mu$. 
+We can show that the maximum likelihood estimator for $\theta$ is $$\hat\theta_{MLE} = e^{\frac{1}{n}\sumn \log(Y_i)}.$$
+What else we can learn about the geometric mean, $\theta$, in this scenario?
 \end{tcolorbox}
+\vspace{0.2in}
 
-\pagebreak
+%\pagebreak
 
 \noindent
-\textbf{(f)} Thanks to the theorem telling us about the asymptotic normality and efficiency of MLEs, combined with our work earlier on this exam, we know $\sqrt{n}(\hat\mu - \mu) \stackrel{d}{\to} N(0, \tau)$. Use this result, along with at least one additional theorem, to show that $\sqrt{n}(\hat\theta - \theta) \stackrel{d}{\to} N(0, \theta^2 \tau)$. (Cite any theorems you use along the way!)
-\begin{tcolorbox}[sharp corners, colback = white, height = 3.5in] 
+\textbf{(g)} Thanks to the asymptotic normality and efficiency of MLEs, combined with our work from earlier on this exam, we know that $\sqrt{n}(\hat\mu_{MLE} - \mu) \stackrel{d}{\to} N(0, \tau).$ Use this result to show that $$\sqrt{n}(\hat\theta_{MLE} - \theta) \stackrel{d}{\to} N(0,  \tau\theta^2),$$ citing any additional theorems that you use along the way. 
+\begin{tcolorbox}[sharp corners, colback = white, height = 4.7in] 
 
 \end{tcolorbox} 
 \vspace{0.1in}
 
 \noindent 
-\textbf{(g)} Use the result from (f) to construct a 95\% CI for $\theta$. Cite any theorems you use along the way.
-\begin{tcolorbox}[sharp corners, colback = white, height = 4.5in] 
+\textbf{(h)} Use the result from (g) to construct a \textbf{95\% CI} for $\theta$. Cite any theorems you use along the way.
+\begin{tcolorbox}[sharp corners, colback = white, height = 9in] 
 
 \end{tcolorbox} 
 
 
 
 \noindent
-\textbf{(h)} Suppose we are interested in testing the hypotheses $H_0: \theta = 1$ versus $H_1: \theta \neq 1$ (or, equivalently, $H_0: \mu = 0$ vs $H_1: \mu \neq 0$). Use your results from above to construct a hypothesis test at the 0.05 significance level. In your response, make sure to include (i) the form of the test statistic, (ii) the distribution of the test statistic under $H_0$, and (iii) the critical region. You can do any type of hypothesis test here: Wald, LRT, Score, or otherwise. Use the \texttt{R} output on the last page as needed!
+\textbf{(i)} Suppose we are interested in testing the hypotheses $H_0: \theta = 1$ versus $H_1: \theta \neq 1$ (or, equivalently, $H_0: \mu = 0$ vs $H_1: \mu \neq 0$). Use your results from above to construct a \textbf{hypothesis test} at the 0.05 significance level. In your response, make sure to include (1) the form of the test statistic, (2) the distribution of the test statistic under $H_0$, and (3) the critical region. You can do any type of hypothesis test here: Wald, LRT, Score, or otherwise (you pick!). Use the \texttt{R} output on the last page as needed.
 
 \begin{tcolorbox}[sharp corners, colback = white, height = 8in] 
 
@@ -234,47 +244,50 @@ What else we can learn about the geometric mean in this scenario?
 
 
 
-% TODO: decide whether to keep this section or just add a sufficiency/UMVUE question to the lognormal setting
-\newpage
-\section*{Derivations: Part 2}
+%\newpage
+%\section*{Derivations: Part 2 (15 points)}
+%
+%Suppose $X_1, \dots, X_n$ are a random sample of size $n$ from the distribution with pdf $f_X(x;\theta) = \frac{2x}{\theta^2}, 0 \le x \le \theta$. \\
+%
+%\noindent 
+%\textbf{(a)} We have previously shown that $\hat\theta_{MLE} = X_{(n)}$. Show that $E[\hat\theta_{MLE}] = \frac{2n}{2n+1}\theta$, and is thus a \textbf{biased} estimator of $\theta$. You can use, without proof, the fact that $f_{Z}(z) = \frac{2n}{\theta^{2n}} z^{2n-1}, 0 \le z \le \theta$ for $Z = X_{(n)}$.)
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+%
+%\end{tcolorbox} 
+%
+%\noindent
+%\textbf{(b)} (\textbf{Extra Credit}) Prove that $f_{X_{(n)}}(x) = \frac{2n}{\theta^{2n}} x^{2n-1}, 0 \le x \le \theta$.
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
+%
+%\end{tcolorbox} 
+%
+%\noindent
+%\textbf{(c)} Is $\hat{\theta}_{MLE}$ asymptotically unbiased? Explain/justify your response.
+%\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
+%
+%\end{tcolorbox} 
+%
+%
+%\noindent
+%\textbf{(d)} Prove that $\hat{\theta}_{MLE} = X_{(n)}$ is a \textbf{sufficient} statistic for $\theta$. Cite any theorems you use along the way.
+%
+%\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+%
+%\end{tcolorbox} 
+%\vspace{0.2in}
+%
+%
+%\noindent
+%\textbf{(e)} Use your work from above to find a UMVUE for $\theta$. Cite any theorems you use along the way.
+% \begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
+%
+%\end{tcolorbox}
 
-Suppose $X_1, \dots, X_n$ are a random sample of size $n$ from the distribution with pdf $f_X(x;\theta) = \frac{2x}{\theta^2}, 0 \le x \le \theta$. \\
-
-\noindent 
-\textbf{(a)} We have previously shown that $\hat\theta_{MLE} = X_{(n)}$. Show that $\hat\theta_{MLE}$ is a \textbf{biased} estimator of $\theta$. For this question, you can use without proof the fact that $f_{X_{(n)}}(x) = \frac{2n}{\theta^{2n}} x^{2n-1}, 0 \le x \le \theta$.)
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
-
-\end{tcolorbox} 
-
-\noindent
-\textbf{(b)} (Extra Credit) Prove that $f_{X_{(n)}}(x) = \frac{2n}{\theta^{2n}} x^{2n-1}, 0 \le x \le \theta$.
-
-\begin{tcolorbox}[sharp corners, colback = white, height = 3in] 
-
-\end{tcolorbox} 
-
-\noindent
-\textbf{(c)} Is $\hat{\theta}_{MLE}$ asymptotically unbiased? Explain/justify your response.
-\begin{tcolorbox}[sharp corners, colback = white, height = 1in] 
-
-\end{tcolorbox} 
 
 
-\noindent
-\textbf{(d)} Prove that $\hat{\theta}_{MLE} = X_{(n)}$ is a \textbf{sufficient} statistic for $\theta$.
 
-\begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
-
-\end{tcolorbox} 
-\vspace{0.2in}
-
-
-\noindent
-\textbf{(e)} Use your work from above to find a UMVUE for $\theta$. Cite any theorems you use along the way!
- \begin{tcolorbox}[sharp corners, colback = white, height = 4in] 
-
-\end{tcolorbox}
 
 \newpage
 
@@ -308,9 +321,9 @@ Suppose $X_1, \dots, X_n$ are a random sample of size $n$ from the distribution 
 \newpage
 
 
-\newpage
-
-\noindent This page is left intentionally blank for scratch work.
+%\newpage
+%
+%\noindent This page is left intentionally blank for scratch work.
 
 \newpage
 
