@@ -16,3 +16,7 @@ problemsets/*.out
 index.log
 activities/*_cache*
 activities/*_files*
+final/*.aux
+final/*.log
+final/*.out
+final/*.synctex.gz
