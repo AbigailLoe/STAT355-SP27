@@ -6,11 +6,11 @@ project:
 
 book:
   title: "MATH/STAT 355: Statistical Theory"
-  subtitle: "Spring 2026 Course Website"
+  subtitle: "Spring 2027 Course Website"
   favicon: "images/favicon-32x32.png"
   page-footer:
     left: |
-      Copyright 2026 Kelsey Grinde, CC BY-NC-SA 4.0
+      Copyright 2027 Abigail Loe, CC BY-NC-SA 4.0
   sidebar: 
     collapse-level: 2
     pinned: true
@@ -28,31 +28,31 @@ book:
         - notes/01-introductions.qmd
         - notes/02-review.qmd
     - part: "Estimation"
-      chapters: 
-        - notes/03-mle.qmd
-        - notes/04-linear.qmd
-        - notes/05-logistic.qmd
-        - notes/06-mom.qmd
+      # chapters: 
+      #   - notes/03-mle.qmd
+      #   - notes/04-linear.qmd
+      #   - notes/05-logistic.qmd
+      #   - notes/06-mom.qmd
     - part: "Properties of Estimators"
-      chapters:
-        - notes/07-bias-variance.qmd
-        - notes/08-simulations.qmd
-        - notes/09-efficiency.qmd
-        - notes/10-sufficiency.qmd
-        - notes/11-consistency.qmd
-        - notes/12-asymptotic-normality.qmd
+      # chapters:
+      #   - notes/07-bias-variance.qmd
+      #   - notes/08-simulations.qmd
+      #   - notes/09-efficiency.qmd
+      #   - notes/10-sufficiency.qmd
+      #   - notes/11-consistency.qmd
+      #   - notes/12-asymptotic-normality.qmd
     - part: "Inference"
-      chapters:
-        - notes/13-confidence-intervals.qmd
-        - notes/14-hypothesis-testing.qmd
+      # chapters:
+      #   - notes/13-confidence-intervals.qmd
+      #   - notes/14-hypothesis-testing.qmd
     - part: "Special Topics"
-      chapters: 
-        - notes/15-bayesian-statistics.qmd
-        - notes/16-linear-models.qmd
-        - notes/17-history.qmd
+      # chapters: 
+      #   - notes/15-bayesian-statistics.qmd
+      #   - notes/16-linear-models.qmd
+      #   - notes/17-history.qmd
     - part: "Offboarding"
-      chapters: 
-        - notes/18-wrapping-up.qmd
+      # chapters: 
+        # - notes/18-wrapping-up.qmd
   appendices: 
     - resources/r_setup.qmd
     - resources/latex.qmd
@@ -69,6 +69,7 @@ format:
   html:
     theme: yeti
   pdf:
+  
     documentclass: scrreprt
 
 

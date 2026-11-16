@@ -1,0 +1,565 @@
+# Confidence Intervals
+
+
+
+## Day 1 {-}
+
+### Settling In {-}
+
+- Check [Slack](https://stattheorymac.slack.com) for announcements
+<!-- - MCS Debrief (part 1) -->
+
+
+\
+
+### Motivation {-}
+
+
+**Q**: How can we quantify the *uncertainty* in our estimates? 
+
+**A**: Think back to STAT 155...
+
+  - [standard errors](https://mac-stat.github.io/Stat155Notes/standard-error.html)  
+  - [confidence intervals](https://mac-stat.github.io/Stat155Notes/confidence-intervals.html)
+
+\
+
+#### Standard Errors {-}
+
+**Goal:** Quantify how much our estimates vary from sample to sample.
+
+We've already seen how to derive these!
+$$\text{SE}(\hat\theta) = \sqrt{\text{Var}(\hat\theta)}$$
+
+
+
+\
+
+#### Confidence Intervals {-}
+
+**Goal:** Provide a range of plausible values for the unknown parameter. 
+
+(Bonus: the width of the interval also communicates amount of uncertainty in our estimate.)
+
+
+\
+
+Questions we'll answer in this class: 
+
+  - Where does the formula 95% CI formula that you learned in STAT 155 come from? $$\text{95\% CI} = (\text{estimate} - 2 \times \text{SE}, \text{estimate} + 2 \times \text{SE})$$
+  - Does this formula always yield a "correct" confidence interval? 
+    If not, what do we do? 
+  - What do we mean by "correct"?
+
+
+\
+
+FYI: We will see some nice connections to our recent discussions about asymptotic properties!
+
+
+
+\
+\
+
+### Example {-}
+
+Suppose $Y_1, \dots, Y_n$ are a random sample from a distribution with unknown mean $\mu$ and known variance $\sigma^2$. 
+Derive a 95% CI for $\mu$.
+
+<details>
+<summary>Solution</summary>
+Thanks to the CLT, we know 
+$$\sqrt{n}\left(\bar{Y} - \mu\right) \stackrel{d}{\to} N(0, \sigma^2),$$
+or equivalently,
+$$\sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right) \stackrel{d}{\to} N(0, 1).$$
+
+
+\
+
+Thus, for large enough $n$, we can say that 
+$$\sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right) \dot\sim N(0, 1),$$
+ie $\sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right)$ is "approximately" normally distributed. 
+
+\
+
+This means that 
+$$0.95 \approx \Pr\left(-1.96 < \sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right) < 1.96 \right).$$
+(Recall the 68-95-99.7 rule for normal distributions!)
+
+\
+
+Rearranging this statement we get, 
+$$
+\begin{align*}
+0.95 &\approx \Pr\left(-1.96 \le \sqrt{n}\left(\frac{\bar{Y} - \mu}{\sigma}\right) \le 1.96 \right) \\
+& = \Pr\left(-1.96 \frac{\sigma}{\sqrt{n}} \le \bar{Y} - \mu \le 1.96 \frac{\sigma}{\sqrt{n}} \right) \\
+& = \Pr\left( - \bar{Y}  -1.96 \frac{\sigma}{\sqrt{n}} \le -\mu \le - \bar{Y} + 1.96 \frac{\sigma}{\sqrt{n}} \right) \\
+& = \Pr\left(-\left[ - \bar{Y}  -1.96 \frac{\sigma}{\sqrt{n}}\right] \ge \mu \ge -\left[- \bar{Y} + 1.96 \frac{\sigma}{\sqrt{n}} \right] \right) \\
+& = \Pr\left(\bar{Y} + 1.96 \frac{\sigma}{\sqrt{n}} \ge \mu \ge \bar{Y} - 1.96 \frac{\sigma}{\sqrt{n}}\right). \\
+\end{align*}
+$$ 
+
+\
+
+Thus, $\left(\bar{Y} - 1.96 \frac{\sigma}{\sqrt{n}}, \bar{Y} + 1.96 \frac{\sigma}{\sqrt{n}}\right)$ is an (approximate) 95% CI for $\mu$.
+
+Notice that this CI takes the familiar form from STAT 155, $\text{estimate} \pm 2 \times \text{SE}$: 
+
+- estimate = $\hat\mu = \bar{Y}$
+- std error = $\sqrt{\text{Var}(\hat\mu)} = \sqrt{\sigma^2 / n} = \sigma / \sqrt{n}$
+
+</details>
+
+
+
+\
+\
+
+### Pivotal Quantities {-}
+
+At your tables, discuss:
+
+- What is a *pivotal quantity*? 
+- What's the difference between an *exact* and *approximate* pivot? 
+- What was our pivotal quantity in the previous example? Is it an exact pivot or an approximate pivot? 
+
+\
+
+<details>
+<summary>Solutions</summary>
+See today's [board notes](https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2zQwh1Bj2/view?usp=sharing).
+</details>
+
+
+\
+\
+
+
+### Practice Problems {-}
+
+1. Suppose $Y_1, \dots, Y_n \stackrel{iid}{\sim} \text{Exponential}(\lambda)$, 
+   where $$f_Y(y\mid \lambda) = \lambda e^{-\lambda y}, y > 0, \lambda > 0.$$
+   Construct a 95% confidence interval for $\lambda$ using an **exact** pivot.
+   We'll break this into a few steps...
+   
+   (a) Is $Z = \sum_{i=1}^n Y_i$ an exact pivotal quantity for $\lambda$? 
+       Why or why not?
+       
+       HINT: $Y_i \stackrel{iid}{\sim} \text{Exponential}(\lambda)$ $\implies$ $\sum_{i=1}^n Y_i \sim \text{Gamma}(n,\lambda)$
+   
+   
+   (b) How about $W = \frac{\lambda}{n}\sum_{i=1}^n Y_i$? Why/why not?
+   
+       HINT: $Y_i \stackrel{iid}{\sim} \text{Exponential}(\lambda)$ $\implies$ $\frac{\lambda}{n}\sum_{i=1}^n Y_i \sim \text{Gamma}(n,n)$
+       
+   
+   (c) Make a probability statement involving the pivotal quantity and use it 
+       to derive a $100(1-\alpha)$% confidence interval for $\lambda$. 
+       Use the notation $q_a$ to represent the $a$th quantile of the 
+       involved distribution.
+       
+ 
+\
+
+2. Consider the example problem above. What happens if we don't know $\sigma^2$? 
+   Do we run into any issues here?  If yes, what should we do?
+   
+   HINT: Use your work from PS4 Question 4 to help you here!      
+
+\
+
+3. How can you use tools from MATH/STAT 354 to confirm the two HINTS 
+   provided in Practice Problem 1? 
+
+
+\
+
+<details>
+<summary>Solutions</summary>
+See today's [board notes](https://drive.google.com/file/d/1ZayzwFbNdroLRXOSVIMdf4n2zQwh1Bj2/view?usp=sharing).
+</details>
+
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+#### Deriving Confidence Intervals via Pivots {-}
+
+1. **Propose a pivotal quantity** (and confirm it is, in fact, a pivot). 
+
+   To do this, you'll either need to find the *exact* distribution of your 
+   pivot, using techniques from MATH/STAT 354: Probability, or you can find 
+   the *approximate* distribution of your pivot using tools from this class 
+   (CLT, Delta Method, Slutsky's Theorem).
+   
+   
+2. **Write down a probability statement involving the quantiles** of your 
+   pivot's (exact or approximate) distribution: 
+   $1- \alpha = \Pr(q_{\alpha/2} \le g(\mathbf{Y},\theta) \le q_{1-\alpha/2})$.
+   
+   If the distribution is Normal, use the 68-95-99.7 rule!
+   Otherwise, you need to figure out the quantiles of your distribution, 
+   using techniques from MATH/STAT 354 and/or R (`qbinom`, `qgamma`, etc.).
+
+
+3. **Re-arrange** until you have a probability statement involving the unknown 
+   parameter on its own: $1 - \alpha = \Pr(??? \le \theta \le ???)$.
+
+
+
+\
+
+#### After Class Today {-}
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Complete CP10**, due before next class
+  
+- [ ] **Continue Quiz 3 Revisions**, due by EOD next Monday
+
+- [ ] **Study for Quiz 4**, in class next Wednesday
+
+- [ ] (PS5 will be posted soon!)
+
+\
+\
+
+## Day 2 {-}
+
+
+### Settling In {-}
+
+- Check [Slack](https://stattheorymac.slack.com) for announcements
+- Midterm Survey Debrief Debrief (part 1)
+
+
+\
+
+### Review: Constructing CIs via Pivots {-}
+
+1. Propose a pivotal quantity and confirm that it is in fact a pivot: function of data and unknown parameter, distribution doesn't depend on unknown parameter
+
+   EXAMPLE 1: $\sqrt{n}\left( \frac{\bar{X} - \mu}{S}\right) \overset{d}{\to} N(0,1)$
+   
+   EXAMPLE 2: $\frac{\lambda}{n} \sum_{i=1}^n Y_i \sim \text{Gamma}(n,n)$
+
+
+\
+
+2. Write down a probability statement involving the quantiles of our pivot's distribution,
+   $$1-\alpha = \Pr(q_{\alpha/2} \le g(\mathbf{Y}, \theta) \le q_{1 - \alpha/2})$$
+
+   EXAMPLE 1: $0.95 = \Pr(-1.96 \le Z \le 1.96)$ if $Z \sim N(0,1)$
+   
+   EXAMPLE 2: $0.95 = \Pr(q_{0.025} \le W \le q_{0.975})$, 
+   where
+   $$a = \int_{0}^{q_a} \frac{n^n}{\Gamma(n)}w^{n-1}e^{-nw} dw$$
+
+   Can use `R` to help find quantiles! 
+   
+   ```{r}
+   qnorm(0.025, mean = 0, sd = 1) # N(0, 1)
+   qgamma(0.025, shape = 10, rate = 10) # Gamma(10, 10)
+   ```
+
+
+\
+
+3. Re-arrange until you have a probability statement involving the unknown parameter, 
+   $$1 - \alpha = \Pr(??? < \theta < ???)$$
+
+
+
+
+
+\
+\
+
+### Constructing CIs via Exact Methods {-}
+
+Many of the confidence intervals we construct using pivots rely on asymptotic results: $\overset{d}{\to}$ rather than $\sim$. 
+
+EXAMPLE: 
+
+- 95% CI for $\mu$ when $Y_i \overset{iid}{\sim} (\mu, \sigma^2)$: $\bar{Y} \pm 1.96 \frac{s}{\sqrt{n}}$
+- anything else involving an approximate pivot
+
+
+\
+
+If $n$ is large, these **"approximate" CIs** work well! 
+
+But if $n$ is too small, our asymptotic results won't have "kicked in" yet, and the CI could be wrong.
+
+\
+
+In those cases, it's desirable to have an **exact CI** that doesn't rely on asymptotic results. This will require knowing *exact*, finite sample distributions. 
+
+
+EXAMPLES: 
+
+- 95% CI for $\lambda$ when $Y_i \overset{iid}{\sim} \text{Exponential}(\lambda)$:  $\left(\frac{q_{\alpha/2}}{\bar{Y}}, \frac{q_{1-\alpha/2}}{\bar{Y}}\right)$ 
+- anything else involving an exact pivot
+- 95% CI for $p$ when $Y_i \overset{iid}{\sim}\text{Bernoulli}(p)$: Clopper-Pearson Interval
+
+
+\
+\
+
+### Activity: Comparing Exact and Approximate CIs (Part 1) {-}
+
+Let $X_1, \dots, X_n$ be a random sample from a Bernoulli distribution with probability of success $p$.
+
+#### Approximate CI {-}
+
+1. Construct a 95% CI for $p$ using 
+   $Z_1 = \frac{\hat{p}-p}{\sqrt{p(1-p)/n}}$ as an *approximate* pivot, 
+   where $\hat{p} = \frac{1}{n} \sum_{i=1}^n X_i$.
+
+   (a) Confirm $Z_1$ is in fact an approximate pivot. (HINT: CLT)
+  
+   (b) Try to construct a 95% CI for $p$ using this pivot. 
+       Do you run into any issues? 
+       
+2. Next, construct a 95% CI for $p$ using 
+   $Z_2 = \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}}$ 
+   as an *approximate* pivot.
+   
+   (a) Confirm this is an approximate pivot. (HINT: CLT + WLLN + CMT + Slutsky's)
+   
+   (b) Use this pivot to construct a 95% CI for $p$.
+   
+
+<details>
+<summary>Solutions</summary>
+1. $Z_1 = \frac{\hat{p}-p}{\sqrt{p(1-p)/n}}$
+   
+   a. Yes, $Z_1$ is an approximate pivot. 
+      It depends on the data ($\hat{p} = \bar{X}$) and the unknown parameter, $p$. 
+      By the CLT, we know $Z_1 \overset{d}{\to} N(0,1)$. 
+      Thus, the (asymptotic) distribution of $Z_1$ does not depend on $p$. 
+      
+      
+   b. We start by writing down a probability statement involving $Z_1$: 
+      $$
+      \begin{align*}
+      0.95 &\approx \Pr(-1.96 \le \frac{\hat{p}-p}{\sqrt{p(1-p)/n}} \le 1.96) \\
+      & = \dots \\
+      & = \Pr\left(\hat{p} - 1.96 \sqrt{p(1-p)/n} \le p \le \hat{p} + 1.96 \sqrt{p(1-p)/n}\right)
+      \end{align*}
+      $$
+      But this doesn't work as a CI! 
+      The lower and upper bounds of this interval still involve $p$, which we don't know. 
+      Can you find a way to re-arrange further to isolate $p$? 
+      (I couldn't!)
+
+2. $Z_2 = \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}}$
+
+   a. First, note that 
+      $$
+      \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} =
+        \left(\frac{\hat{p}-p}{\sqrt{p(1-p)/n}}\right)
+        \left(\frac{\sqrt{p(1-p)}}{\sqrt{\hat{p}(1-\hat{p})}}\right)
+      $$
+      We know that the first term converges in distribution to $N(0,1)$ thanks to the CLT. 
+      For the second term, consider the denominator. 
+      The WLLN tells us $\hat{p} = \bar{X} \overset{p}{\to} E(X) = p$.
+      By the continuous mapping theorem, it follows that 
+      $\sqrt{\hat{p}(1-\hat{p})} \overset{p}{\to} \sqrt{p(1-p)}$. 
+      Combining this with Slutsky's Theorem, we know that the second term 
+      is converging in probability to $1$. 
+      Thus, using Slutsky's Theorem again, we know 
+      $$
+      \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} \overset{d}{\to} \left[ N(0, 1) \right] \left[ 1 \right] \overset{d}{=} N(0, 1)
+      $$
+      So, yes, $Z_2$ is an approximate pivot! It depends on the data and $p$, and its approximate distribution does not depend on $p$. 
+
+   b. Our 95% CI for $p$ is:
+      $$
+      \begin{align*}
+      0.95 &\approx 
+      \Pr\left(-1.96 \le \frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} \le 1.96 \right) \\
+      & = \dots \\
+      & = \Pr\left(\hat{p} - 1.96 \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \le p \le \hat{p} + 1.96 \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \right)
+      \end{align*}
+      $$
+      
+  
+</details>
+
+   
+\
+
+#### Exact CI {-}
+
+3. To find an interval estimate for $p$ without resorting to a 
+   CLT-based Normal approximation, we can use what we know about the exact
+   distribution of $X = \sum_{i=1}^n X_i$ instead. 
+   What's the distribution of $X$?
+   
+   
+4. Is $X$ an exact pivot? If not, do you have any ideas on how you could 
+   modify $X$ to create an exact pivot? 
+   
+5. Stuck on the second part of the last question? Me too! Let's try something else...
+
+   Download [this QMD file](../activities/comparing_CIs.qmd) and complete the rest of the activity in R. 
+
+
+<details>
+<summary>Solutions</summary>
+3. $X \sim \text{Binomial}(n, p)$
+
+4. $X$ is not an exact (or approximate) pivot. It's *not* a function of $p$, and its distribution *does* depend on $p$. I couldn't come up with any ideas on how to modify $X$ to get a pivot --- could you?
+
+5. See here: [Activity Solutions](../activities/comparing_CIs_solutions.html) (but don't peek at Part 2!)
+</details>
+
+\
+\
+
+### Wrapping Up {-}
+
+After class today...
+
+- [ ] **Post your board work on Slack** so your whole group can access those notes.
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Continue Quiz 3 Revisions**, due by EOD next Monday
+
+- [ ] **Study for Quiz 4**, in class next Wednesday
+
+- [ ] (PS5 will be posted soon!)
+
+\
+\
+
+## Day 3 {-}
+
+### Settling In {-}
+
+- Check [Slack](https://stattheorymac.slack.com) for announcements
+- Note the revised OH schedule this week! (calendar on [Moodle](https://moodle.macalester.edu/course/view.php?id=8102))
+- Midterm Survey Debrief (part 2)
+    - Should be spending ~ 10 hrs per week on this class. (Expectation for college accreditation!)
+        - If more, and stressed: set up a meeting with me to discuss *how* you're spending that time!
+        - If less, and unhappy with how things are going: make time!
+    - Checkpoint video tips: take notes! 
+    - AI: reflect on whether using AI on problem sets is helping your *long term learning* (beyond helping you complete the assignment)
+
+
+\
+
+### Activity: Comparing Exact and Approximate CIs (Part 2) {-}
+
+Continue wherever you left off last Friday.
+
+**Goal for today:** compare the exact and approximate CIs using a simulation study!
+
+<details>
+<summary>Solutions</summary>
+[Activity Solutions](../activities/comparing_CIs_solutions.html)
+
+You should find that the approximate CI has poor coverage when $n$ is small.
+</details>
+
+
+
+
+\
+
+### Coverage {-}
+
+Coverage simulations are a useful way to assess if a proposed confidence interval construction process is working. 
+
+If we have a method that is supposed to yield a 95% confidence interval, 
+then when we repeat this method across repeated samples we should see that the resulting CIs actually *cover* the true parameter 95% of the time. If not, that's a problem!
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+
+approx_ci <- function(alpha, phat, n){
+  zL <- qnorm(alpha/2)
+  zU <- qnorm(1 - alpha/2)
+  approxCI <- c(phat - zU*sqrt(phat*(1-phat)/n), 
+                phat - zL*sqrt(phat*(1-phat)/n))
+  return(approxCI)
+}
+
+do_one_sim <- function(n, p, alpha = 0.05){
+  # generate sample of size n from Binom(1,p)
+  x <- rbinom(n, size = 1, prob = p)
+  phat <- mean(x)
+  
+  # construct ci
+  ci <- approx_ci(alpha = alpha, phat = phat, n = n)
+  return(ci)
+}
+
+# do_one_sim(n = 10, p = 0.3)
+
+set.seed(455)
+simres <- replicate(100, do_one_sim(n = 10, p = 0.3))
+
+simdat <- t(simres) %>%
+  as.data.frame() %>%
+  rename(LB = V1, UB = V2) %>%
+  mutate(rep = 1:ncol(simres)) %>%
+  mutate(cover = ((0.3 >= LB) & (0.3 <= UB)))
+
+simdat %>%
+  ggplot(aes(x = rep)) + 
+  geom_segment(aes(y = LB, yend = UB, color = cover)) + 
+  geom_hline(yintercept = 0.3, linetype = 2) + 
+  theme_bw() + 
+  ylab('p')+
+  ggtitle('Empirical coverage of approximate CI \n(n = 10, p = 0.3)')
+```
+
+Coverage = how often (across repeated samples from the population) does the confidence interval actually contain the true parameter?
+
+
+\
+
+### CI Interpretation {-}
+
+When we talk about a 95% probability, we're talking about the performance (ie coverage) of this interval construction process across *repeated samples*.
+$$\Pr\left(\hat{p}-1.96\sqrt{\frac{\hat{p}\left(1-\hat{p}\right)}{n}} \le p \le \hat{p}+1.96\sqrt{\frac{\hat{p}\left(1-\hat{p}\right)}{n}}\right) \approx 0.95$$
+$$\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i$$
+
+For the interval resulting from a *single sample*, $p$ is either in the observed interval or not. There's nothing random! 
+$$\Pr\left(p_e-1.96\sqrt{\frac{p_e\left(1-p_e\right)}{n}} \le p \le p_e+1.96\sqrt{\frac{p_e\left(1-p_e\right)}{n}}\right) \in \{0, 1\}$$
+$$p_e = \frac{1}{n}\sum_{i=1}^n x_i$$
+
+
+
+\
+\
+
+### Wrapping Up {-}
+
+- [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+
+- [ ] **Finish Quiz 3 Revisions**, due by EOD [today]{.mark}
+
+- [ ] **Study for Quiz 4**, in class Wednesday
+
+- [ ] **Start PS5**, due April 17
+
+- [ ] **Complete CP11**, due before class Friday
+
+
+
+
+
+\
+\

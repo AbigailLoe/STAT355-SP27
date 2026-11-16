@@ -1,0 +1,567 @@
+---
+subtitle: Connecting Least Squares and Maximum Likelihood Estimation
+---
+
+# Linear Regression
+
+<!-- Goals: 
+- connect OLS and MLE
+- matrices/linear algebra are useful!
+-->
+
+## Settling In {-}
+
+- Check out the *actually* finalized OH schedules: [Kelsey](https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck%40group.calendar.google.com&ctz=America%2FChicago) | [Nick](https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&ctz=America%2FChicago)
+    - If my office hours don't work for you, please post questions on Slack and/or set up a one-on-one appointment!
+- Check [Slack](https://stattheorymac.slack.com) for recent messages
+- Get started on the Checkpoint Discussion questions, below
+
+
+\
+\
+
+## Checkpoint Discussion {-}
+
+:::{.callout-note title="Checkpoint 2"}
+CP2 covers the following content: 
+
+- Linear Algebra Review! 
+- (specially: matrix multiplication, transposes, inverses, and determinants)
+:::
+
+<!-- practice matrix multiplication -->
+<!-- setting: linear regression -->
+
+Consider the following vectors and matrices: 
+
+$$
+\mathbf{y} = \begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{bmatrix}, \quad 
+\boldsymbol\epsilon = \begin{bmatrix} \epsilon_1 \\ \epsilon_2 \\ \vdots \\ \epsilon_n \end{bmatrix}, \quad 
+\boldsymbol\beta = \begin{bmatrix} \beta_0 \\ \beta_1 \\ \vdots \\ \beta_p \end{bmatrix}, \quad
+\mathbf{X} = \begin{bmatrix}
+1 & x_{11} & x_{21} & \dots & x_{p1} \\
+1 & x_{12} & x_{22} & \dots & x_{p2} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+1 & x_{1n} & x_{2n} & \dots & x_{pn}
+\end{bmatrix}
+$$
+
+
+
+\
+
+Work on the following questions with your table: 
+
+(@) What are the dimensions of the product $\mathbf{X} \boldsymbol\beta$?
+
+(@) Find the top left entry of the product $(\mathbf{X} \boldsymbol\beta)_{11}$ 
+
+(@) "FOIL" / expand the following: $(\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta)$
+
+(@) What questions do you still have about CP2? 
+
+
+\
+
+
+<details>
+<summary>Solutions</summary>
+
+
+1. $\mathbf{X}$ is $n \times (p+1)$ and $\boldsymbol\beta$ is $(p+1) \times 1$, so $\mathbf{X}\boldsymbol\beta$ will be $n \times 1$
+
+2. The top left entry is highlighted in red below: 
+
+$$
+\begin{align*}
+\mathbf{X}\boldsymbol\beta 
+  & = \begin{bmatrix}
+    1 & x_{11} & x_{21} & \dots & x_{p1} \\
+    1 & x_{12} & x_{22} & \dots & x_{p2} \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    1 & x_{1n} & x_{2n} & \dots & x_{pn}
+  \end{bmatrix} 
+  \begin{bmatrix} \beta_0 \\ \beta_1 \\ \beta_2  \\ \vdots \\ \beta_p \end{bmatrix} \\
+  & = \begin{bmatrix}
+    \color{red}{\beta_0 + \beta_1 x_{11} + \beta_2 x_{21} + \dots  \beta_p x_{p1}} \\
+    \beta_0 + \beta_1 x_{12} + \beta_2 x_{22} + \dots \beta_p x_{p2} \\
+    \vdots \\
+    \beta_0 + \beta_1 x_{1n} + \beta_2 x_{2n} + \dots \beta_p x_{pn}  
+  \end{bmatrix} \\
+\end{align*}
+$$
+
+
+3. We can expand this out as follows: 
+
+$$
+\begin{align*}
+(\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) 
+  & = ((\mathbf{y})^\top - (\mathbf{X}\boldsymbol\beta)^\top) (\mathbf{y} - \mathbf{X}\boldsymbol\beta) \\
+  & =  (\mathbf{y}^\top - \boldsymbol\beta^\top \mathbf{X}^\top) (\mathbf{y} - \mathbf{X}\boldsymbol\beta) \\
+  & = \mathbf{y}^\top \mathbf{y} - \mathbf{y}^\top \mathbf{X}\boldsymbol\beta - \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{y} + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta \\
+  & = \mathbf{y}^\top \mathbf{y} - 2\mathbf{y}^\top \mathbf{X}\boldsymbol\beta + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta, \\
+  & \quad \quad \text{ because } \mathbf{y} \text{ and } \mathbf{X}\boldsymbol\beta \text{ are } (n \times 1) \text{ vectors } 
+\end{align*}
+$$
+
+
+We'll multiply this out later!
+
+</details>
+
+
+
+\
+\
+
+## Useful Matrix Properties {-}
+
+Multiplication: 
+
+- $(\mathbf{A} + \mathbf{B})\mathbf{C} = \mathbf{A}\mathbf{C} + \mathbf{B}\mathbf{C}$
+- $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$ (order matters!)
+
+Transposes: 
+
+- $(\mathbf{A} + \mathbf{B})^\top = \mathbf{A}^\top + \mathbf{B}^\top$
+- $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$
+- $\mathbf{a}^\top \mathbf{b} = \mathbf{b}^\top \mathbf{a}$
+
+
+Inverses: 
+
+- $\mathbf{A}\mathbf{A}^{-1} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}$
+- $\mathbf{I}^{-1} = \mathbf{I}$
+- $\mathbf{A} \mathbf{B} = \mathbf{C} \implies \mathbf{B} = \mathbf{A}^{-1} \mathbf{C}$ $\quad$ (if $\mathbf{A}^{-1}$ exists)
+- $(\mathbf{A}\mathbf{B})^{-1} = \mathbf{B}^{-1} \mathbf{A}^{-1}$
+
+
+
+Determinants: 
+
+- $\det(\mathbf{A}) = ad - bc$ for a $2 \times 2$ matrix $\mathbf{A} = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$
+- $\det(\mathbf{I}_{n\times n}) = 1$
+- $\det\left(c\mathbf{I}_{n\times n}\right) = c^n$  
+
+
+
+
+
+
+Check out the *Matrix Cookbook* resource linked on Moodle for more!
+
+\
+\
+
+## Linear Regression with Matrices {-}
+
+
+### Least Squares Estimation {-}
+
+
+#### Simple Linear Regression (Day 1 Review) {-}
+
+Suppose we have the simple linear regression model $$y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \ i = 1, ..., n$$
+
+To find the least squares estimates for the unknown intercept ($\beta_0$) and slope ($\beta_1$), we minimize the sum of squared errors (SSE): 
+
+$$
+(\hat\beta_0, \hat\beta_1) = \arg\min_{\beta_0, \beta_1} \text{SSE} = \arg\min_{\beta_0, \beta_1} \sum_{i=1}^n \left(y_i - [\beta_0 + \beta_1 x_i] \right)^2
+$$
+
+Example:
+
+![](../images/leastsquares.png){width=60% fig-align="center"}
+
+
+
+\
+
+Finding these estimates involves the following steps:
+
+1. Find the partial derivatives with respect to each unknown parameter $\frac{\partial}{\partial \beta_0} \text{SSE}, \frac{\partial}{\partial \beta_1} \text{SSE}$
+2. Set those partial derivatives equal to zero and solve for $\beta_0, \beta_1$. 
+
+\
+
+Result: 
+
+$$
+\begin{align*}
+\hat\beta_0 &= \bar{y} - \hat\beta_1 \bar{x} \\
+& \\
+& \text{and} \\
+& \\
+\hat\beta_1 & = \frac{\sum_{i=1}^n y_i x_i - n\bar{y}\bar{x}}{\sum_{i=1}^n x_i^2 - n\bar{x}^2}\\
+& = \frac{\sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x})}{\sum_{i=1}^n (x_i - \bar{x})^2} \\
+\end{align*}
+$$
+
+<details>
+<summary>Why are the last two lines equivalent?</summary>
+
+Let's focus on the numerator to start: 
+$$
+\begin{align*}
+\sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x})
+& =  \sum_{i=1}^n (y_i x_i - \bar{y} x_i - \bar{x} y_i + \bar{x}\bar{y})  \\
+& = \sum_{i=1}^n (y_i x_i) - \sum_{i=1}^n(\bar{y} x_i) - \sum_{i=1}^n(\bar{x} y_i) + \sum_{i=1}^n(\bar{x}\bar{y})  \\
+& = \sum_{i=1}^n y_i x_i - \bar{y}\sum_{i=1}^n x_i - \bar{x}\sum_{i=1}^n  y_i + n\bar{x}\bar{y}  \\
+& = \sum_{i=1}^n y_i x_i - \bar{y} \left(n \frac{1}{n}\right) \sum_{i=1}^n x_i - \bar{x} \left(n \frac{1}{n}\right) \sum_{i=1}^n y_i + n\bar{x}\bar{y}  \\
+& = \sum_{i=1}^n y_i x_i - \bar{y} n \left(\frac{1}{n} \sum_{i=1}^n x_i \right) - \bar{x} n \left(\frac{1}{n} \sum_{i=1}^n y_i \right) + n\bar{x}\bar{y}  \\
+& = \sum_{i=1}^n y_i x_i - \bar{y} n \left( \bar{x} \right) - \bar{x} n \left( \bar{y}\right) + n\bar{x}\bar{y}  \\
+& = \sum_{i=1}^n y_i x_i - n \bar{x}\bar{y} - n \bar{x}\bar{y} + n\bar{x}\bar{y} \\
+& = \sum_{i=1}^n y_i x_i - n\bar{y}\bar{x}
+\end{align*}
+$$
+Follow similar steps for the denominator!
+
+</details>
+
+
+\
+\
+
+#### Multiple Linear Regression {-}
+
+Now, imagine we have $p$ predictors: 
+$$y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \dots + \beta_p x_{pi} + \epsilon_i, \quad i = 1, ..., n$$
+
+\
+
+Our least squares estimation problem becomes: 
+$$(\hat\beta_0, ..., \hat\beta_p) = \arg \min_{\beta_0, ... \beta_p} \sum_{i=1}^n \left( y_i - \left[\beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi} \right]\right)^2$$
+\
+
+:::{.callout-caution appearance="minimal"}
+To solve this problem, how many partial derivatives will we need to calculate? What does the system of equations look like?
+
+<details>
+<summary>Solution</summary>
+$p+1$ partial derivatives, and we'll have to solve
+
+$$
+\begin{align*}
+\frac{\partial}{\partial \beta_0} SSE & \equiv 0 \\
+\frac{\partial}{\partial \beta_1} SSE & \equiv 0 \\ 
+\vdots \\
+\frac{\partial}{\partial \beta_p} SSE & \equiv 0 \\
+\end{align*}
+$$
+
+</details>
+:::
+
+
+\
+
+
+
+This gets complicated quickly! 
+Enter: **matrices**.
+
+
+
+
+
+\
+\
+
+#### Multiple Linear Regression with Matrices {-}
+
+We can re-write our linear regression model using vectors and matrices: 
+$$\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\epsilon,$$ 
+with $\mathbf{y}, \mathbf{X}, \boldsymbol\beta, \boldsymbol\epsilon$ as defined above. 
+
+
+
+\
+
+With this notation, the least squares estimation problem becomes: 
+$$\hat{\boldsymbol\beta} = \arg\min_{\boldsymbol\beta} \text{SSE} = \arg\min_{\boldsymbol\beta} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta)$$
+
+:::{.callout-caution appearance="minimal"}
+Why can we write the SSE in this way?
+<details>
+<summary>Solution</summary>
+
+Recall that $\mathbf{a}^\top \mathbf{a}$ is the *dot product* of $\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix}$ with itself: 
+
+$$
+\begin{align*}
+\mathbf{a}^\top \mathbf{a} & = 
+    \begin{bmatrix} a_1 & a_2 & \dots & a_n \end{bmatrix} 
+    \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix} \\
+  & = a_1^2 + a_2^2 + \dots a_n^2 \\
+  & = \sum_{i=1}^n a_i^2 \\
+  & = \mathbf{a} \cdot \mathbf{a}
+\end{align*}
+$$
+
+Thus 
+
+$$
+(\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) = \sum_{i=1}^n (\mathbf{y} - \mathbf{X}\boldsymbol\beta)_i ^2, 
+$$
+
+where $(\mathbf{y} - \mathbf{X}\boldsymbol\beta)_i$ is the $i$th entry of the vector $(\mathbf{y} - \mathbf{X}\boldsymbol\beta)$. 
+From the checkpoint review questions, we showed the $i$th entry of $\mathbf{X}\boldsymbol\beta$ is $\beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi}$. 
+Thus, the $i$th entry of $\mathbf{y} - \mathbf{X}\boldsymbol\beta$ is $y_i - [\beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi}]$. 
+
+Putting this all together, 
+
+$$
+(\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) = \sum_{i=1}^n (y_i - [\beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi}])^2 = \text{ SSE } 
+$$
+
+</details>
+:::
+
+
+\
+We solve this problem by finding the derivative of 
+$(\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta)$ 
+with respect to the _vector_ $\boldsymbol\beta$, setting that derivative equal to a _vector_ of zeroes, and solving: 
+$$
+\begin{align*}
+\frac{\partial}{\partial{\boldsymbol\beta}} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) \equiv \mathbf{0} \\
+\implies \hat{\boldsymbol\beta} = ?
+\end{align*}
+$$
+
+
+
+\
+\
+
+
+
+
+
+### Vector Derivatives {-}
+
+:::{.callout-note appearance="minimal"}
+**What does it mean to take the derivative with respect to a vector??**
+
+For a function $f(\mathbf{x}) = f(x_1, ..., x_p)$, we define 
+$$\frac{\partial}{\partial \mathbf{x}}f(\mathbf{x}) 
+= \begin{bmatrix} \frac{\partial}{\partial x_1}f(\mathbf{x}) \\ \frac{\partial}{\partial x_2}f(\mathbf{x}) \\ \vdots \\ \frac{\partial}{\partial x_p}f(\mathbf{x})\end{bmatrix}$$
+:::
+
+
+Useful Properties: 
+
+- $\frac{\partial}{\partial \mathbf{x}} \mathbf{a}^\top \mathbf{x} = \mathbf{a} = \frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{a}$
+- $\frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{A} \mathbf{x} = 2 \mathbf{A} \mathbf{x}$
+
+<details>
+<summary>Proofs</summary>
+**Claim:** $\frac{\partial}{\partial \mathbf{x}} \mathbf{a}^\top \mathbf{x} = \mathbf{a} = \frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{a}$
+
+**Proof:** 
+
+Let $\mathbf{a} = \begin{pmatrix} a_1 \\ \vdots \\ a_p \end{pmatrix}$, $\mathbf{x} = \begin{pmatrix} x_1 \\ \vdots \\ x_p \end{pmatrix}$ be vectors of length $p$. 
+
+Recall that, for a function $f(\mathbf{x}) = f(x_1, \cdots, x_p)$, we define $\frac{\partial}{\partial \mathbf{x}} f(\mathbf{x}) = \begin{pmatrix} \frac{\partial}{\partial x_1}f(\mathbf{x}) \\ \vdots \\ \frac{\partial}{\partial x_p}f(\mathbf{x}) \end{pmatrix}$. 
+
+We know that $\mathbf{a}^\top \mathbf{x} = \sum_{i=1}^p a_i x_i = a_1 x_1  + \cdots + a_p x_p$. 
+
+Thus,
+
+$$
+\begin{aligned}
+\frac{\partial}{\partial \mathbf{x}} \mathbf{a}^\top \mathbf{x} & = \frac{\partial}{\partial \mathbf{x}} (a_1 x_1 + \cdots + a_px_p ) \\
+& = \begin{pmatrix} \frac{\partial}{\partial x_1} (a_1 x_1 + \cdots +  a_p x_p) \\ \vdots \\ \frac{\partial}{\partial x_p} (a_1 x_1 + \cdots +  a_p x_p)) \end{pmatrix} \\
+& = \begin{pmatrix} a_1 \\ \vdots \\ a_p \end{pmatrix} \\
+& = \mathbf{a},
+\end{aligned}
+$$
+
+as desired.
+
+
+\
+
+**Claim:** $\frac{\partial}{\partial \mathbf{x}} \mathbf{x}^\top \mathbf{A} \mathbf{x} = 2 \mathbf{A} \mathbf{x}$
+
+**Proof:** try this one on your own!
+
+</details>
+
+
+
+\
+\
+
+### Least Squares (continued) {-}
+
+<!-- minimize SSE using above -->
+
+:::{.callout-caution appearance="minimal"}
+Use these properties to show $\hat{\boldsymbol\beta} = \left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}$
+<details>
+<summary>Solution</summary>
+
+First, we need to find the derivative of the SSE with respect to $\boldsymbol\beta$: 
+
+$$
+\begin{align*}
+\frac{\partial}{\partial{\boldsymbol\beta}} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top (\mathbf{y} - \mathbf{X}\boldsymbol\beta) 
+  & = \frac{\partial}{\partial{\boldsymbol\beta}} \left( \mathbf{y}^\top \mathbf{y} - 2\mathbf{y}^\top \mathbf{X}\boldsymbol\beta + \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta \right), \\
+  & \quad \quad \text{ from our work in the Checkpoint Discussion, above} \\
+  & = \frac{\partial}{\partial{\boldsymbol\beta}} \left( \mathbf{y}^\top \mathbf{y} \right) - \frac{\partial}{\partial{\boldsymbol\beta}} \left( 2\mathbf{y}^\top \mathbf{X}\boldsymbol\beta \right) + \frac{\partial}{\partial{\boldsymbol\beta}} \left( \boldsymbol\beta^\top \mathbf{X}^\top \mathbf{X}\boldsymbol\beta\right) \\
+  & = \mathbf{0} - 2 \left( \mathbf{y}^\top \mathbf{X}\right)^\top + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta \\
+  & = -2 \mathbf{X}^\top \mathbf{y} + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta
+\end{align*}
+$$
+
+Next, we can set this equal to $\mathbf{0}$ and solve for $\boldsymbol\beta$: 
+
+$$
+\begin{align*}
+-2 \mathbf{X}^\top \mathbf{y} + 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta & \stackrel{set}{=} \mathbf{0} \\
+\implies 2 (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta &=  2 \mathbf{X}^\top \mathbf{y} \\
+\implies (\mathbf{X}^\top \mathbf{X}) \boldsymbol\beta &=   \mathbf{X}^\top \mathbf{y} \\
+\implies \hat{\boldsymbol\beta} &=   (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}, \\
+\end{align*}
+$$
+
+as desired!
+
+</details>
+
+
+
+Compute $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}$ when we have just one predictor. Show that we get the same answer as we did on the 1st day of class. 
+<details>
+<summary>Solution</summary>
+
+If we just have one predictor, $\mathbf{X}$ becomes 
+$$\mathbf{X} = \begin{bmatrix} 1 & x_{11} \\ 1 & x_{12} \\ \vdots & \vdots \\ 1 & x_{1n} \end{bmatrix}.$$
+
+Let's drop one of our subscripts to simplify our notation: 
+$$\mathbf{X} = \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix}.$$
+
+Now let's compute $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y}$: 
+
+$$
+\begin{align*}
+\left(\mathbf{X}^\top \mathbf{X}\right)^{-1} \mathbf{X}^\top \mathbf{y} 
+  & = \left( \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix}^\top \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix} \right)^{-1} \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix}^\top \begin{bmatrix} y_{1} \\ y_{2} \\ \vdots \\ y_{n} \end{bmatrix} \\
+  & = \left( \begin{bmatrix} 1 & 1 & \cdots & 1 \\ x_{1} & x_{2} & \cdots & x_{n} \end{bmatrix} \begin{bmatrix} 1 & x_{1} \\ 1 & x_{2} \\ \vdots & \vdots \\ 1 & x_{n} \end{bmatrix} \right)^{-1} \begin{bmatrix} 1 & 1 & \cdots & 1 \\ x_{1} & x_{2} & \cdots & x_{n} \end{bmatrix} \begin{bmatrix} y_{1} \\ y_{2} \\ \vdots \\ y_{n} \end{bmatrix} \\
+  & = \begin{bmatrix} n & \sum_{i=1}^n x_i \\ \sum_{i=1}^n x_i & \sum_{i=1}^n x_i^2 \end{bmatrix}^{-1} \begin{bmatrix} \sum_{i=1}^n y_i \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  & = \frac{1}{n \sum_{i=1}^n x_i^2 - \left(\sum_{i=1}^n x_i \right)\left(\sum_{i=1}^n x_i \right) } \begin{bmatrix} \sum_{i=1}^n x_i^2 & -\sum_{i=1}^n x_i \\ -\sum_{i=1}^n x_i & n \end{bmatrix} \begin{bmatrix} \sum_{i=1}^n y_i \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  & = \frac{1}{n \sum_{i=1}^n x_i^2 - \left(n\bar{x} \right)\left(n\bar{x} \right) } \begin{bmatrix} \sum_{i=1}^n x_i^2 & - n \bar{x} \\ - n \bar{x} & n \end{bmatrix} \begin{bmatrix} n \bar{y} \\ \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  & = \frac{1}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2 } \begin{bmatrix} n\bar{y}\sum_{i=1}^n x_i^2 - n\bar{x}\sum_{i=1}^n x_i y_i \\ -n^2 \bar{x}\bar{y} + n \sum_{i=1}^n x_i y_i \end{bmatrix} \\
+  & = \begin{bmatrix} \frac{n\bar{y}\sum_{i=1}^n x_i^2 - n\bar{x}\sum_{i=1}^n x_i y_i}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2} \\ \frac{-n^2 \bar{x}\bar{y} + n \sum_{i=1}^n x_i y_i}{n \sum_{i=1}^n x_i^2 - n^2(\bar{x})^2} \end{bmatrix} \\
+  & = \begin{bmatrix} \frac{\bar{y}\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2} \\ \frac{-n \bar{x}\bar{y} + \sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2} \end{bmatrix}, \\
+\end{align*}
+$$
+
+In other words, 
+$$\hat\beta_0 = \frac{\bar{y}\sum_{i=1}^n x_i^2 - \bar{x}\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2}$$
+and 
+$$\hat\beta_1 = \frac{-n \bar{x}\bar{y} + \sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2 - n(\bar{x})^2}$$
+
+This does, in fact, match what we got above! (After a bit of algebra... convince yourself this is true!)
+
+</details>
+:::
+
+
+
+
+\
+\
+
+### Maximum Liklihood Estimation {-}
+
+We can also estimate linear regression coefficients using maximum likelihood estimation.
+(You're doing this on PS1!)
+
+\
+
+#### Assumptions {-}
+
+To do this, we have to make some additional assumptions about the *distribution* of our errors, namely, $$\epsilon_i \stackrel{iid}{\sim} N(0, \sigma^2), \quad i = 1, ..., n$$
+for some $\sigma > 0$.
+(**NOTE**: we didn't have to assume anything about the distribution of $\epsilon$ using the least squares technique!)
+
+
+\
+
+It follows that the distribution of the responses, $y_i$, are also independently (but no longer identically!) normally distributed: 
+$$y_i  = \beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi} + \epsilon_i \stackrel{ind}{\sim} N(\mu_i, \sigma^2), \quad i = 1, ..., n,$$
+where $\mu_i = \beta_0 + \beta_1 x_{1i} + \dots + \beta_p x_{pi}$.
+
+
+\
+\
+
+
+#### Process {-}
+
+We can then estimate the regression coefficients $\beta_0, \beta_1, ..., \beta_p$ using MLE! 
+
+$$
+\begin{align*}
+(\hat\beta_0, ..., \hat\beta_p) &= \arg\max_{(\beta_0, ..., \beta_p)} L(\beta_0, ..., \beta_p) \\
+& = \arg\max_{(\beta_0, ..., \beta_p)} \prod_{i=1}^n f_Y (y_i \mid \beta_0, ..., \beta_p), \text{ since the } y_is \text{ are independent} \\
+& = \arg\max_{(\beta_0, ..., \beta_p)} \prod_{i=1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{1}{2\sigma^2} (y_i - \beta_0 - \dots - \beta_p x_{pi})^2 \right)
+\end{align*}
+$$
+
+
+\ 
+
+Just as above, it's often easier to write this in matrix form when we have a lot of predictors: 
+
+$$
+\begin{align*}
+\hat{\boldsymbol\beta} &= \arg\max_{\boldsymbol\beta} L(\boldsymbol\beta) \\
+& = \arg\max_{\boldsymbol\beta} f_{\mathbf{y}}(\mathbf{y} \mid \boldsymbol\beta) \\
+\end{align*}$$
+
+Here, $f_\mathbf{y}(\mathbf{y} \mid \boldsymbol\beta)$ represents the *joint* distribution of $y_1, ..., y_n$. 
+
+\
+
+Given what we assumed about the error terms, namely, $\epsilon_i \stackrel{iid}{\sim} N(0, \sigma^2),$ 
+it follows that the joint distribution of $y_1, ..., y_n$
+follows a ***multivariate* normal distribution**, 
+$$\mathbf{y} \mid \boldsymbol\beta \sim MVN\left(\mathbf{X}\boldsymbol\beta, \sigma^2 \mathbf{I}_{n\times n} \right).$$
+
+Thus the joint pdf $f_\mathbf{y}(\mathbf{y} \mid \boldsymbol\beta)$ takes the form
+$$(2\pi)^{-\frac{n}{2}} | \sigma^2 \mathbf{I}_{n\times n}|^{-\frac{1}{2}} \exp\left( -\frac{1}{2} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)^\top \left( \sigma^2 \mathbf{I}_{n\times n}\right)^{-1} (\mathbf{y} - \mathbf{X}\boldsymbol\beta)\right).$$
+
+(See the [Distributions Table](https://mac-stat.github.io/MathStat355Notes/probability.html#distributions-table) in the MATH/STAT 355 Notes for details.)
+
+
+\
+\
+
+#### Result {-}
+
+You'll find the MLE, $\hat{\boldsymbol\beta}$, on PS1! 
+A few hints: 
+
+- Use the vector derivative results, above 
+- The MLE and the least squares estimates for $\boldsymbol\beta$ turn out to be the same :)
+
+
+
+\
+\
+
+## Wrapping Up {-}
+
+- Coming up next class: **logistic regression**!
+
+- After class today, please: 
+
+  - [ ] **Re-organize and review your notes** to help deepen your understanding, solidify your learning, and make homework go more smoothly!
+  - [ ] **Finish PS1**, [due in class on Friday]{.mark}. 
+  - [ ] **Complete CP3** (Numerical Optimization) before next class. 
+
+

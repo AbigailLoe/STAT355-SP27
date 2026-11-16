@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Schedule – MATH/STAT 355: Statistical Theory</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -36,15 +42,15 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8a1abf3b56f0fb35c20bbdbe101e9af5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ffb2aa27e75d9f92b328ce451a986f2a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -95,16 +101,10 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -135,17 +135,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../logistics/syllabus.html">Course Logistics</a></li><li class="breadcrumb-item"><a href="../logistics/schedule.html">Schedule</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../logistics/syllabus.html">Course Logistics</a></li><li class="breadcrumb-item"><a href="../logistics/schedule.html">Schedule</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -156,10 +156,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="../index.html" class="sidebar-logo-link">
-      </a>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">MATH/STAT 355: Statistical Theory</a> 
     </div>
@@ -179,13 +177,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Course Logistics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Course Logistics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../logistics/syllabus.html" class="sidebar-item-text sidebar-link"><i class="bi bi-asterisk" role="img">
@@ -204,13 +199,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Onboarding</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Onboarding</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../notes/01-introductions.html" class="sidebar-item-text sidebar-link">
@@ -226,165 +218,31 @@ window.Quarto = {
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/03-mle.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intro to MLE</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/04-linear.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Linear Regression</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/05-logistic.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/06-mom.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Method Of Moments</span></span></a>
-  </div>
-</li>
-      </ul>
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Estimation</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Properties of Estimators</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Inference</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Special Topics</span></span>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Offboarding</span></span>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Properties of Estimators</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/07-bias-variance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Bias and Variance</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/08-simulations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Simulations</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/09-efficiency.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Efficiency</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/10-sufficiency.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sufficiency</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/11-consistency.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/12-asymptotic-normality.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Other Asymptotic Properties</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Inference</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/13-confidence-intervals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Confidence Intervals</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/14-hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Special Topics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/15-bayesian-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Bayesian Statistics</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/16-linear-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Theory of Linear Models</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/17-history.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">History of Statistical Theory</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Offboarding</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../notes/18-wrapping-up.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Wrapping Up</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/r_setup.html" class="sidebar-item-text sidebar-link">
@@ -426,9 +284,9 @@ window.Quarto = {
         
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../logistics/syllabus.html">Course Logistics</a></li><li class="breadcrumb-item"><a href="../logistics/schedule.html">Schedule</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../logistics/syllabus.html">Course Logistics</a></li><li class="breadcrumb-item"><a href="../logistics/schedule.html">Schedule</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Schedule</h1>
 </div>
@@ -599,7 +457,7 @@ Note
 <span class="listing-Before">CP1</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/03-mle.html">MLE</a></span>
+<span class="listing-During"><a href="../notes/03-mle.qmd">MLE</a></span>
 </td>
 <td>
 <span class="listing-After">Start PS1</span>
@@ -618,7 +476,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/03-mle.html#day2">MLE</a> (continued)</span>
+<span class="listing-During"><a href="../notes/03-mle.qmd#day2">MLE</a> (continued)</span>
 </td>
 <td>
 <span class="listing-After">Continue PS1</span>
@@ -637,7 +495,7 @@ Note
 <span class="listing-Before">CP2</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/04-linear.html">Multivariate MLE with Matrices</a> (Linear Regression)</span>
+<span class="listing-During"><a href="../notes/04-linear.qmd">Multivariate MLE with Matrices</a> (Linear Regression)</span>
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS1</strong> (due 02/06)</span>
@@ -656,7 +514,7 @@ Note
 <span class="listing-Before">CP3</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/05-logistic.html">MLE via Numerical Optimization</a> (Logistic Regression)</span>
+<span class="listing-During"><a href="../notes/05-logistic.qmd">MLE via Numerical Optimization</a> (Logistic Regression)</span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 1</span>
@@ -675,7 +533,7 @@ Note
 <span class="listing-Before">CP4</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/06-mom.html">Method Of Moments</a></span>
+<span class="listing-During"><a href="../notes/06-mom.qmd">Method Of Moments</a></span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 1<br><br> Start PS2</span>
@@ -694,7 +552,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/06-mom.html#day-2">MOM</a> (continued)</span>
+<span class="listing-During"><a href="../notes/06-mom.qmd#day-2">MOM</a> (continued)</span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 1<br><br> Continue PS2</span>
@@ -732,7 +590,7 @@ Note
 <span class="listing-Before">CP5</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/07-bias-variance.html">Bias and Variance</a></span>
+<span class="listing-During"><a href="../notes/07-bias-variance.qmd">Bias and Variance</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS2</span>
@@ -751,7 +609,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/08-simulations.html">Simulations</a></span>
+<span class="listing-During"><a href="../notes/08-simulations.qmd">Simulations</a></span>
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS2</strong> (due 02/20)</span>
@@ -770,7 +628,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/08-simulations.html">Simulations</a> (continued)</span>
+<span class="listing-During"><a href="../notes/08-simulations.qmd">Simulations</a> (continued)</span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 2 <br><br> Start Quiz 1 Revisions</span>
@@ -789,7 +647,7 @@ Note
 <span class="listing-Before">CP6</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/09-efficiency.html">Efficiency</a></span>
+<span class="listing-During"><a href="../notes/09-efficiency.qmd">Efficiency</a></span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 2 <br><br> Continue Quiz 1 Revisions <br><br> Start PS3</span>
@@ -808,7 +666,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/09-efficiency.html">Efficiency</a> (continued)</span>
+<span class="listing-During"><a href="../notes/09-efficiency.qmd">Efficiency</a> (continued)</span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 2 <br><br> <strong>Finish Quiz 1 Revisions</strong> <br><br> Continue PS3</span>
@@ -846,7 +704,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/10-sufficiency.html">Sufficiency</a></span>
+<span class="listing-During"><a href="../notes/10-sufficiency.qmd">Sufficiency</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS3</span>
@@ -865,7 +723,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/10-sufficiency.html#day-2">Sufficiency</a> (continued)</span>
+<span class="listing-During"><a href="../notes/10-sufficiency.qmd#day-2">Sufficiency</a> (continued)</span>
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS3</strong> (due 03/06) <br><br> Start Quiz 2 Revisions</span>
@@ -903,7 +761,7 @@ Note
 <span class="listing-Before">CP7 (Capstone Reflection)</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/10-sufficiency.html#day-3">Sufficiency</a> (continued)</span>
+<span class="listing-During"><a href="../notes/10-sufficiency.qmd#day-3">Sufficiency</a> (continued)</span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 3 <br><br> Continue Quiz 2 Revisions</span>
@@ -922,7 +780,7 @@ Note
 <span class="listing-Before">CP8</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/11-consistency.html">Consistency</a></span>
+<span class="listing-During"><a href="../notes/11-consistency.qmd">Consistency</a></span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 3 <br><br> <strong>Finish Quiz 2 Revisions</strong></span>
@@ -979,7 +837,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/11-consistency.html#day-2">Consistency</a> (continued)</span>
+<span class="listing-During"><a href="../notes/11-consistency.qmd#day-2">Consistency</a> (continued)</span>
 </td>
 <td>
 <span class="listing-After">Start PS4 <br><br> Start Quiz 3 Revisions</span>
@@ -998,7 +856,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/12-asymptotic-normality.html">Asymptotic Normality</a></span>
+<span class="listing-During"><a href="../notes/12-asymptotic-normality.qmd">Asymptotic Normality</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS4 <br><br> Continue Quiz 3 Revisions</span>
@@ -1017,7 +875,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/12-asymptotic-normality.html#day-2-asymptotics-toolkit">Asymptotics Tool Kit</a></span>
+<span class="listing-During"><a href="../notes/12-asymptotic-normality.qmd#day-2-asymptotics-toolkit">Asymptotics Tool Kit</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS4 <br><br> Continue Quiz 3 Revisions</span>
@@ -1036,7 +894,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/12-asymptotic-normality.html#day-3-asymptotic-properties-of-mles">Asymptotic Properties of MLEs</a></span>
+<span class="listing-During"><a href="../notes/12-asymptotic-normality.qmd#day-3-asymptotic-properties-of-mles">Asymptotic Properties of MLEs</a></span>
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS4</strong> (due 04/01) <br><br> Study for Quiz 4</span>
@@ -1055,7 +913,7 @@ Note
 <span class="listing-Before">CP9</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/13-confidence-intervals.html">Confidence Intervals via Pivots</a></span>
+<span class="listing-During"><a href="../notes/13-confidence-intervals.qmd">Confidence Intervals via Pivots</a></span>
 </td>
 <td>
 <span class="listing-After">Start PS5 <br><br> Study for Quiz 4</span>
@@ -1074,7 +932,7 @@ Note
 <span class="listing-Before">CP10</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/13-confidence-intervals.html#day-2">Confidence Intervals via Exact Methods</a></span>
+<span class="listing-During"><a href="../notes/13-confidence-intervals.qmd#day-2">Confidence Intervals via Exact Methods</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS5 <br><br> Study for Quiz 4</span>
@@ -1093,7 +951,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/13-confidence-intervals.html#day-3">Coverage Simulations</a></span>
+<span class="listing-During"><a href="../notes/13-confidence-intervals.qmd#day-3">Coverage Simulations</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS5 <br><br> Study for Quiz 4</span>
@@ -1131,7 +989,7 @@ Note
 <span class="listing-Before">CP11</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/14-hypothesis-testing.html">Hypothesis Testing Framework</a></span>
+<span class="listing-During"><a href="../notes/14-hypothesis-testing.qmd">Hypothesis Testing Framework</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS5</span>
@@ -1150,7 +1008,7 @@ Note
 <span class="listing-Before">CP12</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/14-hypothesis-testing.html#day-2-classical-tests">Classic Hypothesis Tests</a></span>
+<span class="listing-During"><a href="../notes/14-hypothesis-testing.qmd#day-2-classical-tests">Classic Hypothesis Tests</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS5</span>
@@ -1169,7 +1027,7 @@ Note
 <span class="listing-Before">CP13</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/14-hypothesis-testing.html#day-3-errors-and-power">Errors and Power</a></span>
+<span class="listing-During"><a href="../notes/14-hypothesis-testing.qmd#day-3-errors-and-power">Errors and Power</a></span>
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS5</strong> (due 4/17) <br><br> Start Quiz 4 Revisions</span>
@@ -1188,7 +1046,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/14-hypothesis-testing.html#day-4-neyman-pearson-lemma">Neyman-Pearson Lemma</a></span>
+<span class="listing-During"><a href="../notes/14-hypothesis-testing.qmd#day-4-neyman-pearson-lemma">Neyman-Pearson Lemma</a></span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 5 <br><br> Continue Quiz 4 Revisions</span>
@@ -1207,7 +1065,7 @@ Note
 <span class="listing-Before">CP14</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/15-bayesian-statistics.html#day-1">Intro to Bayesian Statistics</a></span>
+<span class="listing-During"><a href="../notes/15-bayesian-statistics.qmd#day-1">Intro to Bayesian Statistics</a></span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 5 <br><br> Continue Quiz 4 Revisions <br><br> Start PS6</span>
@@ -1226,7 +1084,7 @@ Note
 <span class="listing-Before">CP15</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/15-bayesian-statistics.html#day-2">Bayesian Estimation</a></span>
+<span class="listing-During"><a href="../notes/15-bayesian-statistics.qmd#day-2">Bayesian Estimation</a></span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 5 <br><br> Finish Quiz 4 Revisions <br><br> Continue PS6</span>
@@ -1264,7 +1122,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/16-linear-models.html">(Brief) Theory of Linear Models</a></span>
+<span class="listing-During"><a href="../notes/16-linear-models.qmd">(Brief) Theory of Linear Models</a></span>
 </td>
 <td>
 <span class="listing-After">Continue PS6 <br><br> Study for Quiz 6</span>
@@ -1283,7 +1141,7 @@ Note
 <span class="listing-Before">CP16</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/17-history.html">History &amp; Ethics</a></span>
+<span class="listing-During"><a href="../notes/17-history.qmd">History &amp; Ethics</a></span>
 </td>
 <td>
 <span class="listing-After"><strong>Finish PS6</strong> (due 05/01) <br><br> Study for Quiz 6</span>
@@ -1302,7 +1160,7 @@ Note
 <span class="listing-Before">&nbsp;</span>
 </td>
 <td>
-<span class="listing-During"><a href="../notes/18-wrapping-up.html">Wrapping Up</a></span>
+<span class="listing-During"><a href="../notes/18-wrapping-up.qmd">Wrapping Up</a></span>
 </td>
 <td>
 <span class="listing-After">Study for Quiz 6</span>
@@ -1452,7 +1310,8 @@ Note
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1461,8 +1320,69 @@ Note
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1476,6 +1396,7 @@ Note
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1638,44 +1559,54 @@ Note
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1774,7 +1705,10 @@ Note
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../logistics/syllabus.html" class="pagination-link" aria-label="Syllabus">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Syllabus</span>
@@ -1790,7 +1724,7 @@ Note
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Copyright 2026 Kelsey Grinde, CC BY-NC-SA 4.0</p>
+<p>Copyright 2027 Abigail Loe, CC BY-NC-SA 4.0</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
