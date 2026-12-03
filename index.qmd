@@ -1,5 +1,5 @@
 ---
-author: "Prof. Kelsey Grinde"
+author: "Prof. Abby Loe"
 affiliation: "Macalester College"
 date-modified: today
 ---
@@ -7,17 +7,17 @@ date-modified: today
 # Welcome! {.unnumbered}
 
 This is the course website for Statistical Theory (MATH/STAT 355) at 
-Macalester College for the Spring 2026 semester. 
+Macalester College for the Spring 2027 semester. 
 
-The site was built by [Kelsey Grinde](https://kegrinde.github.io).
-It draws heavily upon materials prepared by Macalester colleagues [Taylor Okonek](https://taylorokonek.github.io/), [Brianna Heggeseth](https://bcheggeseth.github.io), and [Vittorio Addona](https://sites.google.com/macalester.edu/vittorioaddonahomepage/home). 
+The site was built by [Abby Loe](https://abigailloe.github.io).
+It draws heavily upon materials prepared by Macalester colleagues [Taylor Okonek](https://taylorokonek.github.io/), [Brianna Heggeseth](https://bcheggeseth.github.io), [Kelsey Grinde](https://kegrinde.github.io), and [Vittorio Addona](https://sites.google.com/macalester.edu/vittorioaddonahomepage/home). 
 
 This course does not have a designated textbook, but many of our course materials are inspired by texts such as @CasellaBerger, @LarsenMarx, @DegrootSchervish, and course notes from the University of Washington's *STAT 512--513* course sequence (Perlman, 2014).
 
 
 :::{.callout-caution appearance="simple"}
-This page will be under active construction throughout the Spring 2026 semester.
-If you encounter any typos or other issues, please email [kgrinde@macalester.edu](mailto:kgrinde@macalester.edu).
+This page will be under active construction throughout the Spring 2027 semester.
+If you encounter any typos or other issues, please email [aloe@macalester.edu](mailto:aloe@macalester.edu).
 :::
 
 
