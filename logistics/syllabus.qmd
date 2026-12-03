@@ -51,7 +51,7 @@ Deadlines are also tracked in the [MATH/STAT 355 Google Calendar](https://calend
 
 :::{.callout-note title="Final Exam"}
 This class will have a cumulative final exam. 
-Our assigned final exam block is **Saturday, May 9, 8:00--10:00 am**.
+Our assigned final exam block is **Wednesday, May 5th 8:00am-10:00am**.
 Save the date!
 :::
 
@@ -76,30 +76,31 @@ Save the date!
 :::
 
 ::: {.column width="55%"}
-- **Name**: Dr. Kelsey Grinde (call me *Kelsey* or *Professor Grinde*)
-- **Pronunciation**: kell-see grin-dee [(listen here)](https://namedrop.io/kelseygrinde) 
+- **Name**: Dr. Abby Loe (call me *Abby* or *Professor Loe*, I genuinely don't care between the two)
+- **Pronunciation**: Ah-bee Low  
 - **Pronouns**: she/her/hers
-- **Email**: [kgrinde@macalester.edu](mailto:kgrinde@macalester.edu)
-- **Office**: OLRI 226
-- **Office Hours:** [Calendar](https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck%40group.calendar.google.com&ctz=America%2FChicago)
+- **Email**: [aloe@macalester.edu](mailto:aloe@macalester.edu)
+- **Office**: OLRI 121
+- **Office Hours:** Tentatively, office hours this semester are Tuesdays, 3:30pm-4:30pm, Thursdays, 4pm-5pm and Fridays 3:00pm-4:00pm. *If you are unable to attend at least 15 minutes of at least one of these office hours, you must let me know within the first week of classes and I will reschedule them.*
+- **Preceptor**: Ryan Mickelborough
 :::
 
 ::::
 
 
 
-:::{.callout-note title="Letter from Your Professor"}
-Welcome to Math Stat!
+<!-- :::{.callout-note title="Letter from Your Professor"} -->
+<!-- Welcome to Math Stat! -->
 
-When I first started college (down the road at St. Olaf), I had absolutely no intention of taking a statistics course. But, in the spring of my sophomore year, I ended up taking *Statistical Modeling* on a whim. Much to my surprise, I loved it! The next fall, I took *Statistical Theory*, which ended up being a perfect course for a pure math major like myself with a new found interest in statistics. It was that class that **helped me truly understand the motivation behind fundamental concepts** like confidence intervals and p-values. And, it turned out to be **fantastic preparation for grad school**: during my first year in the Biostat PhD program at the University of Washington, my theory courses covered many of the same topics that I had seen in my undergraduate Statistical Theory course!
+<!-- When I first started college (down the road at St. Olaf), I had absolutely no intention of taking a statistics course. But, in the spring of my sophomore year, I ended up taking *Statistical Modeling* on a whim. Much to my surprise, I loved it! The next fall, I took *Statistical Theory*, which ended up being a perfect course for a pure math major like myself with a new found interest in statistics. It was that class that **helped me truly understand the motivation behind fundamental concepts** like confidence intervals and p-values. And, it turned out to be **fantastic preparation for grad school**: during my first year in the Biostat PhD program at the University of Washington, my theory courses covered many of the same topics that I had seen in my undergraduate Statistical Theory course! -->
 
-Math Stat is an exciting class because we get to dig deeper into the concepts you’ve seen in previous stats courses and show why we use the tools that we use. No matter your motivation, you belong in this class and I'm here to challenge and support you. **If something about the course is not working for you, please let me know.** I want all of you to have a positive learning experience in this course. 
+<!-- Math Stat is an exciting class because we get to dig deeper into the concepts you’ve seen in previous stats courses and show why we use the tools that we use. No matter your motivation, you belong in this class and I'm here to challenge and support you. **If something about the course is not working for you, please let me know.** I want all of you to have a positive learning experience in this course.  -->
 
-I’m looking forward to a great semester with all of you!
+<!-- I’m looking forward to a great semester with all of you! -->
 
-Kelsey
+<!-- Kelsey -->
 
-:::
+<!-- ::: -->
 
 
 
@@ -108,35 +109,35 @@ Kelsey
 
 \
 
-### Preceptors {.unnumbered #preceptors}
+<!-- ### Preceptors {.unnumbered #preceptors} -->
 
-We are *very* lucky to have a fantastic preceptor who will be working with us this semester! 
-Our preceptor will assist with grading, answer questions on Slack, and hold regular office hours. 
+<!-- We are *very* lucky to have a fantastic preceptor who will be working with us this semester!  -->
+<!-- Our preceptor will assist with grading, answer questions on Slack, and hold regular office hours.  -->
 
-:::: {.columns}
+<!-- :::: {.columns} -->
 
-::: {.column width="30%"}
-![](../images/Nick.png)
-:::
+<!-- ::: {.column width="30%"} -->
+<!-- ![](../images/Nick.png) -->
+<!-- ::: -->
 
-::: {.column width="5%"}
-<!-- empty column to create gap -->
-:::
+<!-- ::: {.column width="5%"} -->
+<!-- <!-- empty column to create gap --> -->
+<!-- ::: -->
 
-::: {.column width="50%"}
-- **Name**: Nick Kent
-- **Pronunciation**: [listen here](https://namedrop.io/nickkent)
-- **Pronouns**: he/him/his
-- **Major**: Statistics
-- **Minors**: Comp Sci, Econ
-- **Office Hours**: [Calendar](https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&ctz=America%2FChicago)
-:::
+<!-- ::: {.column width="50%"} -->
+<!-- - **Name**: Nick Kent -->
+<!-- - **Pronunciation**: [listen here](https://namedrop.io/nickkent) -->
+<!-- - **Pronouns**: he/him/his -->
+<!-- - **Major**: Statistics -->
+<!-- - **Minors**: Comp Sci, Econ -->
+<!-- - **Office Hours**: [Calendar](https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&ctz=America%2FChicago) -->
+<!-- ::: -->
 
-::::
+<!-- :::: -->
 
-The role of an MSCS preceptor is to help students with content questions, assist in the navigation of available resources, advise on studying approaches for classes, and assist with concepts, tools, and skills needed for problem sets. 
-**Students are accountable for their own learning**; as such, preceptors are not allowed to share answers to assignments (unless specifically directed by the instructor), are not expected to immediately know the right approach, or provide assistance outside of office hours. 
-Additional guidelines and expectations on how to interact with preceptors can be found here: [MSCS Preceptor Expectations](https://docs.google.com/document/d/1USu-3R1NsGDVm0yU0HTzHuTpzCD3onBjNI5n8w9VBik/edit?usp=sharing).
+<!-- The role of an MSCS preceptor is to help students with content questions, assist in the navigation of available resources, advise on studying approaches for classes, and assist with concepts, tools, and skills needed for problem sets.  -->
+<!-- **Students are accountable for their own learning**; as such, preceptors are not allowed to share answers to assignments (unless specifically directed by the instructor), are not expected to immediately know the right approach, or provide assistance outside of office hours.  -->
+<!-- Additional guidelines and expectations on how to interact with preceptors can be found here: [MSCS Preceptor Expectations](https://docs.google.com/document/d/1USu-3R1NsGDVm0yU0HTzHuTpzCD3onBjNI5n8w9VBik/edit?usp=sharing). -->
 
 
 
