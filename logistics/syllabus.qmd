@@ -149,7 +149,7 @@ Save the date!
 
 **Course Website**: You will access most materials for class (lecture notes, in-class activities and solutions, daily announcements, etc.) on this website.
 
-**Moodle**: We will use Moodle primarily to post and submit assignments (checkpoints, problem sets).
+**Moodle**: I will use Moodle primarily for checkpoints, and submitting homework to Gradescope (checkpoints, problem sets).
 
 **Textbook**: We do not have a required textbook for this course. Instead, I will frequently assign readings from the [MATH/STAT 355 Course Notes](https://mac-stat.github.io/MathStat355Notes/) developed by Macalester faculty. I may occasionally assign readings from other sources; all such readings will be free and made available to you via the course website or Moodle. 
 
@@ -168,10 +168,7 @@ Save the date!
 ### Communication {-}
 
 
-I will primarily use Slack to communicate with you outside of class time. 
-Click [this link](https://join.slack.com/t/stattheorymac/shared_invite/zt-3o3hsbpsl-CFhMZoRgolvChos_Lz9uCQ) to join. 
-Please get in the habit of checking regularly! 
-
+I will primarily use Moodle announcements to communicate with you outside of class.
 
 
 :::{.callout-tip}
@@ -181,13 +178,12 @@ At the start of the semester, I **highly recommend** that you [download](https:/
 When **YOU** have a question...
 
 - Stop by Office Hours! (
-[Kelsey](https://calendar.google.com/calendar/embed?src=c_pnbtq3arl14vcpgotups2c54ck%40group.calendar.google.com&ctz=America%2FChicago) 
+[Abby](https://calendar.google.com/calendar/u/0?cid=Y182NTM0ZjFjNWE0ZTdhZjUwNzY4YjVhN2U5MjQ4YTg1NWYwOWJhYWFmNzMwNTM4NzdmZmEwMjM3Zjg3NTlkZWVhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20) 
 | [Preceptor](https://calendar.google.com/calendar/embed?src=c_e1077f8f87fb2bce2d5b2476af8b134813d2be227b5a400798743a7b7fe5dc2c%40group.calendar.google.com&ctz=America%2FChicago)
 ) 
-- Use [Slack](https://stattheorymac.slack.com) to ask questions relevant to the entire class (content, homework, LaTeX, etc.)
 - Use email (or Slack DM) to send personal questions/updates (attendance, accommodations, etc.) or to request a one-on-one appointment
 
-*I do my best to respond to messages quickly. However, I also try hard to maintain a healthy work/life balance. With that in mind, please allow extra time for a response on evenings and weekends!*
+*I do my best to respond to messages quickly. However, I also try hard to maintain a healthy work/life balance. With that in mind, please don't expect a response outside of 9-5 on weekdays.*
 
 
 
