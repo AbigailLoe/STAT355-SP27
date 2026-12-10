@@ -12,7 +12,7 @@ Macalester College for the Spring 2027 semester.
 The site was built by [Abby Loe](https://abigailloe.github.io).
 It draws heavily upon materials prepared by Macalester colleagues [Taylor Okonek](https://taylorokonek.github.io/), [Brianna Heggeseth](https://bcheggeseth.github.io), [Kelsey Grinde](https://kegrinde.github.io), and [Vittorio Addona](https://sites.google.com/macalester.edu/vittorioaddonahomepage/home). 
 
-This course does not have a designated textbook, but many of our course materials are inspired by texts such as @CasellaBerger, @LarsenMarx, @DegrootSchervish, and course notes from the University of Washington's *STAT 512--513* course sequence (Perlman, 2014).
+This course does not have a designated textbook, but many of our course materials are inspired by texts such as @CasellaBerger, @LarsenMarx, @DegrootSchervish, and course notes from the University of Michigan's *BIOSTAT 601-602* course sequence (Li and Han, 2021-2022).
 
 
 :::{.callout-caution appearance="simple"}

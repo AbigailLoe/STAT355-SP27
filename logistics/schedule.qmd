@@ -11,14 +11,14 @@ listing:
 
 The schedule below provides an outline of our plans for the semester.
 
-<!--
-**Before**: For many class periods, you will be asked to prepare for class by watching short lecture videos, reading the [MATH/STAT 355 Notes](https://mac-stat.github.io/MathStat355Notes/) or other provided materials, and then completing a corresponding "checkpoint" quiz on Moodle. 
+
+**Before**: For many class periods, you will be asked to prepare for class by watching short lecture videos, reading the [MATH/STAT 355 Notes](https://mac-stat.github.io/MathStat355Notes/) or other provided materials, and then completing a corresponding "checkpoint" quiz on Moodle.
 On days without a checkpoint, prepare for class by reviewing notes from the previous class(es).
 
-**During**: This pre-class preparation will allow us to spend our class time reviewing particularly difficult concepts and working through practice problems and other activities in small groups. 
+**During**: This pre-class preparation will allow us to spend our class time reviewing particularly difficult concepts and working through practice problems and other activities in small groups.
 
 **After**: After class, you will  review your notes...
---> 
+
 
 Deadlines are also posted on the [MATH/STAT 355 Google Calendar](https://calendar.google.com/calendar/embed?src=c_5ecbb6d8e4fd7b5f479ef44017dc4caf65271c011e1353eff980d0459fd081cf%40group.calendar.google.com&ctz=America%2FChicago). 
 If you notice any discrepancies between these two sources, please let me know!

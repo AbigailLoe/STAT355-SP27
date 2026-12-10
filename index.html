@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Prof.&nbsp;Abby Loe">
 
-<title>Schedule – MATH/STAT 355: Statistical Theory</title>
+<title>MATH/STAT 355: Statistical Theory</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,31 +27,47 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<link href="../notes/01-introductions.html" rel="next">
-<link href="../logistics/syllabus.html" rel="prev">
-<link href="../images/favicon-32x32.png" rel="icon" type="image/png">
-<script src="../site_libs/quarto-listing/list.min.js"></script>
-<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ffb2aa27e75d9f92b328ce451a986f2a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./logistics/syllabus.html" rel="next">
+<link href="./images/favicon-32x32.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ffb2aa27e75d9f92b328ce451a986f2a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -78,60 +95,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
 
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-Date','listing-Topic','listing-Before','listing-During','listing-After',{ data: ['index'] },{ data: ['categories'] }],
-      page: 30,
-    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-Date","listing-Topic","listing-Before","listing-During","listing-After","listing-Resources"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -144,7 +108,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../logistics/syllabus.html">Course Logistics</a></li><li class="breadcrumb-item"><a href="../logistics/schedule.html">Schedule</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Welcome!</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -159,7 +123,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">MATH/STAT 355: Statistical Theory</a> 
+      <a href="./">MATH/STAT 355: Statistical Theory</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/AbigailLoe/STAT355-SP27" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -179,7 +143,7 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Welcome!</span></a>
   </div>
 </li>
@@ -191,14 +155,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../logistics/syllabus.html" class="sidebar-item-text sidebar-link"><i class="bi bi-asterisk" role="img">
+  <a href="./logistics/syllabus.html" class="sidebar-item-text sidebar-link"><i class="bi bi-asterisk" role="img">
 </i> 
  <span class="menu-text">Syllabus</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../logistics/schedule.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-calendar3" role="img">
+  <a href="./logistics/schedule.html" class="sidebar-item-text sidebar-link"><i class="bi bi-calendar3" role="img">
 </i> 
  <span class="menu-text">Schedule</span></a>
   </div>
@@ -213,13 +177,13 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/01-introductions.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/01-introductions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/02-review.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/02-review.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Review</span></span></a>
   </div>
 </li>
@@ -253,31 +217,31 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../resources/r_setup.html" class="sidebar-item-text sidebar-link">
+  <a href="./resources/r_setup.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">R and RStudio Resources</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../resources/latex.html" class="sidebar-item-text sidebar-link">
+  <a href="./resources/latex.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">LaTeX Resources</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../resources/calc_algebra_practice_problems.pdf" class="sidebar-item-text sidebar-link">
+  <a href="./resources/calc_algebra_practice_problems.pdf" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Algebra &amp; Calc Review</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../resources/distributions_cheat_sheet.pdf" class="sidebar-item-text sidebar-link">
+  <a href="./resources/distributions_cheat_sheet.pdf" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Distributions Cheat Sheet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../references.html" class="sidebar-item-text sidebar-link">
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
 </li>
@@ -288,23 +252,42 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome!</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../logistics/syllabus.html">Course Logistics</a></li><li class="breadcrumb-item"><a href="../logistics/schedule.html">Schedule</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Schedule</h1>
+<h1 class="title">MATH/STAT 355: Statistical Theory</h1>
+<p class="subtitle lead">Spring 2027 Course Website</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Prof.&nbsp;Abby Loe </p>
+          </div>
+  </div>
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 10, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -313,933 +296,40 @@ window.Quarto = {
 </header>
 
 
-<p>The schedule below provides an outline of our plans for the semester.</p>
-<!--
-**Before**: For many class periods, you will be asked to prepare for class by watching short lecture videos, reading the [MATH/STAT 355 Notes](https://mac-stat.github.io/MathStat355Notes/) or other provided materials, and then completing a corresponding "checkpoint" quiz on Moodle. 
-On days without a checkpoint, prepare for class by reviewing notes from the previous class(es).
-
-**During**: This pre-class preparation will allow us to spend our class time reviewing particularly difficult concepts and working through practice problems and other activities in small groups. 
-
-**After**: After class, you will  review your notes...
--->
-<p>Deadlines are also posted on the <a href="https://calendar.google.com/calendar/embed?src=c_5ecbb6d8e4fd7b5f479ef44017dc4caf65271c011e1353eff980d0459fd081cf%40group.calendar.google.com&amp;ctz=America%2FChicago">MATH/STAT 355 Google Calendar</a>. If you notice any discrepancies between these two sources, please let me know!</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
+<section id="welcome" class="level1 unnumbered">
+<h1 class="unnumbered">Welcome!</h1>
+<p>This is the course website for Statistical Theory (MATH/STAT 355) at Macalester College for the Spring 2027 semester.</p>
+<p>The site was built by <a href="https://abigailloe.github.io">Abby Loe</a>. It draws heavily upon materials prepared by Macalester colleagues <a href="https://taylorokonek.github.io/">Taylor Okonek</a>, <a href="https://bcheggeseth.github.io">Brianna Heggeseth</a>, <a href="https://kegrinde.github.io">Kelsey Grinde</a>, and <a href="https://sites.google.com/macalester.edu/vittorioaddonahomepage/home">Vittorio Addona</a>.</p>
+<p>This course does not have a designated textbook, but many of our course materials are inspired by texts such as <span class="citation" data-cites="CasellaBerger">Casella and Berger (<a href="#ref-CasellaBerger" role="doc-biblioref">2002</a>)</span>, <span class="citation" data-cites="LarsenMarx">Larsen and Marx (<a href="#ref-LarsenMarx" role="doc-biblioref">2018</a>)</span>, <span class="citation" data-cites="DegrootSchervish">DeGroot and Schervish (<a href="#ref-DegrootSchervish" role="doc-biblioref">2012</a>)</span>, and course notes from the University of Michigan’s <em>BIOSTAT 601-602</em> course sequence (Li and Han, 2021-2022).</p>
+<div class="callout callout-style-simple callout-caution">
+<div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-Note
+<div class="callout-body-container">
+<p>This page will be under active construction throughout the Spring 2027 semester. If you encounter any typos or other issues, please email <a href="mailto:aloe@macalester.edu">aloe@macalester.edu</a>.</p>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>This schedule is subject to change. Any changes will be communicated to you as soon as possible in class and/or via Slack.</p>
+</div>
+<p><br> <br></p>
+<p><img src="images/cc_license_button.png" class="img-fluid"></p>
+<p>This work is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-CasellaBerger" class="csl-entry" role="listitem">
+Casella, George, and Roger L. Berger. 2002. <em>Statistical Inference</em>. 2nd ed. Duxbury Press/Thomson Learning.
+</div>
+<div id="ref-DegrootSchervish" class="csl-entry" role="listitem">
+DeGroot, M. H., and M. J. Schervish. 2012. <em>Probability and Statistics</em>. Addison-Wesley.
+</div>
+<div id="ref-LarsenMarx" class="csl-entry" role="listitem">
+Larsen, Richard J., and Morris L. Marx. 2018. <em>An Introduction to Mathematical Statistics and Its Applications</em>. 6th ed. Pearson.
 </div>
 </div>
+</section>
 
-
-
-
-<div class="quarto-listing quarto-listing-container-table" id="listing-listing">
-<div class="listing-actions-group">
-   <div class="input-group input-group-sm quarto-listing-sort">
-    <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
-    <select id="listing-listing-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-listing'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
-      <option value="" disabled="" selected="" hidden="">Order By</option>
-      <option value="index" data-direction="asc">Default</option>
-      <option value="listing-Date" data-direction="asc">
-        Date
-      </option>
-      <option value="listing-Topic" data-direction="asc">
-        Topic
-      </option>
-      <option value="listing-Before" data-direction="asc">
-        Before
-      </option>
-      <option value="listing-During" data-direction="asc">
-        During
-      </option>
-      <option value="listing-After" data-direction="asc">
-        After
-      </option>
-    </select>
-  </div>
-    <div class="input-group input-group-sm quarto-listing-filter">
-      <span class="input-group-text"><i class="bi bi-search"></i></span>
-      <input type="text" class="search form-control" placeholder="Filter">
-    </div>
-</div>
-<table class="quarto-listing-table table table-striped">
-<thead>
-<tr>
-
-<th>
-<a class="sort" data-sort="listing-Date" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Date</a>
-</th>
-
-<th>
-<a class="sort" data-sort="listing-Topic" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Topic</a>
-</th>
-
-<th>
-<a class="sort" data-sort="listing-Before" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Before</a>
-</th>
-
-<th>
-<a class="sort" data-sort="listing-During" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">During</a>
-</th>
-
-<th>
-<a class="sort" data-sort="listing-After" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">After</a>
-</th>
-
-</tr>
-</thead>
-<tbody class="list">
-
-<tr data-index="0">
-<td>
-<span class="listing-Date">01/23</span>
-</td>
-<td>
-<span class="listing-Topic">&nbsp;</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><strong>NO CLASS TODAY</strong></span>
-</td>
-<td>
-<span class="listing-After">Start PS0</span>
-</td>
-
-</tr>
-
-<tr data-index="1">
-<td>
-<span class="listing-Date">01/26</span>
-</td>
-<td>
-<span class="listing-Topic">Onboarding</span>
-</td>
-<td>
-<span class="listing-Before">CP0</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/01-introductions.html">Introductions</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS0</span>
-</td>
-
-</tr>
-
-<tr data-index="2">
-<td>
-<span class="listing-Date">01/28</span>
-</td>
-<td>
-<span class="listing-Topic">Onboarding</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/02-review.html">Probability &amp; Calculus Review</a></span>
-</td>
-<td>
-<span class="listing-After"><strong>Finish PS0</strong> (due 01/30)</span>
-</td>
-
-</tr>
-
-<tr data-index="3">
-<td>
-<span class="listing-Date">01/30</span>
-</td>
-<td>
-<span class="listing-Topic">Estimation</span>
-</td>
-<td>
-<span class="listing-Before">CP1</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/03-mle.qmd">MLE</a></span>
-</td>
-<td>
-<span class="listing-After">Start PS1</span>
-</td>
-
-</tr>
-
-<tr data-index="4">
-<td>
-<span class="listing-Date">02/02</span>
-</td>
-<td>
-<span class="listing-Topic">Estimation</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/03-mle.qmd#day2">MLE</a> (continued)</span>
-</td>
-<td>
-<span class="listing-After">Continue PS1</span>
-</td>
-
-</tr>
-
-<tr data-index="5">
-<td>
-<span class="listing-Date">02/04</span>
-</td>
-<td>
-<span class="listing-Topic">Estimation</span>
-</td>
-<td>
-<span class="listing-Before">CP2</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/04-linear.qmd">Multivariate MLE with Matrices</a> (Linear Regression)</span>
-</td>
-<td>
-<span class="listing-After"><strong>Finish PS1</strong> (due 02/06)</span>
-</td>
-
-</tr>
-
-<tr data-index="6">
-<td>
-<span class="listing-Date">02/06</span>
-</td>
-<td>
-<span class="listing-Topic">Estimation</span>
-</td>
-<td>
-<span class="listing-Before">CP3</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/05-logistic.qmd">MLE via Numerical Optimization</a> (Logistic Regression)</span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 1</span>
-</td>
-
-</tr>
-
-<tr data-index="7">
-<td>
-<span class="listing-Date">02/09</span>
-</td>
-<td>
-<span class="listing-Topic">Estimation</span>
-</td>
-<td>
-<span class="listing-Before">CP4</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/06-mom.qmd">Method Of Moments</a></span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 1<br><br> Start PS2</span>
-</td>
-
-</tr>
-
-<tr data-index="8">
-<td>
-<span class="listing-Date">02/11</span>
-</td>
-<td>
-<span class="listing-Topic">Estimation</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/06-mom.qmd#day-2">MOM</a> (continued)</span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 1<br><br> Continue PS2</span>
-</td>
-
-</tr>
-
-<tr data-index="9">
-<td>
-<span class="listing-Date">02/13</span>
-</td>
-<td>
-<span class="listing-Topic">Quiz</span>
-</td>
-<td>
-<span class="listing-Before">study!</span>
-</td>
-<td>
-<span class="listing-During"><mark><strong>Quiz 1</strong></mark> <br> - new: MLE, OLS</span>
-</td>
-<td>
-<span class="listing-After">Continue PS2</span>
-</td>
-
-</tr>
-
-<tr data-index="10">
-<td>
-<span class="listing-Date">02/16</span>
-</td>
-<td>
-<span class="listing-Topic">Properties</span>
-</td>
-<td>
-<span class="listing-Before">CP5</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/07-bias-variance.qmd">Bias and Variance</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS2</span>
-</td>
-
-</tr>
-
-<tr data-index="11">
-<td>
-<span class="listing-Date">02/18</span>
-</td>
-<td>
-<span class="listing-Topic">Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/08-simulations.qmd">Simulations</a></span>
-</td>
-<td>
-<span class="listing-After"><strong>Finish PS2</strong> (due 02/20)</span>
-</td>
-
-</tr>
-
-<tr data-index="12">
-<td>
-<span class="listing-Date">02/20</span>
-</td>
-<td>
-<span class="listing-Topic">Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/08-simulations.qmd">Simulations</a> (continued)</span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 2 <br><br> Start Quiz 1 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="13">
-<td>
-<span class="listing-Date">02/23</span>
-</td>
-<td>
-<span class="listing-Topic">Properties</span>
-</td>
-<td>
-<span class="listing-Before">CP6</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/09-efficiency.qmd">Efficiency</a></span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 2 <br><br> Continue Quiz 1 Revisions <br><br> Start PS3</span>
-</td>
-
-</tr>
-
-<tr data-index="14">
-<td>
-<span class="listing-Date">02/25</span>
-</td>
-<td>
-<span class="listing-Topic">Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/09-efficiency.qmd">Efficiency</a> (continued)</span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 2 <br><br> <strong>Finish Quiz 1 Revisions</strong> <br><br> Continue PS3</span>
-</td>
-
-</tr>
-
-<tr data-index="15">
-<td>
-<span class="listing-Date">02/27</span>
-</td>
-<td>
-<span class="listing-Topic">Quiz</span>
-</td>
-<td>
-<span class="listing-Before">study!</span>
-</td>
-<td>
-<span class="listing-During"><mark><strong>Quiz 2</strong></mark> <br> - new: MOM, Bias, Variance <br> - retakes: MLE, OLS</span>
-</td>
-<td>
-<span class="listing-After">Continue PS3</span>
-</td>
-
-</tr>
-
-<tr data-index="16">
-<td>
-<span class="listing-Date">03/02</span>
-</td>
-<td>
-<span class="listing-Topic">Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/10-sufficiency.qmd">Sufficiency</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS3</span>
-</td>
-
-</tr>
-
-<tr data-index="17">
-<td>
-<span class="listing-Date">03/04</span>
-</td>
-<td>
-<span class="listing-Topic">Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/10-sufficiency.qmd#day-2">Sufficiency</a> (continued)</span>
-</td>
-<td>
-<span class="listing-After"><strong>Finish PS3</strong> (due 03/06) <br><br> Start Quiz 2 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="18">
-<td>
-<span class="listing-Date">03/06</span>
-</td>
-<td>
-<span class="listing-Topic">&nbsp;</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><strong>Attend Capstone Days!</strong> (no class)</span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 3 <br><br> Continue Quiz 2 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="19">
-<td>
-<span class="listing-Date">03/09</span>
-</td>
-<td>
-<span class="listing-Topic">Properties</span>
-</td>
-<td>
-<span class="listing-Before">CP7 (Capstone Reflection)</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/10-sufficiency.qmd#day-3">Sufficiency</a> (continued)</span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 3 <br><br> Continue Quiz 2 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="20">
-<td>
-<span class="listing-Date">03/11</span>
-</td>
-<td>
-<span class="listing-Topic">Asymptotic Properties</span>
-</td>
-<td>
-<span class="listing-Before">CP8</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/11-consistency.qmd">Consistency</a></span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 3 <br><br> <strong>Finish Quiz 2 Revisions</strong></span>
-</td>
-
-</tr>
-
-<tr data-index="21">
-<td>
-<span class="listing-Date">03/13</span>
-</td>
-<td>
-<span class="listing-Topic">Quiz</span>
-</td>
-<td>
-<span class="listing-Before">study!</span>
-</td>
-<td>
-<span class="listing-During"><mark><strong>Quiz 3</strong></mark> <br> - new: Efficiency, Sufficiency<br> - retakes: MOM, Bias, Variance</span>
-</td>
-<td>
-<span class="listing-After">&nbsp;</span>
-</td>
-
-</tr>
-
-<tr data-index="22">
-<td>
-<span class="listing-Date">03/16–03/20</span>
-</td>
-<td>
-<span class="listing-Topic">&nbsp;</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><strong>Spring Break!</strong> (no class)</span>
-</td>
-<td>
-<span class="listing-After">&nbsp;</span>
-</td>
-
-</tr>
-
-<tr data-index="23">
-<td>
-<span class="listing-Date">03/23</span>
-</td>
-<td>
-<span class="listing-Topic">Asymptotic Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/11-consistency.qmd#day-2">Consistency</a> (continued)</span>
-</td>
-<td>
-<span class="listing-After">Start PS4 <br><br> Start Quiz 3 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="24">
-<td>
-<span class="listing-Date">03/25</span>
-</td>
-<td>
-<span class="listing-Topic">Asymptotic Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/12-asymptotic-normality.qmd">Asymptotic Normality</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS4 <br><br> Continue Quiz 3 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="25">
-<td>
-<span class="listing-Date">03/27</span>
-</td>
-<td>
-<span class="listing-Topic">Asymptotic Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/12-asymptotic-normality.qmd#day-2-asymptotics-toolkit">Asymptotics Tool Kit</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS4 <br><br> Continue Quiz 3 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="26">
-<td>
-<span class="listing-Date">03/30</span>
-</td>
-<td>
-<span class="listing-Topic">Asymptotic Properties</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/12-asymptotic-normality.qmd#day-3-asymptotic-properties-of-mles">Asymptotic Properties of MLEs</a></span>
-</td>
-<td>
-<span class="listing-After"><strong>Finish PS4</strong> (due 04/01) <br><br> Study for Quiz 4</span>
-</td>
-
-</tr>
-
-<tr data-index="27">
-<td>
-<span class="listing-Date">04/01</span>
-</td>
-<td>
-<span class="listing-Topic">Inference</span>
-</td>
-<td>
-<span class="listing-Before">CP9</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/13-confidence-intervals.qmd">Confidence Intervals via Pivots</a></span>
-</td>
-<td>
-<span class="listing-After">Start PS5 <br><br> Study for Quiz 4</span>
-</td>
-
-</tr>
-
-<tr data-index="28">
-<td>
-<span class="listing-Date">04/03</span>
-</td>
-<td>
-<span class="listing-Topic">Inference</span>
-</td>
-<td>
-<span class="listing-Before">CP10</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/13-confidence-intervals.qmd#day-2">Confidence Intervals via Exact Methods</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS5 <br><br> Study for Quiz 4</span>
-</td>
-
-</tr>
-
-<tr data-index="29">
-<td>
-<span class="listing-Date">04/06</span>
-</td>
-<td>
-<span class="listing-Topic">Inference</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/13-confidence-intervals.qmd#day-3">Coverage Simulations</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS5 <br><br> Study for Quiz 4</span>
-</td>
-
-</tr>
-
-<tr data-index="30">
-<td>
-<span class="listing-Date">04/08</span>
-</td>
-<td>
-<span class="listing-Topic">Quiz</span>
-</td>
-<td>
-<span class="listing-Before">study!</span>
-</td>
-<td>
-<span class="listing-During"><mark><strong>Quiz 4</strong></mark> <br> - new: Asymptotic Properties <br> - retakes: Efficiency, Sufficiency</span>
-</td>
-<td>
-<span class="listing-After">Continue PS5</span>
-</td>
-
-</tr>
-
-<tr data-index="31">
-<td>
-<span class="listing-Date">04/10</span>
-</td>
-<td>
-<span class="listing-Topic">Inference</span>
-</td>
-<td>
-<span class="listing-Before">CP11</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/14-hypothesis-testing.qmd">Hypothesis Testing Framework</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS5</span>
-</td>
-
-</tr>
-
-<tr data-index="32">
-<td>
-<span class="listing-Date">04/13</span>
-</td>
-<td>
-<span class="listing-Topic">Inference</span>
-</td>
-<td>
-<span class="listing-Before">CP12</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/14-hypothesis-testing.qmd#day-2-classical-tests">Classic Hypothesis Tests</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS5</span>
-</td>
-
-</tr>
-
-<tr data-index="33">
-<td>
-<span class="listing-Date">04/15</span>
-</td>
-<td>
-<span class="listing-Topic">Inference</span>
-</td>
-<td>
-<span class="listing-Before">CP13</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/14-hypothesis-testing.qmd#day-3-errors-and-power">Errors and Power</a></span>
-</td>
-<td>
-<span class="listing-After"><strong>Finish PS5</strong> (due 4/17) <br><br> Start Quiz 4 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="34">
-<td>
-<span class="listing-Date">04/17</span>
-</td>
-<td>
-<span class="listing-Topic">Inference</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/14-hypothesis-testing.qmd#day-4-neyman-pearson-lemma">Neyman-Pearson Lemma</a></span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 5 <br><br> Continue Quiz 4 Revisions</span>
-</td>
-
-</tr>
-
-<tr data-index="35">
-<td>
-<span class="listing-Date">04/20</span>
-</td>
-<td>
-<span class="listing-Topic">Special Topics</span>
-</td>
-<td>
-<span class="listing-Before">CP14</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/15-bayesian-statistics.qmd#day-1">Intro to Bayesian Statistics</a></span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 5 <br><br> Continue Quiz 4 Revisions <br><br> Start PS6</span>
-</td>
-
-</tr>
-
-<tr data-index="36">
-<td>
-<span class="listing-Date">04/22</span>
-</td>
-<td>
-<span class="listing-Topic">Special Topics</span>
-</td>
-<td>
-<span class="listing-Before">CP15</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/15-bayesian-statistics.qmd#day-2">Bayesian Estimation</a></span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 5 <br><br> Finish Quiz 4 Revisions <br><br> Continue PS6</span>
-</td>
-
-</tr>
-
-<tr data-index="37">
-<td>
-<span class="listing-Date">04/24</span>
-</td>
-<td>
-<span class="listing-Topic">Quiz</span>
-</td>
-<td>
-<span class="listing-Before">study!</span>
-</td>
-<td>
-<span class="listing-During"><mark><strong>Quiz 5</strong></mark> <br> - new: Confidence Intervals, Hypothesis Testing<br> - retakes: Asymptotic Properties</span>
-</td>
-<td>
-<span class="listing-After">Continue PS6</span>
-</td>
-
-</tr>
-
-<tr data-index="38">
-<td>
-<span class="listing-Date">04/27</span>
-</td>
-<td>
-<span class="listing-Topic">Special Topics</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/16-linear-models.qmd">(Brief) Theory of Linear Models</a></span>
-</td>
-<td>
-<span class="listing-After">Continue PS6 <br><br> Study for Quiz 6</span>
-</td>
-
-</tr>
-
-<tr data-index="39">
-<td>
-<span class="listing-Date">04/29</span>
-</td>
-<td>
-<span class="listing-Topic">Special Topics</span>
-</td>
-<td>
-<span class="listing-Before">CP16</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/17-history.qmd">History &amp; Ethics</a></span>
-</td>
-<td>
-<span class="listing-After"><strong>Finish PS6</strong> (due 05/01) <br><br> Study for Quiz 6</span>
-</td>
-
-</tr>
-
-<tr data-index="40">
-<td>
-<span class="listing-Date">05/01</span>
-</td>
-<td>
-<span class="listing-Topic">Special Topics</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><a href="../notes/18-wrapping-up.qmd">Wrapping Up</a></span>
-</td>
-<td>
-<span class="listing-After">Study for Quiz 6</span>
-</td>
-
-</tr>
-
-<tr data-index="41">
-<td>
-<span class="listing-Date">05/04</span>
-</td>
-<td>
-<span class="listing-Topic">Quiz</span>
-</td>
-<td>
-<span class="listing-Before">study!</span>
-</td>
-<td>
-<span class="listing-During"><mark><strong>Quiz 6</strong></mark> (retake day)</span>
-</td>
-<td>
-<span class="listing-After">Study for Final</span>
-</td>
-
-</tr>
-
-<tr data-index="42">
-<td>
-<span class="listing-Date">05/05 to 05/06</span>
-</td>
-<td>
-<span class="listing-Topic">Finals</span>
-</td>
-<td>
-<span class="listing-Before">&nbsp;</span>
-</td>
-<td>
-<span class="listing-During"><strong>Study Days</strong> (no class)</span>
-</td>
-<td>
-<span class="listing-After">Study for Final</span>
-</td>
-
-</tr>
-
-<tr data-index="43">
-<td>
-<span class="listing-Date">05/09</span>
-</td>
-<td>
-<span class="listing-Topic">Finals</span>
-</td>
-<td>
-<span class="listing-Before">study!</span>
-</td>
-<td>
-<span class="listing-During"><mark><strong>Final Exam</strong></mark> (cumulative) <br> - Saturday, 8–10am </span>
-</td>
-<td>
-<span class="listing-After">enjoy your summer ☀️</span>
-</td>
-
-</tr>
-
-</tbody>
-</table>
-<div class="listing-no-matching d-none">No matching items</div>
-<nav id="listing-pagination" class="listing-pagination" aria-label="Page Navigation">
-  <ul class="pagination"></ul>
-</nav>
-</div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1718,13 +808,10 @@ Note
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../logistics/syllabus.html" class="pagination-link" aria-label="Syllabus">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Syllabus</span>
-      </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../notes/01-introductions.html" class="pagination-link" aria-label="Introductions">
-        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductions</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./logistics/syllabus.html" class="pagination-link" aria-label="Syllabus">
+        <span class="nav-page-text">Syllabus</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
