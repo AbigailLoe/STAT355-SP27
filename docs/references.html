@@ -123,6 +123,14 @@ div.csl-indent {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">MATH/STAT 355: Statistical Theory</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/AbigailLoe/STAT355-SP27" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -268,19 +276,8 @@ div.csl-indent {
 </header>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-CasellaBerger" class="csl-entry" role="listitem">
-Casella, George, and Roger L. Berger. 2002. <em>Statistical
-Inference</em>. 2nd ed. Duxbury Press/Thomson Learning.
-</div>
-<div id="ref-DegrootSchervish" class="csl-entry" role="listitem">
-DeGroot, M. H., and M. J. Schervish. 2012. <em>Probability and
-Statistics</em>. Addison-Wesley.
-</div>
-<div id="ref-LarsenMarx" class="csl-entry" role="listitem">
-Larsen, Richard J., and Morris L. Marx. 2018. <em>An Introduction to
-Mathematical Statistics and Its Applications</em>. 6th ed. Pearson.
-</div>
+<div id="refs" role="list" style="display: none">
+
 </div>
 
 
@@ -359,7 +356,7 @@ Mathematical Statistics and Its Applications</em>. 6th ed. Pearson.
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/abigailloe\.github\.io\/STAT355-SP27");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

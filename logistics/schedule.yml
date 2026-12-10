@@ -2,10 +2,10 @@
 ################## Onboarding ##############
 ############################################
 
-- Date: "01/23"
-  Topic: ""
-  Before: ""
-  During: "**NO CLASS TODAY**"
+- Date: "01/25"
+  Topic: "Onboarding"
+  Before: "n"
+  During: "[Introductions](../notes/01-introductions.qmd)"
   After: "Start PS0"
   Resources: ""
     
