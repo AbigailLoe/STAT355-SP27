@@ -6,21 +6,21 @@
   Topic: "Onboarding"
   Before: "Nothing :)"
   During: "[Introductions](../notes/01-introductions.qmd)"
-  After: "Start PS0"
+  After: "Start HW 0"
   Resources: ""
     
 - Date: "01/27"
   Topic: "Onboarding"
   Before: ""
   During: "[Probability & Calculus Review](../notes/02-review.qmd)"
-  After: "**Finish PS0** (due 01/29)"
+  After: "**Finish HW 0** (due 01/29)"
   Resources: ""
   
 - Date: "01/29"
   Topic: "Estimation"
   Before: "CP1"
   During: "[MLE](../notes/03-mle.qmd)"
-  After: "Start PS1"
+  After: "Start HW 1"
   Resources: ""
           
 ############################################
@@ -31,14 +31,14 @@
   Topic: "Estimation"
   Before: ""
   During: "[MLE](../notes/03-mle.qmd#day2) (continued)"
-  After: "Continue PS1"
+  After: "Continue HW 1"
   Resources: ""
   
 - Date: "02/03"
   Topic: "Estimation"
   Before: "CP2"
   During: "[Multivariate MLE with Matrices](../notes/04-linear.qmd) (Linear Regression)"
-  After: "**Finish PS1** (due 02/05)"
+  After: "**Finish HW 1** (due 02/05)"
   Resources: ""
   
 - Date: "02/05"
@@ -53,7 +53,7 @@
   Before: "CP4"
   During: "[Method Of Moments](../notes/06-mom.qmd)"
   After: "Study for Quiz 1<br><br>
-          Start PS2"  
+          Start HW 2"  
   Resources: ""
     
 
@@ -66,7 +66,7 @@
   Before: ""
   During: "[MOM](../notes/06-mom.qmd#day-2) (continued)"
   After: "Study for Quiz 1<br><br>
-          Continue PS2" 
+          Continue HW 2" 
   Resources: "" 
 
 
@@ -75,7 +75,7 @@
   Before: "study!"
   During: "[**Quiz 1**]{.mark}  <br> 
     - new: MLE, OLS"
-  After: "Continue PS2" 
+  After: "Continue HW 2" 
   Resources: "" 
 
 ############################################
@@ -86,7 +86,7 @@
   Topic: "Properties"
   Before: "CP5"
   During: "[Bias and Variance](../notes/07-bias-variance.qmd)"
-  After: "Continue PS2"  
+  After: "Continue HW 2"  
   Resources: ""
 
 
@@ -98,7 +98,7 @@
   Topic: "Properties"
   Before: ""
   During: "[Simulations](../notes/08-simulations.qmd)"
-  After: "**Finish PS2** (due 02/19)" 
+  After: "**Finish HW 2** (due 02/19)" 
   Resources: "" 
 
 - Date: "02/19"
@@ -112,7 +112,7 @@
   Topic: "Properties"
   Before: "CP6"
   During: "[Efficiency](../notes/09-efficiency.qmd)"
-  After: "Study for Quiz 2 <br><br> Continue Quiz 1 Revisions <br><br> Start PS3" 
+  After: "Study for Quiz 2 <br><br> Continue Quiz 1 Revisions <br><br> Start HW 3" 
   Resources: ""
 
 
@@ -124,7 +124,7 @@
   Topic: "Properties"
   Before: ""
   During: "[Efficiency](../notes/09-efficiency.qmd) (continued)"
-  After: "Study for Quiz 2 <br><br> **Finish Quiz 1 Revisions** <br><br> Continue PS3" 
+  After: "Study for Quiz 2 <br><br> **Finish Quiz 1 Revisions** <br><br> Continue HW 3" 
   Resources: "" 
   
 - Date: "02/26"
@@ -133,32 +133,39 @@
   During: "[**Quiz 2**]{.mark} <br> 
     - new: MOM, Bias, Variance <br>
     - retakes: MLE, OLS"
-  After: "Continue PS3" 
+  After: "Continue HW 3" 
   Resources: "" 
-  
-  
+
+
 - Date: "03/01"
+  Topic: ""
+  Before: ""
+  During: "Mid-course Interview"
+  After: "Continue HW 3"  
+  Resources: ""  
+  
+- Date: "03/03"
   Topic: "Properties"
   Before: ""
   During: "[Sufficiency](../notes/10-sufficiency.qmd)"
-  After: "Continue PS3"  
+  After: "Continue HW 3" 
   Resources: ""
 
-- Date: "03/03"
+- Date: "03/05"
   Topic: ""
   Before: ""
   During: "**Attend Capstone Days!** (no class)"
   After: "Study for Quiz 3 <br><br> Continue Quiz 2 Revisions"  
   Resources: ""
 
-- Date: "03/05"
+- Date: "03/08"
   Topic: "Properties"
   Before: "CP7 (Capstone Reflection)"
   During: "[Sufficiency](../notes/10-sufficiency.qmd#day-3) (continued)"
   After: "Study for Quiz 3 <br><br> Continue Quiz 2 Revisions" 
   Resources: ""
 
-- Date: "03/08"
+- Date: "03/10"
   Topic: "Asymptotic Properties"
   Before: "CP8"
   During: "[Consistency](../notes/11-consistency.qmd)"
@@ -171,16 +178,6 @@
 ############################################
 
 
-- Date: "03/10"
-  Topic: "Quiz"
-  Before: "study!"
-  During: "[**Quiz 3**]{.mark} <br> 
-    - new: Efficiency, Sufficiency<br>
-    - retakes: MOM, Bias, Variance"
-  After: "" 
-  Resources: "" 
-
-  
 - Date: "03/12"
   Topic: "Quiz"
   Before: "study!"
@@ -189,6 +186,7 @@
     - retakes: MOM, Bias, Variance"
   After: "" 
   Resources: "" 
+
 
 
 - Date: "03/15--03/19"
@@ -203,28 +201,28 @@
   Topic: "Asymptotic Properties"
   Before: ""
   During: "[Consistency](../notes/11-consistency.qmd#day-2) (continued)"
-  After: "Start PS4 <br><br> Start Quiz 3 Revisions" 
+  After: "Start HW 4 <br><br> Start Quiz 3 Revisions" 
   Resources: "" 
   
 - Date: "03/24"
   Topic: "Asymptotic Properties"
   Before: ""
   During: "[Asymptotic Normality](../notes/12-asymptotic-normality.qmd)"
-  After: "Continue PS4 <br><br> Continue Quiz 3 Revisions"  
+  After: "Continue HW 4 <br><br> Continue Quiz 3 Revisions"  
   Resources: "" 
   
 - Date: "03/26"
   Topic: "Asymptotic Properties"
   Before: ""
   During: "[Asymptotics Tool Kit](../notes/12-asymptotic-normality.qmd#day-2-asymptotics-toolkit)"
-  After: "Continue PS4 <br><br> Continue Quiz 3 Revisions"  
+  After: "Continue HW 4 <br><br> Continue Quiz 3 Revisions"  
   Resources: "" 
     
 - Date: "03/29"
   Topic: "Asymptotic Properties"
   Before: ""
   During: "[Asymptotic Properties of MLEs](../notes/12-asymptotic-normality.qmd#day-3-asymptotic-properties-of-mles)"
-  After: "**Finish PS4** (due 04/01) <br><br> Study for Quiz 4"  
+  After: "**Finish HW 4** (due 04/01) <br><br> Study for Quiz 4"  
   Resources: "" 
   
   
@@ -237,21 +235,21 @@
   Topic: "Inference"
   Before: "CP9"
   During: "[Confidence Intervals via Pivots](../notes/13-confidence-intervals.qmd)"
-  After: "Start PS5 <br><br> Study for Quiz 4"  
+  After: "Start HW 5 <br><br> Study for Quiz 4"  
   Resources: "" 
 
 - Date: "04/02"
   Topic: "Inference"
   Before: "CP10"
   During: "[Confidence Intervals via Exact Methods](../notes/13-confidence-intervals.qmd#day-2)"
-  After: "Continue PS5 <br><br> Study for Quiz 4"  
+  After: "Continue HW 5 <br><br> Study for Quiz 4"  
   Resources: "" 
 
 - Date: "04/05"
   Topic: "Inference"
   Before: ""
   During: "[Coverage Simulations](../notes/13-confidence-intervals.qmd#day-3)"
-  After: "Continue PS5 <br><br> Study for Quiz 4"  
+  After: "Continue HW 5 <br><br> Study for Quiz 4"  
   Resources: "" 
 
 - Date: "04/07"
@@ -260,21 +258,21 @@
   During: "[**Quiz 4**]{.mark} <br> 
     - new: Asymptotic Properties <br>
     - retakes: Efficiency, Sufficiency"
-  After: "Continue PS5" 
+  After: "Continue HW 5" 
   Resources: "" 
   
 - Date: "04/09"
   Topic: "Inference"
   Before: "CP11"
   During: "[Hypothesis Testing Framework](../notes/14-hypothesis-testing.qmd)"
-  After: "Continue PS5"  
+  After: "Continue HW 5"  
   Resources: "" 
   
 - Date: "04/12"
   Topic: "Inference"
   Before: "CP12"
   During: "[Classic Hypothesis Tests](../notes/14-hypothesis-testing.qmd#day-2-classical-tests)"
-  After: "Continue PS5"  
+  After: "Continue HW 5"  
   Resources: "" 
   
   
@@ -282,7 +280,7 @@
   Topic: "Inference"
   Before: "CP13"
   During: "[Errors and Power](../notes/14-hypothesis-testing.qmd#day-3-errors-and-power)"
-  After: "**Finish PS5** (due 4/17) <br><br>
+  After: "**Finish HW 5** (due 4/17) <br><br>
     Start Quiz 4 Revisions"  
   Resources: "" 
   
@@ -305,7 +303,7 @@
   During: "[Intro to Survival Analysis](../notes/15-bayesian-statistics.qmd#day-1)"
   After: "Study for Quiz 5 <br><br> 
     Continue Quiz 4 Revisions <br><br> 
-    Start PS6"  
+    Start HW 6"  
   Resources: "" 
   
 - Date: "04/21"
@@ -314,7 +312,7 @@
   During: "[Bayesian Estimation](../notes/15-bayesian-statistics.qmd#day-2)"
   After: "Study for Quiz 5 <br><br> 
     Finish Quiz 4 Revisions <br><br>
-    Continue PS6"  
+    Continue HW 6"  
   Resources: "" 
   
 - Date: "04/23"
@@ -323,14 +321,14 @@
   During: "[**Quiz 5**]{.mark} <br> 
     - new: Confidence Intervals, Hypothesis Testing<br>
     - retakes: Asymptotic Properties"
-  After: "Continue PS6" 
+  After: "Continue HW 6" 
   Resources: "" 
   
 - Date: "04/26"
   Topic: "Special Topics"
   Before: ""
   During: "[(Brief) Theory of Linear Models](../notes/16-linear-models.qmd)"
-  After: "Continue PS6  <br><br>
+  After: "Continue HW 6  <br><br>
     Study for Quiz 6"  
   Resources: "" 
   
@@ -338,7 +336,7 @@
   Topic: "Special Topics"
   Before: "CP16"
   During: "[History & Ethics](../notes/17-history.qmd)"
-  After: "**Finish PS6** (due 05/01) <br><br>
+  After: "**Finish HW 6** (due 05/01) <br><br>
     Study for Quiz 6"  
   Resources: "" 
 
@@ -388,7 +386,7 @@
 #   Before: ""
 #   During: "[**Quiz 2**]{.mark}: 02/27 <br>
 #           Capstone Days: 03/06"
-#   After: "PS2 due 02/20"
+#   After: "HW 2 due 02/20"
 #   Resources: ""
 
 # - Date: "03/09 to 03/27"
@@ -396,14 +394,14 @@
 #   Before: "Quiz"
 #   During: "[**Quiz 3**]{.mark}: 03/13 <br>
 #           Spring Break: 03/16 -- 03/20"
-#   After: "PS3 due 03/06"
+#   After: "HW 3 due 03/06"
 #   Resources: ""
 # 
 # - Date: "04/01 to 04/17"
 #   Topic: "Inference"
 #   Before: ""
 #   During: "[**Quiz 4**]{.mark}: 04/08"
-#   After: "PS5 due 04/17"
+#   After: "HW 5 due 04/17"
 #   Resources: ""
   
 # - Date: "04/20 to 05/04"
@@ -411,7 +409,7 @@
 #   Before: ""
 #   During: "[**Quiz 5**]{.mark}: 04/24 <br>
 #           [**Quiz 6**]{.mark}: 05/04"
-#   After: "PS6 due 04/28"
+#   After: "HW 6 due 04/28"
 #   Resources: ""
 
 # - Date: "05/07 to 05/11"
