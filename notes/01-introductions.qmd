@@ -67,19 +67,19 @@ At your table:
 
 
 <!-- TODO: add a few photos -->
-![](../images/grinde_MNhiking.jpg){width=30%}
-![](../images/grinde_coffee.jpg){width=30%}
-![](../images/grinde_loons.jpg){width=30%}
+<!-- ![](../images/grinde_MNhiking.jpg){width=30%} -->
+<!-- ![](../images/grinde_coffee.jpg){width=30%} -->
+<!-- ![](../images/grinde_loons.jpg){width=30%} -->
 
 
-![](../images/grinde_dog.png){width=30%}
-![](../images/grinde_family.jpg){width=30%}
-![](../images/grinde_minneapolis.JPG){width=30%}
+<!-- ![](../images/grinde_dog.png){width=30%} -->
+<!-- ![](../images/grinde_family.jpg){width=30%} -->
+<!-- ![](../images/grinde_minneapolis.JPG){width=30%} -->
 
 
 
-\
-\
+<!-- \ -->
+<!-- \ -->
 
 ## Syllabus Highlights {-}
 
