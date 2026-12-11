@@ -6,7 +6,6 @@ date: "Spring 2027"
 
 # Syllabus {.unnumbered}
 
-
 \
 
 ## Course Overview {-}
@@ -33,7 +32,7 @@ Throughout the semester, we will focus on the following topics:
 
 In addition to these statistical theory concepts, this course also aims to help you develop **general skills** that are useful for future study and work in the field of statistics, including: 
 
-- **communication**: writing mathematical proofs, typesetting in [LaTeX](https://www.latex-project.org/) 
+- **communication**: writing mathematical proofs
 - **computing**: conducting simulation studies 
 - **collaboration**: working effectively in a group setting
 - **ethical thinking**: understanding the history of mathematical statistics and identify ethical issues associated with its application
@@ -44,10 +43,10 @@ In addition to these statistical theory concepts, this course also aims to help 
 
 ### Schedule {-}
 
-This class will meet MWF, 9:40--10:40 am, in OLRI *254.******
+This class will meet MWF, 9:40--10:40 am, in OLRI *BLAH*.
 
 For a detailed daily schedule, check out the [Schedule](schedule.qmd) page on this website. 
-Deadlines are also tracked in the [MATH/STAT 355 Google Calendar](https://calendar.google.com/calendar/embed?src=c_5ecbb6d8e4fd7b5f479ef44017dc4caf65271c011e1353eff980d0459fd081cf%40group.calendar.google.com&ctz=America%2FChicago).
+Deadlines are also tracked in the [MATH/STAT 355 Google Calendar](https://calendar.google.com/calendar/u/0?cid=Y185ZDViNjIzNjFiNThkZmExNzJkYmE3NDE3YWRkZGZmOGI2ZDgzZjUwNzBhZWU0NjNmMGQ2M2JiNjY2M2QyODhhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20).
 
 :::{.callout-note title="Final Exam"}
 This class will have a cumulative final exam. 
@@ -146,17 +145,13 @@ Additional guidelines and expectations on how to interact with preceptors can be
 
 **Course Website**: You will access most materials for class (lecture notes, in-class activities and solutions, daily announcements, etc.) on this website.
 
-**Moodle**: I will use Moodle primarily for checkpoints, and submitting homework to Gradescope (checkpoints, problem sets).
+**Moodle**: I will use Moodle primarily for checkpoints, and submitting homework to Gradescope.
 
 **Textbook**: We do not have a required textbook for this course. Instead, I will frequently assign readings from the [MATH/STAT 355 Course Notes](https://mac-stat.github.io/MathStat355Notes/) developed by Macalester faculty. I may occasionally assign readings from other sources; all such readings will be free and made available to you via the course website or Moodle. 
 
 > If you're looking for a supplemental reading resource, check out the textbooks listed on the [welcome page](../index.qmd) -- many of these are available at the Macalester Library!
 
 **RStudio**: We will not spend as much time in R this semester as you may be used to in other stats courses. However, we will still use it occasionally! At the start of the semester, please take some time to update your versions of R and RStudio. Instructions can be found here: [R and RStudio Setup](../resources/r_setup.qmd). 
-
-**LaTeX**: LaTeX is a document preparation system used to create high-quality scientific and technical communications. We will be using LaTeX to typeset homework assignments. It is freely available and can be used either within Quarto documents in RStudio, via a local TeX distribution, or via online editors like Overleaf. More info on getting setup here: [LaTeX Resources](../resources/latex.qmd).
-
-
 
 
 
@@ -165,7 +160,7 @@ Additional guidelines and expectations on how to interact with preceptors can be
 ### Communication {-}
 
 
-I will primarily use Moodle announcements to communicate with you outside of class.
+I will primarily use email to communicate with you outside of class, though we also will have a class [Slack channel](https://join.slack.com/t/macalestersta-sis3577/shared_invite/zt-4k44svv8z-H97YZjWy4dGGlECMFaJIxg).
 
 
 :::{.callout-tip}
@@ -178,7 +173,7 @@ When **YOU** have a question...
 [Abby's office hours](https://calendar.google.com/calendar/u/0?cid=Y182NTM0ZjFjNWE0ZTdhZjUwNzY4YjVhN2U5MjQ4YTg1NWYwOWJhYWFmNzMwNTM4NzdmZmEwMjM3Zjg3NTlkZWVhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20) 
 | [Ryan's office hours]()
 ) 
-- Use email (or Slack DM) to send personal questions/updates (attendance, accommodations, etc.) or to request a one-on-one appointment
+- Use email to send personal questions/updates (attendance, accommodations, etc.) or to request a one-on-one appointment
 
 *I do my best to respond to messages quickly. However, I also try hard to maintain a healthy work/life balance. With that in mind, please don't expect a response outside of 9-5 on weekdays.*
 
@@ -238,20 +233,20 @@ Please see the [attendance policy](#section-policies), below, for expectations a
 
 **Problem Sets.**
 For each unit, you will complete one problem set with problems that include derivations that apply course concepts in novel settings, proofs that extend and deepen your understanding, and questions that challenge you to conduct simulations to support your mathematical understanding. 
-Problem sets will be typed, using LaTeX.
+Problem sets will be hand-written and submitted via Gradescope.
 These assignments will typically be due on Fridays, approximately every other week. 
 See the *After* section of the [Schedule](schedule.qmd) for details and deadlines.
 
 **Quizzes and Exams.**
 To assess individual understanding, there will be six quizzes and one final exam spaced throughout the semester:
 
-- Quiz 1: Friday, February 13
-- Quiz 2: Friday, February 27
-- Quiz 3: Friday, March 13 (**note:** this is the last day of class before spring break. plan accordingly!)
-- Quiz 4: ~~Friday, April 3~~ Wednesday, April 8
-- Quiz 5: ~~Friday, April 14~~ Friday, April 24
-- Quiz 6: Monday, May 4 (**note:** this is the last day of class!)
-- Final Exam: Saturday, May 9, 8--10 am 
+- Quiz 1: Friday, February 12
+- Quiz 2: Friday, February 26
+- Quiz 3: Friday, March 12 (**note:** this is the last day of class before spring break. plan accordingly!)
+- Quiz 4: Friday, April 2 
+- Quiz 5: Friday, April 23
+- Quiz 6: Monday, May 3 (**note:** this is the last day of class!)
+- Final Exam: Wednesday, May 5, 8--10 am 
 
 Quizzes and exams will be completed during class time and will be closed notes. 
 Opportunities for **revision** will be built into the structure of the quizzes, with two opportunities to demonstrate your understanding of each topic. 
@@ -306,7 +301,7 @@ I encourage you to form study groups early in the semester as a way to work with
 In order for you to receive feedback on *your* learning, you must:
 
 - submit your own work (code and writing)
-- explicitly credit your sources (including AI, more details below) 
+- explicitly credit your sources (including AI, random websites, Stack Exchange, more details below) 
 
 I take academic integrity seriously and will schedule a meeting with you if I have concerns that this policy has been violated.
 
@@ -334,6 +329,7 @@ I strongly discourage the use of generative AI in this course. While AI tools in
 
   1. review course materials and your own notes 
   2. ask a friend, come to office hours, and/or post your question on Slack 
+      - the start of the semester is a great time to just set up a regular study/problem-solving group with others in this class.
   3. take a break and come back to it the next day
   4. repeat!
 
@@ -344,6 +340,8 @@ If you are still stuck, come to office hours! I will happily get you unstuck.
 - Any ideas, language, or code generated by **AI must be cited**, just like any other resource. Failure to do so is a violation of Macalester's Academic Integrity Policy (see above). Check out these tips on how to cite AI: [link](https://libguides.macalester.edu/ai-tools/citing).
 
 - The prompts you write, attachments you upload, etc. are providing data to the AI tool. **Don't provide data you don't have permission to share.** (Not sure? Ask me!)
+
+- Using AI, and outsourcing the cognitive load means that you aren't learning. The point of college and this class is to learn, not get an A.
 
 - Remember that AI has a **large environmental impact** (see [here](https://www.nature.com/articles/s42256-020-0219-9) and [here](https://www.cfr.org/blog/artificial-intelligences-environmental-costs-and-promise) and [here](https://www.eesi.org/articles/view/data-centers-and-water-consumption) and [here](https://www.mncenter.org/data-centers)). If you can do something in a more energy efficient way (e.g. using the steps recommend above), please do!
 
@@ -393,10 +391,24 @@ With that in mind...
 
 **Problem Sets**: Problem Sets will typically be due at the start of class (in person!) on Fridays. 
 If you are worried about meeting one of these deadlines, please email me to request an extension. Each student will automatically (no reason necessary!) be granted the use of **three 3-day extensions** for problem sets. 
-These extensions apply to late submissions as well: if you miss the deadline, you can use one of your remaining extensions to submit three days later, without penalty. 
 
-**Quizzes and Exams**: If you have a conflict with a schedule quiz or exam date, please get in touch with me **at least one week in advance** for full consideration. I cannot guarantee that I will be able to accommodate all requests, but I will do my best to work with you in exceptional circumstances.
+These extensions apply to late submissions as well: if you miss the deadline, you can use one of your remaining extensions to submit three days later, without penalty (for a total of 6 days late), but that does count as using two extensions.
 
+If you submit an assignment late, expect to receive feedback late.
+
+**Quizzes and Exams**: If you have a conflict with a schedule quiz or exam date, please get in touch with me **at least one week in advance** for full consideration. I cannot guarantee that I will be able to accommodate all requests, but I will do my best to work with you in *exceptional* circumstances.
+
+
+- **What do I mean by exceptional?**
+  - Death in the family, needing to travel out of state for a funeral
+  - Documented heart issue that lands you in the E.R.
+  - Tear your A.C.L.
+  - Measles, or other highly contagious and awful virus.
+  
+Most of these instances would also probably require sufficient interaction with CDR. 
+
+
+Content in this class moves quickly: delaying your quiz without a really really good reason is not going to help your ultimate understanding (or grade!).
 
 
 
@@ -447,7 +459,7 @@ You will be asked to think, derive, compute, and write in this class.
 You *will* get stuck, run into errors, and practice the skill of troubleshooting. 
 Start your problem sets early so that you have the opportunity to ask questions in office hours and space to work through challenging problems.
 
-In addition to the 3 hours we spend together during our class meeting time, you should expect to spend on average about 7 hours per week on the academic and creative work related to class. If you find that you are spending considerably more (or considerably less!) time to engage with this course, please contact me so that we can determine the best course of action. 
+In addition to the 3 hours we spend together during our class meeting time, you should expect to spend on average about 7-8 hours per week on the academic and creative work related to class. If you find that you are spending considerably more (or considerably less!) time to engage with this course, please contact me so that we can determine the best course of action. 
 
 
 \
@@ -462,24 +474,20 @@ Office hours are a great time to talk about course material and assignments, stu
 
 \
 
-### ✨ Prioritize Your Well-Being {-}
-Remember that beyond being a student, you are a human being carrying your own experiences, thoughts, emotions, and identities with you. It is important to acknowledge any stressors you may be facing, which can be mental, emotional, physical, financial, etc., and how they can have an academic impact. 
+<!-- ### ✨ Prioritize Your Well-Being {-} -->
+<!-- Remember that beyond being a student, you are a human being carrying your own experiences, thoughts, emotions, and identities with you. It is important to acknowledge any stressors you may be facing, which can be mental, emotional, physical, financial, etc., and how they can have an academic impact.  -->
 
-During class time,  eat when you are hungry, drink water, use the restroom, and step out if you are upset and need a break. Please do what is necessary so long as it does not impede your or others’ ability to be mentally and emotionally present in the course. 
+<!-- During class time,  eat when you are hungry, drink water, use the restroom, and step out if you are upset and need a break. Please do what is necessary so long as it does not impede your or others’ ability to be mentally and emotionally present in the course.  -->
 
-Outside of class time, sleeping, moving your body, and connecting with others can be strategies to help you be resilient at Macalester. If you are having difficulties maintaining your well-being, please don’t hesitate to contact me and/or find support from other [resources](https://docs.google.com/document/d/1iC-ykD8QJ-w2BVO1Gb0AobD-00Zq_8mznWR5C2mNiF0/edit?usp=sharing).
-
-:::{.callout-important title="Stay Home When Sick"}
-As part of prioritizing your well-being (and that of others around you), it is important that you **stay home if you are feeling sick**. 
-This is particularly meaningful to me as someone with a severely immunocompromised family member. 
-I will happily work with you to get you caught up!
-:::
+<!-- Outside of class time, sleeping, moving your body, and connecting with others can be strategies to help you be resilient at Macalester. If you are having difficulties maintaining your well-being, please don’t hesitate to contact me and/or find support from other [resources](https://docs.google.com/document/d/1iC-ykD8QJ-w2BVO1Gb0AobD-00Zq_8mznWR5C2mNiF0/edit?usp=sharing). -->
 
 
-\
+<!-- \ -->
 
 ## Questions? {-}
 
 Do you have questions about anything contained in this syllabus? 
 Are you wondering about something that you can't find here? 
 Please reach out if so!
+
+**Note: This syllabus is a living document, and I might make changes to it as the semester goes on.**

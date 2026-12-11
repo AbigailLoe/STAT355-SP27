@@ -65,9 +65,9 @@ Find a link to his office hours schedule and other info in the [syllabus](../log
 
 - [Syllabus - Course Policies - Academic Integrity](https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html#academic-integrity) 
     - Working with others is strongly encouraged! 
-    - Just make sure you write up your final answers *on your own* and credit any sources (including people!) in the "Resource Reflection" at the end of the assignment. 
+    - Just make sure you write up your final answers *on your own* and credit any sources (including people, websites {Stack Exchange}, and AI!) in the "Resource Reflection" at the end of the assignment. 
 - [Syllabus - Course Policies - AI](https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html#artificial-intelligence-ai)
-    - Be mindful of your use of AI and try to first use resources specific to our course (including your instructor, preceptor, and classmates!) whenever possible. 
+    - I discourage the use of AI, but I can't watch you as you do homework.
     - If you do use AI, make sure you cite it appropriately (in the aforementioned *Resource Reflection*) and write up your answers in your own words. 
     - ***When in doubt, ask me!***
 - [Syllabus - Course Policies - Extensions](https://mac-stat.github.io/MATHSTAT355/logistics/syllabus.html#extensions)
@@ -138,38 +138,38 @@ At other points in the semester, we'll also compute **integrals**.
 <!-- TODO: print out paper copies before class, keep this link hidden -->
 <!-- ![](../activities/calculus_pop_quiz.pdf) -->
 
-I'll pass out paper copies of our calculus review activity now. 
+<!-- I'll pass out paper copies of our calculus review activity now.  -->
 
-1. Part 1 (on your own): 10 minutes
-2. Part 2 (with your table): 5 minutes
+<!-- 1. Part 1 (on your own): 10 minutes -->
+<!-- 2. Part 2 (with your table): 5 minutes -->
 
 
 <!-- TODO: hide until after class -->
-<details>
-<summary>Solutions</summary>
-![](../activities/calculus_pop_quiz_solutions.pdf){width=100% height=600px}
-</details>
+<!-- <details> -->
+<!-- <summary>Solutions</summary> -->
+<!-- ![](../activities/calculus_pop_quiz_solutions.pdf){width=100% height=600px} -->
+<!-- </details> -->
 
 \
 
 <!-- TODO: hide until after class -->
-### Useful Techniques {-}
+<!-- ### Useful Techniques {-} -->
 
-- **Algebra:** 
-    - $\log(xy) = \log(x) + \log(y)$
-    - $\log(x^a) = a \log(x)$
-- **Derivatives:** 
-  - $\frac{d}{dx} [f(x) + g(x)] = \frac{d}{dx} f(x) + \frac{d}{dx}g(x) = f' + g'$
-  - $\frac{d}{dx} [f(x) * g(x)] = f' g + f g'$ (product rule)
-  - $\frac{d}{dx} f[g(x)] = f'[g(x)] * g'(x)$ (chain rule)
-- **Integrals:**
-  - finding an antiderivative
-  - $\int [f(x) + g(x)] dx = \int f(x) dx + \int g(x) dx$
-  - $\int f(x) dx = 1$ if $f(x)$ is a pdf and we're integrating it over its support
-  - integration by parts
-  
-We can keep track of these and others here: 
-  [Crowd-Sourced Useful Techniques](https://docs.google.com/document/d/14Xh8hNVTP91o1FpdNpwsIyDIhw-_DW0i96TWH3JQesA/edit?usp=sharing).
+<!-- - **Algebra:**  -->
+<!--     - $\log(xy) = \log(x) + \log(y)$ -->
+<!--     - $\log(x^a) = a \log(x)$ -->
+<!-- - **Derivatives:**  -->
+<!--   - $\frac{d}{dx} [f(x) + g(x)] = \frac{d}{dx} f(x) + \frac{d}{dx}g(x) = f' + g'$ -->
+<!--   - $\frac{d}{dx} [f(x) * g(x)] = f' g + f g'$ (product rule) -->
+<!--   - $\frac{d}{dx} f[g(x)] = f'[g(x)] * g'(x)$ (chain rule) -->
+<!-- - **Integrals:** -->
+<!--   - finding an antiderivative -->
+<!--   - $\int [f(x) + g(x)] dx = \int f(x) dx + \int g(x) dx$ -->
+<!--   - $\int f(x) dx = 1$ if $f(x)$ is a pdf and we're integrating it over its support -->
+<!--   - integration by parts -->
+
+<!-- We can keep track of these and others here:  -->
+<!--   [Crowd-Sourced Useful Techniques](https://docs.google.com/document/d/14Xh8hNVTP91o1FpdNpwsIyDIhw-_DW0i96TWH3JQesA/edit?usp=sharing). -->
 
 \
 \

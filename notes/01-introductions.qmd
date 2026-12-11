@@ -44,32 +44,31 @@ At your table:
 
 ### Meet Your Instructor {-}
 
-- **Name:** call me "Kelsey" or "Professor Grinde" 
+- **Name:** call me "Abby" or "Professor Loe" 
 
 - **Pronouns:** she/her/hers
 
 - **Hometown(s):**  
-    - Plymouth, MN ($\approx$ 20 years)
-    - St. Paul, MN (6.5 years)
+    - Apple Valley, MN
     
 - **Major(s):**
-    - BA in Math @ St. Olaf College
-    - PhD in Biostatistics @ University of Washington
+    - BA in Math @ Carleton College
+    - PhD in Biostatistics @ University of Michigan
 
 - **Things I love about *Stat Theory*:**
-    - Familiar faces 😁
     - Putting the pieces of your major together (math prereqs + stat methods)
+    - Seeing concepts from a ton of other classes connect
     - Learning the "why" behind concepts you've seen before
     - Great prep for grad school
-    - *This was one of the most formative classes I took as a student!*
+    - *This class was the reason I went to grad school*
     
 - **Some other things I love** (not necessarily in this order!):
 
 
 <!-- TODO: add a few photos -->
-<!-- ![](../images/grinde_MNhiking.jpg){width=30%} -->
-<!-- ![](../images/grinde_coffee.jpg){width=30%} -->
-<!-- ![](../images/grinde_loons.jpg){width=30%} -->
+![](../images/loe_sisters.jpeg){width=30%}
+![](../images/loe_sybil.jpeg){width=30%}
+![](../images/loe_hiking.jpeg){width=30%}
 
 
 <!-- ![](../images/grinde_dog.png){width=30%} -->
@@ -78,8 +77,8 @@ At your table:
 
 
 
-<!-- \ -->
-<!-- \ -->
+\
+\
 
 ## Syllabus Highlights {-}
 
@@ -391,8 +390,6 @@ Bookmark any important sites.
     - info on what you need to complete before class each day 
     - in-class notes and activities
     - homework assignments
-
-
 
 
 
